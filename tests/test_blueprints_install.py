@@ -112,3 +112,19 @@ def test_update_is_atomic_and_never_raises(dirs, monkeypatch):
     assert ship(_version("3")) == []                          # no exception
     assert dst.read_text(encoding="utf-8") == _version("2")   # old copy intact
     assert _leftovers(dst) == []
+
+
+def test_every_bundled_blueprint_is_installed(tmp_path):
+    """Both shipped blueprints (Grow Alerts and Smart Irrigation) land in
+    config/blueprints/automation/spider_farmer/, identical to the bundled files."""
+    integration = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "custom_components", "sf")
+    config = tmp_path / "config"
+    config.mkdir()
+    notes = bi.install_bundled_blueprints(integration, str(config))
+    dst = config / "blueprints" / "automation" / "spider_farmer"
+    assert sorted(notes) == [f"installed {os.path.join('blueprints', 'automation', 'spider_farmer', n)}"
+                             for n in ("grow_alerts.yaml", "smart_irrigation.yaml")]
+    for n in ("grow_alerts.yaml", "smart_irrigation.yaml"):
+        with open(os.path.join(integration, "blueprints", n), encoding="utf-8") as fh:
+            assert (dst / n).read_text(encoding="utf-8") == fh.read()
+    assert bi.install_bundled_blueprints(integration, str(config)) == []     # restart: nothing to do

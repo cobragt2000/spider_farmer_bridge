@@ -3,6 +3,38 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## 3.20.54 — Smart Irrigation blueprint
+
+### Added
+- **New bundled blueprint: Spider Farmer - Smart Irrigation.** Waters one pot from its
+  soil probe, one automation per pot, installed automatically next to Grow Alerts (same
+  rules: an edited copy is never overwritten).
+  - **Confirmed dryness:** the probe must stay below the start level for a confirmation
+    time; a reading back above only resets it if it stays above longer than the spike
+    tolerance.
+  - **Pulses with soak time** until the target, with optional **longer first pulses** (in a
+    dry pot the first pulses only wet the substrate on the way to the probe).
+  - **Watering window:** any time, fixed hours, while a light is on, or **relative to the
+    lights** (e.g. from 1 h before lights-on to 30 min before lights-off), read from the
+    bridge's `light_N_schedule_start/stop` text entities — it follows any photoperiod,
+    including non-24 h super cycles whose schedule crosses midnight. A pot that dried
+    outside the window is watered when it opens.
+  - **Optional tank recirculation:** before the first pulse (started early so the tank is
+    mixed when the window opens) and in the last minutes of each soak; it stops a few
+    seconds before every pulse.
+  - **Safety:** pulse cap, optional "no response" stop (probe rose < 2 % after N pulses),
+    cool-down after a stop, no watering on an unavailable / out-of-range / stale probe, the
+    pump is re-checked off after every pulse, and every pump is forced off when Home
+    Assistant starts.
+  - **Notifications** (started / finished / problems): persistent notification, a
+    Companion-app device, or extra actions.
+  - 17 behaviour tests (`tests/test_blueprint_smart_irrigation.py`) drive it with a frozen
+    clock: confirmation and spikes, pulses and soak, longer first pulses, cap and
+    cool-down, no-response stop, bad probe, Home Assistant start, recirculation timing,
+    fixed / lights windows including a 15:30 → 04:30 schedule. It is the logic a four-pot
+    organic grow has been watering with every day (confirmed dryness, pulses, recirculation
+    and a lights-relative window), packaged as a blueprint.
+
 ## 3.20.53 — Grow Alerts: "Device to notify" + browser / notify-entity targets
 
 ### Added

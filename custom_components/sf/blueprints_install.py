@@ -30,9 +30,10 @@ _LOGGER = logging.getLogger(__name__)
 
 # Bundled source (inside this integration) → destination under config/blueprints.
 # dest is namespaced under a "spider_farmer" folder so it can't collide with
-# another integration's "grow_alerts.yaml".
+# another integration's "grow_alerts.yaml" / "smart_irrigation.yaml".
 _BLUEPRINTS = (
     ("grow_alerts.yaml", ("automation", "spider_farmer", "grow_alerts.yaml")),
+    ("smart_irrigation.yaml", ("automation", "spider_farmer", "smart_irrigation.yaml")),
 )
 
 # What we installed, per file name, kept next to the blueprints:

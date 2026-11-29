@@ -365,6 +365,57 @@ Then **Create automation → Use blueprint → Spider Farmer - Grow Alerts**, pi
 for the checks you want (all optional), set the thresholds, and choose how to be notified.
 Create one automation per tent if you run several.
 
+## Smart irrigation blueprint
+
+A second blueprint, **Spider Farmer - Smart Irrigation**, waters a pot from its soil probe
+the way a grower does it by hand — and only when the pot is really dry. One automation per
+pot: pick the pot's moisture probe (`sensor.sf_<panel>_soilN_moisture`) and the switch that
+runs its pump (e.g. an outlet of the Spider Farmer power strip, set to *Manual* in the app).
+
+- **Confirmed dryness, not a single reading.** The probe must stay below the start level
+  for a confirmation time (15 min by default). A reading back above it only resets the
+  count if it *stays* above for longer than the spike tolerance (2 min), so a noisy probe or
+  the plant drinking can't start — or block — a watering.
+- **Pulses with soak time.** Short pulses with a soak between them until the probe reaches
+  the target, so the water spreads instead of running through. In organic soil a probe
+  typically needs 10–15 min to react to a pulse, and in a dry pot it doesn't move at all
+  for the first 2–6 pulses (that water only wets the substrate on its way to the probe), so
+  you can make the **first pulses longer** (×2 by default) and keep the rest short — the pot
+  gets there sooner without overshooting the target.
+- **A watering window that follows the lights.** *Any time*, *between fixed times*, *only
+  while a light is on*, or **relative to the lights**: from N h before lights-on until N h
+  before lights-off (e.g. −1 h / 0.5 h — the plant starts the day with water). It reads the
+  light's Time Slot schedule from the bridge's own `text.sf_<panel>_light_1_schedule_start`
+  / `_stop` entities, so it follows any photoperiod by itself — 18/6, 12/12, or a
+  non-24 h "super cycle" (e.g. 13/13) whose on/off times move every day and cross midnight.
+  A pot that dries outside the window is watered as soon as it opens.
+- **Optional tank recirculation** for organic nutrients: a second pump stirs the tank for a
+  few minutes before the first pulse (started early, so the tank is mixed when the window
+  opens) and in the last minutes of each soak, and stops a few seconds before every pulse,
+  so the tank is mixed but still when the watering pump draws.
+- **Safety:** a pulse cap per watering; an optional **"no response"** stop (the probe rose
+  less than 2 % after N pulses: tank empty, ring or drip line blocked, probe outside the
+  wet zone); a cool-down after any stop, so it never loops pulses forever; no watering on an
+  unavailable, out-of-range (≤ 2 % / ≥ 98 %) or stale probe; the pump is checked off after
+  every pulse, and **every pump is switched off when Home Assistant starts** (a restart can
+  never leave one running).
+- **Notifications** (each optional): watering started, finished (from → to, and how long it
+  took), problems — as a persistent notification, to a Companion-app device, or any extra
+  actions (`irr_event`, `irr_title`, `irr_message` are available there).
+
+It installs itself next to the Grow Alerts blueprint (same rules: an edited copy is never
+overwritten). Or import it by hand:
+
+```
+https://github.com/cobragt2000/spider_farmer_bridge/blob/main/custom_components/sf/blueprints/smart_irrigation.yaml
+```
+
+**Tuning tip.** Look at a few days of a probe's history: most pots dry fast through a
+middle band (e.g. ~3 %/h with the lights on) and then nearly stall a few points lower —
+the plant has used the easy water. Starting a little *above* that stall point avoids hours
+of a "parked" plant waiting for its water; the target is where the probe levels off after a
+full watering. At night most pots barely dry at all.
+
 ## Screenshots
 
 **Devices & entities** — everything modeled from live device evidence:

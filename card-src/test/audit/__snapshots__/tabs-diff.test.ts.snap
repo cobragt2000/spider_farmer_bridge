@@ -1,0 +1,791 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`alerts tab (uncovered paths) > toggling an 'Other Device' flag and a substrate max sends the expected set_alarm_settings 1`] = `
+[
+  [
+    "sf",
+    "set_alarm_settings",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "settings": {
+        "climate": [
+          {
+            "enabled": 1,
+            "key": "temp",
+            "kind": "range",
+            "label": "Air Temp",
+            "max": 30,
+            "min": 18,
+            "step": 1,
+            "unit": "°C",
+          },
+        ],
+        "other": [
+          {
+            "enabled": 0,
+            "key": "offline",
+            "kind": "bool",
+            "label": "Device Offline",
+          },
+        ],
+        "substrate": [
+          {
+            "enabled": 1,
+            "key": "ECSoil",
+            "kind": "max",
+            "label": "Soil EC",
+            "max": 3.1,
+            "step": 0.1,
+            "unit": "mS/cm",
+          },
+        ],
+      },
+    },
+  ],
+]
+`;
+
+exports[`embedded time-lapse tab (configured instance) > interval change on a configured instance writes tl_interval and timelapse_configure 1`] = `
+[
+  [
+    "probe",
+    "pickers",
+    {
+      "n": 0,
+    },
+  ],
+]
+`;
+
+exports[`environment / plan (uncovered paths) > alarm datetime + light mode switch to PPFD + fade edits send the expected set_plan 1`] = `
+[
+  [
+    "sf",
+    "set_plan",
+    {
+      "enabled": true,
+      "entity_id": "sensor.sf_dp1_plan",
+      "stages": [
+        {
+          "alarm": 1790843400,
+          "end": 132778516,
+          "label": "Seedling",
+          "light1": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "06:00",
+            "ppfd_stop": "00:00",
+            "ppfd_target": 300,
+            "ts_bri": 60,
+            "ts_fade": 10,
+            "ts_start": "06:00",
+            "ts_stop": "00:00",
+            "turn_off": 0,
+          },
+          "light2": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 300,
+            "ts_bri": 100,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 0,
+          },
+          "stageId": 11,
+          "start": 132778497,
+          "target": {
+            "co2": {
+              "day": 600,
+              "dz": 100,
+              "night": 400,
+            },
+            "humi": {
+              "day": 70,
+              "dz": 5,
+              "night": 65,
+            },
+            "temp": {
+              "day": 24,
+              "dz": 2,
+              "night": 22,
+            },
+          },
+        },
+        {
+          "alarm": 1796116500,
+          "end": 132779018,
+          "label": "Veg",
+          "light1": {
+            "go_dark": 35,
+            "mode": "PPFD",
+            "ppfd_fade": 30,
+            "ppfd_max": 100,
+            "ppfd_min": 20,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 650,
+            "ts_bri": 100,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 40,
+          },
+          "light2": {
+            "go_dark": 0,
+            "mode": "PPFD",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "04:30",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 300,
+            "ts_bri": 80,
+            "ts_fade": 15,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 0,
+          },
+          "stageId": 12,
+          "start": 132778517,
+          "target": {
+            "co2": {
+              "day": 900,
+              "dz": 100,
+              "night": 500,
+            },
+            "humi": {
+              "day": 60,
+              "dz": 5,
+              "night": 55,
+            },
+            "temp": {
+              "day": 26.5,
+              "dz": 1.5,
+              "night": 21,
+            },
+          },
+        },
+        {
+          "alarm": 1796990400,
+          "end": 132779535,
+          "label": "Flower",
+          "light1": {
+            "go_dark": 0,
+            "mode": "Manual",
+            "ppfd_fade": 0,
+            "ppfd_max": 0,
+            "ppfd_min": 0,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "17:00",
+            "ppfd_target": 0,
+            "ts_bri": 0,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "17:00",
+            "turn_off": 0,
+          },
+          "light2": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 300,
+            "ts_bri": 100,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 0,
+          },
+          "stageId": 13,
+          "start": 132779019,
+          "target": {
+            "co2": {
+              "day": 1000,
+              "dz": 200,
+              "night": 400,
+            },
+            "humi": {
+              "day": 50,
+              "dz": 5,
+              "night": 45,
+            },
+            "temp": {
+              "day": 25,
+              "dz": 2,
+              "night": 20,
+            },
+          },
+        },
+      ],
+    },
+  ],
+  [
+    "select",
+    "select_option",
+    {
+      "entity_id": "select.sf_dp1_light_1_mode",
+      "option": "PPFD - Plan",
+    },
+  ],
+  [
+    "light",
+    "turn_on",
+    {
+      "entity_id": "light.sf_dp1_light_1",
+    },
+  ],
+  [
+    "select",
+    "select_option",
+    {
+      "entity_id": "select.sf_dp1_light_2_mode",
+      "option": "PPFD - Plan",
+    },
+  ],
+  [
+    "light",
+    "turn_on",
+    {
+      "entity_id": "light.sf_dp1_light_2",
+    },
+  ],
+]
+`;
+
+exports[`environment / plan (uncovered paths) > delete a stage of a STOPPED plan sends the expected set_plan 1`] = `
+[
+  [
+    "sf",
+    "set_plan",
+    {
+      "enabled": false,
+      "entity_id": "sensor.sf_dp1_plan",
+      "stages": [
+        {
+          "alarm": 1790843400,
+          "end": 132778516,
+          "label": "Seedling",
+          "light1": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "06:00",
+            "ppfd_stop": "00:00",
+            "ppfd_target": 300,
+            "ts_bri": 60,
+            "ts_fade": 10,
+            "ts_start": "06:00",
+            "ts_stop": "00:00",
+            "turn_off": 0,
+          },
+          "light2": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 300,
+            "ts_bri": 100,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 0,
+          },
+          "stageId": 11,
+          "start": 132778497,
+          "target": {
+            "co2": {
+              "day": 600,
+              "dz": 100,
+              "night": 400,
+            },
+            "humi": {
+              "day": 70,
+              "dz": 5,
+              "night": 65,
+            },
+            "temp": {
+              "day": 24,
+              "dz": 2,
+              "night": 22,
+            },
+          },
+        },
+        {
+          "alarm": 1796990400,
+          "end": 132779535,
+          "label": "Flower",
+          "light1": {
+            "go_dark": 0,
+            "mode": "Manual",
+            "ppfd_fade": 0,
+            "ppfd_max": 0,
+            "ppfd_min": 0,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "17:00",
+            "ppfd_target": 0,
+            "ts_bri": 0,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "17:00",
+            "turn_off": 0,
+          },
+          "light2": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 300,
+            "ts_bri": 100,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 0,
+          },
+          "stageId": 13,
+          "start": 132779019,
+          "target": {
+            "co2": {
+              "day": 1000,
+              "dz": 200,
+              "night": 400,
+            },
+            "humi": {
+              "day": 50,
+              "dz": 5,
+              "night": 45,
+            },
+            "temp": {
+              "day": 25,
+              "dz": 2,
+              "night": 20,
+            },
+          },
+        },
+      ],
+    },
+  ],
+]
+`;
+
+exports[`environment / plan (uncovered paths) > stopped plan: + Add stage → Save Plan sends the expected set_plan (enabled false, no light calls) 1`] = `
+[
+  [
+    "sf",
+    "set_plan",
+    {
+      "enabled": false,
+      "entity_id": "sensor.sf_dp1_plan",
+      "stages": [
+        {
+          "alarm": 1790843400,
+          "end": 132778516,
+          "label": "Seedling",
+          "light1": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "06:00",
+            "ppfd_stop": "00:00",
+            "ppfd_target": 300,
+            "ts_bri": 60,
+            "ts_fade": 10,
+            "ts_start": "06:00",
+            "ts_stop": "00:00",
+            "turn_off": 0,
+          },
+          "light2": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 300,
+            "ts_bri": 100,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 0,
+          },
+          "stageId": 11,
+          "start": 132778497,
+          "target": {
+            "co2": {
+              "day": 600,
+              "dz": 100,
+              "night": 400,
+            },
+            "humi": {
+              "day": 70,
+              "dz": 5,
+              "night": 65,
+            },
+            "temp": {
+              "day": 24,
+              "dz": 2,
+              "night": 22,
+            },
+          },
+        },
+        {
+          "alarm": 1792584000,
+          "end": 132779018,
+          "label": "Veg",
+          "light1": {
+            "go_dark": 35,
+            "mode": "PPFD",
+            "ppfd_fade": 30,
+            "ppfd_max": 100,
+            "ppfd_min": 20,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 650,
+            "ts_bri": 100,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 40,
+          },
+          "light2": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 300,
+            "ts_bri": 80,
+            "ts_fade": 15,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 0,
+          },
+          "stageId": 12,
+          "start": 132778517,
+          "target": {
+            "co2": {
+              "day": 900,
+              "dz": 100,
+              "night": 500,
+            },
+            "humi": {
+              "day": 60,
+              "dz": 5,
+              "night": 55,
+            },
+            "temp": {
+              "day": 26.5,
+              "dz": 1.5,
+              "night": 21,
+            },
+          },
+        },
+        {
+          "alarm": 1796990400,
+          "end": 132779535,
+          "label": "Flower",
+          "light1": {
+            "go_dark": 0,
+            "mode": "Manual",
+            "ppfd_fade": 0,
+            "ppfd_max": 0,
+            "ppfd_min": 0,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "17:00",
+            "ppfd_target": 0,
+            "ts_bri": 0,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "17:00",
+            "turn_off": 0,
+          },
+          "light2": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 300,
+            "ts_bri": 100,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 0,
+          },
+          "stageId": 13,
+          "start": 132779019,
+          "target": {
+            "co2": {
+              "day": 1000,
+              "dz": 200,
+              "night": 400,
+            },
+            "humi": {
+              "day": 50,
+              "dz": 5,
+              "night": 45,
+            },
+            "temp": {
+              "day": 25,
+              "dz": 2,
+              "night": 20,
+            },
+          },
+        },
+        {
+          "end": null,
+          "label": "Extra",
+          "light1": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 300,
+            "ts_bri": 100,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 0,
+          },
+          "light2": {
+            "go_dark": 0,
+            "mode": "Time Slot",
+            "ppfd_fade": 0,
+            "ppfd_max": 100,
+            "ppfd_min": 11,
+            "ppfd_start": "05:00",
+            "ppfd_stop": "23:00",
+            "ppfd_target": 300,
+            "ts_bri": 100,
+            "ts_fade": 0,
+            "ts_start": "05:00",
+            "ts_stop": "23:00",
+            "turn_off": 0,
+          },
+          "stageId": null,
+          "start": null,
+          "target": {},
+        },
+      ],
+    },
+  ],
+]
+`;
+
+exports[`settings tab (uncovered controls) > 'Reset background & border to theme' after a saved colour writes the expected calls 1`] = `
+[
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "tile_border_w",
+      "value": "1",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "tile_border_col",
+      "value": "",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "tile_bg",
+      "value": "",
+    },
+  ],
+]
+`;
+
+exports[`settings tab (uncovered controls) > Settings → Rearrange → hide a tile → Apply writes the expected tile_order / hidden_tiles 1`] = `
+[
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "tile_order",
+      "value": "{"params":["temperature","humidity","vpd","leaf_vpd","co2","ppfd","soil_avg_temperature","soil_avg_moisture","soil_avg_ec","soil_stats"],"devices":["light:light_1","light:light_2","fan:fan","fan:blower","switch:heater","switch:humidifier","switch:dehumidifier"],"outlets":["ac5:1","ac5:2"],"all":["temperature","humidity","vpd","leaf_vpd","co2","ppfd","soil_avg_temperature","soil_avg_moisture","soil_avg_ec","soil_stats","light:light_1","light:light_2","fan:fan","fan:blower","switch:heater","switch:humidifier","switch:dehumidifier","ac5:1","ac5:2"]}",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "hidden_tiles",
+      "value": "humidity",
+    },
+  ],
+]
+`;
+
+exports[`settings tab (uncovered controls) > sliders, swatches, reset-to-theme and signal picker write the expected set_card_option calls 1`] = `
+[
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "conn_signal",
+      "value": "sensor.router_signal",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "color_hi",
+      "value": "#123456",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "card_scale",
+      "value": "125",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "tile_radius",
+      "value": "6",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "tile_border_w",
+      "value": "3",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "tile_bg",
+      "value": "#222222",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "cooldown_secs",
+      "value": "300",
+    },
+  ],
+]
+`;
+
+exports[`settings tab (uncovered controls) > smart-control field edits send the expected set_smart_control payload 1`] = `
+[
+  [
+    "sf",
+    "set_smart_control",
+    {
+      "enabled": true,
+      "entity_id": "switch.sf_dp1_dehumidifier",
+      "settings": {
+        "deadband": 5,
+        "humidity": "sensor.room_humidity",
+        "min_on_s": 210,
+        "target": 62,
+      },
+    },
+  ],
+]
+`;
+
+exports[`settings tab (uncovered controls) > temperature source back to the SF sensor sends the expected set_strip_sensor call 1`] = `
+[
+  [
+    "sf",
+    "set_strip_sensor",
+    {
+      "entity_id": "switch.sf_st1_indicator_light",
+      "humi_entity": "",
+      "source": "sf",
+      "temp_entity": "",
+    },
+  ],
+]
+`;
+
+exports[`vpd tab (uncovered paths) > custom band min/max steppers write the expected vpd_custom sequence 1`] = `
+[
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "vpd_custom",
+      "value": "[0.95,1.4]",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "vpd_custom",
+      "value": "[0.9,1.4]",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "vpd_custom",
+      "value": "[0.9,1.45]",
+    },
+  ],
+]
+`;

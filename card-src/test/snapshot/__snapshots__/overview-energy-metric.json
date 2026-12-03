@@ -1,0 +1,70 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_st1_alarm_settings",
+    "key": "power_metric",
+    "value": "voltage"
+   }
+  ]
+ ],
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-20T06:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_st1_power"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-20T06:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_st1_voltage"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  }
+ ],
+ "labels": [
+  "Air Temp",
+  "Air Humi",
+  "Power"
+ ],
+ "vals": [
+  "23.1°C",
+  "51%",
+  "35W"
+ ],
+ "targets": [
+  "230 V · 0.15 A",
+  "12.40 kWh"
+ ],
+ "sections": [
+  "Energy Usage"
+ ],
+ "head": [
+  "Volts Watts Volts Amps kWh 1h 6h 12h 24h 7d 230V"
+ ],
+ "note": [],
+ "stats": [
+  "min 229avg 230 max 231"
+ ],
+ "yax": [
+  "231229"
+ ],
+ "xax": [
+  "09:0009:3010:0010:3011:0011:3012:00"
+ ],
+ "legend": [],
+ "paths": [
+  "M6.0 106.6 L175.3 106.6 L175.3 13.4 L344.7 13.4 L344.7 60.0 L514.0 60.0 L514.0 60.0 L514.0 114.0 L6.0 114.0 Z",
+  "M6.0 106.6 L175.3 106.6 L175.3 13.4 L344.7 13.4 L344.7 60.0 L514.0 60.0 L514.0 60.0"
+ ]
+}

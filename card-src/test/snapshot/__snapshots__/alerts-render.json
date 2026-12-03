@@ -1,0 +1,193 @@
+{
+ "note": [
+  "Alarm when the reading leaves the set range."
+ ],
+ "sections": [
+  "Climate",
+  "Substrate",
+  "Other Device"
+ ],
+ "rows": [
+  {
+   "name": "Air Temp °C",
+   "off": false,
+   "fields": [
+    {
+     "label": "Min",
+     "value": "1",
+     "n": 51,
+     "first": "0",
+     "last": "50",
+     "unit": "°C"
+    },
+    {
+     "label": "Max",
+     "value": "1",
+     "n": 51,
+     "first": "0",
+     "last": "50",
+     "unit": "°C"
+    }
+   ]
+  },
+  {
+   "name": "Air Humi %",
+   "off": false,
+   "fields": [
+    {
+     "label": "Min",
+     "value": "1",
+     "n": 101,
+     "first": "0",
+     "last": "100",
+     "unit": "%"
+    },
+    {
+     "label": "Max",
+     "value": "1",
+     "n": 101,
+     "first": "0",
+     "last": "100",
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "name": "VPD kPa",
+   "off": true,
+   "fields": [
+    {
+     "label": "Min",
+     "value": "0.1",
+     "n": 61,
+     "first": "0",
+     "last": "6",
+     "unit": "kPa"
+    },
+    {
+     "label": "Max",
+     "value": "0.1",
+     "n": 61,
+     "first": "0",
+     "last": "6",
+     "unit": "kPa"
+    }
+   ]
+  },
+  {
+   "name": "CO2 ppm",
+   "off": true,
+   "fields": [
+    {
+     "label": "Min",
+     "value": "10",
+     "n": 501,
+     "first": "0",
+     "last": "5000",
+     "unit": "ppm"
+    },
+    {
+     "label": "Max",
+     "value": "10",
+     "n": 501,
+     "first": "0",
+     "last": "5000",
+     "unit": "ppm"
+    }
+   ]
+  },
+  {
+   "name": "PPFD µmol/m²/s",
+   "off": false,
+   "fields": [
+    {
+     "label": "Min",
+     "value": "0",
+     "n": 391,
+     "first": "0",
+     "last": "3900",
+     "unit": "µmol/m²/s"
+    },
+    {
+     "label": "Max",
+     "value": "10",
+     "n": 401,
+     "first": "0",
+     "last": "4000",
+     "unit": "µmol/m²/s"
+    }
+   ]
+  },
+  {
+   "name": "Soil Temp °C",
+   "off": true,
+   "fields": [
+    {
+     "label": "Min",
+     "value": "1",
+     "n": 51,
+     "first": "0",
+     "last": "50",
+     "unit": "°C"
+    },
+    {
+     "label": "Max",
+     "value": "1",
+     "n": 51,
+     "first": "0",
+     "last": "50",
+     "unit": "°C"
+    }
+   ]
+  },
+  {
+   "name": "WC %",
+   "off": false,
+   "fields": [
+    {
+     "label": "Min",
+     "value": "1",
+     "n": 101,
+     "first": "0",
+     "last": "100",
+     "unit": "%"
+    },
+    {
+     "label": "Max",
+     "value": "1",
+     "n": 101,
+     "first": "0",
+     "last": "100",
+     "unit": "%"
+    }
+   ]
+  },
+  {
+   "name": "Soil EC mS/cm",
+   "off": false,
+   "fields": [
+    {
+     "label": "Max",
+     "value": "0.1",
+     "n": 101,
+     "first": "0",
+     "last": "10",
+     "unit": "mS/cm"
+    }
+   ]
+  }
+ ],
+ "other": [
+  {
+   "name": "Device Offline",
+   "on": true
+  },
+  {
+   "name": "Dehumidifier Water Full",
+   "on": false
+  }
+ ],
+ "apply": [
+  false
+ ]
+}

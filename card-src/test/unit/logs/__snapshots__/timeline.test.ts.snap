@@ -1,0 +1,1233 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`axis and ticks > 0.5h 1`] = `
+[
+  "30m",
+  "23m",
+  "15m",
+  "8m",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 0.5h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 16.6667%)"`;
+
+exports[`axis and ticks > 1h 1`] = `
+[
+  "1h",
+  "45m",
+  "30m",
+  "15m",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 1h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 16.6667%)"`;
+
+exports[`axis and ticks > 2.5h 1`] = `
+[
+  "2.5h",
+  "1.9h",
+  "1.3h",
+  "38m",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 2.5h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 40.0000%)"`;
+
+exports[`axis and ticks > 3h 1`] = `
+[
+  "3h",
+  "2.3h",
+  "1.5h",
+  "45m",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 3h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 33.3333%)"`;
+
+exports[`axis and ticks > 6h 1`] = `
+[
+  "6h",
+  "4.5h",
+  "3h",
+  "1.5h",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 6h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 16.6667%)"`;
+
+exports[`axis and ticks > 12h 1`] = `
+[
+  "12h",
+  "9h",
+  "6h",
+  "3h",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 12h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 8.3333%)"`;
+
+exports[`axis and ticks > 24h 1`] = `
+[
+  "24h",
+  "18h",
+  "12h",
+  "6h",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 24h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 4.1667%)"`;
+
+exports[`axis and ticks > 36h 1`] = `
+[
+  "36h",
+  "27h",
+  "18h",
+  "9h",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 36h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 2.7778%)"`;
+
+exports[`axis and ticks > 48h 1`] = `
+[
+  "48h",
+  "36h",
+  "24h",
+  "12h",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 48h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 2.0833%)"`;
+
+exports[`axis and ticks > 100h 1`] = `
+[
+  "100h",
+  "75h",
+  "50h",
+  "25h",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 100h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 1.0000%)"`;
+
+exports[`axis and ticks > 168h 1`] = `
+[
+  "7d",
+  "5d",
+  "3d",
+  "1d",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 168h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 14.2857%)"`;
+
+exports[`axis and ticks > 200h 1`] = `
+[
+  "7d",
+  "5d",
+  "3d",
+  "1d",
+  "now",
+]
+`;
+
+exports[`axis and ticks > 200h 2`] = `"background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 14.2857%)"`;
+
+exports[`segments / events > empty 1h 1`] = `[]`;
+
+exports[`segments / events > empty 1h 2`] = `[]`;
+
+exports[`segments / events > empty 6h 1`] = `[]`;
+
+exports[`segments / events > empty 6h 2`] = `[]`;
+
+exports[`segments / events > empty 24h 1`] = `[]`;
+
+exports[`segments / events > empty 24h 2`] = `[]`;
+
+exports[`segments / events > empty 168h 1`] = `[]`;
+
+exports[`segments / events > empty 168h 2`] = `[]`;
+
+exports[`segments / events > future 1h 1`] = `
+[
+  {
+    "left": 0,
+    "width": 200,
+  },
+]
+`;
+
+exports[`segments / events > future 1h 2`] = `
+[
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795179600000,
+  },
+  {
+    "dur": 7200000,
+    "on": true,
+    "t": 1795172400000,
+  },
+]
+`;
+
+exports[`segments / events > future 6h 1`] = `
+[
+  {
+    "left": 83.33333333333334,
+    "width": 33.33333333333333,
+  },
+]
+`;
+
+exports[`segments / events > future 6h 2`] = `
+[
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795179600000,
+  },
+  {
+    "dur": 7200000,
+    "on": true,
+    "t": 1795172400000,
+  },
+]
+`;
+
+exports[`segments / events > future 24h 1`] = `
+[
+  {
+    "left": 95.83333333333334,
+    "width": 8.333333333333332,
+  },
+]
+`;
+
+exports[`segments / events > future 24h 2`] = `
+[
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795179600000,
+  },
+  {
+    "dur": 7200000,
+    "on": true,
+    "t": 1795172400000,
+  },
+]
+`;
+
+exports[`segments / events > future 168h 1`] = `
+[
+  {
+    "left": 99.40476190476191,
+    "width": 1.1904761904761905,
+  },
+]
+`;
+
+exports[`segments / events > future 168h 2`] = `
+[
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795179600000,
+  },
+  {
+    "dur": 7200000,
+    "on": true,
+    "t": 1795172400000,
+  },
+]
+`;
+
+exports[`segments / events > many 1h 1`] = `
+[
+  {
+    "left": 16.666666666666664,
+    "width": 16.666666666666664,
+  },
+  {
+    "left": 50,
+    "width": 16.666666666666664,
+  },
+  {
+    "left": 83.33333333333334,
+    "width": 16.666666666666664,
+  },
+]
+`;
+
+exports[`segments / events > many 1h 2`] = `
+[
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795175400000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795174800000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795174200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795173600000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795173000000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795172400000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795171800000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795171200000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795170600000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795170000000,
+  },
+]
+`;
+
+exports[`segments / events > many 6h 1`] = `
+[
+  {
+    "left": 30.555555555555557,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 36.11111111111111,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 41.66666666666667,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 47.22222222222222,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 52.77777777777778,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 58.333333333333336,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 63.888888888888886,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 69.44444444444444,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 75,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 80.55555555555556,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 86.11111111111111,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 91.66666666666666,
+    "width": 2.7777777777777777,
+  },
+  {
+    "left": 97.22222222222221,
+    "width": 2.7777777777777777,
+  },
+]
+`;
+
+exports[`segments / events > many 6h 2`] = `
+[
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795175400000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795174800000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795174200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795173600000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795173000000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795172400000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795171800000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795171200000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795170600000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795170000000,
+  },
+]
+`;
+
+exports[`segments / events > many 24h 1`] = `
+[
+  {
+    "left": 82.63888888888889,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 84.02777777777779,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 85.41666666666666,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 86.80555555555556,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 88.19444444444444,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 89.58333333333334,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 90.97222222222221,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 92.36111111111111,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 93.75,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 95.13888888888889,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 96.52777777777779,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 97.91666666666666,
+    "width": 0.6944444444444444,
+  },
+  {
+    "left": 99.30555555555556,
+    "width": 0.6944444444444444,
+  },
+]
+`;
+
+exports[`segments / events > many 24h 2`] = `
+[
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795175400000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795174800000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795174200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795173600000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795173000000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795172400000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795171800000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795171200000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795170600000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795170000000,
+  },
+]
+`;
+
+exports[`segments / events > many 168h 1`] = `
+[
+  {
+    "left": 97.51984126984127,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 97.71825396825396,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 97.91666666666666,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 98.11507936507937,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 98.31349206349206,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 98.51190476190477,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 98.71031746031747,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 98.90873015873017,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 99.10714285714286,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 99.30555555555556,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 99.50396825396825,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 99.70238095238095,
+    "width": 0.0992063492063492,
+  },
+  {
+    "left": 99.90079365079364,
+    "width": 0.0992063492063492,
+  },
+]
+`;
+
+exports[`segments / events > many 168h 2`] = `
+[
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795175400000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795174800000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795174200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795173600000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795173000000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795172400000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795171800000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795171200000,
+  },
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795170600000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795170000000,
+  },
+]
+`;
+
+exports[`segments / events > mixed 1h 1`] = `
+[
+  {
+    "left": 83.33333333333334,
+    "width": 16.666666666666664,
+  },
+]
+`;
+
+exports[`segments / events > mixed 1h 2`] = `
+[
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795175400000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795172400000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795168800000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795132800000,
+  },
+  {
+    "dur": 21600000,
+    "on": true,
+    "t": 1795111200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795089600000,
+  },
+]
+`;
+
+exports[`segments / events > mixed 6h 1`] = `
+[
+  {
+    "left": 66.66666666666666,
+    "width": 16.666666666666664,
+  },
+  {
+    "left": 97.22222222222221,
+    "width": 2.7777777777777777,
+  },
+]
+`;
+
+exports[`segments / events > mixed 6h 2`] = `
+[
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795175400000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795172400000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795168800000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795132800000,
+  },
+  {
+    "dur": 21600000,
+    "on": true,
+    "t": 1795111200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795089600000,
+  },
+]
+`;
+
+exports[`segments / events > mixed 24h 1`] = `
+[
+  {
+    "left": 25,
+    "width": 25,
+  },
+  {
+    "left": 91.66666666666666,
+    "width": 4.166666666666666,
+  },
+  {
+    "left": 99.30555555555556,
+    "width": 0.6944444444444444,
+  },
+]
+`;
+
+exports[`segments / events > mixed 24h 2`] = `
+[
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795175400000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795172400000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795168800000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795132800000,
+  },
+  {
+    "dur": 21600000,
+    "on": true,
+    "t": 1795111200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795089600000,
+  },
+]
+`;
+
+exports[`segments / events > mixed 168h 1`] = `
+[
+  {
+    "left": 89.28571428571429,
+    "width": 3.571428571428571,
+  },
+  {
+    "left": 98.80952380952381,
+    "width": 0.5952380952380952,
+  },
+  {
+    "left": 99.90079365079364,
+    "width": 0.0992063492063492,
+  },
+]
+`;
+
+exports[`segments / events > mixed 168h 2`] = `
+[
+  {
+    "dur": 600000,
+    "on": true,
+    "t": 1795175400000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795172400000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795168800000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795132800000,
+  },
+  {
+    "dur": 21600000,
+    "on": true,
+    "t": 1795111200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795089600000,
+  },
+]
+`;
+
+exports[`segments / events > offOnly 1h 1`] = `[]`;
+
+exports[`segments / events > offOnly 1h 2`] = `
+[
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795068000000,
+  },
+]
+`;
+
+exports[`segments / events > offOnly 6h 1`] = `[]`;
+
+exports[`segments / events > offOnly 6h 2`] = `
+[
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795068000000,
+  },
+]
+`;
+
+exports[`segments / events > offOnly 24h 1`] = `[]`;
+
+exports[`segments / events > offOnly 24h 2`] = `
+[
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795068000000,
+  },
+]
+`;
+
+exports[`segments / events > offOnly 168h 1`] = `[]`;
+
+exports[`segments / events > offOnly 168h 2`] = `
+[
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795068000000,
+  },
+]
+`;
+
+exports[`segments / events > onSinceBefore 1h 1`] = `
+[
+  {
+    "left": 0,
+    "width": 100,
+  },
+]
+`;
+
+exports[`segments / events > onSinceBefore 1h 2`] = `
+[
+  {
+    "dur": 108000000,
+    "on": true,
+    "t": 1795068000000,
+  },
+]
+`;
+
+exports[`segments / events > onSinceBefore 6h 1`] = `
+[
+  {
+    "left": 0,
+    "width": 100,
+  },
+]
+`;
+
+exports[`segments / events > onSinceBefore 6h 2`] = `
+[
+  {
+    "dur": 108000000,
+    "on": true,
+    "t": 1795068000000,
+  },
+]
+`;
+
+exports[`segments / events > onSinceBefore 24h 1`] = `
+[
+  {
+    "left": 0,
+    "width": 100,
+  },
+]
+`;
+
+exports[`segments / events > onSinceBefore 24h 2`] = `
+[
+  {
+    "dur": 108000000,
+    "on": true,
+    "t": 1795068000000,
+  },
+]
+`;
+
+exports[`segments / events > onSinceBefore 168h 1`] = `
+[
+  {
+    "left": 82.14285714285714,
+    "width": 17.857142857142858,
+  },
+]
+`;
+
+exports[`segments / events > onSinceBefore 168h 2`] = `
+[
+  {
+    "dur": 108000000,
+    "on": true,
+    "t": 1795068000000,
+  },
+]
+`;
+
+exports[`segments / events > repeated 1h 1`] = `
+[
+  {
+    "left": 0,
+    "width": 100,
+  },
+]
+`;
+
+exports[`segments / events > repeated 1h 2`] = `
+[
+  {
+    "dur": 10800000,
+    "on": true,
+    "t": 1795165200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795165200000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795161600000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795158000000,
+  },
+]
+`;
+
+exports[`segments / events > repeated 6h 1`] = `
+[
+  {
+    "left": 16.666666666666664,
+    "width": 16.666666666666664,
+  },
+  {
+    "left": 33.33333333333333,
+    "width": 16.666666666666664,
+  },
+  {
+    "left": 50,
+    "width": 50,
+  },
+]
+`;
+
+exports[`segments / events > repeated 6h 2`] = `
+[
+  {
+    "dur": 10800000,
+    "on": true,
+    "t": 1795165200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795165200000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795161600000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795158000000,
+  },
+]
+`;
+
+exports[`segments / events > repeated 24h 1`] = `
+[
+  {
+    "left": 79.16666666666666,
+    "width": 4.166666666666666,
+  },
+  {
+    "left": 83.33333333333334,
+    "width": 4.166666666666666,
+  },
+  {
+    "left": 87.5,
+    "width": 12.5,
+  },
+]
+`;
+
+exports[`segments / events > repeated 24h 2`] = `
+[
+  {
+    "dur": 10800000,
+    "on": true,
+    "t": 1795165200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795165200000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795161600000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795158000000,
+  },
+]
+`;
+
+exports[`segments / events > repeated 168h 1`] = `
+[
+  {
+    "left": 97.02380952380952,
+    "width": 0.5952380952380952,
+  },
+  {
+    "left": 97.61904761904762,
+    "width": 0.5952380952380952,
+  },
+  {
+    "left": 98.21428571428571,
+    "width": 1.7857142857142856,
+  },
+]
+`;
+
+exports[`segments / events > repeated 168h 2`] = `
+[
+  {
+    "dur": 10800000,
+    "on": true,
+    "t": 1795165200000,
+  },
+  {
+    "dur": null,
+    "on": false,
+    "t": 1795165200000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795161600000,
+  },
+  {
+    "dur": 3600000,
+    "on": true,
+    "t": 1795158000000,
+  },
+]
+`;
+
+exports[`time texts > durations and ages 1`] = `"0m"`;
+
+exports[`time texts > durations and ages 2`] = `"just now"`;
+
+exports[`time texts > durations and ages 3`] = `"0m"`;
+
+exports[`time texts > durations and ages 4`] = `"just now"`;
+
+exports[`time texts > durations and ages 5`] = `"1m"`;
+
+exports[`time texts > durations and ages 6`] = `"1m ago"`;
+
+exports[`time texts > durations and ages 7`] = `"1m"`;
+
+exports[`time texts > durations and ages 8`] = `"1m ago"`;
+
+exports[`time texts > durations and ages 9`] = `"1m"`;
+
+exports[`time texts > durations and ages 10`] = `"1m ago"`;
+
+exports[`time texts > durations and ages 11`] = `"1m"`;
+
+exports[`time texts > durations and ages 12`] = `"1m ago"`;
+
+exports[`time texts > durations and ages 13`] = `"2m"`;
+
+exports[`time texts > durations and ages 14`] = `"2m ago"`;
+
+exports[`time texts > durations and ages 15`] = `"45m"`;
+
+exports[`time texts > durations and ages 16`] = `"45m ago"`;
+
+exports[`time texts > durations and ages 17`] = `"1h"`;
+
+exports[`time texts > durations and ages 18`] = `"1h ago"`;
+
+exports[`time texts > durations and ages 19`] = `"1h"`;
+
+exports[`time texts > durations and ages 20`] = `"1h ago"`;
+
+exports[`time texts > durations and ages 21`] = `"1h1m"`;
+
+exports[`time texts > durations and ages 22`] = `"1h ago"`;
+
+exports[`time texts > durations and ages 23`] = `"2h24m"`;
+
+exports[`time texts > durations and ages 24`] = `"2h ago"`;
+
+exports[`time texts > durations and ages 25`] = `"23h59m"`;
+
+exports[`time texts > durations and ages 26`] = `"23h ago"`;
+
+exports[`time texts > durations and ages 27`] = `"24h"`;
+
+exports[`time texts > durations and ages 28`] = `"1d ago"`;
+
+exports[`time texts > durations and ages 29`] = `"47h"`;
+
+exports[`time texts > durations and ages 30`] = `"1d ago"`;
+
+exports[`time texts > durations and ages 31`] = `"49h"`;
+
+exports[`time texts > durations and ages 32`] = `"2d ago"`;
+
+exports[`time texts > durations and ages 33`] = `"168h"`;
+
+exports[`time texts > durations and ages 34`] = `"7d ago"`;
+
+exports[`time texts > durations and ages 35`] = `"720h"`;
+
+exports[`time texts > durations and ages 36`] = `"30d ago"`;
+
+exports[`time texts > event clock time 1`] = `"12:00"`;
+
+exports[`time texts > event clock time 2`] = `"02:24"`;
+
+exports[`time texts > event clock time 3`] = `"00:00"`;
+
+exports[`time texts > event clock time 4`] = `"12:05"`;
+
+exports[`time texts > event clock time 5`] = `"12:00 PM"`;
+
+exports[`time texts > event clock time 6`] = `"2:24 AM"`;
+
+exports[`time texts > event clock time 7`] = `"12:00 AM"`;
+
+exports[`time texts > event clock time 8`] = `"12:05 PM"`;

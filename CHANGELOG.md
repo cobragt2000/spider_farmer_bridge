@@ -3,6 +3,85 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## 4.0.0 — Modular rewrite: new architecture, multilingual cards, and fixes
+
+The integration has been rebuilt from the ground up on a modular architecture. It is a
+drop-in update — same entities, same cards, same configuration — and the Marketplace / HACS
+updates it in place; no reconfiguration is needed. This release also folds in the calibration,
+plan-light, card and time-display work that followed the rewrite.
+
+### Added
+- **Full translations for Spanish, French, Italian and Polish**, alongside the existing English
+  and German, across the integration and all of its cards.
+- **Live calibration preview.** Soil and air calibration now show the live value as
+  `base + calibration = actual` — each input shows the sensor's current raw reading, your
+  offset, and the resulting (alarm-coloured) value, so you can see an offset's effect before
+  saving. Covers air (temperature, humidity, PPFD, CO₂) and each soil probe (temperature,
+  moisture, EC).
+- **12-hour (AM/PM) time option.** A toggle in the AI card's settings; AI and time-lapse
+  timestamps and the "first frame at …" countdown follow it (the tent card drives it when the
+  card is shown as an embedded tab).
+- **Manual control can opt a light out of a running plan.** Switching a plan-controlled light to
+  Manual — or changing its brightness from an automation or a card tile — releases it from the
+  plan (its PPFD settings are kept), so manual control sticks until you put it back on the plan.
+
+### Changed
+- **Re-architected into a modular layout** (`core/`, `features/` and `ha/` packages, and a
+  modular card source) replacing the flat pre-4.x monolith — a cleaner, better-tested foundation
+  with no change to behaviour.
+- **One-time cleanup of the pre-4.x layout.** Because the Marketplace / HACS updates in place and
+  does not delete files removed between versions, setup sweeps the old flat monolith modules and
+  the `proxy/` package the modular layout replaced (best-effort; a no-op on a fresh install).
+- Calibration rows head each soil probe by its renamed sensor's friendly name (e.g. "Soil-BR"),
+  with a smaller live-reading font.
+
+### Fixed
+- **Plan light: no more empty "no light adaptor" box.** Moving a Manual light into the plan left
+  it at modeType 12 with its PPFD period disabled (no active period); the plan now maps
+  "PPFD - Plan" / "Planting Plan" to PPFD and re-asserts the "only the matching period is
+  enabled" invariant.
+- **AI heat-model header** now drops its n / R² / drift line to its own full-width second line
+  (left-aligned, chevron pinned top-right) when expanded, instead of drifting and clipping.
+- **Run Mode dropdown** (Fan/Blower panel) no longer clips "Temperature & Humidity" — it sizes
+  to the full label and shrinks gracefully on a narrow card.
+
+## 3.20.53.2 — Fix: the heat model now reaches the AI card
+
+### Fixed
+- **The adaptive-climate heat model (`thermal`) and the per-metric confidence breakdown
+  (`confidence_parts`) now appear on `sensor.sf_<panel>_ai_confidence`.** They were computed
+  and published, but the sensor rebuilt its attributes from an allowlist that didn't include
+  the two new keys, so they were silently dropped and the AI card's Heat-model section never
+  showed. Both are now exposed (and, like the model summary, kept out of the recorder and
+  restored across a restart).
+
+## 3.20.53.1 — Adaptive climate: two-store heat model + capture/store data-quality fixes
+
+### Added
+- **Physics heat model for temperature (adaptive climate).** A two-store (air + mass)
+  thermal model of the whole tent is learned from the durable store and published on
+  `sensor.sf_<panel>_ai_confidence` as a new **`thermal`** attribute: envelope heat
+  loss, fast/slow response time constants, each input's steady-state temperature effect,
+  a short-horizon forecast with a skill score, and the projected end-of-dark-period
+  temperature with vs. without the heater. Observe-only — it never actuates anything,
+  and it refits at most hourly, off the event loop.
+- The learning confidence now takes the **better of the rate model and the heat model
+  for temperature** (best predictor wins), aggregated with the existing weakest-link
+  blend, so a trained heat model can raise temperature confidence. The per-metric
+  sources are published as a new **`confidence_parts`** attribute. Other metrics, and
+  panels without the durable store, are unaffected.
+
+### Fixed — adaptive climate data quality
+- **Display-unit scaling no longer compounds across refits.** The cached step-response
+  change was aliased and re-scaled every pass (a °F runaway); it is now copied before
+  scaling.
+- **Unknown / unavailable devices pause capture instead of reading as "off".** An
+  offline accessory is held — not forced to 0 — for up to ~65 min, then dropped, so a
+  brief dropout can't teach the model a false "device off".
+- **Stale on-disk model files are removed on startup** (superseded `sf_ai_model_*`).
+- **Reloaded learning profiles are re-timed into the recent window**, so an old
+  profile's timestamps can't fall outside the analysis window after a load.
+
 ## 3.20.53 — Grow Alerts: "Device to notify" + browser / notify-entity targets
 
 ### Added

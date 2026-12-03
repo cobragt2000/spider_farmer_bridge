@@ -1,0 +1,10 @@
+[
+ [
+  "select",
+  "select_option",
+  {
+   "entity_id": "select.sf_se1_mode",
+   "option": "Automatic"
+  }
+ ]
+]

@@ -1,0 +1,17 @@
+{
+ "controls": [
+  "Stop capture",
+  "Exporting…",
+  "Download MP4",
+  "Delete all images"
+ ],
+ "disabled": [
+  false,
+  true,
+  false,
+  false
+ ],
+ "err": [
+  "Export failed: ffmpeg not found"
+ ]
+}

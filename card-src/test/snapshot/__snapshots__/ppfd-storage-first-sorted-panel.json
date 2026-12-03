@@ -1,0 +1,66 @@
+{
+ "snaps": [
+  {
+   "title": [
+    "PPFD visualizer"
+   ],
+   "model": "SE4500",
+   "tabs": [
+    "View"
+   ],
+   "stats": [
+    "Center PPFD900μmol/m²/s",
+    "Avg canopy639μmol/m²/s",
+    "Edge PPFD450μmol/m²/s",
+    "DLI @ 18h41.4mol/m²/d"
+   ],
+   "pnote": [
+    "2 plants · 639–639 μmol/m²/s at canopy"
+   ],
+   "zone": [
+    "Transition / early flower 15 cm light-to-canopy · 50% brightness · 18h light"
+   ],
+   "fields": [
+    [
+     "Light height 46 cm",
+     [
+      "46",
+      false
+     ]
+    ],
+    [
+     "Plant height 30 cm",
+     [
+      "30",
+      false
+     ]
+    ],
+    [
+     "Brightness 50%",
+     [
+      "50",
+      true
+     ]
+    ]
+   ]
+  }
+ ],
+ "labels": [
+  "900",
+  "20 cm"
+ ],
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_ac10_alarm_settings",
+    "key": "ppfd:g2",
+    "value": "{\"model\":\"SE4500\",\"hin\":20,\"plantIn\":12,\"numPlants\":2,\"photo\":18,\"dim\":100,\"placement\":\"row\",\"rows\":1,\"cols\":2,\"margin\":0.14,\"cal\":1,\"calRef\":\"\",\"custom\":[],\"tW\":0.6096,\"tL\":1.2192,\"tH\":1.9812,\"auto\":true,\"src\":\"light.sf_dp2_light_1\"}"
+   }
+  ]
+ ],
+ "storage": {
+  "ppfd3d:ac10:ppfd:g2": "{\"model\":\"SE4500\",\"hin\":20,\"plantIn\":12,\"numPlants\":2,\"photo\":18,\"dim\":100,\"placement\":\"row\",\"rows\":1,\"cols\":2,\"margin\":0.14,\"cal\":1,\"calRef\":\"\",\"custom\":[],\"tW\":0.6096,\"tL\":1.2192,\"tH\":1.9812,\"auto\":true,\"src\":\"light.sf_dp2_light_1\"}"
+ }
+}

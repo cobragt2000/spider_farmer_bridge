@@ -1,0 +1,11 @@
+{
+ "calls": [],
+ "periods": [
+  "Period 1",
+  "Period 2"
+ ],
+ "dial": [
+  "75%"
+ ],
+ "apply": false
+}

@@ -1,0 +1,225 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`EntityIndex discovery > fixture 0 1`] = `
+[
+  "ac5",
+  "dp1",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 0 2`] = `
+[
+  "ac5",
+  "dp1",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 0 3`] = `
+[
+  "ac5",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 0 4`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 0 5`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 0 6`] = `"SF Power Strip AC5 9A3C"`;
+
+exports[`EntityIndex discovery > fixture 0 7`] = `"switch.sf_ac5_outlet_1"`;
+
+exports[`EntityIndex discovery > fixture 0 8`] = `
+[
+  "ac5",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 0 9`] = `"SF Display Panel 4E01"`;
+
+exports[`EntityIndex discovery > fixture 0 10`] = `"sensor.sf_dp1_temperature"`;
+
+exports[`EntityIndex discovery > fixture 0 11`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 0 12`] = `""`;
+
+exports[`EntityIndex discovery > fixture 0 13`] = `undefined`;
+
+exports[`EntityIndex discovery > fixture 0 14`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 0 15`] = `""`;
+
+exports[`EntityIndex discovery > fixture 1 1`] = `
+[
+  "ac10",
+  "ac5",
+  "dp1",
+  "dp2",
+  "st3",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 1 2`] = `
+[
+  "ac10",
+  "ac5",
+  "dp1",
+  "dp2",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 1 3`] = `
+[
+  "ac10",
+  "ac5",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 1 4`] = `
+[
+  "se1",
+  "se2",
+  "se10",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 1 5`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 1 6`] = `""`;
+
+exports[`EntityIndex discovery > fixture 1 7`] = `"switch.sf_ac10_outlet_1"`;
+
+exports[`EntityIndex discovery > fixture 1 8`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 1 9`] = `"SF Power Strip AC5 9A3C"`;
+
+exports[`EntityIndex discovery > fixture 1 10`] = `"switch.sf_ac5_outlet_1"`;
+
+exports[`EntityIndex discovery > fixture 1 11`] = `
+[
+  "ac5",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 1 12`] = `"SF Display Panel 4E01"`;
+
+exports[`EntityIndex discovery > fixture 1 13`] = `"sensor.sf_dp1_temperature"`;
+
+exports[`EntityIndex discovery > fixture 1 14`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 1 15`] = `""`;
+
+exports[`EntityIndex discovery > fixture 1 16`] = `"sensor.sf_dp2_soil_avg_temperature"`;
+
+exports[`EntityIndex discovery > fixture 1 17`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 1 18`] = `"SF S-Station 12AB"`;
+
+exports[`EntityIndex discovery > fixture 1 19`] = `"sensor.sf_st3_power"`;
+
+exports[`EntityIndex discovery > fixture 1 20`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 1 21`] = `""`;
+
+exports[`EntityIndex discovery > fixture 1 22`] = `undefined`;
+
+exports[`EntityIndex discovery > fixture 1 23`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 1 24`] = `""`;
+
+exports[`EntityIndex discovery > fixture 2 1`] = `
+[
+  "ac5",
+  "dp1",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 2 2`] = `
+[
+  "ac5",
+  "dp1",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 2 3`] = `
+[
+  "ac5",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 2 4`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 2 5`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 2 6`] = `"SF Power Strip AC5 9A3C"`;
+
+exports[`EntityIndex discovery > fixture 2 7`] = `"switch.sf_ac5_outlet_1"`;
+
+exports[`EntityIndex discovery > fixture 2 8`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 2 9`] = `"SF Display Panel 4E01"`;
+
+exports[`EntityIndex discovery > fixture 2 10`] = `"sensor.sf_dp1_temperature"`;
+
+exports[`EntityIndex discovery > fixture 2 11`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 2 12`] = `""`;
+
+exports[`EntityIndex discovery > fixture 2 13`] = `undefined`;
+
+exports[`EntityIndex discovery > fixture 2 14`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 2 15`] = `""`;
+
+exports[`EntityIndex discovery > fixture 3 1`] = `
+[
+  "st1",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 3 2`] = `
+[
+  "st1",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 3 3`] = `
+[
+  "st1",
+]
+`;
+
+exports[`EntityIndex discovery > fixture 3 4`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 3 5`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 3 6`] = `"SF S-Station 77AA"`;
+
+exports[`EntityIndex discovery > fixture 3 7`] = `"switch.sf_st1_outlet_1"`;
+
+exports[`EntityIndex discovery > fixture 3 8`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 3 9`] = `""`;
+
+exports[`EntityIndex discovery > fixture 3 10`] = `undefined`;
+
+exports[`EntityIndex discovery > fixture 3 11`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 3 12`] = `""`;
+
+exports[`EntityIndex discovery > fixture 4 1`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 4 2`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 4 3`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 4 4`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 4 5`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 4 6`] = `""`;
+
+exports[`EntityIndex discovery > fixture 4 7`] = `undefined`;
+
+exports[`EntityIndex discovery > fixture 4 8`] = `[]`;
+
+exports[`EntityIndex discovery > fixture 4 9`] = `""`;

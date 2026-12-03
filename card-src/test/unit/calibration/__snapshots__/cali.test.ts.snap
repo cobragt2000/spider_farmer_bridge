@@ -1,0 +1,53 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Calibration staged ids > another panel 1`] = `
+[
+  "number.sf_dp2_cal_air_temp",
+]
+`;
+
+exports[`Calibration staged ids > full panel 1`] = `
+[
+  "number.sf_dp1_cal_air_temp",
+  "number.sf_dp1_cal_air_humidity",
+  "number.sf_dp1_cal_ppfd",
+  "number.sf_dp1_cal_co2",
+  "number.sf_dp1_soil1_cal_temp",
+  "number.sf_dp1_soil1_cal_moisture",
+  "number.sf_dp1_soil1_cal_ec",
+  "select.sf_dp1_soil1_substrate",
+  "number.sf_dp1_leaf_offset",
+  "number.sf_dp1_leaf_offset_night",
+]
+`;
+
+exports[`Calibration staged ids > more probes, numeric order, partial entities 1`] = `
+[
+  "number.sf_dp1_cal_air_temp",
+  "number.sf_dp1_cal_air_humidity",
+  "number.sf_dp1_cal_ppfd",
+  "number.sf_dp1_cal_co2",
+  "number.sf_dp1_soil1_cal_temp",
+  "number.sf_dp1_soil1_cal_moisture",
+  "number.sf_dp1_soil1_cal_ec",
+  "select.sf_dp1_soil1_substrate",
+  "number.sf_dp1_soil2_cal_temp",
+  "number.sf_dp1_soil2_cal_moisture",
+  "select.sf_dp1_soil2_substrate",
+  "number.sf_dp1_soil10_cal_temp",
+  "number.sf_dp1_soil10_cal_ec",
+  "number.sf_dp1_leaf_offset",
+  "number.sf_dp1_leaf_offset_night",
+]
+`;
+
+exports[`Calibration staged ids > no air calibration, no leaf offsets 1`] = `
+[
+  "number.sf_dp1_cal_air_humidity",
+  "number.sf_dp1_cal_ppfd",
+  "number.sf_dp1_soil1_cal_temp",
+  "number.sf_dp1_soil1_cal_moisture",
+  "number.sf_dp1_soil1_cal_ec",
+  "select.sf_dp1_soil1_substrate",
+]
+`;

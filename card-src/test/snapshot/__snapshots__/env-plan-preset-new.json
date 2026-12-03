@@ -1,0 +1,74 @@
+{
+ "rows": [
+  "🌱 Seedling cultivation",
+  "🌿 Cloning and seedling",
+  "🌿 Vegetative growth",
+  "🌸 Flowering period",
+  "🍂 Dry"
+ ],
+ "calls": [
+  [
+   "sf",
+   "set_plan",
+   {
+    "entity_id": "sensor.sf_dp1_plan",
+    "stages": [
+     {
+      "stageId": null,
+      "label": "Flowering period",
+      "start": null,
+      "end": null,
+      "target": {
+       "temp": {
+        "day": 25,
+        "night": 22.8,
+        "dz": 2.8
+       },
+       "humi": {
+        "day": 55,
+        "night": 55,
+        "dz": 5
+       },
+       "co2": {
+        "day": 1000,
+        "night": 400,
+        "dz": 200
+       }
+      },
+      "light1": {
+       "mode": "PPFD",
+       "ts_start": "05:00",
+       "ts_stop": "23:00",
+       "ts_bri": 100,
+       "ts_fade": 0,
+       "ppfd_target": 900,
+       "ppfd_start": "05:00",
+       "ppfd_stop": "17:00",
+       "ppfd_fade": 30,
+       "ppfd_min": 11,
+       "ppfd_max": 100,
+       "go_dark": 0,
+       "turn_off": 0
+      },
+      "light2": {
+       "mode": "PPFD",
+       "ts_start": "05:00",
+       "ts_stop": "23:00",
+       "ts_bri": 100,
+       "ts_fade": 0,
+       "ppfd_target": 900,
+       "ppfd_start": "05:00",
+       "ppfd_stop": "17:00",
+       "ppfd_fade": 30,
+       "ppfd_min": 11,
+       "ppfd_max": 100,
+       "go_dark": 0,
+       "turn_off": 0
+      }
+     }
+    ],
+    "enabled": false
+   }
+  ]
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "grow_tent_cam_5m"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  },
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "grow_tent_cam_5m"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  }
+ ],
+ "count": [
+  "2/3"
+ ],
+ "time": [
+  "2026-11-19 07:00:00"
+ ],
+ "btn": [
+  "▶"
+ ]
+}

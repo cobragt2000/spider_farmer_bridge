@@ -1,0 +1,22 @@
+{
+ "tabs": [
+  "Overview",
+  "Environment",
+  "Outlets",
+  "Outlets Log",
+  "Calibration",
+  "Alerts",
+  "Log",
+  "Settings"
+ ],
+ "on": [
+  "6h"
+ ],
+ "axis": [
+  "6h",
+  "4.5h",
+  "3h",
+  "1.5h",
+  "now"
+ ]
+}

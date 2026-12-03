@@ -1,0 +1,11 @@
+[
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "show_band",
+   "value": "1"
+  }
+ ]
+]

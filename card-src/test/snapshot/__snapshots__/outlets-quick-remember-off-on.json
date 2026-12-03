@@ -1,0 +1,59 @@
+[
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "olq_ac5_2",
+   "value": "{\"mode\":\"Time Slot\",\"config\":{\"ts_start\":\"08:00\",\"ts_stop\":\"20:00\"},\"periods\":[{\"days\":[1,2,3,4,5],\"start\":\"08:00\",\"end\":\"20:00\"}]}"
+  }
+ ],
+ [
+  "switch",
+  "turn_off",
+  {
+   "entity_id": "switch.sf_ac5_outlet_2"
+  }
+ ],
+ [
+  "sf",
+  "set_outlet_config",
+  {
+   "entity_id": "select.sf_ac5_outlet_2_mode",
+   "mode": "Time Slot",
+   "config": {
+    "ts_start": "08:00",
+    "ts_stop": "20:00"
+   }
+  }
+ ],
+ [
+  "sf",
+  "set_outlet_schedule",
+  {
+   "entity_id": "select.sf_ac5_outlet_2_mode",
+   "periods": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "start": "08:00",
+     "end": "20:00"
+    }
+   ]
+  }
+ ],
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "olq_ac5_2",
+   "value": ""
+  }
+ ]
+]

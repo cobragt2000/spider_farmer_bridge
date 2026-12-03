@@ -1,0 +1,50 @@
+[
+ [
+  "text",
+  "set_value",
+  {
+   "entity_id": "text.sf_dp1_env_day_start",
+   "value": "07:00"
+  }
+ ],
+ [
+  "number",
+  "set_value",
+  {
+   "entity_id": "number.sf_dp1_env_temp_night",
+   "value": 20
+  }
+ ],
+ [
+  "number",
+  "set_value",
+  {
+   "entity_id": "number.sf_dp1_env_temp_day",
+   "value": 27
+  }
+ ],
+ [
+  "number",
+  "set_value",
+  {
+   "entity_id": "number.sf_dp1_env_humi_deadband",
+   "value": 6
+  }
+ ],
+ [
+  "number",
+  "set_value",
+  {
+   "entity_id": "number.sf_dp1_env_co2_day",
+   "value": 1000
+  }
+ ],
+ [
+  "number",
+  "set_value",
+  {
+   "entity_id": "number.sf_dp1_leaf_vpd_min",
+   "value": 0.9
+  }
+ ]
+]

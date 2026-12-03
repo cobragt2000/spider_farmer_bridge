@@ -1,0 +1,14 @@
+{
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "session": "20261118-060000"
+  }
+ ],
+ "note": [
+  "Time-lapse not set up yet. Open this card's editor (⋮ → Edit) and choose a camera. Give it a title and storage folder there too; set the interval and env overlay from the ⚙ settings."
+ ]
+}

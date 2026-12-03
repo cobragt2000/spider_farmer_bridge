@@ -1,0 +1,16 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ai_ambient_humidity",
+    "value": ""
+   }
+  ]
+ ],
+ "intake": [
+  "Temp 21.0°C 24.6°C -3.6°C"
+ ]
+}

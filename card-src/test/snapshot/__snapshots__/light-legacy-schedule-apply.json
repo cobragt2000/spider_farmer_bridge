@@ -1,0 +1,44 @@
+{
+ "calls": [
+  [
+   "text",
+   "set_value",
+   {
+    "entity_id": "text.sf_se1_schedule_stop",
+    "value": "23:00"
+   }
+  ],
+  [
+   "text",
+   "set_value",
+   {
+    "entity_id": "text.sf_se1_schedule_start",
+    "value": "05:30"
+   }
+  ],
+  [
+   "number",
+   "set_value",
+   {
+    "entity_id": "number.sf_se1_sunrise_sunset_fade",
+    "value": 20
+   }
+  ],
+  [
+   "number",
+   "set_value",
+   {
+    "entity_id": "number.sf_se1_schedule_brightness",
+    "value": 55
+   }
+  ]
+ ],
+ "labels": [
+  "Brightness",
+  "Sunrise / sunset fade"
+ ],
+ "vals": [
+  "70%",
+  "15min"
+ ]
+}

@@ -1,0 +1,11 @@
+[
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_st1_alarm_settings",
+   "key": "outlet_name_st1_1",
+   "value": "Lampe"
+  }
+ ]
+]

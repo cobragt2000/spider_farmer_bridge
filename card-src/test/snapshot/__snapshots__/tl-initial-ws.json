@@ -1,0 +1,33 @@
+{
+ "calls": [],
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "grow_tent_cam_5m"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  }
+ ],
+ "head": [
+  "Grow"
+ ],
+ "sub": [
+  "● capturing · 5 min · 3 frames · 3.0 MB"
+ ],
+ "count": [
+  "3/3"
+ ],
+ "time": [
+  "2026-11-20 08:00:00"
+ ],
+ "img": "/api/sf_timelapse/entry1/grow_tent_cam_5m/20261118-060000/20261120-080000.jpg?authSig=s2",
+ "controls": [
+  "Stop capture",
+  "Export MP4",
+  "Delete all images"
+ ],
+ "overlay": []
+}

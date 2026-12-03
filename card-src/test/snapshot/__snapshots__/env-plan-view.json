@@ -1,0 +1,80 @@
+{
+ "first": {
+  "seg": [
+   "Planting Plan"
+  ],
+  "title": [
+   "Veg"
+  ],
+  "sub": [
+   "51 planted · 87 left · 138 total days"
+  ],
+  "pct": [
+   "37%"
+  ],
+  "stages": [
+   "Veg"
+  ],
+  "current": [
+   "Veg"
+  ],
+  "dates": 1,
+  "metrics": [
+   "Temp N 21° D 27°",
+   "Humidity N 55% D 60%",
+   "CO₂ N 500 D 900",
+   "Light 1 05:00–23:00 PPFD 650",
+   "Light 2 05:00–23:00 80%"
+  ],
+  "buttons": [
+   "Show all 3 stages",
+   "+ Add stage",
+   "+ From template",
+   "Stop Plan"
+  ]
+ },
+ "all": {
+  "seg": [
+   "Planting Plan"
+  ],
+  "title": [
+   "Veg"
+  ],
+  "sub": [
+   "51 planted · 87 left · 138 total days"
+  ],
+  "pct": [
+   "37%"
+  ],
+  "stages": [
+   "Seedling",
+   "Veg",
+   "Flower"
+  ],
+  "current": [
+   "Veg"
+  ],
+  "dates": 3,
+  "metrics": [
+   "Temp N 22° D 24°",
+   "Humidity N 65% D 70%",
+   "CO₂ N 400 D 600",
+   "Light 1 06:00–00:00 60%",
+   "Temp N 21° D 27°",
+   "Humidity N 55% D 60%",
+   "CO₂ N 500 D 900",
+   "Light 1 05:00–23:00 PPFD 650",
+   "Light 2 05:00–23:00 80%",
+   "Temp N 20° D 25°",
+   "Humidity N 45% D 50%",
+   "CO₂ N 400 D 1000",
+   "Light 1 Off"
+  ],
+  "buttons": [
+   "Show less",
+   "+ Add stage",
+   "+ From template",
+   "Stop Plan"
+  ]
+ }
+}

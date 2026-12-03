@@ -1,0 +1,23 @@
+{
+ "bar": [
+  "Drag to rearrange; tap the eye to hide a tile. Changes save on Apply."
+ ],
+ "order": [
+  "temperature",
+  "vpd",
+  "leaf_vpd",
+  "co2",
+  "ppfd",
+  "soil_avg_temperature",
+  "soil_avg_moisture",
+  "soil_avg_ec",
+  "soil_stats"
+ ],
+ "tray": [
+  "Air Humi"
+ ],
+ "applyEnabled": [
+  true
+ ],
+ "calls": []
+}

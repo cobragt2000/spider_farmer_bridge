@@ -1,0 +1,60 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "olq_ac5_3",
+    "value": "{\"mode\":\"Cycle\",\"config\":{\"cycle_start\":\"06:00\",\"cycle_run\":\"30\",\"cycle_off\":\"90\",\"cycle_times\":\"2\"}}"
+   }
+  ],
+  [
+   "switch",
+   "turn_off",
+   {
+    "entity_id": "switch.sf_ac5_outlet_3"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "olq_ac5_1",
+    "value": "{\"mode\":\"Manual\",\"config\":{}}"
+   }
+  ],
+  [
+   "switch",
+   "turn_off",
+   {
+    "entity_id": "switch.sf_ac5_outlet_1"
+   }
+  ]
+ ],
+ "labels": [
+  "Outlet 1",
+  "Outlet 2",
+  "Outlet 3",
+  "Outlet 4"
+ ],
+ "vals": [
+  "Off",
+  "Off",
+  "Off",
+  "Off"
+ ],
+ "subs": [
+  "Manual",
+  "Time Slot",
+  "Cycle",
+  "Humidity"
+ ],
+ "sub2": [
+  "08:00–20:00",
+  "30m on · 90m off · ×2 @ 06:00",
+  "Dehumidifying"
+ ],
+ "qta": 1
+}

@@ -1,0 +1,13 @@
+{
+ "calls": [
+  [
+   "light",
+   "turn_on",
+   {
+    "entity_id": "light.sf_se1_light",
+    "brightness_pct": 40
+   }
+  ]
+ ],
+ "apply": false
+}

@@ -1,0 +1,43 @@
+{
+ "seg": [
+  "Environment",
+  "Planting Plan"
+ ],
+ "active": [
+  "Environment"
+ ],
+ "heads": [
+  "Temperature",
+  "Humidity",
+  "CO2",
+  "Leaf VPD target",
+  "VPD kPa"
+ ],
+ "labels": [
+  "Day Cycle Start",
+  "Day Cycle Stop",
+  "Night",
+  "Day",
+  "Dead Zone",
+  "Night",
+  "Day",
+  "Dead Zone",
+  "Night",
+  "Day",
+  "Dead Zone",
+  "Min",
+  "Max"
+ ],
+ "cycle": [
+  "06:00",
+  "22:00"
+ ],
+ "leaf": [
+  "0.8",
+  "1.2"
+ ],
+ "vpd": [
+  "Daytime 1.11 – 1.60",
+  "Nighttime 0.94 – 1.32"
+ ]
+}

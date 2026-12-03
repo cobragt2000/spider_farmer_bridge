@@ -1,0 +1,14 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ai_closed_models",
+    "value": "{\"vpd\":true,\"humidity\":true,\"temperature\":true}"
+   }
+  ]
+ ],
+ "closed": 3
+}

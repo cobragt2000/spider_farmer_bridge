@@ -1,0 +1,18 @@
+{
+ "tabs": [
+  "Overview",
+  "Environment",
+  "Outlets",
+  "Outlets Log",
+  "Device Log",
+  "Time-lapse",
+  "Climate AI",
+  "VPD",
+  "Calibration",
+  "Alerts",
+  "Log",
+  "Settings"
+ ],
+ "style": "--sf-cols:4;zoom:1.10;--sf-tile-radius:6px;--sf-tile-bw:1px",
+ "calls": []
+}

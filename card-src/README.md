@@ -1,46 +1,180 @@
-# Spider Farmer Card — source & build
+# Spider Farmer cards (rewrite)
 
-Source and build setup for `../custom_components/sf/cards/spider-farmer-card.js`,
-the single Lovelace bundle that defines every Spider Farmer Bridge card and its
-editor (Spider Farmer card, SE light card, time-lapse card, PPFD 3D card).
+Lovelace cards of the Spider Farmer Bridge integration, rebuilt as a drop-in
+replacement of the baseline card bundle (card 0.21.146, `baseline/card-src/`).
+Same tags, YAML keys, `card_options` keys/encodings, service calls, look and
+behaviour; inside: small typed modules with tests. Analysis of the baseline:
+`analyse/4-karten.md`. Behaviour changes: `CHANGES.md` (one row per fix).
 
-The shipped `cards/spider-farmer-card.js` is a minified build of
-`src/spider-farmer-card.ts` — it is **reproducible** from this directory.
-
-## Rebuild
-
-```sh
-cd card-src
-npm install          # installs the pinned versions from package-lock.json
-npm run build        # -> dist/spider-farmer-card.js
 ```
-
-Then install the result into the integration and bump the version marker:
-
-```sh
-cp dist/spider-farmer-card.js ../custom_components/sf/cards/spider-farmer-card.js
-# set the "version" in ../custom_components/sf/cards/card-version.json to match
-# the "version" in package.json
+npm install
+npm test            # vitest + happy-dom (unit, component, golden)
+npx tsc --noEmit    # strict TypeScript
+npm run build       # -> ../custom_components/sf/cards/spider-farmer-card.js (+ three.min.js)
 ```
-
-A clean `npm install && npm run build` from the committed `package-lock.json`
-produces a **byte-identical** `spider-farmer-card.js`.
 
 ## Layout
 
-- `src/spider-farmer-card.ts` — the card source (Lit + TypeScript, single file).
-- `rollup.config.js` — bundler (rollup + @rollup/plugin-typescript + terser, ES output).
-- `package.json` / `package-lock.json` — dependencies and pinned versions.
-- `tsconfig.json` — TypeScript compiler options.
+```
+src/
+  index.ts              defines the 10 elements (guarded), customCards entries, self-heal
+  self-heal.ts          cold-load "Configuration error" recovery (baseline behaviour)
+  core/                 no UI
+    hass.ts             typed hass, HassReader (tracked reads -> render skipping)
+    ids.ts              THE ONLY place that builds entity ids (sfId, ids.*)
+    discovery.ts        EntityIndex: slots, panels, nested strips, probes … (cached per states)
+    services.ts         ServiceClient: awaited calls, error toast, rollback
+    optimistic.ts       Optimistic<V>: optimistic overlays with timeout/confirm/rollback
+    history.ts          HistoryClient: one cache for all graphs (incremental refresh)
+    settings/           codecs + OptionsStore (declarative card_options registry)
+    i18n.ts             loc() / setLanguage(); tables in src/i18n/<lang>/
+    variant.ts          names a parallel-test variant build changes (tags, service
+                        domain, entity prefix, URLs); defaults = the contract
+    constants.ts, util.ts
+  ui/                   commit-bar, toggle (role=switch), tabs (tablist + arrow keys),
+                        section header, slider (+bubble), confirm (in-card), visibility,
+                        a11y (onKeyActivate), i18n-html (locHtml), editor helpers
+  cards/
+    tent/               <spider-farmer-card>: card.ts (shell), context.ts, model.ts,
+                        options.ts (registry), staging.ts, controls.ts, header.ts,
+                        devices/, tabs/<tab>/ (one module per tab), styles/, editor.ts
+    light/ ppfd/ timelapse/ ai/   the other four cards + editors
+test/
+  harness/              fake hass, DOM driver, fixtures, golden helpers
+  unit/ component/      vitest
+  golden/               scenarios run against the BASELINE bundle (records
+                        __golden__/<name>.json) and the rewrite (must match)
+```
 
-## Notes
+## Architecture of the tent card
 
-- three.js (r128) used by the PPFD 3D card is **not** bundled into this file; it is
-  shipped separately at `../custom_components/sf/cards/three.min.js` and loaded
-  locally from the integration's own route (no CDN).
-- `__CARD_VERSION__` in the source is replaced at build time with the `package.json`
-  version.
-- All dependencies here are **build-time only** — nothing from `node_modules` is
-  bundled into `spider-farmer-card.js` except the app's own code plus Lit. The
-  `overrides` entry pins `serialize-javascript` to a patched version to clear a
-  build-tool advisory; it does not affect the output (the bundle is unchanged).
+`card.ts` is a thin router. Each tab is a plain class (not a custom element)
+that renders into the card's shadow root, so the baseline CSS applies
+unchanged. Modules get the `TentContext` (see the header comment of
+`context.ts`) and implement `TabModule` / `TentModule` (`api.ts`): `render()`,
+optional `willUpdate(hassChanged)`, `updated()`, `onTabLeave()`, `onConfig()`,
+`connected()`, `disconnected()`. Module state is plain fields; after changing
+it call `ctx.requestUpdate()`. Cross-module calls only through the APIs in
+`api.ts` (`ctx.overview`, `ctx.devices`, `ctx.outlets`).
+
+Render skipping: every entity read goes through `ctx.r.get(id)` (or helpers
+built on it); a hass update that touched none of the read entities is skipped
+(the baseline's `_used` logic, without the 147-field allowlist).
+
+Settings: `options.ts` lists every `card_options` key once (key, codec,
+default, legacy localStorage field). The store derives the committed value
+(pending write > server > session-local > localStorage cache > default), the
+draft, the dirty check and the Apply batch (in registry order = the baseline's
+order). "Server" is the live attribute, else the last `card_options` seen
+(the sensor is unavailable while the controller is offline); when none was
+seen yet, `store.known()` is false and every write is refused with a toast
+(`store.writable()` for callers that write several values). Dynamic keys (`outlet_name_*`, `oletdir_*`, `olq_*`, `dlq_*`,
+`plan_templates`, `ppfd:<id>`) use `store.raw/rawEntries/setRaw`.
+
+Entity ids: only `core/ids.ts` builds them (`sfId(domain, slot, suffix)`,
+`ids.*`); `test/unit/ids-guard.test.ts` fails on any other `"<domain>.sf_…"`
+literal. The display registry (`hass.entities`) has no `unique_id`, and the
+baseline decides "exists" from `hass.states`, so discovery stays on entity ids
+(cached per states object); the registry is used for device nesting/names as
+in the baseline. Switching to registry lookups later only touches ids.ts and
+discovery.ts.
+
+Service calls: always `ctx.services.call(domain, service, data, { rollback })`
+(never `hass.callService`). The call starts synchronously (order and payloads
+are compared with the baseline); on failure it runs the rollback of the
+optimistic state the caller set. The error toast is HA's own (`hass.callService`
+notifies by default), so the client adds none; `{ silent: true }` passes
+`notifyOnError = false` for errors the card shows itself.
+
+## PPFD card (`cards/ppfd/`)
+
+`card.ts` is the element (settings, persistence, render); the numbers come from
+`model.ts` (`ppfdAt`, `radialPpfd`, `plantPpfds`) and are the baseline's. The 3D
+view, all on demand (a frame only after a change, none on the Settings tab or
+while hidden; three.js r128 loaded lazily from `three.min.js`, see `three.ts`):
+
+```
+camera.ts      pure: orbit state, presets (3d / top / side) framed for tent and
+               viewport, projection + picking (three's conventions), gestures
+controls.ts    DOM input -> camera: activation (click / focus; Esc, click outside,
+               focus leaving), wheel only when active, drag / pan, hover + tap probe,
+               one finger = page scroll, two fingers = rotate + pinch, double tap, keys
+lightmap.ts    pure: the canopy field (radialPpfd x cal), colour scale (zone hues),
+               contour levels, the baked RGBA texture, label placement, value grid
+mesh-kit.ts    pure: primitives merged into one buffer per material
+scene-parts.ts pure: tent walls / frame / floor, fixture, light cone, plants, textures
+scene-build.ts three.js groups from the parts + the HTML label specs
+scene.ts       renderer, frames, camera transitions, constant-size text sprites,
+               which parts show per view, overlay layout, probe, GPU clean-up
+overlay.ts     HTML labels (plant values, contours, sizes, value grid, probe tooltip)
+viewport.ts    markup: stage, toolbar, hint, legend;  fullscreen.ts: API + fallback
+```
+
+Rules: every number on screen comes from `lightmap.ts`/`model.ts` (the probe at a
+plant equals its per-plant value); the scene's own text sprites are the baseline's
+centre value and light-to-canopy distance (the golden scenarios compare them; the
+baseline's two canopy "average" pins became the legend's "Area avg", recorded as an
+intended deviation in `test/golden/deviations.ts`), every other label is HTML; the
+view state (camera, preset, value grid, full screen) is not persisted. Tests: `test/unit/ppfd/` (camera, light map,
+overlay, parts), `test/component/ppfd/` (lifecycle, interaction).
+
+Visual check in a real browser (headless Chrome, WebGL via SwiftShader; the
+owner's settings: SE3000, 1 x 1 x 1.8 m, light 42 cm, plant 5 cm, 1 plant, 25 %):
+
+```
+npm run build
+node test/visual/shoot.mjs             # after-<theme>-<width>-<view>[-probe|-grid].png
+node test/visual/shoot.mjs baseline    # the baseline card, same settings
+node test/visual/shoot.mjs one dark 500 top probe   # one screen while iterating
+```
+
+Screenshots land in `test/visual/screens/` (500 px = desktop column, 374 px = phone).
+
+## Conventions (all modules)
+
+- No source file above ~800 lines; split by concern inside the module folder.
+- Keep the baseline's markup and class names (the CSS in `styles/` is the
+  baseline's, verbatim). Additive accessibility only: `role="button"` +
+  `tabindex="0"` + `@keydown=${onKeyActivate(fn)}` on clickable non-buttons,
+  `toggle()` for switches, `aria-label` on icon-only controls,
+  `aria-expanded` on expanders.
+- `loc()` output is display text only — never an option value, comparison,
+  service payload or stored setting. Entity friendly names are not passed
+  through `loc()`. Every new `loc("…")` text needs a German entry in
+  `src/i18n/de/<area>.ts` (test/unit/i18n.test.ts checks coverage and
+  placeholders). Where the baseline built a sentence from fragments around
+  inline markup, use `locHtml("Full sentence with {part}.", { part })`.
+- Timers and polling stop in `disconnected()`; pause work while the card is
+  not visible (`VisibilityController`).
+- `confirm()` is never used; use the in-card `ConfirmController`.
+- Every behaviour change is a row in `CHANGES.md` (Baseline | New | Reason), in the section of its area.
+
+## Tests
+
+- Unit tests compare pure helpers with the baseline's own functions:
+  `import * as B from "virtual:baseline-card"` gives every module-level
+  declaration of `baseline/card-src/src/spider-farmer-card.ts`.
+- Golden scenarios (`test/golden/scenarios/<area>.ts`) drive a card through the
+  DOM only (class names + English text, see `harness/driver.ts`) so the same
+  steps run on the baseline bundle and on the rewrite.
+  `npx vitest run test/golden/baseline.golden.test.ts` records missing goldens
+  from the baseline (UPDATE_GOLDEN=1 re-records); the rewrite run must match.
+- Intended differences from a recording (each a CHANGES.md row) live in
+  `test/golden/deviations.ts`; `check()` applies them on the rewrite side only.
+- `test/golden/bundle.golden.test.ts` runs the same scenarios against the
+  BUILT bundle in `custom_components/sf/cards/` (skipped until `npm run build`),
+  so the shipped, minified file is checked too.
+- `test/variant/bundle.variant.test.ts` runs the golden scenarios against a
+  VARIANT bundle (scripts/build_variant.py, ../docs/PARALLEL-TEST.md) under its
+  own names; skipped unless `SF_VARIANT_BUNDLE` is set (tests/parallel does).
+- Fake timers: every golden scenario starts at 2026-11-20T12:00:00Z (TZ=UTC);
+  `d.settle(ms)` advances exactly `ms`.
+- hass over time: `d.unavailable(id)` publishes an entity as HA does when its
+  device drops (state "unavailable", attributes gone; for an alarm_settings
+  sensor = controller offline), `d.available(id)` brings it back,
+  `d.echoCardOptions()` lets HA echo the `set_card_option` writes so far, and
+  `d.reattach(ms)` detaches and re-attaches the card (HA view switch and back).
+  A failing fake `callService` raises HA's own toast on the document.
+- happy-dom quirks: `<option .selected>` bindings can read back one off, and
+  `toLocaleDateString` follows the machine locale — compare service payloads,
+  not rendered select values or localised dates.

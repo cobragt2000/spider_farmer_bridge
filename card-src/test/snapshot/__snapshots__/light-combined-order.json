@@ -1,0 +1,75 @@
+[
+ [
+  "light",
+  "turn_on",
+  {
+   "entity_id": "light.sf_se1_light",
+   "brightness_pct": 60
+  }
+ ],
+ [
+  "select",
+  "select_option",
+  {
+   "entity_id": "select.sf_se1_mode",
+   "option": "Automatic"
+  }
+ ],
+ [
+  "light",
+  "turn_off",
+  {
+   "entity_id": "light.sf_se1_light"
+  }
+ ],
+ [
+  "sf",
+  "set_se_schedule",
+  {
+   "entity_id": "light.sf_se1_light",
+   "periods": [
+    {
+     "enabled": 1,
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "start": "06:00",
+     "end": "18:00",
+     "brightness": 80,
+     "fade": 10
+    },
+    {
+     "enabled": 1,
+     "days": [
+      0,
+      6
+     ],
+     "start": "08:00",
+     "end": "16:00",
+     "brightness": 40,
+     "fade": 0
+    },
+    {
+     "enabled": 1,
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "start": "08:00",
+     "end": "20:00",
+     "brightness": 50,
+     "fade": 0
+    }
+   ]
+  }
+ ]
+]

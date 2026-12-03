@@ -1,0 +1,25 @@
+{
+ "view": {
+  "count": [],
+  "rows": [],
+  "empty": [
+   "No log entries on this date."
+  ],
+  "filters": [
+   "Type",
+   "Date"
+  ],
+  "options": [
+   [
+    [
+     "all",
+     "All"
+    ]
+   ]
+  ],
+  "date": [
+   "2026-11-20"
+  ]
+ },
+ "text": "Type Date No log entries on this date."
+}

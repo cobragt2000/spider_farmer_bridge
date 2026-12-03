@@ -1,0 +1,38 @@
+[
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "colors",
+   "value": "tile"
+  }
+ ],
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "colors_in",
+   "value": "text"
+  }
+ ],
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "color_source",
+   "value": "targets"
+  }
+ ],
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "ta_devices",
+   "value": "0"
+  }
+ ]
+]

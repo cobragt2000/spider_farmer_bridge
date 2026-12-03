@@ -1,0 +1,10 @@
+[
+ [
+  "light",
+  "turn_on",
+  {
+   "entity_id": "light.sf_dp1_light_1",
+   "brightness_pct": 50
+  }
+ ]
+]

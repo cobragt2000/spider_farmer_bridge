@@ -1,0 +1,42 @@
+{
+ "calls": [
+  [
+   "fan",
+   "turn_off",
+   {
+    "entity_id": "fan.sf_dp1_fan"
+   }
+  ],
+  [
+   "select",
+   "select_option",
+   {
+    "entity_id": "select.sf_dp1_blower_mode_set",
+    "option": "Manual"
+   }
+  ],
+  [
+   "switch",
+   "turn_on",
+   {
+    "entity_id": "switch.sf_dp1_heater"
+   }
+  ],
+  [
+   "fan",
+   "turn_off",
+   {
+    "entity_id": "fan.sf_dp1_blower"
+   }
+  ]
+ ],
+ "cls": [
+  "oq-btn live",
+  "oq-btn",
+  "oq-btn",
+  "oq-btn",
+  "oq-btn live",
+  "oq-btn",
+  "oq-btn live"
+ ]
+}

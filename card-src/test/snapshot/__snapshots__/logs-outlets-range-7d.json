@@ -1,0 +1,65 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "olog_range",
+    "value": "168"
+   }
+  ]
+ ],
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-19T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "switch.sf_ac5_outlet_1"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-19T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "switch.sf_ac5_outlet_2"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-13T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "switch.sf_ac5_outlet_1"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-13T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "switch.sf_ac5_outlet_2"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  }
+ ],
+ "on": [
+  "7d"
+ ],
+ "axis": [
+  "7d",
+  "5d",
+  "3d",
+  "1d",
+  "now"
+ ]
+}

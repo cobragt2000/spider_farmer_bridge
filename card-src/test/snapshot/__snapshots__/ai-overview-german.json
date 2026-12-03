@@ -1,0 +1,13 @@
+{
+ "live": [
+  "Aktualisiert live"
+ ],
+ "notes": [
+  "Gelernte Änderung pro Minute = Ruhedrift + Wirkung jedes Geräts (Verstärkung × seine Leistung in %). kühlt / entfeuchtet wärmt / befeuchtet"
+ ],
+ "fc": [
+  "Prognosetest bestanden – sagt 15 Min. im Voraus besser vorher als die Annahme „keine Änderung“ (Güte 31 %).",
+  "Prognosetest nicht bestanden – sagt 15 Min. im Voraus noch nicht besser vorher als die Annahme „keine Änderung“ (Güte -5 %). Die Lernsicherheit wird halbiert, bis er besteht.",
+  "Prognosetest ausstehend – braucht mindestens 6 Stunden Daten."
+ ]
+}

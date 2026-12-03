@@ -1,0 +1,57 @@
+{
+ "defined": [
+  "spider-farmer-card",
+  "spider-farmer-card-editor",
+  "spider-light-card",
+  "spider-light-card-editor",
+  "ppfd-3d-card",
+  "spider-ppfd-card-editor",
+  "spider-timelapse-card",
+  "spider-timelapse-card-editor",
+  "spider-ai-card",
+  "spider-ai-card-editor"
+ ],
+ "picker": [
+  {
+   "type": "spider-farmer-card",
+   "name": "Spider Farmer Card",
+   "description": "Tent overview + config for the Spider Farmer Bridge integration",
+   "preview": true,
+   "documentationURL": "https://github.com/cobragt2000/spider_farmer_bridge"
+  },
+  {
+   "type": "spider-light-card",
+   "name": "Spider Light Card",
+   "description": "Brightness dial, mode, and schedule for a Spider Farmer SE-series light",
+   "preview": true,
+   "documentationURL": "https://github.com/cobragt2000/spider_farmer_bridge"
+  },
+  {
+   "type": "ppfd-3d-card",
+   "name": "PPFD 3D Grow Light Card",
+   "description": "3D PPFD visualizer for Spider Farmer SE4500, SE5000, SF2000, SF7000 & G1000W",
+   "preview": true,
+   "documentationURL": "https://github.com/cobragt2000/spider_farmer_bridge"
+  },
+  {
+   "type": "spider-timelapse-card",
+   "name": "Spider Time-lapse Card",
+   "description": "Camera time-lapse for the Spider Farmer Bridge — capture, scrub, env overlay, export",
+   "preview": true,
+   "documentationURL": "https://github.com/cobragt2000/spider_farmer_bridge"
+  },
+  {
+   "type": "spider-ai-card",
+   "name": "Spider AI Climate Stats",
+   "description": "Adaptive-climate learning: confidence, per-metric response models, cross-coupling",
+   "preview": true,
+   "documentationURL": "https://github.com/cobragt2000/spider_farmer_bridge"
+  }
+ ],
+ "tentStub": {
+  "type": "custom:spider-farmer-card",
+  "panel": "ac5"
+ },
+ "tentEditor": "spider-farmer-card-editor",
+ "cardSize": 8
+}

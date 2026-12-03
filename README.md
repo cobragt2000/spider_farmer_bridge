@@ -26,6 +26,9 @@ Spider Farmer cloud: devices keep working in the SF app exactly as before,
 while every status frame passing through becomes live HA state and (optionally)
 HA can inject commands back.
 
+The integration and every dashboard card are available in **English, German,
+Spanish, French, Italian, and Polish**, following your Home Assistant language.
+
 > **📶 Connecting via Wi-Fi (no router config)?** This repo also ships a second,
 > optional component — the **Spider Farmer Hotspot** add-on — which turns your HA
 > host into a Wi-Fi access point the controllers join directly, so you don't need
@@ -487,6 +490,11 @@ the device reconnects on its own once it's back up. The `sf.reboot_device`
 service does the same from automations. Only the safe restart is exposed — the
 firmware's factory reset/restore commands are deliberately not.
 
+**Available in six languages.** The integration's interface — config and options
+flows, entity names, and services — and all of its dashboard cards follow your
+Home Assistant language, in **English, German, Spanish, French, Italian, and
+Polish**. English is the fallback for any untranslated string.
+
 ---
 
 ## How it works
@@ -754,6 +762,13 @@ upstream — this sidesteps the same-subnet hairpin problem above).
 - **Device mappings** — view/edit every device's and soil probe's logical
   slot; entity IDs re-align on submit
 - **Migrate device** — hardware replacement with identity transfer
+- **Adaptive climate (AI)** — turn learning on and, optionally, pick **which
+  panels** learn (per-panel opt-in; leave it empty and every controller that
+  reports humidity is learned). Observe-only — it never actuates anything.
+- **Climate zones** — group a panel with **external Home Assistant devices**
+  (third-party smart plugs running a heater, humidifier, dehumidifier, cooler,
+  fan or light) and give each one a **role**, so the adaptive-climate model can
+  learn from climate gear outside the Spider Farmer ecosystem.
 
 ## Troubleshooting the dashboard card
 

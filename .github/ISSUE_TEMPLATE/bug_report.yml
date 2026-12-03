@@ -13,7 +13,7 @@ body:
     attributes:
       label: Integration version
       description: From the integration page or manifest.json
-      placeholder: "3.4.0"
+      placeholder: "4.0.0"
     validations:
       required: true
   - type: input

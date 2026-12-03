@@ -1,0 +1,17 @@
+{
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "session": "20261118-060000"
+  }
+ ],
+ "head": [
+  "Side Cam"
+ ],
+ "sub": [
+  "idle · 10 min · 5 frames · 3.0 MB"
+ ]
+}

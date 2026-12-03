@@ -1,0 +1,422 @@
+{
+ "snaps": [
+  {
+   "title": [
+    "Grow Tent"
+   ],
+   "model": "SE4500",
+   "tabs": [
+    "View"
+   ],
+   "stats": [
+    "Center PPFD1,350μmol/m²/s",
+    "Avg canopy959μmol/m²/s",
+    "Edge PPFD675μmol/m²/s",
+    "DLI @ 18h62.1mol/m²/d"
+   ],
+   "pnote": [
+    "2 plants · 959–959 μmol/m²/s at canopy"
+   ],
+   "zone": [
+    "Peak flower zone 15 cm light-to-canopy · 75% brightness · 18h light"
+   ],
+   "fields": [
+    [
+     "Light height 46 cm",
+     [
+      "46",
+      false
+     ]
+    ],
+    [
+     "Plant height 30 cm",
+     [
+      "30",
+      false
+     ]
+    ],
+    [
+     "Brightness 75%",
+     [
+      "75",
+      true
+     ]
+    ]
+   ]
+  },
+  {
+   "title": [
+    "Grow Tent"
+   ],
+   "model": "SE4500",
+   "tabs": [
+    "View"
+   ],
+   "stats": [
+    "Center PPFD900μmol/m²/s",
+    "Avg canopy639μmol/m²/s",
+    "Edge PPFD450μmol/m²/s",
+    "DLI @ 18h41.4mol/m²/d"
+   ],
+   "pnote": [
+    "2 plants · 639–639 μmol/m²/s at canopy"
+   ],
+   "zone": [
+    "Transition / early flower 15 cm light-to-canopy · 50% brightness · 18h light"
+   ],
+   "fields": [
+    [
+     "Light height 46 cm",
+     [
+      "46",
+      false
+     ]
+    ],
+    [
+     "Plant height 30 cm",
+     [
+      "30",
+      false
+     ]
+    ],
+    [
+     "Brightness 50%",
+     [
+      "50",
+      true
+     ]
+    ]
+   ]
+  },
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Reading SF Display Panel 4E01 Light 1: 50%",
+    "Auto from the selected light's schedule — 18h. Uncheck “Auto-read brightness from a light” to set hours manually.",
+    "Uses this panel's own PPFD sensor at the current height and brightness — no meter needed. Or enter a handheld reading below."
+   ],
+   "cnote": [
+    "reads 640 now",
+    "not calibrated"
+   ],
+   "placement": [
+    "Row"
+   ],
+   "auto": true,
+   "fields": [
+    [
+     "Light source",
+     [
+      "light.sf_dp1_light_1",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "2",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      true
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Edge margin 14%",
+     [
+      "14",
+      false
+     ]
+    ],
+    [
+     "Width (m)",
+     [
+      "0.61",
+      false
+     ]
+    ],
+    [
+     "Length (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Height (m)",
+     [
+      "1.98",
+      false
+     ]
+    ],
+    [
+     "Reading at 30 cm",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 61 cm",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [],
+   "applyEnabled": false
+  },
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Uses this panel's own PPFD sensor at the current height and brightness — no meter needed. Or enter a handheld reading below."
+   ],
+   "cnote": [
+    "reads 640 now",
+    "not calibrated"
+   ],
+   "placement": [
+    "Row"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "light.sf_dp1_light_1",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "2",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Edge margin 14%",
+     [
+      "14",
+      false
+     ]
+    ],
+    [
+     "Width (m)",
+     [
+      "0.61",
+      false
+     ]
+    ],
+    [
+     "Length (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Height (m)",
+     [
+      "1.98",
+      false
+     ]
+    ],
+    [
+     "Reading at 30 cm",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 61 cm",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [],
+   "applyEnabled": true
+  },
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Reading number.sf_dp1_light_1_schedule_brightness: 75%",
+    "Uses this panel's own PPFD sensor at the current height and brightness — no meter needed. Or enter a handheld reading below."
+   ],
+   "cnote": [
+    "reads 640 now",
+    "not calibrated"
+   ],
+   "placement": [
+    "Row"
+   ],
+   "auto": true,
+   "fields": [
+    [
+     "Light source",
+     [
+      "number.sf_dp1_light_1_schedule_brightness",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "2",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Edge margin 14%",
+     [
+      "14",
+      false
+     ]
+    ],
+    [
+     "Width (m)",
+     [
+      "0.61",
+      false
+     ]
+    ],
+    [
+     "Length (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Height (m)",
+     [
+      "1.98",
+      false
+     ]
+    ],
+    [
+     "Reading at 30 cm",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 61 cm",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [],
+   "applyEnabled": true
+  },
+  {
+   "title": [
+    "Grow Tent"
+   ],
+   "model": "SE4500",
+   "tabs": [
+    "View"
+   ],
+   "stats": [
+    "Center PPFD0μmol/m²/s",
+    "Avg canopy0μmol/m²/s",
+    "Edge PPFD0μmol/m²/s",
+    "DLI @ 18h0.0mol/m²/d"
+   ],
+   "pnote": [
+    "2 plants · 0–0 μmol/m²/s at canopy"
+   ],
+   "zone": [
+    "Too dim 15 cm light-to-canopy · 0% brightness · 18h light"
+   ],
+   "fields": [
+    [
+     "Light height 46 cm",
+     [
+      "46",
+      false
+     ]
+    ],
+    [
+     "Plant height 30 cm",
+     [
+      "30",
+      false
+     ]
+    ],
+    [
+     "Brightness 0%",
+     [
+      "10",
+      true
+     ]
+    ]
+   ]
+  }
+ ],
+ "labels": [
+  "0",
+  "15 cm"
+ ],
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ppfd:ppfd_tab_dp1",
+    "value": "{\"model\":\"SE4500\",\"hin\":18,\"plantIn\":12,\"numPlants\":2,\"photo\":18,\"dim\":100,\"placement\":\"row\",\"rows\":1,\"cols\":2,\"margin\":0.14,\"cal\":1,\"calRef\":\"\",\"custom\":[],\"tW\":0.6096,\"tL\":1.2192,\"tH\":1.9812,\"auto\":true,\"src\":\"light.sf_dp1_light_2\"}"
+   }
+  ]
+ ]
+}

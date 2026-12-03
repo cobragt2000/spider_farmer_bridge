@@ -1,0 +1,26 @@
+{
+ "labels": [
+  "CO2",
+  "Air Temp",
+  "Air VPD",
+  "Leaf VPD",
+  "PPFD",
+  "Soil Temp",
+  "Moisture",
+  "Soil EC",
+  "All Soil Stats"
+ ],
+ "vals": [
+  "820ppm",
+  "24.6°C",
+  "1.28kPa",
+  "1.05kPa",
+  "640µmol/m²/s",
+  "21.4°C",
+  "41%",
+  "1.6mS/cm",
+  "2 probes"
+ ],
+ "targets": [],
+ "sections": []
+}

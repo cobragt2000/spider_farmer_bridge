@@ -1,0 +1,61 @@
+{
+ "ranges": [
+  "1h",
+  "6h",
+  "12h",
+  "24h",
+  "7d"
+ ],
+ "on": [
+  "24h"
+ ],
+ "names": [
+  "Light 1On now",
+  "Light 2Off · 3h ago",
+  "FanOn now",
+  "BlowerOn now",
+  "HeaterOff · 3h ago",
+  "HumidifierOff · 3h ago",
+  "DehumidifierOn now"
+ ],
+ "cur": [
+  "On now",
+  "Off · 3h ago",
+  "On now",
+  "On now",
+  "Off · 3h ago",
+  "Off · 3h ago",
+  "On now"
+ ],
+ "segs": [
+  "left:25.00%;width:25.00%",
+  "left:79.17%;width:8.33%",
+  "left:25.00%;width:25.00%",
+  "left:79.17%;width:8.33%",
+  "left:25.00%;width:25.00%",
+  "left:79.17%;width:8.33%",
+  "left:25.00%;width:25.00%",
+  "left:79.17%;width:8.33%",
+  "left:25.00%;width:25.00%",
+  "left:79.17%;width:8.33%",
+  "left:25.00%;width:25.00%",
+  "left:79.17%;width:8.33%",
+  "left:25.00%;width:25.00%",
+  "left:79.17%;width:8.33%"
+ ],
+ "axis": [
+  "24h",
+  "18h",
+  "12h",
+  "6h",
+  "now"
+ ],
+ "tick": "background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 4.1667%)",
+ "events": [
+  "Off · 9:00 AM —",
+  "On · 7:00 AM 2h",
+  "Off · 12:00 AM —",
+  "On · 6:00 PM 6h",
+  "Off · 12:00 PM —"
+ ]
+}

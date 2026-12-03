@@ -1,0 +1,15 @@
+{
+ "calls": [
+  [
+   "sf",
+   "ai_load_profile",
+   {
+    "id": 3,
+    "panel": "dp1"
+   }
+  ]
+ ],
+ "msg": [
+  "Loaded \"Autumn grow\" — models re-fit on the combined data."
+ ]
+}

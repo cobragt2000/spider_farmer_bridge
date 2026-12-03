@@ -1,0 +1,36 @@
+{
+ "title": [
+  "Veg tent"
+ ],
+ "tabs": [
+  "Overview",
+  "Settings"
+ ],
+ "active": [
+  "Overview"
+ ],
+ "regime": [],
+ "regimeOn": [],
+ "stats": [],
+ "gauge": [],
+ "gaugeLabel": [],
+ "zone": [],
+ "intake": [],
+ "live": [],
+ "secs": [],
+ "notes": [],
+ "empty": [
+  "No adaptive-climate data for this panel Panel dp9 has no learning sensor. Learning runs per panel or zone — a panel whose devices belong to a zone is learned on the zone's sensor panel."
+ ],
+ "heads": [],
+ "closed": 0,
+ "chips": [],
+ "gains": [],
+ "gainTitles": [],
+ "fills": [],
+ "fc": [],
+ "steps": [],
+ "grid": [],
+ "gridStyle": [],
+ "gridTitle": []
+}

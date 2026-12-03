@@ -1,0 +1,32 @@
+{
+ "labels": [
+  "Outlet 1",
+  "Outlet 2",
+  "Outlet 3",
+  "Outlet 4"
+ ],
+ "vals": [
+  "On",
+  "Off",
+  "On",
+  "Off"
+ ],
+ "subs": [
+  "Manual",
+  "Time Slot",
+  "Cycle",
+  "Humidity"
+ ],
+ "sub2": [
+  "08:00–20:00",
+  "30m on · 90m off · ×2 @ 06:00",
+  "Dehumidifying"
+ ],
+ "qta": 1,
+ "btns": [
+  "oq-btn live",
+  "oq-btn on",
+  "oq-btn live",
+  "oq-btn"
+ ]
+}

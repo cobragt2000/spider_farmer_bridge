@@ -27,6 +27,7 @@
           "mappings": "Gerätezuordnung (logische Slots für Entitäts-IDs)",
           "components": "Gerätezubehör (Licht 2 / Umluft je Gerät)",
           "ai_zones": "Klimazonen für die KI (Controller für einen Grow zusammenfassen)",
+          "ai_panels": "Adaptives Klima – Controller (welche Controller die KI lernt)",
           "migrate": "Gerät migrieren (Hardware tauschen, Verlauf behalten)",
           "replace_soil": "Bodensensor ersetzen (Hardware tauschen, Verlauf behalten)"
         }
@@ -75,8 +76,19 @@
           "name": "Name der Zone",
           "sensor_panel": "Sensor-Controller (seine Temperatur/Feuchte sind die Messgrundlage)",
           "device_panels": "Weitere Controller (ihre Geräte wirken auf diesen Grow)",
-          "external": "Externe HA-Geräte (Schalter, die heizen / befeuchten / kühlen usw.)",
+          "external": "Externe HA-Geräte (Schalter, die heizen / befeuchten / kühlen usw., oder ihre Leistungssensoren in W)",
           "delete": "Diese Zone löschen"
+        }
+      },
+      "ai_zone_roles": {
+        "title": "Rollen externer Geräte",
+        "description": "Legen Sie fest, was jedes externe (nicht-SF) Gerät in \"{zone}\" tut – wählen Sie für jedes eine Rolle. Die Rolle hilft dem Wärmemodell, einen Drittanbieter-Stecker richtig einzuordnen: eine Heizung fügt Wärme hinzu, ein Be-/Entfeuchter bewegt Feuchtigkeit, ein Kühler/AC entzieht Wärme, ein Lüfter sorgt für Belüftung."
+      },
+      "ai_panels": {
+        "title": "Adaptives Klima – Controller",
+        "description": "Wählen Sie, welche Controller die adaptive Klima-KI erfasst und lernt. Leer lassen, um auf allen Controllern zu lernen (Standard). Wählen Sie einen oder mehrere, um das Lernen darauf zu beschränken – nützlich, wenn ein Controller nur ein Licht und einen Sensor hat (keine Heizung, keinen Befeuchter, kein Gebläse) und keine Klimazone ist, die modelliert oder gespeichert werden soll.",
+        "data": {
+          "panels": "Controller, die die KI lernt (leer = alle)"
         }
       },
       "migrate": {
@@ -727,6 +739,18 @@
     },
     "device_offline_reboot": {
       "message": "Das Gerät ist offline – es muss mit der Bridge verbunden sein, um neu zu starten."
+    },
+    "device_offline": {
+      "message": "Das Gerät {device} ist nicht mit der Bridge verbunden"
+    },
+    "block_not_loaded": {
+      "message": "Das Gerät hat seine aktuellen Einstellungen nicht gemeldet ({detail}); es wurde nichts gesendet"
+    },
+    "command_refused": {
+      "message": "Der Befehl wurde nicht gesendet ({reason}): {detail}"
+    },
+    "feature_unavailable": {
+      "message": "Die Funktion {feature} ist in dieser Installation nicht verfügbar"
     }
   },
   "services": {

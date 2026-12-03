@@ -1,0 +1,34 @@
+{
+ "settings": {
+  "tabs": [
+   "Overview",
+   "Settings"
+  ],
+  "secs": [],
+  "rows": [
+   "Panel dp9dp1"
+  ],
+  "notes": [],
+  "empty": [
+   "No adaptive-climate data for this panel Panel dp9 has no learning sensor. Learning runs per panel or zone — a panel whose devices belong to a zone is learned on the zone's sensor panel."
+  ],
+  "store": [],
+  "msg": [],
+  "profiles": [],
+  "profileTitles": [],
+  "selected": [
+   "dp9"
+  ],
+  "badges": [],
+  "count": [],
+  "days": [],
+  "profName": [],
+  "saveDisabled": [],
+  "applyEnabled": false,
+  "hideToggleOn": 0
+ },
+ "options": [
+  "dp9",
+  "dp1"
+ ]
+}

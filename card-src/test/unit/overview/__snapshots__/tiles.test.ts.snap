@@ -1,0 +1,4495 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`bandInfo > {"lo":-2,"hi":3,"margin":0.3} 1`] = `
+{
+  "bandHi": 3,
+  "bandLo": -2,
+  "max": 8.3,
+  "min": -7.3,
+  "warnHi": 3.3,
+  "warnLo": -2.3,
+}
+`;
+
+exports[`bandInfo > {"lo":0.8,"hi":1.2,"margin":0.06} 1`] = `
+{
+  "bandHi": 1.2,
+  "bandLo": 0.8,
+  "max": 1.66,
+  "min": 0.34000000000000014,
+  "warnHi": 1.26,
+  "warnLo": 0.74,
+}
+`;
+
+exports[`bandInfo > {"lo":25,"hi":27,"margin":1} 1`] = `
+{
+  "bandHi": 27,
+  "bandLo": 25,
+  "max": 30,
+  "min": 22,
+  "warnHi": 28,
+  "warnLo": 24,
+}
+`;
+
+exports[`bandInfo > {"lo":41.5,"hi":60,"margin":0} 1`] = `
+{
+  "bandHi": 60,
+  "bandLo": 41.5,
+  "max": 78.5,
+  "min": 23,
+  "warnHi": 60,
+  "warnLo": 41.5,
+}
+`;
+
+exports[`bandInfo > null 1`] = `null`;
+
+exports[`cleaning time left >  1`] = `""`;
+
+exports[`cleaning time left > -5 1`] = `""`;
+
+exports[`cleaning time left > 0 1`] = `""`;
+
+exports[`cleaning time left > 59 1`] = `"0m"`;
+
+exports[`cleaning time left > 60 1`] = `"1m"`;
+
+exports[`cleaning time left > 3599 1`] = `"59m"`;
+
+exports[`cleaning time left > 3600 1`] = `"1h 0m"`;
+
+exports[`cleaning time left > 5460 1`] = `"1h 31m"`;
+
+exports[`cleaning time left > 86399 1`] = `"23h 59m"`;
+
+exports[`cleaning time left > undefined 1`] = `""`;
+
+exports[`cleaning time left > unknown 1`] = `""`;
+
+exports[`graph cursor sampling > at 0 1`] = `
+{
+  "t": 1000,
+  "v": 1,
+}
+`;
+
+exports[`graph cursor sampling > at 1000 1`] = `
+{
+  "t": 1000,
+  "v": 1,
+}
+`;
+
+exports[`graph cursor sampling > at 1500 1`] = `
+{
+  "t": 1500,
+  "v": 1,
+}
+`;
+
+exports[`graph cursor sampling > at 2000 1`] = `
+{
+  "t": 2000,
+  "v": 2.5,
+}
+`;
+
+exports[`graph cursor sampling > at 2001 1`] = `
+{
+  "t": 2001,
+  "v": 2.5,
+}
+`;
+
+exports[`graph cursor sampling > at 4999 1`] = `
+{
+  "t": 4999,
+  "v": 2.5,
+}
+`;
+
+exports[`graph cursor sampling > at 5000 1`] = `
+{
+  "t": 5000,
+  "v": 4,
+}
+`;
+
+exports[`graph cursor sampling > at 9000 1`] = `
+{
+  "t": 5000,
+  "v": 4,
+}
+`;
+
+exports[`renderBand > {"lo":-2,"hi":3,"margin":0.3} at -10 1`] = `"<div class="tile-band"> <div class="bz" style="left:44.89498856311083%;width:29.112081513828244%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:46.45456435849449%;width:25.99292992306092%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:4.865876481597005%"></div> </div>"`;
+
+exports[`renderBand > {"lo":-2,"hi":3,"margin":0.3} at 0.5 1`] = `"<div class="tile-band"> <div class="bz" style="left:32.05128205128205%;width:35.89743589743589%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:33.97435897435897%;width:32.05128205128205%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:49.99999999999999%"></div> </div>"`;
+
+exports[`renderBand > {"lo":-2,"hi":3,"margin":0.3} at 26 1`] = `"<div class="tile-band"> <div class="bz" style="left:14.604509872648674%;width:16.35705105736652%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:15.480780465007596%;width:14.604509872648675%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:97.26603575184016%"></div> </div>"`;
+
+exports[`renderBand > {"lo":-2,"hi":3,"margin":0.3} at 100 1`] = `"<div class="tile-band"> <div class="bz" style="left:4.619535089988544%;width:5.173879300787169%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:4.896707195387856%;width:4.619535089988544%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:99.13522303115414%"></div> </div>"`;
+
+exports[`renderBand > {"lo":-2,"hi":3,"margin":0.3} at NaN 1`] = `""`;
+
+exports[`renderBand > {"lo":0.8,"hi":1.2,"margin":0.06} at -10 1`] = `"<div class="tile-band"> <div class="bz" style="left:92.16300940438872%;width:4.429603380128114%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:92.6741174867112%;width:3.407387215483155%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:0.6746626686656685%"></div> </div>"`;
+
+exports[`renderBand > {"lo":0.8,"hi":1.2,"margin":0.06} at 0.5 1`] = `"<div class="tile-band"> <div class="bz" style="left:30.303030303030297%;width:39.393939393939405%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:34.848484848484844%;width:30.30303030303031%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:12.121212121212112%"></div> </div>"`;
+
+exports[`renderBand > {"lo":0.8,"hi":1.2,"margin":0.06} at 26 1`] = `"<div class="tile-band"> <div class="bz" style="left:1.554049853919313%;width:2.020264810095108%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:1.7871573320072103%;width:1.5540498539193135%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:99.69229812892397%"></div> </div>"`;
+
+exports[`renderBand > {"lo":0.8,"hi":1.2,"margin":0.06} at 100 1`] = `"<div class="tile-band"> <div class="bz" style="left:0.40104592777964915%;width:0.5213597061135442%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:0.4612028169465966%;width:0.4010459277796493%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:99.92059290629963%"></div> </div>"`;
+
+exports[`renderBand > {"lo":0.8,"hi":1.2,"margin":0.06} at NaN 1`] = `""`;
+
+exports[`renderBand > {"lo":25,"hi":27,"margin":1} at -10 1`] = `"<div class="tile-band"> <div class="bz" style="left:85.17786561264822%;width:9.881422924901187%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:87.64822134387352%;width:4.940711462450594%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:1.1857707509881432%"></div> </div>"`;
+
+exports[`renderBand > {"lo":25,"hi":27,"margin":1} at 0.5 1`] = `"<div class="tile-band"> <div class="bz" style="left:79.9866577718479%;width:13.342228152101399%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:83.32221480987326%;width:6.671114076050685%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:1.6010673782521678%"></div> </div>"`;
+
+exports[`renderBand > {"lo":25,"hi":27,"margin":1} at 26 1`] = `"<div class="tile-band"> <div class="bz" style="left:25%;width:50%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:37.5%;width:25%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:50%"></div> </div>"`;
+
+exports[`renderBand > {"lo":25,"hi":27,"margin":1} at 100 1`] = `"<div class="tile-band"> <div class="bz" style="left:2.54841997961264%;width:5.09683995922528%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:3.82262996941896%;width:2.5484199796126403%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:99.38837920489296%"></div> </div>"`;
+
+exports[`renderBand > {"lo":25,"hi":27,"margin":1} at NaN 1`] = `""`;
+
+exports[`renderBand > {"lo":41.5,"hi":60,"margin":0} at -10 1`] = `"<div class="tile-band"> <div class="bz" style="left:59.70815637591201%;width:20.145921812043994%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:59.70815637591201%;width:20.145921812043994%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:3.626265926167919%"></div> </div>"`;
+
+exports[`renderBand > {"lo":41.5,"hi":60,"margin":0} at 0.5 1`] = `"<div class="tile-band"> <div class="bz" style="left:54.506332226730606%;width:22.74683388663469%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:54.506332226730606%;width:22.74683388663469%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:4.094430099594246%"></div> </div>"`;
+
+exports[`renderBand > {"lo":41.5,"hi":60,"margin":0} at 26 1`] = `"<div class="tile-band"> <div class="bz" style="left:33.33333333333333%;width:33.33333333333333%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:33.33333333333333%;width:33.33333333333333%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:5.405405405405405%"></div> </div>"`;
+
+exports[`renderBand > {"lo":41.5,"hi":60,"margin":0} at 100 1`] = `"<div class="tile-band"> <div class="bz" style="left:23.030001244864934%;width:23.030001244864934%;background:rgba(255,179,0,0.28)"></div> <div class="bz" style="left:23.030001244864934%;width:23.030001244864934%;background:rgba(76,175,125,0.42)"></div> <div class="bmark" style="left:95.85459977592431%"></div> </div>"`;
+
+exports[`renderBand > {"lo":41.5,"hi":60,"margin":0} at NaN 1`] = `""`;
+
+exports[`renderBand > null at -10 1`] = `""`;
+
+exports[`renderBand > null at 0.5 1`] = `""`;
+
+exports[`renderBand > null at 26 1`] = `""`;
+
+exports[`renderBand > null at 100 1`] = `""`;
+
+exports[`renderBand > null at NaN 1`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 1`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 2`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 3`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 4`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 5`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 6`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 7`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 8`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 9`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 10`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 11`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 12`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 13`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 14`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 15`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 16`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 17`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 18`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 19`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 20`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 21`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 22`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 23`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 24`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 25`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 26`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 27`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 28`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 29`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 30`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 31`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 32`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 33`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 34`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 35`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 36`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 37`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 38`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 39`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 40`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 41`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 42`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 43`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 44`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 45`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 46`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 47`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 48`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 49`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 50`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 51`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 52`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 53`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 54`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 55`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 56`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 57`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 58`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 59`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 60`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 61`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 62`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 63`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 64`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 65`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 66`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 67`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 68`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 69`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 70`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 71`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 72`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 73`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 74`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 75`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 76`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 77`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 78`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 79`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 80`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 81`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 82`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 83`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 84`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 85`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 86`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 87`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 88`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 89`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 90`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 91`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 92`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 93`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 94`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 95`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 96`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 97`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 98`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 99`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 100`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 101`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 102`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 103`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 104`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 105`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 106`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 107`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 108`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 109`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 110`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 111`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 112`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 113`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 114`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 115`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 116`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 117`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 118`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 119`] = `""`;
+
+exports[`targetSubline > false alarms leaf_vpd 120`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 1`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 2`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 3`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 4`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 5`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 6`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 7`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 8`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 9`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 10`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 11`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 12`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 13`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 14`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 15`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 16`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 17`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 18`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 19`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 20`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 21`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 22`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 23`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 24`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 25`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 26`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 27`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 28`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 29`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 30`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 31`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 32`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 33`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 34`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 35`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 36`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 37`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 38`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 39`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 40`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 41`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 42`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 43`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 44`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 45`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 46`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 47`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 48`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 49`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 50`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 51`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 52`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 53`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 54`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 55`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 56`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 57`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 58`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 59`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 60`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 61`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 62`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 63`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 64`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 65`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 66`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 67`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 68`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 69`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 70`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 71`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 72`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 73`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 74`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 75`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 76`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 77`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 78`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 79`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 80`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 81`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 82`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 83`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 84`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 85`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 86`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 87`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 88`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 89`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 90`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 91`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 92`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 93`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 94`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 95`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 96`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 97`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 98`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 99`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 100`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 101`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 102`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 103`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 104`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 105`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 106`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 107`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 108`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 109`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 110`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 111`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 112`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 113`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 114`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 115`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 116`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 117`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 118`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 119`] = `""`;
+
+exports[`targetSubline > false alarms soil_avg_ec 120`] = `""`;
+
+exports[`targetSubline > false alarms temperature 1`] = `""`;
+
+exports[`targetSubline > false alarms temperature 2`] = `""`;
+
+exports[`targetSubline > false alarms temperature 3`] = `""`;
+
+exports[`targetSubline > false alarms temperature 4`] = `""`;
+
+exports[`targetSubline > false alarms temperature 5`] = `""`;
+
+exports[`targetSubline > false alarms temperature 6`] = `""`;
+
+exports[`targetSubline > false alarms temperature 7`] = `""`;
+
+exports[`targetSubline > false alarms temperature 8`] = `""`;
+
+exports[`targetSubline > false alarms temperature 9`] = `""`;
+
+exports[`targetSubline > false alarms temperature 10`] = `""`;
+
+exports[`targetSubline > false alarms temperature 11`] = `""`;
+
+exports[`targetSubline > false alarms temperature 12`] = `""`;
+
+exports[`targetSubline > false alarms temperature 13`] = `""`;
+
+exports[`targetSubline > false alarms temperature 14`] = `""`;
+
+exports[`targetSubline > false alarms temperature 15`] = `""`;
+
+exports[`targetSubline > false alarms temperature 16`] = `""`;
+
+exports[`targetSubline > false alarms temperature 17`] = `""`;
+
+exports[`targetSubline > false alarms temperature 18`] = `""`;
+
+exports[`targetSubline > false alarms temperature 19`] = `""`;
+
+exports[`targetSubline > false alarms temperature 20`] = `""`;
+
+exports[`targetSubline > false alarms temperature 21`] = `""`;
+
+exports[`targetSubline > false alarms temperature 22`] = `""`;
+
+exports[`targetSubline > false alarms temperature 23`] = `""`;
+
+exports[`targetSubline > false alarms temperature 24`] = `""`;
+
+exports[`targetSubline > false alarms temperature 25`] = `""`;
+
+exports[`targetSubline > false alarms temperature 26`] = `""`;
+
+exports[`targetSubline > false alarms temperature 27`] = `""`;
+
+exports[`targetSubline > false alarms temperature 28`] = `""`;
+
+exports[`targetSubline > false alarms temperature 29`] = `""`;
+
+exports[`targetSubline > false alarms temperature 30`] = `""`;
+
+exports[`targetSubline > false alarms temperature 31`] = `""`;
+
+exports[`targetSubline > false alarms temperature 32`] = `""`;
+
+exports[`targetSubline > false alarms temperature 33`] = `""`;
+
+exports[`targetSubline > false alarms temperature 34`] = `""`;
+
+exports[`targetSubline > false alarms temperature 35`] = `""`;
+
+exports[`targetSubline > false alarms temperature 36`] = `""`;
+
+exports[`targetSubline > false alarms temperature 37`] = `""`;
+
+exports[`targetSubline > false alarms temperature 38`] = `""`;
+
+exports[`targetSubline > false alarms temperature 39`] = `""`;
+
+exports[`targetSubline > false alarms temperature 40`] = `""`;
+
+exports[`targetSubline > false alarms temperature 41`] = `""`;
+
+exports[`targetSubline > false alarms temperature 42`] = `""`;
+
+exports[`targetSubline > false alarms temperature 43`] = `""`;
+
+exports[`targetSubline > false alarms temperature 44`] = `""`;
+
+exports[`targetSubline > false alarms temperature 45`] = `""`;
+
+exports[`targetSubline > false alarms temperature 46`] = `""`;
+
+exports[`targetSubline > false alarms temperature 47`] = `""`;
+
+exports[`targetSubline > false alarms temperature 48`] = `""`;
+
+exports[`targetSubline > false alarms temperature 49`] = `""`;
+
+exports[`targetSubline > false alarms temperature 50`] = `""`;
+
+exports[`targetSubline > false alarms temperature 51`] = `""`;
+
+exports[`targetSubline > false alarms temperature 52`] = `""`;
+
+exports[`targetSubline > false alarms temperature 53`] = `""`;
+
+exports[`targetSubline > false alarms temperature 54`] = `""`;
+
+exports[`targetSubline > false alarms temperature 55`] = `""`;
+
+exports[`targetSubline > false alarms temperature 56`] = `""`;
+
+exports[`targetSubline > false alarms temperature 57`] = `""`;
+
+exports[`targetSubline > false alarms temperature 58`] = `""`;
+
+exports[`targetSubline > false alarms temperature 59`] = `""`;
+
+exports[`targetSubline > false alarms temperature 60`] = `""`;
+
+exports[`targetSubline > false alarms temperature 61`] = `""`;
+
+exports[`targetSubline > false alarms temperature 62`] = `""`;
+
+exports[`targetSubline > false alarms temperature 63`] = `""`;
+
+exports[`targetSubline > false alarms temperature 64`] = `""`;
+
+exports[`targetSubline > false alarms temperature 65`] = `""`;
+
+exports[`targetSubline > false alarms temperature 66`] = `""`;
+
+exports[`targetSubline > false alarms temperature 67`] = `""`;
+
+exports[`targetSubline > false alarms temperature 68`] = `""`;
+
+exports[`targetSubline > false alarms temperature 69`] = `""`;
+
+exports[`targetSubline > false alarms temperature 70`] = `""`;
+
+exports[`targetSubline > false alarms temperature 71`] = `""`;
+
+exports[`targetSubline > false alarms temperature 72`] = `""`;
+
+exports[`targetSubline > false alarms temperature 73`] = `""`;
+
+exports[`targetSubline > false alarms temperature 74`] = `""`;
+
+exports[`targetSubline > false alarms temperature 75`] = `""`;
+
+exports[`targetSubline > false alarms temperature 76`] = `""`;
+
+exports[`targetSubline > false alarms temperature 77`] = `""`;
+
+exports[`targetSubline > false alarms temperature 78`] = `""`;
+
+exports[`targetSubline > false alarms temperature 79`] = `""`;
+
+exports[`targetSubline > false alarms temperature 80`] = `""`;
+
+exports[`targetSubline > false alarms temperature 81`] = `""`;
+
+exports[`targetSubline > false alarms temperature 82`] = `""`;
+
+exports[`targetSubline > false alarms temperature 83`] = `""`;
+
+exports[`targetSubline > false alarms temperature 84`] = `""`;
+
+exports[`targetSubline > false alarms temperature 85`] = `""`;
+
+exports[`targetSubline > false alarms temperature 86`] = `""`;
+
+exports[`targetSubline > false alarms temperature 87`] = `""`;
+
+exports[`targetSubline > false alarms temperature 88`] = `""`;
+
+exports[`targetSubline > false alarms temperature 89`] = `""`;
+
+exports[`targetSubline > false alarms temperature 90`] = `""`;
+
+exports[`targetSubline > false alarms temperature 91`] = `""`;
+
+exports[`targetSubline > false alarms temperature 92`] = `""`;
+
+exports[`targetSubline > false alarms temperature 93`] = `""`;
+
+exports[`targetSubline > false alarms temperature 94`] = `""`;
+
+exports[`targetSubline > false alarms temperature 95`] = `""`;
+
+exports[`targetSubline > false alarms temperature 96`] = `""`;
+
+exports[`targetSubline > false alarms temperature 97`] = `""`;
+
+exports[`targetSubline > false alarms temperature 98`] = `""`;
+
+exports[`targetSubline > false alarms temperature 99`] = `""`;
+
+exports[`targetSubline > false alarms temperature 100`] = `""`;
+
+exports[`targetSubline > false alarms temperature 101`] = `""`;
+
+exports[`targetSubline > false alarms temperature 102`] = `""`;
+
+exports[`targetSubline > false alarms temperature 103`] = `""`;
+
+exports[`targetSubline > false alarms temperature 104`] = `""`;
+
+exports[`targetSubline > false alarms temperature 105`] = `""`;
+
+exports[`targetSubline > false alarms temperature 106`] = `""`;
+
+exports[`targetSubline > false alarms temperature 107`] = `""`;
+
+exports[`targetSubline > false alarms temperature 108`] = `""`;
+
+exports[`targetSubline > false alarms temperature 109`] = `""`;
+
+exports[`targetSubline > false alarms temperature 110`] = `""`;
+
+exports[`targetSubline > false alarms temperature 111`] = `""`;
+
+exports[`targetSubline > false alarms temperature 112`] = `""`;
+
+exports[`targetSubline > false alarms temperature 113`] = `""`;
+
+exports[`targetSubline > false alarms temperature 114`] = `""`;
+
+exports[`targetSubline > false alarms temperature 115`] = `""`;
+
+exports[`targetSubline > false alarms temperature 116`] = `""`;
+
+exports[`targetSubline > false alarms temperature 117`] = `""`;
+
+exports[`targetSubline > false alarms temperature 118`] = `""`;
+
+exports[`targetSubline > false alarms temperature 119`] = `""`;
+
+exports[`targetSubline > false alarms temperature 120`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 1`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 2`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 3`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 4`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 5`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 6`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 7`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 8`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 9`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 10`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 11`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 12`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 13`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 14`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 15`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 16`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 17`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 18`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 19`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 20`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 21`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 22`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 23`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 24`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 25`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 26`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 27`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 28`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 29`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 30`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 31`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 32`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 33`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 34`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 35`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 36`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 37`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 38`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 39`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 40`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 41`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 42`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 43`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 44`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 45`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 46`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 47`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 48`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 49`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 50`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 51`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 52`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 53`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 54`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 55`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 56`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 57`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 58`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 59`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 60`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 61`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 62`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 63`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 64`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 65`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 66`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 67`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 68`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 69`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 70`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 71`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 72`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 73`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 74`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 75`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 76`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 77`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 78`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 79`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 80`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 81`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 82`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 83`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 84`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 85`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 86`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 87`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 88`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 89`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 90`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 91`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 92`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 93`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 94`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 95`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 96`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 97`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 98`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 99`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 100`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 101`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 102`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 103`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 104`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 105`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 106`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 107`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 108`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 109`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 110`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 111`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 112`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 113`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 114`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 115`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 116`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 117`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 118`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 119`] = `""`;
+
+exports[`targetSubline > false both leaf_vpd 120`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 1`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 2`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 3`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 4`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 5`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 6`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 7`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 8`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 9`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 10`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 11`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 12`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 13`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 14`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 15`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 16`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 17`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 18`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 19`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 20`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 21`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 22`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 23`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 24`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 25`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 26`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 27`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 28`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 29`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 30`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 31`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 32`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 33`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 34`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 35`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 36`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 37`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 38`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 39`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 40`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 41`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 42`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 43`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 44`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 45`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 46`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 47`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 48`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 49`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 50`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 51`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 52`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 53`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 54`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 55`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 56`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 57`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 58`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 59`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 60`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 61`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 62`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 63`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 64`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 65`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 66`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 67`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 68`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 69`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 70`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 71`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 72`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 73`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 74`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 75`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 76`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 77`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 78`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 79`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 80`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 81`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 82`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 83`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 84`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 85`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 86`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 87`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 88`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 89`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 90`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 91`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 92`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 93`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 94`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 95`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 96`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 97`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 98`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 99`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 100`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 101`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 102`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 103`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 104`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 105`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 106`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 107`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 108`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 109`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 110`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 111`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 112`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 113`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 114`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 115`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 116`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 117`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 118`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 119`] = `""`;
+
+exports[`targetSubline > false both soil_avg_ec 120`] = `""`;
+
+exports[`targetSubline > false both temperature 1`] = `""`;
+
+exports[`targetSubline > false both temperature 2`] = `""`;
+
+exports[`targetSubline > false both temperature 3`] = `""`;
+
+exports[`targetSubline > false both temperature 4`] = `""`;
+
+exports[`targetSubline > false both temperature 5`] = `""`;
+
+exports[`targetSubline > false both temperature 6`] = `""`;
+
+exports[`targetSubline > false both temperature 7`] = `""`;
+
+exports[`targetSubline > false both temperature 8`] = `""`;
+
+exports[`targetSubline > false both temperature 9`] = `""`;
+
+exports[`targetSubline > false both temperature 10`] = `""`;
+
+exports[`targetSubline > false both temperature 11`] = `""`;
+
+exports[`targetSubline > false both temperature 12`] = `""`;
+
+exports[`targetSubline > false both temperature 13`] = `""`;
+
+exports[`targetSubline > false both temperature 14`] = `""`;
+
+exports[`targetSubline > false both temperature 15`] = `""`;
+
+exports[`targetSubline > false both temperature 16`] = `""`;
+
+exports[`targetSubline > false both temperature 17`] = `""`;
+
+exports[`targetSubline > false both temperature 18`] = `""`;
+
+exports[`targetSubline > false both temperature 19`] = `""`;
+
+exports[`targetSubline > false both temperature 20`] = `""`;
+
+exports[`targetSubline > false both temperature 21`] = `""`;
+
+exports[`targetSubline > false both temperature 22`] = `""`;
+
+exports[`targetSubline > false both temperature 23`] = `""`;
+
+exports[`targetSubline > false both temperature 24`] = `""`;
+
+exports[`targetSubline > false both temperature 25`] = `""`;
+
+exports[`targetSubline > false both temperature 26`] = `""`;
+
+exports[`targetSubline > false both temperature 27`] = `""`;
+
+exports[`targetSubline > false both temperature 28`] = `""`;
+
+exports[`targetSubline > false both temperature 29`] = `""`;
+
+exports[`targetSubline > false both temperature 30`] = `""`;
+
+exports[`targetSubline > false both temperature 31`] = `""`;
+
+exports[`targetSubline > false both temperature 32`] = `""`;
+
+exports[`targetSubline > false both temperature 33`] = `""`;
+
+exports[`targetSubline > false both temperature 34`] = `""`;
+
+exports[`targetSubline > false both temperature 35`] = `""`;
+
+exports[`targetSubline > false both temperature 36`] = `""`;
+
+exports[`targetSubline > false both temperature 37`] = `""`;
+
+exports[`targetSubline > false both temperature 38`] = `""`;
+
+exports[`targetSubline > false both temperature 39`] = `""`;
+
+exports[`targetSubline > false both temperature 40`] = `""`;
+
+exports[`targetSubline > false both temperature 41`] = `""`;
+
+exports[`targetSubline > false both temperature 42`] = `""`;
+
+exports[`targetSubline > false both temperature 43`] = `""`;
+
+exports[`targetSubline > false both temperature 44`] = `""`;
+
+exports[`targetSubline > false both temperature 45`] = `""`;
+
+exports[`targetSubline > false both temperature 46`] = `""`;
+
+exports[`targetSubline > false both temperature 47`] = `""`;
+
+exports[`targetSubline > false both temperature 48`] = `""`;
+
+exports[`targetSubline > false both temperature 49`] = `""`;
+
+exports[`targetSubline > false both temperature 50`] = `""`;
+
+exports[`targetSubline > false both temperature 51`] = `""`;
+
+exports[`targetSubline > false both temperature 52`] = `""`;
+
+exports[`targetSubline > false both temperature 53`] = `""`;
+
+exports[`targetSubline > false both temperature 54`] = `""`;
+
+exports[`targetSubline > false both temperature 55`] = `""`;
+
+exports[`targetSubline > false both temperature 56`] = `""`;
+
+exports[`targetSubline > false both temperature 57`] = `""`;
+
+exports[`targetSubline > false both temperature 58`] = `""`;
+
+exports[`targetSubline > false both temperature 59`] = `""`;
+
+exports[`targetSubline > false both temperature 60`] = `""`;
+
+exports[`targetSubline > false both temperature 61`] = `""`;
+
+exports[`targetSubline > false both temperature 62`] = `""`;
+
+exports[`targetSubline > false both temperature 63`] = `""`;
+
+exports[`targetSubline > false both temperature 64`] = `""`;
+
+exports[`targetSubline > false both temperature 65`] = `""`;
+
+exports[`targetSubline > false both temperature 66`] = `""`;
+
+exports[`targetSubline > false both temperature 67`] = `""`;
+
+exports[`targetSubline > false both temperature 68`] = `""`;
+
+exports[`targetSubline > false both temperature 69`] = `""`;
+
+exports[`targetSubline > false both temperature 70`] = `""`;
+
+exports[`targetSubline > false both temperature 71`] = `""`;
+
+exports[`targetSubline > false both temperature 72`] = `""`;
+
+exports[`targetSubline > false both temperature 73`] = `""`;
+
+exports[`targetSubline > false both temperature 74`] = `""`;
+
+exports[`targetSubline > false both temperature 75`] = `""`;
+
+exports[`targetSubline > false both temperature 76`] = `""`;
+
+exports[`targetSubline > false both temperature 77`] = `""`;
+
+exports[`targetSubline > false both temperature 78`] = `""`;
+
+exports[`targetSubline > false both temperature 79`] = `""`;
+
+exports[`targetSubline > false both temperature 80`] = `""`;
+
+exports[`targetSubline > false both temperature 81`] = `""`;
+
+exports[`targetSubline > false both temperature 82`] = `""`;
+
+exports[`targetSubline > false both temperature 83`] = `""`;
+
+exports[`targetSubline > false both temperature 84`] = `""`;
+
+exports[`targetSubline > false both temperature 85`] = `""`;
+
+exports[`targetSubline > false both temperature 86`] = `""`;
+
+exports[`targetSubline > false both temperature 87`] = `""`;
+
+exports[`targetSubline > false both temperature 88`] = `""`;
+
+exports[`targetSubline > false both temperature 89`] = `""`;
+
+exports[`targetSubline > false both temperature 90`] = `""`;
+
+exports[`targetSubline > false both temperature 91`] = `""`;
+
+exports[`targetSubline > false both temperature 92`] = `""`;
+
+exports[`targetSubline > false both temperature 93`] = `""`;
+
+exports[`targetSubline > false both temperature 94`] = `""`;
+
+exports[`targetSubline > false both temperature 95`] = `""`;
+
+exports[`targetSubline > false both temperature 96`] = `""`;
+
+exports[`targetSubline > false both temperature 97`] = `""`;
+
+exports[`targetSubline > false both temperature 98`] = `""`;
+
+exports[`targetSubline > false both temperature 99`] = `""`;
+
+exports[`targetSubline > false both temperature 100`] = `""`;
+
+exports[`targetSubline > false both temperature 101`] = `""`;
+
+exports[`targetSubline > false both temperature 102`] = `""`;
+
+exports[`targetSubline > false both temperature 103`] = `""`;
+
+exports[`targetSubline > false both temperature 104`] = `""`;
+
+exports[`targetSubline > false both temperature 105`] = `""`;
+
+exports[`targetSubline > false both temperature 106`] = `""`;
+
+exports[`targetSubline > false both temperature 107`] = `""`;
+
+exports[`targetSubline > false both temperature 108`] = `""`;
+
+exports[`targetSubline > false both temperature 109`] = `""`;
+
+exports[`targetSubline > false both temperature 110`] = `""`;
+
+exports[`targetSubline > false both temperature 111`] = `""`;
+
+exports[`targetSubline > false both temperature 112`] = `""`;
+
+exports[`targetSubline > false both temperature 113`] = `""`;
+
+exports[`targetSubline > false both temperature 114`] = `""`;
+
+exports[`targetSubline > false both temperature 115`] = `""`;
+
+exports[`targetSubline > false both temperature 116`] = `""`;
+
+exports[`targetSubline > false both temperature 117`] = `""`;
+
+exports[`targetSubline > false both temperature 118`] = `""`;
+
+exports[`targetSubline > false both temperature 119`] = `""`;
+
+exports[`targetSubline > false both temperature 120`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 1`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 2`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 3`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 4`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 5`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 6`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 7`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 8`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 9`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 10`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 11`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 12`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 13`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 14`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 15`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 16`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 17`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 18`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 19`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 20`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 21`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 22`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 23`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 24`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 25`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 26`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 27`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 28`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 29`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 30`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 31`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 32`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 33`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 34`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 35`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 36`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 37`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 38`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 39`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 40`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 41`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 42`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 43`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 44`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 45`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 46`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 47`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 48`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 49`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 50`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 51`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 52`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 53`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 54`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 55`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 56`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 57`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 58`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 59`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 60`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 61`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 62`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 63`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 64`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 65`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 66`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 67`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 68`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 69`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 70`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 71`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 72`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 73`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 74`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 75`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 76`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 77`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 78`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 79`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 80`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 81`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 82`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 83`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 84`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 85`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 86`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 87`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 88`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 89`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 90`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 91`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 92`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 93`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 94`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 95`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 96`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 97`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 98`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 99`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 100`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 101`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 102`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 103`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 104`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 105`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 106`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 107`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 108`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 109`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 110`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 111`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 112`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 113`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 114`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 115`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 116`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 117`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 118`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 119`] = `""`;
+
+exports[`targetSubline > false targets leaf_vpd 120`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 1`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 2`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 3`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 4`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 5`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 6`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 7`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 8`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 9`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 10`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 11`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 12`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 13`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 14`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 15`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 16`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 17`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 18`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 19`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 20`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 21`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 22`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 23`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 24`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 25`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 26`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 27`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 28`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 29`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 30`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 31`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 32`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 33`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 34`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 35`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 36`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 37`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 38`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 39`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 40`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 41`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 42`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 43`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 44`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 45`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 46`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 47`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 48`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 49`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 50`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 51`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 52`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 53`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 54`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 55`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 56`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 57`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 58`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 59`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 60`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 61`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 62`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 63`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 64`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 65`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 66`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 67`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 68`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 69`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 70`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 71`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 72`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 73`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 74`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 75`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 76`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 77`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 78`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 79`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 80`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 81`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 82`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 83`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 84`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 85`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 86`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 87`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 88`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 89`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 90`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 91`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 92`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 93`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 94`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 95`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 96`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 97`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 98`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 99`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 100`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 101`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 102`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 103`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 104`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 105`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 106`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 107`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 108`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 109`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 110`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 111`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 112`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 113`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 114`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 115`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 116`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 117`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 118`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 119`] = `""`;
+
+exports[`targetSubline > false targets soil_avg_ec 120`] = `""`;
+
+exports[`targetSubline > false targets temperature 1`] = `""`;
+
+exports[`targetSubline > false targets temperature 2`] = `""`;
+
+exports[`targetSubline > false targets temperature 3`] = `""`;
+
+exports[`targetSubline > false targets temperature 4`] = `""`;
+
+exports[`targetSubline > false targets temperature 5`] = `""`;
+
+exports[`targetSubline > false targets temperature 6`] = `""`;
+
+exports[`targetSubline > false targets temperature 7`] = `""`;
+
+exports[`targetSubline > false targets temperature 8`] = `""`;
+
+exports[`targetSubline > false targets temperature 9`] = `""`;
+
+exports[`targetSubline > false targets temperature 10`] = `""`;
+
+exports[`targetSubline > false targets temperature 11`] = `""`;
+
+exports[`targetSubline > false targets temperature 12`] = `""`;
+
+exports[`targetSubline > false targets temperature 13`] = `""`;
+
+exports[`targetSubline > false targets temperature 14`] = `""`;
+
+exports[`targetSubline > false targets temperature 15`] = `""`;
+
+exports[`targetSubline > false targets temperature 16`] = `""`;
+
+exports[`targetSubline > false targets temperature 17`] = `""`;
+
+exports[`targetSubline > false targets temperature 18`] = `""`;
+
+exports[`targetSubline > false targets temperature 19`] = `""`;
+
+exports[`targetSubline > false targets temperature 20`] = `""`;
+
+exports[`targetSubline > false targets temperature 21`] = `""`;
+
+exports[`targetSubline > false targets temperature 22`] = `""`;
+
+exports[`targetSubline > false targets temperature 23`] = `""`;
+
+exports[`targetSubline > false targets temperature 24`] = `""`;
+
+exports[`targetSubline > false targets temperature 25`] = `""`;
+
+exports[`targetSubline > false targets temperature 26`] = `""`;
+
+exports[`targetSubline > false targets temperature 27`] = `""`;
+
+exports[`targetSubline > false targets temperature 28`] = `""`;
+
+exports[`targetSubline > false targets temperature 29`] = `""`;
+
+exports[`targetSubline > false targets temperature 30`] = `""`;
+
+exports[`targetSubline > false targets temperature 31`] = `""`;
+
+exports[`targetSubline > false targets temperature 32`] = `""`;
+
+exports[`targetSubline > false targets temperature 33`] = `""`;
+
+exports[`targetSubline > false targets temperature 34`] = `""`;
+
+exports[`targetSubline > false targets temperature 35`] = `""`;
+
+exports[`targetSubline > false targets temperature 36`] = `""`;
+
+exports[`targetSubline > false targets temperature 37`] = `""`;
+
+exports[`targetSubline > false targets temperature 38`] = `""`;
+
+exports[`targetSubline > false targets temperature 39`] = `""`;
+
+exports[`targetSubline > false targets temperature 40`] = `""`;
+
+exports[`targetSubline > false targets temperature 41`] = `""`;
+
+exports[`targetSubline > false targets temperature 42`] = `""`;
+
+exports[`targetSubline > false targets temperature 43`] = `""`;
+
+exports[`targetSubline > false targets temperature 44`] = `""`;
+
+exports[`targetSubline > false targets temperature 45`] = `""`;
+
+exports[`targetSubline > false targets temperature 46`] = `""`;
+
+exports[`targetSubline > false targets temperature 47`] = `""`;
+
+exports[`targetSubline > false targets temperature 48`] = `""`;
+
+exports[`targetSubline > false targets temperature 49`] = `""`;
+
+exports[`targetSubline > false targets temperature 50`] = `""`;
+
+exports[`targetSubline > false targets temperature 51`] = `""`;
+
+exports[`targetSubline > false targets temperature 52`] = `""`;
+
+exports[`targetSubline > false targets temperature 53`] = `""`;
+
+exports[`targetSubline > false targets temperature 54`] = `""`;
+
+exports[`targetSubline > false targets temperature 55`] = `""`;
+
+exports[`targetSubline > false targets temperature 56`] = `""`;
+
+exports[`targetSubline > false targets temperature 57`] = `""`;
+
+exports[`targetSubline > false targets temperature 58`] = `""`;
+
+exports[`targetSubline > false targets temperature 59`] = `""`;
+
+exports[`targetSubline > false targets temperature 60`] = `""`;
+
+exports[`targetSubline > false targets temperature 61`] = `""`;
+
+exports[`targetSubline > false targets temperature 62`] = `""`;
+
+exports[`targetSubline > false targets temperature 63`] = `""`;
+
+exports[`targetSubline > false targets temperature 64`] = `""`;
+
+exports[`targetSubline > false targets temperature 65`] = `""`;
+
+exports[`targetSubline > false targets temperature 66`] = `""`;
+
+exports[`targetSubline > false targets temperature 67`] = `""`;
+
+exports[`targetSubline > false targets temperature 68`] = `""`;
+
+exports[`targetSubline > false targets temperature 69`] = `""`;
+
+exports[`targetSubline > false targets temperature 70`] = `""`;
+
+exports[`targetSubline > false targets temperature 71`] = `""`;
+
+exports[`targetSubline > false targets temperature 72`] = `""`;
+
+exports[`targetSubline > false targets temperature 73`] = `""`;
+
+exports[`targetSubline > false targets temperature 74`] = `""`;
+
+exports[`targetSubline > false targets temperature 75`] = `""`;
+
+exports[`targetSubline > false targets temperature 76`] = `""`;
+
+exports[`targetSubline > false targets temperature 77`] = `""`;
+
+exports[`targetSubline > false targets temperature 78`] = `""`;
+
+exports[`targetSubline > false targets temperature 79`] = `""`;
+
+exports[`targetSubline > false targets temperature 80`] = `""`;
+
+exports[`targetSubline > false targets temperature 81`] = `""`;
+
+exports[`targetSubline > false targets temperature 82`] = `""`;
+
+exports[`targetSubline > false targets temperature 83`] = `""`;
+
+exports[`targetSubline > false targets temperature 84`] = `""`;
+
+exports[`targetSubline > false targets temperature 85`] = `""`;
+
+exports[`targetSubline > false targets temperature 86`] = `""`;
+
+exports[`targetSubline > false targets temperature 87`] = `""`;
+
+exports[`targetSubline > false targets temperature 88`] = `""`;
+
+exports[`targetSubline > false targets temperature 89`] = `""`;
+
+exports[`targetSubline > false targets temperature 90`] = `""`;
+
+exports[`targetSubline > false targets temperature 91`] = `""`;
+
+exports[`targetSubline > false targets temperature 92`] = `""`;
+
+exports[`targetSubline > false targets temperature 93`] = `""`;
+
+exports[`targetSubline > false targets temperature 94`] = `""`;
+
+exports[`targetSubline > false targets temperature 95`] = `""`;
+
+exports[`targetSubline > false targets temperature 96`] = `""`;
+
+exports[`targetSubline > false targets temperature 97`] = `""`;
+
+exports[`targetSubline > false targets temperature 98`] = `""`;
+
+exports[`targetSubline > false targets temperature 99`] = `""`;
+
+exports[`targetSubline > false targets temperature 100`] = `""`;
+
+exports[`targetSubline > false targets temperature 101`] = `""`;
+
+exports[`targetSubline > false targets temperature 102`] = `""`;
+
+exports[`targetSubline > false targets temperature 103`] = `""`;
+
+exports[`targetSubline > false targets temperature 104`] = `""`;
+
+exports[`targetSubline > false targets temperature 105`] = `""`;
+
+exports[`targetSubline > false targets temperature 106`] = `""`;
+
+exports[`targetSubline > false targets temperature 107`] = `""`;
+
+exports[`targetSubline > false targets temperature 108`] = `""`;
+
+exports[`targetSubline > false targets temperature 109`] = `""`;
+
+exports[`targetSubline > false targets temperature 110`] = `""`;
+
+exports[`targetSubline > false targets temperature 111`] = `""`;
+
+exports[`targetSubline > false targets temperature 112`] = `""`;
+
+exports[`targetSubline > false targets temperature 113`] = `""`;
+
+exports[`targetSubline > false targets temperature 114`] = `""`;
+
+exports[`targetSubline > false targets temperature 115`] = `""`;
+
+exports[`targetSubline > false targets temperature 116`] = `""`;
+
+exports[`targetSubline > false targets temperature 117`] = `""`;
+
+exports[`targetSubline > false targets temperature 118`] = `""`;
+
+exports[`targetSubline > false targets temperature 119`] = `""`;
+
+exports[`targetSubline > false targets temperature 120`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 1`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 2`] = `"<div class="tile-target">target 25–27 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 3`] = `"<div class="tile-target">target 1–1 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 4`] = `"<div class="tile-target">target 42–60 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 5`] = `"<div class="tile-target">target -2–3 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 6`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 7`] = `"<div class="tile-target">target 25–27 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 8`] = `"<div class="tile-target">target 1–1 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 9`] = `"<div class="tile-target">target 42–60 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 10`] = `"<div class="tile-target">target -2–3 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 11`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 12`] = `"<div class="tile-target">target 25–27 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 13`] = `"<div class="tile-target">target 1–1 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 14`] = `"<div class="tile-target">target 42–60 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 15`] = `"<div class="tile-target">target -2–3 °C</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 16`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 17`] = `"<div class="tile-target">target 25–27 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 18`] = `"<div class="tile-target">target 1–1 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 19`] = `"<div class="tile-target">target 42–60 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 20`] = `"<div class="tile-target">target -2–3 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 21`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 22`] = `"<div class="tile-target">target 25–27 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 23`] = `"<div class="tile-target">target 1–1 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 24`] = `"<div class="tile-target">target 42–60 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 25`] = `"<div class="tile-target">target -2–3 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 26`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 27`] = `"<div class="tile-target">target 25–27 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 28`] = `"<div class="tile-target">target 1–1 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 29`] = `"<div class="tile-target">target 42–60 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 30`] = `"<div class="tile-target">target -2–3 %</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 31`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 32`] = `"<div class="tile-target">target 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 33`] = `"<div class="tile-target">target 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 34`] = `"<div class="tile-target">target 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 35`] = `"<div class="tile-target">target -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 36`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 37`] = `"<div class="tile-target">target 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 38`] = `"<div class="tile-target">target 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 39`] = `"<div class="tile-target">target 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 40`] = `"<div class="tile-target">target -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 41`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 42`] = `"<div class="tile-target">target 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 43`] = `"<div class="tile-target">target 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 44`] = `"<div class="tile-target">target 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 45`] = `"<div class="tile-target">target -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 46`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 47`] = `"<div class="tile-target">target 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 48`] = `"<div class="tile-target">target 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 49`] = `"<div class="tile-target">target 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 50`] = `"<div class="tile-target">target -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 51`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 52`] = `"<div class="tile-target">target 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 53`] = `"<div class="tile-target">target 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 54`] = `"<div class="tile-target">target 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 55`] = `"<div class="tile-target">target -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 56`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 57`] = `"<div class="tile-target">target 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 58`] = `"<div class="tile-target">target 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 59`] = `"<div class="tile-target">target 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 60`] = `"<div class="tile-target">target -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 61`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 62`] = `"<div class="tile-target">target 25–27 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 63`] = `"<div class="tile-target">target 1–1 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 64`] = `"<div class="tile-target">target 42–60 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 65`] = `"<div class="tile-target">target -2–3 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 66`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 67`] = `"<div class="tile-target">target 25–27 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 68`] = `"<div class="tile-target">target 1–1 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 69`] = `"<div class="tile-target">target 42–60 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 70`] = `"<div class="tile-target">target -2–3 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 71`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 72`] = `"<div class="tile-target">target 25–27 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 73`] = `"<div class="tile-target">target 1–1 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 74`] = `"<div class="tile-target">target 42–60 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 75`] = `"<div class="tile-target">target -2–3 ppm</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 76`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 77`] = `"<div class="tile-target">target 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 78`] = `"<div class="tile-target">target 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 79`] = `"<div class="tile-target">target 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 80`] = `"<div class="tile-target">target -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 81`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 82`] = `"<div class="tile-target">target 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 83`] = `"<div class="tile-target">target 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 84`] = `"<div class="tile-target">target 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 85`] = `"<div class="tile-target">target -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 86`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 87`] = `"<div class="tile-target">target 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 88`] = `"<div class="tile-target">target 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 89`] = `"<div class="tile-target">target 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 90`] = `"<div class="tile-target">target -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 91`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 92`] = `"<div class="tile-target">target 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 93`] = `"<div class="tile-target">target 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 94`] = `"<div class="tile-target">target 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 95`] = `"<div class="tile-target">target -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 96`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 97`] = `"<div class="tile-target">target 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 98`] = `"<div class="tile-target">target 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 99`] = `"<div class="tile-target">target 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 100`] = `"<div class="tile-target">target -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 101`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 102`] = `"<div class="tile-target">target 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 103`] = `"<div class="tile-target">target 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 104`] = `"<div class="tile-target">target 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 105`] = `"<div class="tile-target">target -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 106`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 107`] = `"<div class="tile-target">target 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 108`] = `"<div class="tile-target">target 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 109`] = `"<div class="tile-target">target 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 110`] = `"<div class="tile-target">target -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 111`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 112`] = `"<div class="tile-target">target 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 113`] = `"<div class="tile-target">target 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 114`] = `"<div class="tile-target">target 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 115`] = `"<div class="tile-target">target -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 116`] = `""`;
+
+exports[`targetSubline > true alarms leaf_vpd 117`] = `"<div class="tile-target">target 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 118`] = `"<div class="tile-target">target 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 119`] = `"<div class="tile-target">target 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true alarms leaf_vpd 120`] = `"<div class="tile-target">target -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 1`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 2`] = `"<div class="tile-target">range 25–27 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 3`] = `"<div class="tile-target">range 1–1 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 4`] = `"<div class="tile-target">range 42–60 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 5`] = `"<div class="tile-target">range -2–3 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 6`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 7`] = `"<div class="tile-target">range 25–27 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 8`] = `"<div class="tile-target">range 1–1 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 9`] = `"<div class="tile-target">range 42–60 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 10`] = `"<div class="tile-target">range -2–3 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 11`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 12`] = `"<div class="tile-target">range 25–27 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 13`] = `"<div class="tile-target">range 1–1 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 14`] = `"<div class="tile-target">range 42–60 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 15`] = `"<div class="tile-target">range -2–3 °C</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 16`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 17`] = `"<div class="tile-target">range 25–27 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 18`] = `"<div class="tile-target">range 1–1 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 19`] = `"<div class="tile-target">range 42–60 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 20`] = `"<div class="tile-target">range -2–3 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 21`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 22`] = `"<div class="tile-target">range 25–27 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 23`] = `"<div class="tile-target">range 1–1 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 24`] = `"<div class="tile-target">range 42–60 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 25`] = `"<div class="tile-target">range -2–3 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 26`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 27`] = `"<div class="tile-target">range 25–27 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 28`] = `"<div class="tile-target">range 1–1 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 29`] = `"<div class="tile-target">range 42–60 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 30`] = `"<div class="tile-target">range -2–3 %</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 31`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 32`] = `"<div class="tile-target">range 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 33`] = `"<div class="tile-target">range 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 34`] = `"<div class="tile-target">range 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 35`] = `"<div class="tile-target">range -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 36`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 37`] = `"<div class="tile-target">range 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 38`] = `"<div class="tile-target">range 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 39`] = `"<div class="tile-target">range 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 40`] = `"<div class="tile-target">range -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 41`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 42`] = `"<div class="tile-target">range 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 43`] = `"<div class="tile-target">range 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 44`] = `"<div class="tile-target">range 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 45`] = `"<div class="tile-target">range -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 46`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 47`] = `"<div class="tile-target">range 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 48`] = `"<div class="tile-target">range 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 49`] = `"<div class="tile-target">range 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 50`] = `"<div class="tile-target">range -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 51`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 52`] = `"<div class="tile-target">range 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 53`] = `"<div class="tile-target">range 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 54`] = `"<div class="tile-target">range 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 55`] = `"<div class="tile-target">range -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 56`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 57`] = `"<div class="tile-target">range 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 58`] = `"<div class="tile-target">range 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 59`] = `"<div class="tile-target">range 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 60`] = `"<div class="tile-target">range -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 61`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 62`] = `"<div class="tile-target">range 25–27 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 63`] = `"<div class="tile-target">range 1–1 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 64`] = `"<div class="tile-target">range 42–60 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 65`] = `"<div class="tile-target">range -2–3 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 66`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 67`] = `"<div class="tile-target">range 25–27 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 68`] = `"<div class="tile-target">range 1–1 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 69`] = `"<div class="tile-target">range 42–60 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 70`] = `"<div class="tile-target">range -2–3 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 71`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 72`] = `"<div class="tile-target">range 25–27 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 73`] = `"<div class="tile-target">range 1–1 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 74`] = `"<div class="tile-target">range 42–60 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 75`] = `"<div class="tile-target">range -2–3 ppm</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 76`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 77`] = `"<div class="tile-target">range 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 78`] = `"<div class="tile-target">range 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 79`] = `"<div class="tile-target">range 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 80`] = `"<div class="tile-target">range -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 81`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 82`] = `"<div class="tile-target">range 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 83`] = `"<div class="tile-target">range 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 84`] = `"<div class="tile-target">range 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 85`] = `"<div class="tile-target">range -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 86`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 87`] = `"<div class="tile-target">range 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 88`] = `"<div class="tile-target">range 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 89`] = `"<div class="tile-target">range 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 90`] = `"<div class="tile-target">range -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 91`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 92`] = `"<div class="tile-target">range 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 93`] = `"<div class="tile-target">range 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 94`] = `"<div class="tile-target">range 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 95`] = `"<div class="tile-target">range -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 96`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 97`] = `"<div class="tile-target">range 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 98`] = `"<div class="tile-target">range 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 99`] = `"<div class="tile-target">range 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 100`] = `"<div class="tile-target">range -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 101`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 102`] = `"<div class="tile-target">range 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 103`] = `"<div class="tile-target">range 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 104`] = `"<div class="tile-target">range 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 105`] = `"<div class="tile-target">range -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 106`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 107`] = `"<div class="tile-target">range 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 108`] = `"<div class="tile-target">range 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 109`] = `"<div class="tile-target">range 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 110`] = `"<div class="tile-target">range -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 111`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 112`] = `"<div class="tile-target">range 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 113`] = `"<div class="tile-target">range 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 114`] = `"<div class="tile-target">range 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 115`] = `"<div class="tile-target">range -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 116`] = `""`;
+
+exports[`targetSubline > true alarms soil_avg_ec 117`] = `"<div class="tile-target">range 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 118`] = `"<div class="tile-target">range 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 119`] = `"<div class="tile-target">range 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true alarms soil_avg_ec 120`] = `"<div class="tile-target">range -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 1`] = `""`;
+
+exports[`targetSubline > true alarms temperature 2`] = `"<div class="tile-target">range 25–27 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 3`] = `"<div class="tile-target">range 1–1 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 4`] = `"<div class="tile-target">range 42–60 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 5`] = `"<div class="tile-target">range -2–3 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 6`] = `""`;
+
+exports[`targetSubline > true alarms temperature 7`] = `"<div class="tile-target">range 25–27 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 8`] = `"<div class="tile-target">range 1–1 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 9`] = `"<div class="tile-target">range 42–60 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 10`] = `"<div class="tile-target">range -2–3 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 11`] = `""`;
+
+exports[`targetSubline > true alarms temperature 12`] = `"<div class="tile-target">range 25–27 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 13`] = `"<div class="tile-target">range 1–1 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 14`] = `"<div class="tile-target">range 42–60 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 15`] = `"<div class="tile-target">range -2–3 °C</div>"`;
+
+exports[`targetSubline > true alarms temperature 16`] = `""`;
+
+exports[`targetSubline > true alarms temperature 17`] = `"<div class="tile-target">range 25–27 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 18`] = `"<div class="tile-target">range 1–1 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 19`] = `"<div class="tile-target">range 42–60 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 20`] = `"<div class="tile-target">range -2–3 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 21`] = `""`;
+
+exports[`targetSubline > true alarms temperature 22`] = `"<div class="tile-target">range 25–27 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 23`] = `"<div class="tile-target">range 1–1 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 24`] = `"<div class="tile-target">range 42–60 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 25`] = `"<div class="tile-target">range -2–3 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 26`] = `""`;
+
+exports[`targetSubline > true alarms temperature 27`] = `"<div class="tile-target">range 25–27 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 28`] = `"<div class="tile-target">range 1–1 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 29`] = `"<div class="tile-target">range 42–60 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 30`] = `"<div class="tile-target">range -2–3 %</div>"`;
+
+exports[`targetSubline > true alarms temperature 31`] = `""`;
+
+exports[`targetSubline > true alarms temperature 32`] = `"<div class="tile-target">range 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 33`] = `"<div class="tile-target">range 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 34`] = `"<div class="tile-target">range 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 35`] = `"<div class="tile-target">range -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 36`] = `""`;
+
+exports[`targetSubline > true alarms temperature 37`] = `"<div class="tile-target">range 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 38`] = `"<div class="tile-target">range 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 39`] = `"<div class="tile-target">range 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 40`] = `"<div class="tile-target">range -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 41`] = `""`;
+
+exports[`targetSubline > true alarms temperature 42`] = `"<div class="tile-target">range 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 43`] = `"<div class="tile-target">range 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 44`] = `"<div class="tile-target">range 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 45`] = `"<div class="tile-target">range -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true alarms temperature 46`] = `""`;
+
+exports[`targetSubline > true alarms temperature 47`] = `"<div class="tile-target">range 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 48`] = `"<div class="tile-target">range 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 49`] = `"<div class="tile-target">range 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 50`] = `"<div class="tile-target">range -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 51`] = `""`;
+
+exports[`targetSubline > true alarms temperature 52`] = `"<div class="tile-target">range 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 53`] = `"<div class="tile-target">range 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 54`] = `"<div class="tile-target">range 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 55`] = `"<div class="tile-target">range -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 56`] = `""`;
+
+exports[`targetSubline > true alarms temperature 57`] = `"<div class="tile-target">range 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 58`] = `"<div class="tile-target">range 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 59`] = `"<div class="tile-target">range 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 60`] = `"<div class="tile-target">range -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true alarms temperature 61`] = `""`;
+
+exports[`targetSubline > true alarms temperature 62`] = `"<div class="tile-target">range 25–27 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 63`] = `"<div class="tile-target">range 1–1 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 64`] = `"<div class="tile-target">range 42–60 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 65`] = `"<div class="tile-target">range -2–3 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 66`] = `""`;
+
+exports[`targetSubline > true alarms temperature 67`] = `"<div class="tile-target">range 25–27 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 68`] = `"<div class="tile-target">range 1–1 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 69`] = `"<div class="tile-target">range 42–60 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 70`] = `"<div class="tile-target">range -2–3 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 71`] = `""`;
+
+exports[`targetSubline > true alarms temperature 72`] = `"<div class="tile-target">range 25–27 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 73`] = `"<div class="tile-target">range 1–1 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 74`] = `"<div class="tile-target">range 42–60 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 75`] = `"<div class="tile-target">range -2–3 ppm</div>"`;
+
+exports[`targetSubline > true alarms temperature 76`] = `""`;
+
+exports[`targetSubline > true alarms temperature 77`] = `"<div class="tile-target">range 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 78`] = `"<div class="tile-target">range 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 79`] = `"<div class="tile-target">range 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 80`] = `"<div class="tile-target">range -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 81`] = `""`;
+
+exports[`targetSubline > true alarms temperature 82`] = `"<div class="tile-target">range 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 83`] = `"<div class="tile-target">range 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 84`] = `"<div class="tile-target">range 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 85`] = `"<div class="tile-target">range -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 86`] = `""`;
+
+exports[`targetSubline > true alarms temperature 87`] = `"<div class="tile-target">range 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 88`] = `"<div class="tile-target">range 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 89`] = `"<div class="tile-target">range 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 90`] = `"<div class="tile-target">range -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true alarms temperature 91`] = `""`;
+
+exports[`targetSubline > true alarms temperature 92`] = `"<div class="tile-target">range 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true alarms temperature 93`] = `"<div class="tile-target">range 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true alarms temperature 94`] = `"<div class="tile-target">range 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true alarms temperature 95`] = `"<div class="tile-target">range -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true alarms temperature 96`] = `""`;
+
+exports[`targetSubline > true alarms temperature 97`] = `"<div class="tile-target">range 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true alarms temperature 98`] = `"<div class="tile-target">range 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true alarms temperature 99`] = `"<div class="tile-target">range 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true alarms temperature 100`] = `"<div class="tile-target">range -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true alarms temperature 101`] = `""`;
+
+exports[`targetSubline > true alarms temperature 102`] = `"<div class="tile-target">range 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true alarms temperature 103`] = `"<div class="tile-target">range 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true alarms temperature 104`] = `"<div class="tile-target">range 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true alarms temperature 105`] = `"<div class="tile-target">range -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true alarms temperature 106`] = `""`;
+
+exports[`targetSubline > true alarms temperature 107`] = `"<div class="tile-target">range 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 108`] = `"<div class="tile-target">range 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 109`] = `"<div class="tile-target">range 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 110`] = `"<div class="tile-target">range -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 111`] = `""`;
+
+exports[`targetSubline > true alarms temperature 112`] = `"<div class="tile-target">range 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 113`] = `"<div class="tile-target">range 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 114`] = `"<div class="tile-target">range 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 115`] = `"<div class="tile-target">range -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 116`] = `""`;
+
+exports[`targetSubline > true alarms temperature 117`] = `"<div class="tile-target">range 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 118`] = `"<div class="tile-target">range 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 119`] = `"<div class="tile-target">range 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true alarms temperature 120`] = `"<div class="tile-target">range -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 1`] = `""`;
+
+exports[`targetSubline > true both leaf_vpd 2`] = `"<div class="tile-target">target 25–27 °C</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 3`] = `"<div class="tile-target">target 1–1 °C</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 4`] = `"<div class="tile-target">target 42–60 °C</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 5`] = `"<div class="tile-target">target -2–3 °C</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 6`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 7`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 8`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 9`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 10`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 11`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 12`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 13`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 14`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 15`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 16`] = `""`;
+
+exports[`targetSubline > true both leaf_vpd 17`] = `"<div class="tile-target">target 25–27 %</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 18`] = `"<div class="tile-target">target 1–1 %</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 19`] = `"<div class="tile-target">target 42–60 %</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 20`] = `"<div class="tile-target">target -2–3 %</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 21`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 22`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 23`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 24`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 25`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 26`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 27`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 28`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 29`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 30`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 31`] = `""`;
+
+exports[`targetSubline > true both leaf_vpd 32`] = `"<div class="tile-target">target 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 33`] = `"<div class="tile-target">target 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 34`] = `"<div class="tile-target">target 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 35`] = `"<div class="tile-target">target -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 36`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 37`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 38`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 39`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 40`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 41`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 42`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 43`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 44`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 45`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 46`] = `""`;
+
+exports[`targetSubline > true both leaf_vpd 47`] = `"<div class="tile-target">target 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 48`] = `"<div class="tile-target">target 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 49`] = `"<div class="tile-target">target 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 50`] = `"<div class="tile-target">target -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 51`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 52`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 53`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 54`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 55`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 56`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 57`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 58`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 59`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 60`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 61`] = `""`;
+
+exports[`targetSubline > true both leaf_vpd 62`] = `"<div class="tile-target">target 25–27 ppm</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 63`] = `"<div class="tile-target">target 1–1 ppm</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 64`] = `"<div class="tile-target">target 42–60 ppm</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 65`] = `"<div class="tile-target">target -2–3 ppm</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 66`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 67`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 68`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 69`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 70`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 71`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 72`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 73`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 74`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 75`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 76`] = `""`;
+
+exports[`targetSubline > true both leaf_vpd 77`] = `"<div class="tile-target">target 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 78`] = `"<div class="tile-target">target 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 79`] = `"<div class="tile-target">target 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 80`] = `"<div class="tile-target">target -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 81`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 82`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 83`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 84`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 85`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 86`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 87`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 88`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 89`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 90`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 91`] = `""`;
+
+exports[`targetSubline > true both leaf_vpd 92`] = `"<div class="tile-target">target 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true both leaf_vpd 93`] = `"<div class="tile-target">target 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true both leaf_vpd 94`] = `"<div class="tile-target">target 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true both leaf_vpd 95`] = `"<div class="tile-target">target -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true both leaf_vpd 96`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 97`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 98`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 99`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 100`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 101`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 102`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 103`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 104`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 105`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 106`] = `""`;
+
+exports[`targetSubline > true both leaf_vpd 107`] = `"<div class="tile-target">target 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 108`] = `"<div class="tile-target">target 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 109`] = `"<div class="tile-target">target 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 110`] = `"<div class="tile-target">target -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 111`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 112`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 113`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 114`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 115`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 116`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 117`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 118`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 119`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both leaf_vpd 120`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 1`] = `""`;
+
+exports[`targetSubline > true both soil_avg_ec 2`] = `"<div class="tile-target">target 25–27 °C</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 3`] = `"<div class="tile-target">target 1–1 °C</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 4`] = `"<div class="tile-target">target 42–60 °C</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 5`] = `"<div class="tile-target">target -2–3 °C</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 6`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 7`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 8`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 9`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 10`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 11`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 12`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 13`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 14`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 15`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 16`] = `""`;
+
+exports[`targetSubline > true both soil_avg_ec 17`] = `"<div class="tile-target">target 25–27 %</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 18`] = `"<div class="tile-target">target 1–1 %</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 19`] = `"<div class="tile-target">target 42–60 %</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 20`] = `"<div class="tile-target">target -2–3 %</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 21`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 22`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 23`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 24`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 25`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 26`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 27`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 28`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 29`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 30`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 31`] = `""`;
+
+exports[`targetSubline > true both soil_avg_ec 32`] = `"<div class="tile-target">target 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 33`] = `"<div class="tile-target">target 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 34`] = `"<div class="tile-target">target 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 35`] = `"<div class="tile-target">target -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 36`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 37`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 38`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 39`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 40`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 41`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 42`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 43`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 44`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 45`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 46`] = `""`;
+
+exports[`targetSubline > true both soil_avg_ec 47`] = `"<div class="tile-target">target 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 48`] = `"<div class="tile-target">target 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 49`] = `"<div class="tile-target">target 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 50`] = `"<div class="tile-target">target -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 51`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 52`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 53`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 54`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 55`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 56`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 57`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 58`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 59`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 60`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 61`] = `""`;
+
+exports[`targetSubline > true both soil_avg_ec 62`] = `"<div class="tile-target">target 25–27 ppm</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 63`] = `"<div class="tile-target">target 1–1 ppm</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 64`] = `"<div class="tile-target">target 42–60 ppm</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 65`] = `"<div class="tile-target">target -2–3 ppm</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 66`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 67`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 68`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 69`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 70`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 71`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 72`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 73`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 74`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 75`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 76`] = `""`;
+
+exports[`targetSubline > true both soil_avg_ec 77`] = `"<div class="tile-target">target 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 78`] = `"<div class="tile-target">target 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 79`] = `"<div class="tile-target">target 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 80`] = `"<div class="tile-target">target -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 81`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 82`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 83`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 84`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 85`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 86`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 87`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 88`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 89`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 90`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 91`] = `""`;
+
+exports[`targetSubline > true both soil_avg_ec 92`] = `"<div class="tile-target">target 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 93`] = `"<div class="tile-target">target 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 94`] = `"<div class="tile-target">target 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 95`] = `"<div class="tile-target">target -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 96`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 97`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 98`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 99`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 100`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 101`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 102`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 103`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 104`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 105`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 106`] = `""`;
+
+exports[`targetSubline > true both soil_avg_ec 107`] = `"<div class="tile-target">target 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 108`] = `"<div class="tile-target">target 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 109`] = `"<div class="tile-target">target 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 110`] = `"<div class="tile-target">target -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 111`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 112`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 113`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 114`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 115`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 116`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 117`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 118`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 119`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both soil_avg_ec 120`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 1`] = `""`;
+
+exports[`targetSubline > true both temperature 2`] = `"<div class="tile-target">target 25–27 °C</div>"`;
+
+exports[`targetSubline > true both temperature 3`] = `"<div class="tile-target">target 1–1 °C</div>"`;
+
+exports[`targetSubline > true both temperature 4`] = `"<div class="tile-target">target 42–60 °C</div>"`;
+
+exports[`targetSubline > true both temperature 5`] = `"<div class="tile-target">target -2–3 °C</div>"`;
+
+exports[`targetSubline > true both temperature 6`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 7`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 8`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 9`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 10`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 11`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 12`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 13`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 14`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 15`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 16`] = `""`;
+
+exports[`targetSubline > true both temperature 17`] = `"<div class="tile-target">target 25–27 %</div>"`;
+
+exports[`targetSubline > true both temperature 18`] = `"<div class="tile-target">target 1–1 %</div>"`;
+
+exports[`targetSubline > true both temperature 19`] = `"<div class="tile-target">target 42–60 %</div>"`;
+
+exports[`targetSubline > true both temperature 20`] = `"<div class="tile-target">target -2–3 %</div>"`;
+
+exports[`targetSubline > true both temperature 21`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 22`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 23`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 24`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 25`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 26`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 27`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 28`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 29`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 30`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 31`] = `""`;
+
+exports[`targetSubline > true both temperature 32`] = `"<div class="tile-target">target 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true both temperature 33`] = `"<div class="tile-target">target 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true both temperature 34`] = `"<div class="tile-target">target 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true both temperature 35`] = `"<div class="tile-target">target -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true both temperature 36`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 37`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 38`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 39`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 40`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 41`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 42`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 43`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 44`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 45`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 46`] = `""`;
+
+exports[`targetSubline > true both temperature 47`] = `"<div class="tile-target">target 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true both temperature 48`] = `"<div class="tile-target">target 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true both temperature 49`] = `"<div class="tile-target">target 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true both temperature 50`] = `"<div class="tile-target">target -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true both temperature 51`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 52`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 53`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 54`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 55`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 56`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 57`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 58`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 59`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 60`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 61`] = `""`;
+
+exports[`targetSubline > true both temperature 62`] = `"<div class="tile-target">target 25–27 ppm</div>"`;
+
+exports[`targetSubline > true both temperature 63`] = `"<div class="tile-target">target 1–1 ppm</div>"`;
+
+exports[`targetSubline > true both temperature 64`] = `"<div class="tile-target">target 42–60 ppm</div>"`;
+
+exports[`targetSubline > true both temperature 65`] = `"<div class="tile-target">target -2–3 ppm</div>"`;
+
+exports[`targetSubline > true both temperature 66`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 67`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 68`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 69`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 70`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 71`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 72`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 73`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 74`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 75`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 76`] = `""`;
+
+exports[`targetSubline > true both temperature 77`] = `"<div class="tile-target">target 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both temperature 78`] = `"<div class="tile-target">target 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both temperature 79`] = `"<div class="tile-target">target 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both temperature 80`] = `"<div class="tile-target">target -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true both temperature 81`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 82`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 83`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 84`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 85`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 86`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 87`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 88`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 89`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 90`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 91`] = `""`;
+
+exports[`targetSubline > true both temperature 92`] = `"<div class="tile-target">target 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true both temperature 93`] = `"<div class="tile-target">target 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true both temperature 94`] = `"<div class="tile-target">target 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true both temperature 95`] = `"<div class="tile-target">target -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true both temperature 96`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 97`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 98`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 99`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 100`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 101`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 102`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 103`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 104`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 105`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 106`] = `""`;
+
+exports[`targetSubline > true both temperature 107`] = `"<div class="tile-target">target 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true both temperature 108`] = `"<div class="tile-target">target 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true both temperature 109`] = `"<div class="tile-target">target 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true both temperature 110`] = `"<div class="tile-target">target -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true both temperature 111`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 112`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 113`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 114`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 115`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true both temperature 116`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 117`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 118`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 119`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true both temperature 120`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 1`] = `""`;
+
+exports[`targetSubline > true targets leaf_vpd 2`] = `"<div class="tile-target">target 25–27 °C</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 3`] = `"<div class="tile-target">target 1–1 °C</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 4`] = `"<div class="tile-target">target 42–60 °C</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 5`] = `"<div class="tile-target">target -2–3 °C</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 6`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 7`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 8`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 9`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 10`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 11`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 12`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 13`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 14`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 15`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 16`] = `""`;
+
+exports[`targetSubline > true targets leaf_vpd 17`] = `"<div class="tile-target">target 25–27 %</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 18`] = `"<div class="tile-target">target 1–1 %</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 19`] = `"<div class="tile-target">target 42–60 %</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 20`] = `"<div class="tile-target">target -2–3 %</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 21`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 22`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 23`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 24`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 25`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 26`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 27`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 28`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 29`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 30`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 31`] = `""`;
+
+exports[`targetSubline > true targets leaf_vpd 32`] = `"<div class="tile-target">target 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 33`] = `"<div class="tile-target">target 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 34`] = `"<div class="tile-target">target 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 35`] = `"<div class="tile-target">target -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 36`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 37`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 38`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 39`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 40`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 41`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 42`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 43`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 44`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 45`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 46`] = `""`;
+
+exports[`targetSubline > true targets leaf_vpd 47`] = `"<div class="tile-target">target 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 48`] = `"<div class="tile-target">target 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 49`] = `"<div class="tile-target">target 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 50`] = `"<div class="tile-target">target -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 51`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 52`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 53`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 54`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 55`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 56`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 57`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 58`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 59`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 60`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 61`] = `""`;
+
+exports[`targetSubline > true targets leaf_vpd 62`] = `"<div class="tile-target">target 25–27 ppm</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 63`] = `"<div class="tile-target">target 1–1 ppm</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 64`] = `"<div class="tile-target">target 42–60 ppm</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 65`] = `"<div class="tile-target">target -2–3 ppm</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 66`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 67`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 68`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 69`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 70`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 71`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 72`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 73`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 74`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 75`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 76`] = `""`;
+
+exports[`targetSubline > true targets leaf_vpd 77`] = `"<div class="tile-target">target 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 78`] = `"<div class="tile-target">target 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 79`] = `"<div class="tile-target">target 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 80`] = `"<div class="tile-target">target -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 81`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 82`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 83`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 84`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 85`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 86`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 87`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 88`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 89`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 90`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 91`] = `""`;
+
+exports[`targetSubline > true targets leaf_vpd 92`] = `"<div class="tile-target">target 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 93`] = `"<div class="tile-target">target 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 94`] = `"<div class="tile-target">target 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 95`] = `"<div class="tile-target">target -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 96`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 97`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 98`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 99`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 100`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 101`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 102`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 103`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 104`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 105`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 106`] = `""`;
+
+exports[`targetSubline > true targets leaf_vpd 107`] = `"<div class="tile-target">target 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 108`] = `"<div class="tile-target">target 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 109`] = `"<div class="tile-target">target 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 110`] = `"<div class="tile-target">target -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 111`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 112`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 113`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 114`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 115`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 116`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 117`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 118`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 119`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets leaf_vpd 120`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 1`] = `""`;
+
+exports[`targetSubline > true targets soil_avg_ec 2`] = `"<div class="tile-target">target 25–27 °C</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 3`] = `"<div class="tile-target">target 1–1 °C</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 4`] = `"<div class="tile-target">target 42–60 °C</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 5`] = `"<div class="tile-target">target -2–3 °C</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 6`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 7`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 8`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 9`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 10`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 11`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 12`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 13`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 14`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 15`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 16`] = `""`;
+
+exports[`targetSubline > true targets soil_avg_ec 17`] = `"<div class="tile-target">target 25–27 %</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 18`] = `"<div class="tile-target">target 1–1 %</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 19`] = `"<div class="tile-target">target 42–60 %</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 20`] = `"<div class="tile-target">target -2–3 %</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 21`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 22`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 23`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 24`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 25`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 26`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 27`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 28`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 29`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 30`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 31`] = `""`;
+
+exports[`targetSubline > true targets soil_avg_ec 32`] = `"<div class="tile-target">target 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 33`] = `"<div class="tile-target">target 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 34`] = `"<div class="tile-target">target 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 35`] = `"<div class="tile-target">target -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 36`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 37`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 38`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 39`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 40`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 41`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 42`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 43`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 44`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 45`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 46`] = `""`;
+
+exports[`targetSubline > true targets soil_avg_ec 47`] = `"<div class="tile-target">target 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 48`] = `"<div class="tile-target">target 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 49`] = `"<div class="tile-target">target 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 50`] = `"<div class="tile-target">target -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 51`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 52`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 53`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 54`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 55`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 56`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 57`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 58`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 59`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 60`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 61`] = `""`;
+
+exports[`targetSubline > true targets soil_avg_ec 62`] = `"<div class="tile-target">target 25–27 ppm</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 63`] = `"<div class="tile-target">target 1–1 ppm</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 64`] = `"<div class="tile-target">target 42–60 ppm</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 65`] = `"<div class="tile-target">target -2–3 ppm</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 66`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 67`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 68`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 69`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 70`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 71`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 72`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 73`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 74`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 75`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 76`] = `""`;
+
+exports[`targetSubline > true targets soil_avg_ec 77`] = `"<div class="tile-target">target 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 78`] = `"<div class="tile-target">target 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 79`] = `"<div class="tile-target">target 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 80`] = `"<div class="tile-target">target -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 81`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 82`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 83`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 84`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 85`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 86`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 87`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 88`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 89`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 90`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 91`] = `""`;
+
+exports[`targetSubline > true targets soil_avg_ec 92`] = `"<div class="tile-target">target 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 93`] = `"<div class="tile-target">target 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 94`] = `"<div class="tile-target">target 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 95`] = `"<div class="tile-target">target -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 96`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 97`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 98`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 99`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 100`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 101`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 102`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 103`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 104`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 105`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 106`] = `""`;
+
+exports[`targetSubline > true targets soil_avg_ec 107`] = `"<div class="tile-target">target 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 108`] = `"<div class="tile-target">target 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 109`] = `"<div class="tile-target">target 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 110`] = `"<div class="tile-target">target -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 111`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 112`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 113`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 114`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 115`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 116`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 117`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 118`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 119`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets soil_avg_ec 120`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 1`] = `""`;
+
+exports[`targetSubline > true targets temperature 2`] = `"<div class="tile-target">target 25–27 °C</div>"`;
+
+exports[`targetSubline > true targets temperature 3`] = `"<div class="tile-target">target 1–1 °C</div>"`;
+
+exports[`targetSubline > true targets temperature 4`] = `"<div class="tile-target">target 42–60 °C</div>"`;
+
+exports[`targetSubline > true targets temperature 5`] = `"<div class="tile-target">target -2–3 °C</div>"`;
+
+exports[`targetSubline > true targets temperature 6`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 7`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 8`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 9`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 10`] = `"<div class="tile-target">target 26°C · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 11`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 12`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 13`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 14`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 15`] = `"<div class="tile-target">target 0.9°C · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 16`] = `""`;
+
+exports[`targetSubline > true targets temperature 17`] = `"<div class="tile-target">target 25–27 %</div>"`;
+
+exports[`targetSubline > true targets temperature 18`] = `"<div class="tile-target">target 1–1 %</div>"`;
+
+exports[`targetSubline > true targets temperature 19`] = `"<div class="tile-target">target 42–60 %</div>"`;
+
+exports[`targetSubline > true targets temperature 20`] = `"<div class="tile-target">target -2–3 %</div>"`;
+
+exports[`targetSubline > true targets temperature 21`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 22`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 23`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 24`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 25`] = `"<div class="tile-target">target 26% · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 26`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 27`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 28`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 29`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 30`] = `"<div class="tile-target">target 0.9% · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 31`] = `""`;
+
+exports[`targetSubline > true targets temperature 32`] = `"<div class="tile-target">target 25.00–27.00 kPa</div>"`;
+
+exports[`targetSubline > true targets temperature 33`] = `"<div class="tile-target">target 0.80–1.20 kPa</div>"`;
+
+exports[`targetSubline > true targets temperature 34`] = `"<div class="tile-target">target 41.50–60.00 kPa</div>"`;
+
+exports[`targetSubline > true targets temperature 35`] = `"<div class="tile-target">target -2.00–3.00 kPa</div>"`;
+
+exports[`targetSubline > true targets temperature 36`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 37`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 38`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 39`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 40`] = `"<div class="tile-target">target 26kPa · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 41`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 42`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 43`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 44`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 45`] = `"<div class="tile-target">target 0.9kPa · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 46`] = `""`;
+
+exports[`targetSubline > true targets temperature 47`] = `"<div class="tile-target">target 25.0–27.0 mS/cm</div>"`;
+
+exports[`targetSubline > true targets temperature 48`] = `"<div class="tile-target">target 0.8–1.2 mS/cm</div>"`;
+
+exports[`targetSubline > true targets temperature 49`] = `"<div class="tile-target">target 41.5–60.0 mS/cm</div>"`;
+
+exports[`targetSubline > true targets temperature 50`] = `"<div class="tile-target">target -2.0–3.0 mS/cm</div>"`;
+
+exports[`targetSubline > true targets temperature 51`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 52`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 53`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 54`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 55`] = `"<div class="tile-target">target 26mS/cm · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 56`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 57`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 58`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 59`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 60`] = `"<div class="tile-target">target 0.9mS/cm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 61`] = `""`;
+
+exports[`targetSubline > true targets temperature 62`] = `"<div class="tile-target">target 25–27 ppm</div>"`;
+
+exports[`targetSubline > true targets temperature 63`] = `"<div class="tile-target">target 1–1 ppm</div>"`;
+
+exports[`targetSubline > true targets temperature 64`] = `"<div class="tile-target">target 42–60 ppm</div>"`;
+
+exports[`targetSubline > true targets temperature 65`] = `"<div class="tile-target">target -2–3 ppm</div>"`;
+
+exports[`targetSubline > true targets temperature 66`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 67`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 68`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 69`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 70`] = `"<div class="tile-target">target 26ppm · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 71`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 72`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 73`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 74`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 75`] = `"<div class="tile-target">target 0.9ppm · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 76`] = `""`;
+
+exports[`targetSubline > true targets temperature 77`] = `"<div class="tile-target">target 25–27 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets temperature 78`] = `"<div class="tile-target">target 1–1 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets temperature 79`] = `"<div class="tile-target">target 42–60 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets temperature 80`] = `"<div class="tile-target">target -2–3 µmol/m²/s</div>"`;
+
+exports[`targetSubline > true targets temperature 81`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 82`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 83`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 84`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 85`] = `"<div class="tile-target">target 26µmol/m²/s · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 86`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 87`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 88`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 89`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 90`] = `"<div class="tile-target">target 0.9µmol/m²/s · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 91`] = `""`;
+
+exports[`targetSubline > true targets temperature 92`] = `"<div class="tile-target">target 25.0–27.0 </div>"`;
+
+exports[`targetSubline > true targets temperature 93`] = `"<div class="tile-target">target 0.80–1.20 </div>"`;
+
+exports[`targetSubline > true targets temperature 94`] = `"<div class="tile-target">target 41.5–60.0 </div>"`;
+
+exports[`targetSubline > true targets temperature 95`] = `"<div class="tile-target">target -2.00–3.00 </div>"`;
+
+exports[`targetSubline > true targets temperature 96`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 97`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 98`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 99`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 100`] = `"<div class="tile-target">target 26 · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 101`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 102`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 103`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 104`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 105`] = `"<div class="tile-target">target 0.9 · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 106`] = `""`;
+
+exports[`targetSubline > true targets temperature 107`] = `"<div class="tile-target">target 25.0–27.0 W</div>"`;
+
+exports[`targetSubline > true targets temperature 108`] = `"<div class="tile-target">target 0.80–1.20 W</div>"`;
+
+exports[`targetSubline > true targets temperature 109`] = `"<div class="tile-target">target 41.5–60.0 W</div>"`;
+
+exports[`targetSubline > true targets temperature 110`] = `"<div class="tile-target">target -2.00–3.00 W</div>"`;
+
+exports[`targetSubline > true targets temperature 111`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 112`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 113`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 114`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 115`] = `"<div class="tile-target">target 26W · ±1</div>"`;
+
+exports[`targetSubline > true targets temperature 116`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 117`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 118`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 119`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;
+
+exports[`targetSubline > true targets temperature 120`] = `"<div class="tile-target">target 0.9W · ±0.15</div>"`;

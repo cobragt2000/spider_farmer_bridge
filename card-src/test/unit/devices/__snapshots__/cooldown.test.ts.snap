@@ -1,0 +1,683 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`cooldown > follows a sequence of switch states 1`] = `
+{
+  "any": false,
+  "dev": null,
+  "ids": [
+    "switch.sf_dp1_dehumidifier",
+    "switch.sf_ac5_outlet_1",
+  ],
+  "out": null,
+}
+`;
+
+exports[`cooldown > follows a sequence of switch states 2`] = `
+{
+  "any": true,
+  "dev": {
+    "remaining": 120,
+    "waiting": false,
+  },
+  "ids": [
+    "switch.sf_dp1_dehumidifier",
+    "switch.sf_ac5_outlet_1",
+  ],
+  "out": null,
+}
+`;
+
+exports[`cooldown > follows a sequence of switch states 3`] = `
+{
+  "any": true,
+  "dev": {
+    "remaining": 91,
+    "waiting": true,
+  },
+  "ids": [
+    "switch.sf_dp1_dehumidifier",
+    "switch.sf_ac5_outlet_1",
+  ],
+  "out": {
+    "remaining": 120,
+    "waiting": true,
+  },
+}
+`;
+
+exports[`cooldown > follows a sequence of switch states 4`] = `
+{
+  "any": true,
+  "dev": {
+    "remaining": 61,
+    "waiting": true,
+  },
+  "ids": [
+    "switch.sf_dp1_dehumidifier",
+    "switch.sf_ac5_outlet_1",
+  ],
+  "out": {
+    "remaining": 90,
+    "waiting": true,
+  },
+}
+`;
+
+exports[`cooldown > follows a sequence of switch states 5`] = `
+{
+  "any": true,
+  "dev": {
+    "remaining": 21,
+    "waiting": true,
+  },
+  "ids": [
+    "switch.sf_dp1_dehumidifier",
+    "switch.sf_ac5_outlet_1",
+  ],
+  "out": {
+    "remaining": 50,
+    "waiting": true,
+  },
+}
+`;
+
+exports[`cooldown > follows a sequence of switch states 6`] = `
+{
+  "any": true,
+  "dev": {
+    "remaining": 120,
+    "waiting": true,
+  },
+  "ids": [
+    "switch.sf_dp1_dehumidifier",
+    "switch.sf_ac5_outlet_1",
+  ],
+  "out": {
+    "remaining": 25,
+    "waiting": true,
+  },
+}
+`;
+
+exports[`cooldown > follows a sequence of switch states 7`] = `
+{
+  "any": true,
+  "dev": {
+    "remaining": 45,
+    "waiting": true,
+  },
+  "ids": [
+    "switch.sf_dp1_dehumidifier",
+    "switch.sf_ac5_outlet_1",
+  ],
+  "out": null,
+}
+`;
+
+exports[`cooldown > follows a sequence of switch states 8`] = `
+{
+  "any": true,
+  "dev": null,
+  "ids": [
+    "switch.sf_dp1_dehumidifier",
+    "switch.sf_ac5_outlet_1",
+  ],
+  "out": {
+    "remaining": 120,
+    "waiting": true,
+  },
+}
+`;
+
+exports[`cooldown > humidity target and day window 1`] = `60`;
+
+exports[`cooldown > humidity target and day window 2`] = `false`;
+
+exports[`cooldown > humidity target and day window 3`] = `5`;
+
+exports[`cooldown > humidity target and day window 4`] = `65`;
+
+exports[`cooldown > humidity target and day window 5`] = `false`;
+
+exports[`cooldown > humidity target and day window 6`] = `4`;
+
+exports[`cooldown > humidity target and day window 7`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 8`] = `false`;
+
+exports[`cooldown > humidity target and day window 9`] = `0`;
+
+exports[`cooldown > humidity target and day window 10`] = `55`;
+
+exports[`cooldown > humidity target and day window 11`] = `false`;
+
+exports[`cooldown > humidity target and day window 12`] = `5`;
+
+exports[`cooldown > humidity target and day window 13`] = `65`;
+
+exports[`cooldown > humidity target and day window 14`] = `false`;
+
+exports[`cooldown > humidity target and day window 15`] = `4`;
+
+exports[`cooldown > humidity target and day window 16`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 17`] = `false`;
+
+exports[`cooldown > humidity target and day window 18`] = `0`;
+
+exports[`cooldown > humidity target and day window 19`] = `55`;
+
+exports[`cooldown > humidity target and day window 20`] = `false`;
+
+exports[`cooldown > humidity target and day window 21`] = `5`;
+
+exports[`cooldown > humidity target and day window 22`] = `65`;
+
+exports[`cooldown > humidity target and day window 23`] = `false`;
+
+exports[`cooldown > humidity target and day window 24`] = `4`;
+
+exports[`cooldown > humidity target and day window 25`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 26`] = `false`;
+
+exports[`cooldown > humidity target and day window 27`] = `0`;
+
+exports[`cooldown > humidity target and day window 28`] = `55`;
+
+exports[`cooldown > humidity target and day window 29`] = `false`;
+
+exports[`cooldown > humidity target and day window 30`] = `5`;
+
+exports[`cooldown > humidity target and day window 31`] = `65`;
+
+exports[`cooldown > humidity target and day window 32`] = `false`;
+
+exports[`cooldown > humidity target and day window 33`] = `4`;
+
+exports[`cooldown > humidity target and day window 34`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 35`] = `false`;
+
+exports[`cooldown > humidity target and day window 36`] = `0`;
+
+exports[`cooldown > humidity target and day window 37`] = `60`;
+
+exports[`cooldown > humidity target and day window 38`] = `false`;
+
+exports[`cooldown > humidity target and day window 39`] = `5`;
+
+exports[`cooldown > humidity target and day window 40`] = `65`;
+
+exports[`cooldown > humidity target and day window 41`] = `false`;
+
+exports[`cooldown > humidity target and day window 42`] = `4`;
+
+exports[`cooldown > humidity target and day window 43`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 44`] = `false`;
+
+exports[`cooldown > humidity target and day window 45`] = `0`;
+
+exports[`cooldown > humidity target and day window 46`] = `60`;
+
+exports[`cooldown > humidity target and day window 47`] = `true`;
+
+exports[`cooldown > humidity target and day window 48`] = `5`;
+
+exports[`cooldown > humidity target and day window 49`] = `65`;
+
+exports[`cooldown > humidity target and day window 50`] = `false`;
+
+exports[`cooldown > humidity target and day window 51`] = `4`;
+
+exports[`cooldown > humidity target and day window 52`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 53`] = `true`;
+
+exports[`cooldown > humidity target and day window 54`] = `0`;
+
+exports[`cooldown > humidity target and day window 55`] = `55`;
+
+exports[`cooldown > humidity target and day window 56`] = `true`;
+
+exports[`cooldown > humidity target and day window 57`] = `5`;
+
+exports[`cooldown > humidity target and day window 58`] = `65`;
+
+exports[`cooldown > humidity target and day window 59`] = `false`;
+
+exports[`cooldown > humidity target and day window 60`] = `4`;
+
+exports[`cooldown > humidity target and day window 61`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 62`] = `true`;
+
+exports[`cooldown > humidity target and day window 63`] = `0`;
+
+exports[`cooldown > humidity target and day window 64`] = `55`;
+
+exports[`cooldown > humidity target and day window 65`] = `true`;
+
+exports[`cooldown > humidity target and day window 66`] = `5`;
+
+exports[`cooldown > humidity target and day window 67`] = `65`;
+
+exports[`cooldown > humidity target and day window 68`] = `false`;
+
+exports[`cooldown > humidity target and day window 69`] = `4`;
+
+exports[`cooldown > humidity target and day window 70`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 71`] = `true`;
+
+exports[`cooldown > humidity target and day window 72`] = `0`;
+
+exports[`cooldown > humidity target and day window 73`] = `60`;
+
+exports[`cooldown > humidity target and day window 74`] = `true`;
+
+exports[`cooldown > humidity target and day window 75`] = `5`;
+
+exports[`cooldown > humidity target and day window 76`] = `65`;
+
+exports[`cooldown > humidity target and day window 77`] = `false`;
+
+exports[`cooldown > humidity target and day window 78`] = `4`;
+
+exports[`cooldown > humidity target and day window 79`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 80`] = `true`;
+
+exports[`cooldown > humidity target and day window 81`] = `0`;
+
+exports[`cooldown > humidity target and day window 82`] = `60`;
+
+exports[`cooldown > humidity target and day window 83`] = `true`;
+
+exports[`cooldown > humidity target and day window 84`] = `5`;
+
+exports[`cooldown > humidity target and day window 85`] = `65`;
+
+exports[`cooldown > humidity target and day window 86`] = `false`;
+
+exports[`cooldown > humidity target and day window 87`] = `4`;
+
+exports[`cooldown > humidity target and day window 88`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 89`] = `true`;
+
+exports[`cooldown > humidity target and day window 90`] = `0`;
+
+exports[`cooldown > humidity target and day window 91`] = `60`;
+
+exports[`cooldown > humidity target and day window 92`] = `true`;
+
+exports[`cooldown > humidity target and day window 93`] = `5`;
+
+exports[`cooldown > humidity target and day window 94`] = `60`;
+
+exports[`cooldown > humidity target and day window 95`] = `true`;
+
+exports[`cooldown > humidity target and day window 96`] = `4`;
+
+exports[`cooldown > humidity target and day window 97`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 98`] = `true`;
+
+exports[`cooldown > humidity target and day window 99`] = `0`;
+
+exports[`cooldown > humidity target and day window 100`] = `55`;
+
+exports[`cooldown > humidity target and day window 101`] = `true`;
+
+exports[`cooldown > humidity target and day window 102`] = `5`;
+
+exports[`cooldown > humidity target and day window 103`] = `60`;
+
+exports[`cooldown > humidity target and day window 104`] = `true`;
+
+exports[`cooldown > humidity target and day window 105`] = `4`;
+
+exports[`cooldown > humidity target and day window 106`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 107`] = `true`;
+
+exports[`cooldown > humidity target and day window 108`] = `0`;
+
+exports[`cooldown > humidity target and day window 109`] = `55`;
+
+exports[`cooldown > humidity target and day window 110`] = `true`;
+
+exports[`cooldown > humidity target and day window 111`] = `5`;
+
+exports[`cooldown > humidity target and day window 112`] = `60`;
+
+exports[`cooldown > humidity target and day window 113`] = `true`;
+
+exports[`cooldown > humidity target and day window 114`] = `4`;
+
+exports[`cooldown > humidity target and day window 115`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 116`] = `true`;
+
+exports[`cooldown > humidity target and day window 117`] = `0`;
+
+exports[`cooldown > humidity target and day window 118`] = `60`;
+
+exports[`cooldown > humidity target and day window 119`] = `true`;
+
+exports[`cooldown > humidity target and day window 120`] = `5`;
+
+exports[`cooldown > humidity target and day window 121`] = `60`;
+
+exports[`cooldown > humidity target and day window 122`] = `true`;
+
+exports[`cooldown > humidity target and day window 123`] = `4`;
+
+exports[`cooldown > humidity target and day window 124`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 125`] = `true`;
+
+exports[`cooldown > humidity target and day window 126`] = `0`;
+
+exports[`cooldown > humidity target and day window 127`] = `60`;
+
+exports[`cooldown > humidity target and day window 128`] = `true`;
+
+exports[`cooldown > humidity target and day window 129`] = `5`;
+
+exports[`cooldown > humidity target and day window 130`] = `60`;
+
+exports[`cooldown > humidity target and day window 131`] = `true`;
+
+exports[`cooldown > humidity target and day window 132`] = `4`;
+
+exports[`cooldown > humidity target and day window 133`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 134`] = `true`;
+
+exports[`cooldown > humidity target and day window 135`] = `0`;
+
+exports[`cooldown > humidity target and day window 136`] = `60`;
+
+exports[`cooldown > humidity target and day window 137`] = `true`;
+
+exports[`cooldown > humidity target and day window 138`] = `5`;
+
+exports[`cooldown > humidity target and day window 139`] = `65`;
+
+exports[`cooldown > humidity target and day window 140`] = `false`;
+
+exports[`cooldown > humidity target and day window 141`] = `4`;
+
+exports[`cooldown > humidity target and day window 142`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 143`] = `true`;
+
+exports[`cooldown > humidity target and day window 144`] = `0`;
+
+exports[`cooldown > humidity target and day window 145`] = `55`;
+
+exports[`cooldown > humidity target and day window 146`] = `true`;
+
+exports[`cooldown > humidity target and day window 147`] = `5`;
+
+exports[`cooldown > humidity target and day window 148`] = `65`;
+
+exports[`cooldown > humidity target and day window 149`] = `false`;
+
+exports[`cooldown > humidity target and day window 150`] = `4`;
+
+exports[`cooldown > humidity target and day window 151`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 152`] = `true`;
+
+exports[`cooldown > humidity target and day window 153`] = `0`;
+
+exports[`cooldown > humidity target and day window 154`] = `55`;
+
+exports[`cooldown > humidity target and day window 155`] = `true`;
+
+exports[`cooldown > humidity target and day window 156`] = `5`;
+
+exports[`cooldown > humidity target and day window 157`] = `65`;
+
+exports[`cooldown > humidity target and day window 158`] = `false`;
+
+exports[`cooldown > humidity target and day window 159`] = `4`;
+
+exports[`cooldown > humidity target and day window 160`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 161`] = `true`;
+
+exports[`cooldown > humidity target and day window 162`] = `0`;
+
+exports[`cooldown > humidity target and day window 163`] = `60`;
+
+exports[`cooldown > humidity target and day window 164`] = `true`;
+
+exports[`cooldown > humidity target and day window 165`] = `5`;
+
+exports[`cooldown > humidity target and day window 166`] = `65`;
+
+exports[`cooldown > humidity target and day window 167`] = `false`;
+
+exports[`cooldown > humidity target and day window 168`] = `4`;
+
+exports[`cooldown > humidity target and day window 169`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 170`] = `true`;
+
+exports[`cooldown > humidity target and day window 171`] = `0`;
+
+exports[`cooldown > humidity target and day window 172`] = `60`;
+
+exports[`cooldown > humidity target and day window 173`] = `true`;
+
+exports[`cooldown > humidity target and day window 174`] = `5`;
+
+exports[`cooldown > humidity target and day window 175`] = `65`;
+
+exports[`cooldown > humidity target and day window 176`] = `false`;
+
+exports[`cooldown > humidity target and day window 177`] = `4`;
+
+exports[`cooldown > humidity target and day window 178`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 179`] = `true`;
+
+exports[`cooldown > humidity target and day window 180`] = `0`;
+
+exports[`cooldown > humidity target and day window 181`] = `60`;
+
+exports[`cooldown > humidity target and day window 182`] = `true`;
+
+exports[`cooldown > humidity target and day window 183`] = `5`;
+
+exports[`cooldown > humidity target and day window 184`] = `65`;
+
+exports[`cooldown > humidity target and day window 185`] = `false`;
+
+exports[`cooldown > humidity target and day window 186`] = `4`;
+
+exports[`cooldown > humidity target and day window 187`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 188`] = `false`;
+
+exports[`cooldown > humidity target and day window 189`] = `0`;
+
+exports[`cooldown > humidity target and day window 190`] = `55`;
+
+exports[`cooldown > humidity target and day window 191`] = `true`;
+
+exports[`cooldown > humidity target and day window 192`] = `5`;
+
+exports[`cooldown > humidity target and day window 193`] = `65`;
+
+exports[`cooldown > humidity target and day window 194`] = `false`;
+
+exports[`cooldown > humidity target and day window 195`] = `4`;
+
+exports[`cooldown > humidity target and day window 196`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 197`] = `false`;
+
+exports[`cooldown > humidity target and day window 198`] = `0`;
+
+exports[`cooldown > humidity target and day window 199`] = `55`;
+
+exports[`cooldown > humidity target and day window 200`] = `true`;
+
+exports[`cooldown > humidity target and day window 201`] = `5`;
+
+exports[`cooldown > humidity target and day window 202`] = `65`;
+
+exports[`cooldown > humidity target and day window 203`] = `false`;
+
+exports[`cooldown > humidity target and day window 204`] = `4`;
+
+exports[`cooldown > humidity target and day window 205`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 206`] = `false`;
+
+exports[`cooldown > humidity target and day window 207`] = `0`;
+
+exports[`cooldown > humidity target and day window 208`] = `60`;
+
+exports[`cooldown > humidity target and day window 209`] = `true`;
+
+exports[`cooldown > humidity target and day window 210`] = `5`;
+
+exports[`cooldown > humidity target and day window 211`] = `65`;
+
+exports[`cooldown > humidity target and day window 212`] = `false`;
+
+exports[`cooldown > humidity target and day window 213`] = `4`;
+
+exports[`cooldown > humidity target and day window 214`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 215`] = `false`;
+
+exports[`cooldown > humidity target and day window 216`] = `0`;
+
+exports[`cooldown > humidity target and day window 217`] = `60`;
+
+exports[`cooldown > humidity target and day window 218`] = `true`;
+
+exports[`cooldown > humidity target and day window 219`] = `5`;
+
+exports[`cooldown > humidity target and day window 220`] = `65`;
+
+exports[`cooldown > humidity target and day window 221`] = `false`;
+
+exports[`cooldown > humidity target and day window 222`] = `4`;
+
+exports[`cooldown > humidity target and day window 223`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 224`] = `false`;
+
+exports[`cooldown > humidity target and day window 225`] = `0`;
+
+exports[`cooldown > humidity target and day window 226`] = `60`;
+
+exports[`cooldown > humidity target and day window 227`] = `false`;
+
+exports[`cooldown > humidity target and day window 228`] = `5`;
+
+exports[`cooldown > humidity target and day window 229`] = `65`;
+
+exports[`cooldown > humidity target and day window 230`] = `false`;
+
+exports[`cooldown > humidity target and day window 231`] = `4`;
+
+exports[`cooldown > humidity target and day window 232`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 233`] = `false`;
+
+exports[`cooldown > humidity target and day window 234`] = `0`;
+
+exports[`cooldown > humidity target and day window 235`] = `55`;
+
+exports[`cooldown > humidity target and day window 236`] = `false`;
+
+exports[`cooldown > humidity target and day window 237`] = `5`;
+
+exports[`cooldown > humidity target and day window 238`] = `65`;
+
+exports[`cooldown > humidity target and day window 239`] = `false`;
+
+exports[`cooldown > humidity target and day window 240`] = `4`;
+
+exports[`cooldown > humidity target and day window 241`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 242`] = `false`;
+
+exports[`cooldown > humidity target and day window 243`] = `0`;
+
+exports[`cooldown > humidity target and day window 244`] = `55`;
+
+exports[`cooldown > humidity target and day window 245`] = `false`;
+
+exports[`cooldown > humidity target and day window 246`] = `5`;
+
+exports[`cooldown > humidity target and day window 247`] = `65`;
+
+exports[`cooldown > humidity target and day window 248`] = `false`;
+
+exports[`cooldown > humidity target and day window 249`] = `4`;
+
+exports[`cooldown > humidity target and day window 250`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 251`] = `false`;
+
+exports[`cooldown > humidity target and day window 252`] = `0`;
+
+exports[`cooldown > humidity target and day window 253`] = `55`;
+
+exports[`cooldown > humidity target and day window 254`] = `false`;
+
+exports[`cooldown > humidity target and day window 255`] = `5`;
+
+exports[`cooldown > humidity target and day window 256`] = `65`;
+
+exports[`cooldown > humidity target and day window 257`] = `false`;
+
+exports[`cooldown > humidity target and day window 258`] = `4`;
+
+exports[`cooldown > humidity target and day window 259`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 260`] = `false`;
+
+exports[`cooldown > humidity target and day window 261`] = `0`;
+
+exports[`cooldown > humidity target and day window 262`] = `60`;
+
+exports[`cooldown > humidity target and day window 263`] = `false`;
+
+exports[`cooldown > humidity target and day window 264`] = `5`;
+
+exports[`cooldown > humidity target and day window 265`] = `65`;
+
+exports[`cooldown > humidity target and day window 266`] = `false`;
+
+exports[`cooldown > humidity target and day window 267`] = `4`;
+
+exports[`cooldown > humidity target and day window 268`] = `NaN`;
+
+exports[`cooldown > humidity target and day window 269`] = `false`;
+
+exports[`cooldown > humidity target and day window 270`] = `0`;
+
+exports[`cooldown > uses last_changed only while off and demanded 1`] = `
+{
+  "remaining": 60,
+  "waiting": true,
+}
+`;
+
+exports[`cooldown > uses last_changed only while off and demanded 2`] = `null`;
+
+exports[`cooldown > uses last_changed only while off and demanded 3`] = `null`;
+
+exports[`cooldown > uses last_changed only while off and demanded 4`] = `null`;

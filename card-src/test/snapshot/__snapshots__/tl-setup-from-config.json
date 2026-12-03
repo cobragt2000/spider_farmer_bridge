@@ -1,0 +1,38 @@
+{
+ "calls": [
+  [
+   "sf",
+   "timelapse_configure",
+   {
+    "tl_id": "grow_tent_cam_5m",
+    "camera": "camera.tent_cam",
+    "label": "Grow",
+    "interval": 300,
+    "storage_dir": "/media/sf_timelapse/Grow_tent_cam_5m"
+   }
+  ]
+ ],
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "grow_tent_cam_5m"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  },
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "grow_tent_cam_5m"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  }
+ ],
+ "note": [
+  "Ready to create this time-lapse. Set up Grow This makes its folder and starts the time-lapse. Change the camera, title, interval or folder in the editor (⋮ → Edit) first if needed. To remove this card, edit the dashboard and delete the card."
+ ]
+}

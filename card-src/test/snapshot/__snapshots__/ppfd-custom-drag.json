@@ -1,0 +1,460 @@
+{
+ "snaps": [
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Drag each plant to place it in the tent (shown from above).",
+    "Uses this panel's own PPFD sensor at the current height and brightness — no meter needed. Or enter a handheld reading below."
+   ],
+   "cnote": [
+    "reads 640 now",
+    "not calibrated"
+   ],
+   "placement": [
+    "Custom"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "3",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Width (m)",
+     [
+      "0.61",
+      false
+     ]
+    ],
+    [
+     "Length (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Height (m)",
+     [
+      "1.98",
+      false
+     ]
+    ],
+    [
+     "Reading at 30 cm",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 61 cm",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [
+    [
+     "14.000000000000002",
+     "25"
+    ],
+    [
+     "50",
+     "25"
+    ],
+    [
+     "86",
+     "25"
+    ]
+   ],
+   "applyEnabled": true
+  },
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Drag each plant to place it in the tent (shown from above).",
+    "Uses this panel's own PPFD sensor at the current height and brightness — no meter needed. Or enter a handheld reading below."
+   ],
+   "cnote": [
+    "reads 640 now",
+    "not calibrated"
+   ],
+   "placement": [
+    "Custom"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "3",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Width (m)",
+     [
+      "0.61",
+      false
+     ]
+    ],
+    [
+     "Length (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Height (m)",
+     [
+      "1.98",
+      false
+     ]
+    ],
+    [
+     "Reading at 30 cm",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 61 cm",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [
+    [
+     "34",
+     "30"
+    ],
+    [
+     "50",
+     "25"
+    ],
+    [
+     "26",
+     "49"
+    ]
+   ],
+   "applyEnabled": true
+  },
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Drag each plant to place it in the tent (shown from above).",
+    "Uses this panel's own PPFD sensor at the current height and brightness — no meter needed. Or enter a handheld reading below."
+   ],
+   "cnote": [
+    "reads 640 now",
+    "not calibrated"
+   ],
+   "placement": [
+    "Custom"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "3",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Width (m)",
+     [
+      "0.61",
+      false
+     ]
+    ],
+    [
+     "Length (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Height (m)",
+     [
+      "1.98",
+      false
+     ]
+    ],
+    [
+     "Reading at 30 cm",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 61 cm",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [
+    [
+     "34",
+     "30"
+    ],
+    [
+     "60",
+     "15.000000000000002"
+    ],
+    [
+     "26",
+     "49"
+    ]
+   ],
+   "applyEnabled": true
+  },
+  {
+   "title": [
+    "PPFD visualizer"
+   ],
+   "model": "SE4500",
+   "tabs": [
+    "View"
+   ],
+   "stats": [
+    "Center PPFD1,250μmol/m²/s",
+    "Avg canopy1,053μmol/m²/s",
+    "Edge PPFD650μmol/m²/s",
+    "DLI @ 18h68.2mol/m²/d"
+   ],
+   "pnote": [
+    "3 plants · 938–1123 μmol/m²/s at canopy"
+   ],
+   "zone": [
+    "High intensity — watch heat 30 cm light-to-canopy · 100% brightness · 18h light"
+   ],
+   "fields": [
+    [
+     "Light height 61 cm",
+     [
+      "61",
+      false
+     ]
+    ],
+    [
+     "Plant height 30 cm",
+     [
+      "30",
+      false
+     ]
+    ],
+    [
+     "Brightness 100%",
+     [
+      "100",
+      false
+     ]
+    ]
+   ]
+  },
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Drag each plant to place it in the tent (shown from above).",
+    "Uses this panel's own PPFD sensor at the current height and brightness — no meter needed. Or enter a handheld reading below."
+   ],
+   "cnote": [
+    "reads 640 now",
+    "not calibrated"
+   ],
+   "placement": [
+    "Custom"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "3",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Width (m)",
+     [
+      "0.61",
+      false
+     ]
+    ],
+    [
+     "Length (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Height (m)",
+     [
+      "1.98",
+      false
+     ]
+    ],
+    [
+     "Reading at 30 cm",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 61 cm",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [
+    [
+     "34",
+     "30"
+    ],
+    [
+     "50",
+     "25"
+    ],
+    [
+     "26",
+     "49"
+    ]
+   ],
+   "applyEnabled": false
+  }
+ ],
+ "labels": [
+  "1250",
+  "30 cm"
+ ],
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ppfd:g1",
+    "value": "{\"model\":\"SE4500\",\"hin\":18,\"plantIn\":12,\"numPlants\":3,\"photo\":18,\"dim\":100,\"placement\":\"custom\",\"rows\":1,\"cols\":2,\"margin\":0.14,\"cal\":1,\"calRef\":\"\",\"custom\":[[0.09999999999999998,-0.16000000000000003],[0,0],[0.48,-0.24]],\"tW\":0.6096,\"tL\":1.2192,\"tH\":1.9812,\"auto\":false,\"src\":\"\"}"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ppfd:g1",
+    "value": "{\"model\":\"SE4500\",\"hin\":24,\"plantIn\":12,\"numPlants\":3,\"photo\":18,\"dim\":100,\"placement\":\"custom\",\"rows\":1,\"cols\":2,\"margin\":0.14,\"cal\":1,\"calRef\":\"\",\"custom\":[[0.09999999999999998,-0.16000000000000003],[0,0],[0.48,-0.24]],\"tW\":0.6096,\"tL\":1.2192,\"tH\":1.9812,\"auto\":false,\"src\":\"\"}"
+   }
+  ]
+ ]
+}

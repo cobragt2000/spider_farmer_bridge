@@ -1,0 +1,155 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "olog_range",
+    "value": "168"
+   }
+  ]
+ ],
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-19T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "light.sf_dp1_light_1"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-19T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "light.sf_dp1_light_2"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-19T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "fan.sf_dp1_fan"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-19T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "fan.sf_dp1_blower"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-19T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "switch.sf_dp1_heater"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-19T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "switch.sf_dp1_humidifier"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-19T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "switch.sf_dp1_dehumidifier"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-13T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "light.sf_dp1_light_1"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-13T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "light.sf_dp1_light_2"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-13T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "fan.sf_dp1_fan"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-13T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "fan.sf_dp1_blower"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-13T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "switch.sf_dp1_heater"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-13T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "switch.sf_dp1_humidifier"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-13T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "switch.sf_dp1_dehumidifier"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  }
+ ]
+}

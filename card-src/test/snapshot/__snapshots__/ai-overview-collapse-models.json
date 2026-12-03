@@ -1,0 +1,36 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ai_closed_models",
+    "value": "{\"humidity\":true}"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ai_closed_models",
+    "value": "{\"humidity\":true,\"temperature\":true}"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ai_closed_models",
+    "value": "{\"humidity\":false,\"temperature\":true}"
+   }
+  ]
+ ],
+ "closed": 1,
+ "notes": [
+  "Learned rate of change per minute = idle drift + each device's effect (gain × its output %). cools / dries warms / humidifies"
+ ],
+ "gains": 15
+}

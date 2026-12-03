@@ -1,0 +1,38 @@
+[
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "show_trend",
+   "value": "1"
+  }
+ ],
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "show_band",
+   "value": "1"
+  }
+ ],
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "show_targets",
+   "value": "0"
+  }
+ ],
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "time_12h",
+   "value": "1"
+  }
+ ]
+]

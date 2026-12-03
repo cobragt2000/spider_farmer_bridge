@@ -1,0 +1,11 @@
+{
+ "notes": [
+  "Lernt nur aus der Live-Erfassung, sobald das adaptive Klima eingeschaltet ist – gespeichert wird, wenn ein Gerät schaltet oder sich die Luft ändert; HA-Verlauf wird nicht importiert. Nur lesend.",
+  "Datenfenster des Modells: Langsam = alle Daten (am stabilsten), Mittel ≈ 7 Tage, Schnell ≈ 3 Tage, Sofort ≈ 1 Tag. Wähle nach einer Änderung am Zelt (Gerät hinzugefügt/entfernt) eine schnellere Stufe, damit aus aktuellen Daten neu gelernt wird, und stell danach wieder auf Langsam zurück, sobald es sich eingependelt hat. Lass das Zelt geschlossen und unverändert, solange gelernt wird.",
+  "Die Erfassung läuft automatisch: Ein Schnappschuss wird gespeichert, sobald ein Gerät schaltet oder sich die Luft tatsächlich ändert (im ~6-s-Takt deines Controllers), und sie pausiert, wenn das Zelt stabil ist – so werden schnelle Schwankungen erfasst, ohne überflüssige Zeilen zu speichern. Keine Einstellung nötig.",
+  "Adaptives Klima muss in den Integrationsoptionen eingeschaltet sein (Einstellungen → Geräte & Dienste → Spider Farmer Bridge → Konfigurieren). Es liest nur – es schaltet nie ein Gerät – und braucht deshalb keine Gerätesteuerung.",
+  "Ordne einer Steckdose eine Rolle zu, damit die KI sie anhand ihres Ein-/Aus-Zustands lernt – für Steckdosen, die du per Automation steuerst, im Modus Manuell (eine AC-Leiste hat keinen eigenen Sensor, daher greifen die Umgebungsmodi von SF dort nicht). Steckdosen, die bereits in einem SF-Umgebungsmodus laufen, werden automatisch erkannt.",
+  "Wähle hier einen Temperatur-/Feuchtesensor im Raum oder draußen, um in der Übersicht einen Live-Vergleich Zelt gegen Zuluft zu sehen. Für das KI-Lernen wird eine Live-Zuluftreferenz empfohlen – die Abluft zieht diese Luft ins Zelt, deshalb prägt sie die Schwankungen im Zelt stark. Leer lassen blendet den Vergleich aus.",
+  "Speichere die gelernten Daten dieses Grows als benanntes Profil und lade es in einen neuen Grow mit demselben Aufbau, um mit Vorwissen zu starten, statt bei null zu lernen."
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "styles": [
+  "background:rgba(255,122,26,0.16);box-shadow:inset 0 0 0 1px #ff7a1a",
+  "background:rgba(255,107,107,0.16);box-shadow:inset 0 0 0 1px #ff6b6b",
+  "background:rgba(255,107,107,0.16);box-shadow:inset 0 0 0 1px #ff6b6b",
+  "background:rgba(69,182,255,0.16);box-shadow:inset 0 0 0 1px #45b6ff",
+  "background:rgba(255,122,26,0.16);box-shadow:inset 0 0 0 1px #ff7a1a",
+  "background:rgba(255,107,107,0.16);box-shadow:inset 0 0 0 1px #ff6b6b",
+  "background:rgba(76,175,125,0.16);box-shadow:inset 0 0 0 1px #4caf7d"
+ ],
+ "vals": [
+  "75%",
+  "Offline",
+  "Offline",
+  "60%",
+  "On",
+  "EMPTY",
+  "High"
+ ],
+ "valStyles": [
+  "color:#ff7a1a",
+  "color:#ff6b6b",
+  "color:#ff6b6b",
+  "color:#45b6ff",
+  "color:#ff7a1a",
+  "color:#ff6b6b",
+  "color:#4caf7d"
+ ]
+}

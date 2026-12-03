@@ -1,0 +1,32 @@
+{
+ "exp": {
+  "grid": [
+   "",
+   "",
+   "Overall",
+   "Day",
+   "Night",
+   "Temperature",
+   "✓ forecast",
+   "72%",
+   "80%",
+   "30%",
+   "Humidity",
+   "✕ forecast",
+   "41%",
+   "50%",
+   "—",
+   "VPD",
+   "",
+   "12%",
+   "—",
+   "—"
+  ],
+  "more": [
+   "Open Climate AI →"
+  ]
+ },
+ "active": [
+  "Climate AI"
+ ]
+}

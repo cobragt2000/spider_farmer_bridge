@@ -1,0 +1,15 @@
+{
+ "calls": [],
+ "snaps": [
+  [
+   true
+  ],
+  [
+   false
+  ]
+ ],
+ "apply": [
+  false
+ ],
+ "humiMax": "1"
+}

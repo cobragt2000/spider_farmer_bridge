@@ -1,0 +1,214 @@
+{
+ "title": [
+  "AI Climate Stats"
+ ],
+ "tabs": [
+  "Overview",
+  "Settings"
+ ],
+ "active": [
+  "Overview"
+ ],
+ "regime": [
+  "Combined",
+  "☀ Day",
+  "☾ Night"
+ ],
+ "regimeOn": [
+  "Combined"
+ ],
+ "stats": [
+  "18,234samples",
+  "3models",
+  "12.4days"
+ ],
+ "gauge": [
+  "M 20 89.99999999999999 A 70 70 0 0 1 160 90",
+  "M 20 89.99999999999999 A 70 70 0 0 1 84.06950745005486 20.25167200487853"
+ ],
+ "gaugeLabel": [
+  "AI learning confidence 47%"
+ ],
+ "zone": [
+  "Main tent DP1 · sensor · 5 devAC5 · 1 dev 1 external"
+ ],
+ "intake": [
+  "Temp 21.0°C 24.6°C -3.6°C",
+  "Humidity 45.0% 58.2% -13.2%"
+ ],
+ "live": [
+  "Updating live"
+ ],
+ "secs": [
+  "Per-Metric Response Models",
+  "Cross-coupling grid device → metric gain"
+ ],
+ "notes": [
+  "Learned rate of change per minute = idle drift + each device's effect (gain × its output %). cools / dries warms / humidifies"
+ ],
+ "empty": [],
+ "heads": [
+  "Temperature 71% conf ✓ forecast n=5120 · R²=0.62 · drift +0.012 °/min",
+  "Humidity 55% conf ✕ forecast n=5120 · R²=0.48 · drift -0.041 %/min",
+  "VPD 22% conf … forecast n=5120 · R²=0.29 · drift +0.001 kPa/min"
+ ],
+ "closed": 1,
+ "chips": [
+  null,
+  "Forecast test (15 min ahead): skill 31% vs. assuming no change",
+  null,
+  "Forecast test (15 min ahead): skill -5% vs. assuming no change",
+  null,
+  "Forecast test: waiting for at least 6 hours of data"
+ ],
+ "gains": [
+  "Blower -0.001",
+  "Fan -0.000",
+  "Heater +0.019",
+  "Light 1 +0.009",
+  "Dehumidifier +0.003",
+  "AC5-O1 · Humidifier -0.005",
+  "Space Heater · Heater +0.006",
+  "Intake · blower at full blower, intake 10° cooler +0.41°/min",
+  "Light 1 starts ~5 min · 63% by 22 min · 30 switch-ons +2.1°",
+  "Heater starts ~2 min · 63% by 9 min · 14 switch-ons +1.4°",
+  "Blower starts ~1 min · 55 switch-ons -0.8°",
+  "Blower -0.020",
+  "Fan +0.000",
+  "Heater +0.005",
+  "Light 1 -0.008",
+  "Dehumidifier -0.039",
+  "AC5-O1 · Humidifier +0.029",
+  "Space Heater · Heater -0.002",
+  "Intake · blower at full blower, intake 10% drier -0.60%/min",
+  "Dehumidifier starts ~3 min · 63% by 12 min · 21 switch-ons -6.3%",
+  "AC5-O1 · Humidifier 9 switch-ons +4.8%"
+ ],
+ "gainTitles": [
+  "Blower effect is intake-air exchange — shown at the current intake/tent gap; the Intake · blower row below has the detail.",
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  "Intake-air exchange (learned ventilation term): the blower pulls lung-room/outside air through the tent; its effect on Temperature scales with how far the intake sits from the tent.",
+  null,
+  null,
+  null,
+  "Blower effect is intake-air exchange — shown at the current intake/tent gap; the Intake · blower row below has the detail.",
+  null,
+  "Physically this device can't move Humidity in this direction — shown neutral as noise (the value is still printed). It should settle as confidence rises.",
+  null,
+  null,
+  null,
+  null,
+  "Intake-air exchange (learned ventilation term): the blower pulls lung-room/outside air through the tent; its effect on Humidity scales with how far the intake sits from the tent.",
+  null,
+  null
+ ],
+ "fills": [
+  "left:48.35344367325147%;width:1.64655632674853%;background:#3a86ff",
+  "left:50%;width:50%;background:#d1495b",
+  "left:50%;width:25.14682327816337%;background:#d1495b",
+  "left:50%;width:8.302189001601707%;background:#d1495b",
+  "left:36.09183128670582%;width:13.908168713294181%;background:#3a86ff",
+  "left:50%;width:16.337426588360916%;background:#d1495b",
+  "left:24.451200817577924%;width:25.548799182422076%;background:#3a86ff",
+  "left:39.61420541645376%;width:10.385794583546245%;background:#3a86ff",
+  "left:0%;width:50%;background:#3a86ff",
+  "left:50%;width:36.803781297904955%;background:#d1495b",
+  "left:47.534491568727645%;width:2.4655084312723554%;background:#3a86ff"
+ ],
+ "fc": [
+  "Forecast test passed — predicts 15 min ahead better than assuming no change (skill 31%).",
+  "Forecast test failed — can't yet beat assuming no change 15 min ahead (skill -5%). Learning % is halved until it passes."
+ ],
+ "steps": [
+  "Light 1 starts ~5 min · 63% by 22 min · 30 switch-ons +2.1°",
+  "Heater starts ~2 min · 63% by 9 min · 14 switch-ons +1.4°",
+  "Blower starts ~1 min · 55 switch-ons -0.8°",
+  "Dehumidifier starts ~3 min · 63% by 12 min · 21 switch-ons -6.3%",
+  "AC5-O1 · Humidifier 9 switch-ons +4.8%"
+ ],
+ "grid": [
+  "",
+  "Temp",
+  "Humi",
+  "VPD",
+  "Blower",
+  "-0.00",
+  "-0.01",
+  "0.00",
+  "Fan",
+  "-0.00",
+  "0.00",
+  "·",
+  "Heater",
+  "0.02",
+  "0.00",
+  "0.00",
+  "Light 1",
+  "0.01",
+  "-0.01",
+  "0.00",
+  "Dehumidifier",
+  "0.00",
+  "-0.04",
+  "0.00",
+  "AC5-O1 · Humidifier",
+  "-0.01",
+  "0.03",
+  "-0.00",
+  "Space Heater · Heater",
+  "0.01",
+  "-0.00",
+  "·"
+ ],
+ "gridStyle": [
+  "background:rgba(58,134,255,0.00)",
+  "background:rgba(58,134,255,0.25)",
+  "background:rgba(209,73,91,0.00)",
+  "background:rgba(58,134,255,0.00)",
+  "background:rgba(209,73,91,0.00)",
+  "background:rgba(209,73,91,0.00)",
+  "background:rgba(209,73,91,0.38)",
+  "background:rgba(209,73,91,0.00)",
+  "background:rgba(209,73,91,0.00)",
+  "background:rgba(209,73,91,0.19)",
+  "background:rgba(58,134,255,0.17)",
+  "background:rgba(209,73,91,0.00)",
+  "background:rgba(209,73,91,0.00)",
+  "background:rgba(58,134,255,0.80)",
+  "background:rgba(209,73,91,0.00)",
+  "background:rgba(58,134,255,0.11)",
+  "background:rgba(209,73,91,0.59)",
+  "background:rgba(58,134,255,0.00)",
+  "background:rgba(209,73,91,0.13)",
+  "background:rgba(58,134,255,0.00)",
+  "background:rgba(209,73,91,0.00)"
+ ],
+ "gridTitle": [
+  "Blower → Temperature: -0.002",
+  "Blower → Humidity: -0.012",
+  "Blower → VPD: 0.001",
+  "Fan → Temperature: -0.000",
+  "Fan → Humidity: 0.000",
+  "Fan → VPD: 0.000",
+  "Heater → Temperature: 0.019",
+  "Heater → Humidity: 0.005",
+  "Heater → VPD: 0.002",
+  "Light 1 → Temperature: 0.009",
+  "Light 1 → Humidity: -0.008",
+  "Light 1 → VPD: 0.001",
+  "Dehumidifier → Temperature: 0.003",
+  "Dehumidifier → Humidity: -0.039",
+  "Dehumidifier → VPD: 0.002",
+  "AC5-O1 · Humidifier → Temperature: -0.005",
+  "AC5-O1 · Humidifier → Humidity: 0.029",
+  "AC5-O1 · Humidifier → VPD: -0.002",
+  "Space Heater · Heater → Temperature: 0.006",
+  "Space Heater · Heater → Humidity: -0.002",
+  "Space Heater · Heater → VPD: 0.000"
+ ]
+}

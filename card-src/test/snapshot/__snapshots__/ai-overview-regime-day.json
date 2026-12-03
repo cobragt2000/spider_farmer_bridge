@@ -1,0 +1,135 @@
+{
+ "title": [
+  "AI Climate Stats"
+ ],
+ "tabs": [
+  "Overview",
+  "Settings"
+ ],
+ "active": [
+  "Overview"
+ ],
+ "regime": [
+  "Combined",
+  "☀ Day",
+  "☾ Night"
+ ],
+ "regimeOn": [
+  "☀ Day"
+ ],
+ "stats": [
+  "11,021samples",
+  "2models",
+  "12.4days"
+ ],
+ "gauge": [
+  "M 20 89.99999999999999 A 70 70 0 0 1 160 90",
+  "M 20 89.99999999999999 A 70 70 0 0 1 107.83395079783676 22.309895856629552"
+ ],
+ "gaugeLabel": [
+  "AI learning confidence 58%"
+ ],
+ "zone": [
+  "Main tent DP1 · sensor · 5 devAC5 · 1 dev 1 external"
+ ],
+ "intake": [],
+ "live": [
+  "Updating live"
+ ],
+ "secs": [
+  "Per-Metric Response Models",
+  "Cross-coupling grid device → metric gain"
+ ],
+ "notes": [
+  "Learned rate of change per minute = idle drift + each device's effect (gain × its output %). cools / dries warms / humidifies"
+ ],
+ "empty": [],
+ "heads": [
+  "Temperature 64% conf n=3100 · R²=0.57 · drift +0.021 °/min",
+  "Humidity 49% conf n=3100 · R²=0.41 · drift -0.051 %/min"
+ ],
+ "closed": 0,
+ "chips": [
+  null,
+  null
+ ],
+ "gains": [
+  "Blower -0.004",
+  "Heater +0.010",
+  "Light 1 +0.015",
+  "Light 1 starts ~5 min · 63% by 22 min · 30 switch-ons +2.1°",
+  "Heater starts ~2 min · 63% by 9 min · 14 switch-ons +1.4°",
+  "Blower starts ~1 min · 55 switch-ons -0.8°",
+  "Blower -0.014",
+  "Dehumidifier -0.040",
+  "Light 1 -0.010",
+  "Dehumidifier starts ~3 min · 63% by 12 min · 21 switch-ons -6.3%",
+  "AC5-O1 · Humidifier 9 switch-ons +4.8%"
+ ],
+ "gainTitles": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "fills": [
+  "left:38.41059602649007%;width:11.589403973509933%;background:#3a86ff",
+  "left:50%;width:33.77483443708609%;background:#d1495b",
+  "left:50%;width:50%;background:#d1495b",
+  "left:32.08955223880597%;width:17.91044776119403%;background:#3a86ff",
+  "left:0%;width:50%;background:#3a86ff",
+  "left:37.6865671641791%;width:12.313432835820896%;background:#3a86ff"
+ ],
+ "fc": [],
+ "steps": [
+  "Light 1 starts ~5 min · 63% by 22 min · 30 switch-ons +2.1°",
+  "Heater starts ~2 min · 63% by 9 min · 14 switch-ons +1.4°",
+  "Blower starts ~1 min · 55 switch-ons -0.8°",
+  "Dehumidifier starts ~3 min · 63% by 12 min · 21 switch-ons -6.3%",
+  "AC5-O1 · Humidifier 9 switch-ons +4.8%"
+ ],
+ "grid": [
+  "",
+  "Temp",
+  "Humi",
+  "Blower",
+  "-0.00",
+  "-0.01",
+  "Heater",
+  "0.01",
+  "·",
+  "Light 1",
+  "0.02",
+  "-0.01",
+  "Dehumidifier",
+  "·",
+  "-0.04"
+ ],
+ "gridStyle": [
+  "background:rgba(58,134,255,0.00)",
+  "background:rgba(58,134,255,0.29)",
+  "background:rgba(209,73,91,0.20)",
+  "background:rgba(209,73,91,0.00)",
+  "background:rgba(209,73,91,0.30)",
+  "background:rgba(58,134,255,0.20)",
+  "background:rgba(209,73,91,0.00)",
+  "background:rgba(58,134,255,0.80)"
+ ],
+ "gridTitle": [
+  "Blower → Temperature: -0.004",
+  "Blower → Humidity: -0.014",
+  "Heater → Temperature: 0.010",
+  "Heater → Humidity: 0.000",
+  "Light 1 → Temperature: 0.015",
+  "Light 1 → Humidity: -0.010",
+  "Dehumidifier → Temperature: 0.000",
+  "Dehumidifier → Humidity: -0.040"
+ ]
+}

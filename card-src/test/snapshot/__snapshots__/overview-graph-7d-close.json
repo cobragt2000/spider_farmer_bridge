@@ -1,0 +1,34 @@
+{
+ "open": {
+  "head": [
+   "Air Humi 1h 6h 12h 24h 7d 58.2%"
+  ],
+  "note": [],
+  "stats": [
+   "min 58.2avg 59.0 max 61.0"
+  ],
+  "yax": [
+   "61.258.0"
+  ],
+  "xax": [
+   "11/1611/1711/1711/1811/1811/1911/1911/20"
+  ],
+  "legend": [],
+  "paths": [
+   "M6.0 13.4 L133.0 13.4 L133.0 80.0 L260.0 80.0 L260.0 96.6 L387.0 96.6 L387.0 106.6 L514.0 106.6 L514.0 106.6"
+  ]
+ },
+ "after": 0,
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-13T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_dp1_humidity"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  }
+ ]
+}

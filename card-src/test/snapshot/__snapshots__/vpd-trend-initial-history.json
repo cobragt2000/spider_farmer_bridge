@@ -1,0 +1,16 @@
+{
+ "calls": [],
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "entity_ids": [
+    "sensor.sf_dp1_vpd"
+   ],
+   "minimal_response": true,
+   "no_attributes": true,
+   "window_h": 24,
+   "ended_within_5s": true
+  }
+ ],
+ "text": "VAPOR PRESSURE DEFICIT Grid Trend Highlight 🌱 Propagation 🌿 Vegetative 🌸 Flowering ⚙ Custom Target source: Growth-stage buttons use planting plan instead → 1.29 kPa air VPD Above target · 0.8–1.2 kPa Air 24.6°C · RH 58%"
+}

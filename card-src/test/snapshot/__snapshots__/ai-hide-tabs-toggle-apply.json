@@ -1,0 +1,15 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ai_hide_tabs",
+    "value": "1"
+   }
+  ]
+ ],
+ "tabs": [],
+ "rows": 3
+}

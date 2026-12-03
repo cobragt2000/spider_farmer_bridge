@@ -1,0 +1,40 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "dlq_blower",
+    "value": "{\"mode\":\"Environment\"}"
+   }
+  ],
+  [
+   "select",
+   "select_option",
+   {
+    "entity_id": "select.sf_dp1_blower_mode_set",
+    "option": "Manual"
+   }
+  ],
+  [
+   "fan",
+   "turn_off",
+   {
+    "entity_id": "fan.sf_dp1_blower"
+   }
+  ]
+ ],
+ "qta": [
+  "Quick ToggleActive"
+ ],
+ "cls": [
+  "oq-btn live",
+  "oq-btn",
+  "oq-btn live",
+  "oq-btn on",
+  "oq-btn",
+  "oq-btn",
+  "oq-btn live"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "labels": [
+  "Air Temp",
+  "Air Humi",
+  "Air VPD",
+  "Leaf VPD",
+  "CO2",
+  "PPFD",
+  "Soil Temp",
+  "Moisture",
+  "Soil EC",
+  "All Soil Stats",
+  "Learning"
+ ],
+ "vals": [
+  "24.6°C",
+  "58.2%",
+  "1.28kPa",
+  "1.05kPa",
+  "820ppm",
+  "640µmol/m²/s",
+  "21.4°C",
+  "41%",
+  "1.6mS/cm",
+  "2 probes",
+  "8%"
+ ],
+ "targets": [
+  "target 0.80–1.20 kPa",
+  "confidence"
+ ],
+ "sections": [
+  "Climate AI"
+ ],
+ "exp": [
+  "Gathering data… Open Climate AI →"
+ ]
+}

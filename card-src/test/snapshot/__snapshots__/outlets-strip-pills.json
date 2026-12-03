@@ -1,0 +1,23 @@
+{
+ "calls": [
+  [
+   "select",
+   "select_option",
+   {
+    "entity_id": "select.sf_ac5_operating_mode",
+    "option": "Smart"
+   }
+  ],
+  [
+   "switch",
+   "toggle",
+   {
+    "entity_id": "switch.sf_ac5_indicator_light"
+   }
+  ]
+ ],
+ "pills": [
+  "Standalone",
+  "Status LED"
+ ]
+}

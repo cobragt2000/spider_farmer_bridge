@@ -1,0 +1,94 @@
+{
+ "title": [
+  "AI Climate Stats"
+ ],
+ "tabs": [
+  "Overview",
+  "Settings"
+ ],
+ "active": [
+  "Overview"
+ ],
+ "regime": [
+  "Combined",
+  "☀ Day",
+  "☾ Night"
+ ],
+ "regimeOn": [
+  "☾ Night"
+ ],
+ "stats": [
+  "7,213samples",
+  "1models",
+  "12.4days"
+ ],
+ "gauge": [
+  "M 20 89.99999999999999 A 70 70 0 0 1 160 90",
+  "M 20 89.99999999999999 A 70 70 0 0 1 51.38478905600991 31.614509647077995"
+ ],
+ "gaugeLabel": [
+  "AI learning confidence 31%"
+ ],
+ "zone": [
+  "Main tent DP1 · sensor · 5 devAC5 · 1 dev 1 external"
+ ],
+ "intake": [],
+ "live": [
+  "Updating live"
+ ],
+ "secs": [
+  "Per-Metric Response Models",
+  "Cross-coupling grid device → metric gain"
+ ],
+ "notes": [
+  "Learned rate of change per minute = idle drift + each device's effect (gain × its output %). cools / dries warms / humidifies"
+ ],
+ "empty": [],
+ "heads": [
+  "Temperature 31% conf n=2020 · R²=0.33 · drift -0.008 °/min"
+ ],
+ "closed": 0,
+ "chips": [
+  null
+ ],
+ "gains": [
+  "Blower -0.001",
+  "Heater +0.022",
+  "Light 1 starts ~5 min · 63% by 22 min · 30 switch-ons +2.1°",
+  "Heater starts ~2 min · 63% by 9 min · 14 switch-ons +1.4°",
+  "Blower starts ~1 min · 55 switch-ons -0.8°"
+ ],
+ "gainTitles": [
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "fills": [
+  "left:47.28506787330317%;width:2.7149321266968323%;background:#3a86ff",
+  "left:50%;width:50%;background:#d1495b"
+ ],
+ "fc": [],
+ "steps": [
+  "Light 1 starts ~5 min · 63% by 22 min · 30 switch-ons +2.1°",
+  "Heater starts ~2 min · 63% by 9 min · 14 switch-ons +1.4°",
+  "Blower starts ~1 min · 55 switch-ons -0.8°"
+ ],
+ "grid": [
+  "",
+  "Temp",
+  "Blower",
+  "-0.00",
+  "Heater",
+  "0.02"
+ ],
+ "gridStyle": [
+  "background:rgba(58,134,255,0.00)",
+  "background:rgba(209,73,91,0.80)"
+ ],
+ "gridTitle": [
+  "Blower → Temperature: -0.001",
+  "Heater → Temperature: 0.022"
+ ]
+}

@@ -1,0 +1,32 @@
+[
+ [
+  "fan",
+  "set_percentage",
+  {
+   "entity_id": "fan.sf_dp1_fan",
+   "percentage": 70
+  }
+ ],
+ [
+  "number",
+  "set_value",
+  {
+   "entity_id": "number.sf_dp1_fan_oscillation",
+   "value": 5
+  }
+ ],
+ [
+  "switch",
+  "turn_on",
+  {
+   "entity_id": "switch.sf_dp1_fan_natural_wind"
+  }
+ ],
+ [
+  "fan",
+  "turn_off",
+  {
+   "entity_id": "fan.sf_dp1_fan"
+  }
+ ]
+]

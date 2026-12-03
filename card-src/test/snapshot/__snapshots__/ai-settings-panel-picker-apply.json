@@ -1,0 +1,82 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp2_alarm_settings",
+    "key": "ai_learn_level",
+    "value": "now"
+   }
+  ]
+ ],
+ "overview": {
+  "title": [
+   "AI Climate Stats"
+  ],
+  "tabs": [
+   "Overview",
+   "Settings"
+  ],
+  "active": [
+   "Overview"
+  ],
+  "regime": [],
+  "regimeOn": [],
+  "stats": [
+   "812samples",
+   "1models",
+   "3days"
+  ],
+  "gauge": [
+   "M 20 89.99999999999999 A 70 70 0 0 1 160 90",
+   "M 20 89.99999999999999 A 70 70 0 0 1 22.48098070795413 71.5288865024239"
+  ],
+  "gaugeLabel": [
+   "AI learning confidence 9%"
+  ],
+  "zone": [],
+  "intake": [],
+  "live": [
+   "Updating live"
+  ],
+  "secs": [
+   "Per-Metric Response Models",
+   "Cross-coupling grid device → metric gain"
+  ],
+  "notes": [
+   "Learned rate of change per minute = idle drift + each device's effect (gain × its output %). cools / dries warms / humidifies"
+  ],
+  "empty": [],
+  "heads": [
+   "Temperature 9% conf n=400 · R²=0.12 · drift +0.002 °/min"
+  ],
+  "closed": 0,
+  "chips": [
+   null
+  ],
+  "gains": [
+   "Fan -0.001"
+  ],
+  "gainTitles": [
+   null
+  ],
+  "fills": [
+   "left:0%;width:50%;background:#3a86ff"
+  ],
+  "fc": [],
+  "steps": [],
+  "grid": [
+   "",
+   "Temp",
+   "Fan",
+   "-0.00"
+  ],
+  "gridStyle": [
+   "background:rgba(58,134,255,0.00)"
+  ],
+  "gridTitle": [
+   "Fan → Temperature: -0.001"
+  ]
+ }
+}

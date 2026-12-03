@@ -2,14 +2,14 @@
 
 ## Supported Versions
 
-Only the current `3.19.x` release line receives security fixes. Always update to
+Only the current `4.0.x` release line receives security fixes. Always update to
 the latest release before reporting an issue.
 
 | Version | Supported |
 | ------- | --------- |
-| 3.20.x (latest) | :white_check_mark: |
-| 3.20.0 – 3.20.(latest-1) | :warning: update first |
-| 3.19.425 or earlier | :x: |
+| 4.0.x (latest) | :white_check_mark: |
+| 3.20.x | :warning: update first |
+| 3.19.x or earlier | :x: |
 
 ## Reporting a Vulnerability
 

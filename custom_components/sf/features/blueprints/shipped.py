@@ -1,0 +1,34 @@
+"""SHA-256 of every Grow Alerts blueprint the original code ever wrote to the user's config.
+
+Generated from the git history of the original code repository (upstream cobragt2000/spider_farmer_bridge,
+working copy ``../spider_farmer_bridge``): every blob of ``custom_components/sf/blueprints/grow_alerts.yaml``
+and of the 3.20.49 manual-copy path ``blueprints/automation/spider_farmer/grow_alerts.yaml`` on any
+ref, up to and including c85ef64 (v3.20.53, the vendored ``original/``). Commands::
+
+    git log --all --format=%h -- '*grow_alerts.yaml'
+    git show <commit>:<path> | shasum -a 256
+
+``tests/features/blueprints/test_install.py::test_shipped_list_matches_git_history`` re-derives the
+set from git when the history is available and always checks the vendored original file.
+
+The original code hard-coded only the first two, so a copy from
+3.20.52 or later counted as "edited" forever once ``.installed.json`` was lost (Low).
+Releases are named; the two unreleased commits on ``main`` between 3.20.51 and 3.20.52 are listed
+too because HACS users tracking ``main`` received them.
+"""
+from __future__ import annotations
+
+from collections.abc import Mapping
+from types import MappingProxyType
+from typing import Final
+
+SHIPPED: Final[Mapping[str, str]] = MappingProxyType({
+    "f67823f22c116edbc98b7cc066e13034b3d891f32c1f3d0b488cb9cb96ad262e": "3.20.49 / 3.20.50",
+    "800487a765b6a8f2f5c71d1a8ba3517013d5d55140f8f2a6fdc7979fcd45ee85": "3.20.51",
+    "620579675b115771f1f0aa8a1616b96747cee3c91e1621a17256c56763bb6184": "main 4c92340 (unreleased)",
+    "82565fd13cc4cf422a6410475cc739b27884d8b73ed4e381c1e2a6f02b6234fb": "main 4541115 (unreleased)",
+    "bc8e4023f582a954796c95656d07d631739ffbc3b4d7ffce3f1d7e156c180012": "3.20.52",
+    "470c53c8542957adaa6df7020f623be10bfdfd6a810686e1b1c46078cba023b7": "3.20.53 (c85ef64)",
+})
+
+SHIPPED_SHA256: Final[frozenset[str]] = frozenset(SHIPPED)

@@ -1,0 +1,43 @@
+{
+ "calls": [
+  [
+   "sf",
+   "timelapse_configure",
+   {
+    "tl_id": "grow_tent_cam_5m",
+    "interval": 86400,
+    "retention": 7,
+    "enabled": false,
+    "overlay": true,
+    "overlay_burn": false,
+    "overlay_panel": "dp1",
+    "overlay_fields": [
+     "temp",
+     "humidity",
+     "vpd",
+     "timestamp"
+    ],
+    "overlay_color": "#ffffff",
+    "overlay_font": 12,
+    "overlay_grouped": false,
+    "overlay_pos": {
+     "group": [
+      40,
+      10
+     ]
+    },
+    "overlay_orient": "v",
+    "overlay_labels": true,
+    "align": true,
+    "daily_at": "06:30"
+   }
+  ]
+ ],
+ "overlay": [
+  {
+   "text": "Temp 26.1°C\nRH 59%\nVPD 1.2kPa\n2026-11-20 08:00:00",
+   "style": "left:40%; top:10%; text-align:left; font-size:12px; color:#ffffff",
+   "cls": "tl-ov"
+  }
+ ]
+}

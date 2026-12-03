@@ -1,0 +1,13 @@
+[
+ [
+  "sf",
+  "apply_bundle",
+  {
+   "entity_id": "select.sf_dp1_humidifier_mode_set",
+   "module": "humidifier",
+   "settings": {
+    "auto_gear": "Automatic"
+   }
+  }
+ ]
+]

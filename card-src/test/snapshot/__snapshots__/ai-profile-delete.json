@@ -1,0 +1,11 @@
+{
+ "calls": [
+  [
+   "sf",
+   "ai_delete_profile",
+   {
+    "id": 1
+   }
+  ]
+ ]
+}

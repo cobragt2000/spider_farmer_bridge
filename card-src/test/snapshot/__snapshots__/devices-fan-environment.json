@@ -1,0 +1,16 @@
+[
+ [
+  "sf",
+  "apply_bundle",
+  {
+   "entity_id": "select.sf_dp1_fan_mode_set",
+   "module": "fan",
+   "settings": {
+    "mode": "Environment",
+    "env_submode": "Prioritize Humidity",
+    "schedule_speed": 0,
+    "standby_speed": 8
+   }
+  }
+ ]
+]

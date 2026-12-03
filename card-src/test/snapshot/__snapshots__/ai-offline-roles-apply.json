@@ -1,0 +1,11 @@
+[
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "ai_outlet_roles",
+   "value": "{\"ac5:outlet_1\":\"light\",\"ac10:outlet_3\":\"heater\"}"
+  }
+ ]
+]

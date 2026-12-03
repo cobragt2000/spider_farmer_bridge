@@ -1,0 +1,16 @@
+{
+ "title": [
+  "Apply Outlet 1's settings (Manual) to:"
+ ],
+ "cols": [
+  "SF Power Strip AC5 9A3Ccurrent"
+ ],
+ "items": [
+  "Outlet 2 · Time Slot",
+  "Outlet 3 · Cycle",
+  "Outlet 4 · Humidity"
+ ],
+ "apply": [
+  "Apply to 1 outlet"
+ ]
+}

@@ -1,0 +1,141 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`applyOrder >  by a 1`] = `[]`;
+
+exports[`applyOrder > a by a,b 1`] = `
+[
+  "a",
+]
+`;
+
+exports[`applyOrder > a,b,c by  1`] = `
+[
+  "a",
+  "b",
+  "c",
+]
+`;
+
+exports[`applyOrder > a,b,c by c,a 1`] = `
+[
+  "c",
+  "a",
+  "b",
+]
+`;
+
+exports[`applyOrder > a,b,c by c,c,b 1`] = `
+[
+  "c",
+  "b",
+  "a",
+]
+`;
+
+exports[`applyOrder > a,b,c,d by x,d,b 1`] = `
+[
+  "d",
+  "b",
+  "a",
+  "c",
+]
+`;
+
+exports[`moveId (reorderMove) > a -> c 1`] = `
+[
+  "b",
+  "c",
+  "a",
+  "d",
+]
+`;
+
+exports[`moveId (reorderMove) > b -> b 1`] = `
+[
+  "a",
+  "b",
+  "c",
+  "d",
+]
+`;
+
+exports[`moveId (reorderMove) > c -> d 1`] = `
+[
+  "a",
+  "b",
+  "d",
+  "c",
+]
+`;
+
+exports[`moveId (reorderMove) > d -> a 1`] = `
+[
+  "d",
+  "a",
+  "b",
+  "c",
+]
+`;
+
+exports[`moveId (reorderMove) > x -> a 1`] = `
+[
+  "a",
+  "b",
+  "c",
+  "d",
+]
+`;
+
+exports[`orderDirty (reorderDirty) > case 0 1`] = `false`;
+
+exports[`orderDirty (reorderDirty) > case 1 1`] = `true`;
+
+exports[`orderDirty (reorderDirty) > case 2 1`] = `true`;
+
+exports[`orderDirty (reorderDirty) > case 3 1`] = `false`;
+
+exports[`orderDirty (reorderDirty) > case 4 1`] = `false`;
+
+exports[`orderDirty (reorderDirty) > case 5 1`] = `false`;
+
+exports[`orderDirty (reorderDirty) > case 6 1`] = `true`;
+
+exports[`unifiedOrder > saved (none) 1`] = `
+[
+  "quickrow:devices",
+  "quickrow:ac5",
+  "temperature",
+  "energy",
+  "light:light_1",
+]
+`;
+
+exports[`unifiedOrder > saved energy,temperature 1`] = `
+[
+  "quickrow:devices",
+  "quickrow:ac5",
+  "energy",
+  "temperature",
+  "light:light_1",
+]
+`;
+
+exports[`unifiedOrder > saved light:light_1,quickrow:ac5,temperature 1`] = `
+[
+  "quickrow:devices",
+  "light:light_1",
+  "quickrow:ac5",
+  "temperature",
+  "energy",
+]
+`;
+
+exports[`unifiedOrder > saved quickrow:devices,quickrow:ac5,energy 1`] = `
+[
+  "quickrow:devices",
+  "quickrow:ac5",
+  "energy",
+  "temperature",
+  "light:light_1",
+]
+`;

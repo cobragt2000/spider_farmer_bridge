@@ -1,0 +1,15 @@
+[
+ [
+  "sf",
+  "apply_bundle",
+  {
+   "entity_id": "select.sf_dp1_dehumidifier_mode_set",
+   "module": "dehumidifier",
+   "settings": {
+    "mode": "Manual",
+    "wind": "Low",
+    "onoff": "off"
+   }
+  }
+ ]
+]

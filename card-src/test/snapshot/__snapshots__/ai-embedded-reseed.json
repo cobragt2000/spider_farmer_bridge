@@ -1,0 +1,12 @@
+{
+ "calls": [
+  [
+   "sf",
+   "ai_reseed",
+   {}
+  ]
+ ],
+ "msg": [
+  "Wiped — learning fresh from live capture. Saved profiles kept."
+ ]
+}

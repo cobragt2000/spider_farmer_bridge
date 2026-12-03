@@ -1,0 +1,1621 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 1`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 2`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 3`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 4`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 5`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 6`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 7`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 8`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 9`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 10`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 11`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 12`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 13`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 14`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 15`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 16`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 17`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 18`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 19`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 20`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 21`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 22`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 23`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 24`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 25`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 26`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 27`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 28`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 29`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 30`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 31`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 32`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 33`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 34`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 35`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 36`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 37`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 38`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 39`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 40`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 41`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 42`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 43`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 44`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 45`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 46`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 47`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 48`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 49`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 50`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 51`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 52`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 53`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 54`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 55`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 56`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 57`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 58`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 59`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 60`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 61`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 62`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 63`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 64`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 65`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 66`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 67`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 68`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 69`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 70`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 71`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 72`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 73`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 74`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 75`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 76`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 77`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 78`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 79`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 80`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 81`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 82`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 83`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 84`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 85`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 86`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 87`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 88`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 89`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 90`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 91`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 92`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 93`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 94`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 95`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 96`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 97`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 98`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 99`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 100`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 101`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 102`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 103`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 104`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 105`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 106`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 107`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 108`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 109`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 110`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 111`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 112`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 113`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 114`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 115`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 116`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 117`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 118`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 119`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 120`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 121`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 122`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 123`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 124`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 125`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 126`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 127`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 128`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 129`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 130`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 131`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 132`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 133`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 134`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 135`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 136`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 137`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 138`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 139`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 140`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 141`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 142`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 143`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 144`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 145`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 146`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 147`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 148`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 149`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 150`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 151`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 152`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 153`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 154`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 155`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 156`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 157`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 158`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 159`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 160`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 161`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 162`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 163`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 164`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 165`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 166`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 167`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 168`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 169`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 170`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 171`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 172`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 173`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 174`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 175`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 176`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 177`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 178`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 179`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 180`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 181`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 182`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 183`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 184`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 185`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 186`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 187`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 188`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 189`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 190`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 191`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 192`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 193`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 194`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 195`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 196`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 197`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 198`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 199`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 200`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 201`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 202`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 203`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 204`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 205`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 206`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 207`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 208`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 209`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 210`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 211`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 212`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 213`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 214`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 215`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 216`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 217`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 218`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 219`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 220`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 221`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 222`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 223`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 224`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 225`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 226`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 227`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 228`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 229`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 230`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 231`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 232`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 233`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 234`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 235`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 236`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 237`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 238`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 239`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 240`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 241`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 242`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 243`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 244`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 245`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 246`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 247`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 248`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 249`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 250`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 251`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 252`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 253`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 254`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 255`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 256`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 257`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 258`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 259`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 260`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 261`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 262`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 263`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 264`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 265`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 266`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 267`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 268`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 269`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 270`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 271`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 272`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 273`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 274`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 275`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 276`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 277`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 278`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 279`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 280`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 281`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 282`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 283`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 284`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 285`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 286`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 287`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 288`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 289`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 290`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 291`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 292`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 293`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 294`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 295`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 296`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 297`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 298`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 299`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 300`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 301`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 302`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 303`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 304`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 305`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 306`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 307`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 308`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 309`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 310`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 311`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 312`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 313`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 314`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 315`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 316`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 317`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 318`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 319`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 320`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 321`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 322`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 323`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 324`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 325`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 326`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 327`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 328`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 329`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 330`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 331`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 332`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 333`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 334`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 335`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 336`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 337`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 338`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 339`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 340`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 341`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 342`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 343`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 344`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 345`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 346`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 347`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 348`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 349`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 350`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 351`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 352`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 353`] = `"flat"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 354`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 355`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 356`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 357`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 358`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 359`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 360`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 361`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 362`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 363`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 364`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 365`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 366`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 367`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 368`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 369`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 370`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 371`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 372`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 373`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 374`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 375`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 376`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 377`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 378`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 379`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 380`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 381`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 382`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 383`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 384`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 385`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 386`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 387`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 388`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 389`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 390`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 391`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 392`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 393`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 394`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 395`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 396`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 397`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 398`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 399`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 400`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 401`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 402`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 403`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 404`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 405`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 406`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 407`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 408`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 409`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 410`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 411`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 412`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 413`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 414`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 415`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 416`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 417`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 418`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 419`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 420`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 421`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 422`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 423`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 424`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 425`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 426`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 427`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 428`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 429`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 430`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 431`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 432`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 433`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 434`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 435`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 436`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 437`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 438`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 439`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 440`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 441`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 442`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 443`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 444`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 445`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 446`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 447`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 448`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 449`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 450`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 451`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 452`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 453`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 454`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 455`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 456`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 457`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 458`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 459`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 460`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 461`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 462`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 463`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 464`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 465`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 466`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 467`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 468`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 469`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 470`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 471`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 472`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 473`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 474`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 475`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 476`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 477`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 478`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 479`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 480`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 481`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 482`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 483`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 484`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 485`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 486`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 487`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 488`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 489`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 490`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 491`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 492`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 493`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 494`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 495`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 496`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 497`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 498`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 499`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 500`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 501`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 502`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 503`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 504`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 505`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 506`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 507`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 508`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 509`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 510`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 511`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 512`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 513`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 514`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 515`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 516`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 517`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 518`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 519`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 520`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 521`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 522`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 523`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 524`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 525`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 526`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 527`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 528`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 529`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 530`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 531`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 532`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 533`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 534`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 535`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 536`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 537`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 538`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 539`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 540`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 541`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 542`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 543`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 544`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 545`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 546`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 547`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 548`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 549`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 550`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 551`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 552`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 553`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 554`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 555`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 556`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 557`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 558`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 559`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 560`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 561`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 562`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 563`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 564`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 565`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 566`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 567`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 568`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 569`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 570`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 571`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 572`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 573`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 574`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 575`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 576`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 577`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 578`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 579`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 580`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 581`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 582`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 583`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 584`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 585`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 586`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 587`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 588`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 589`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 590`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 591`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 592`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 593`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 594`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 595`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 596`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 597`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 598`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 599`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 600`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 601`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 602`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 603`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 604`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 605`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 606`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 607`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 608`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 609`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 610`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 611`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 612`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 613`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 614`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 615`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 616`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 617`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 618`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 619`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 620`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 621`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 622`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 623`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 624`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 625`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 626`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 627`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 628`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 629`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 630`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 631`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 632`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 633`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 634`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 635`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 636`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 637`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 638`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 639`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 640`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 641`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 642`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 643`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 644`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 645`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 646`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 647`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 648`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 649`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 650`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 651`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 652`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 653`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 654`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 655`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 656`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 657`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 658`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 659`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 660`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 661`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 662`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 663`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 664`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 665`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 666`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 667`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 668`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 669`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 670`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 671`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 672`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 673`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 674`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 675`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 676`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 677`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 678`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 679`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 680`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 681`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 682`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 683`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 684`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 685`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 686`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 687`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 688`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 689`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 690`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 691`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 692`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 693`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 694`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 695`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 696`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 697`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 698`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 699`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 700`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 701`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 702`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 703`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 704`] = `"up"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 705`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 706`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 707`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 708`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 709`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 710`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 711`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 712`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 713`] = `"down"`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 714`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 715`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 716`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 717`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 718`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 719`] = `null`;
+
+exports[`TrendRecorder > drops samples older than 20 min and caps at 60 720`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 1`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 2`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 3`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 4`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 5`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 6`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 7`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 8`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 9`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 10`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 11`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 12`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 13`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 14`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 15`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 16`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 17`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 18`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 19`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 20`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 21`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 22`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 23`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 24`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 25`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 26`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 27`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 28`] = `"up"`;
+
+exports[`TrendRecorder > ignores non-numeric states 29`] = `"up"`;
+
+exports[`TrendRecorder > ignores non-numeric states 30`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 31`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 32`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 33`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 34`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 35`] = `null`;
+
+exports[`TrendRecorder > ignores non-numeric states 36`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 1`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 2`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 3`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 4`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 5`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 6`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 7`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 8`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 9`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 10`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 11`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 12`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 13`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 14`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 15`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 16`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 17`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 18`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 19`] = `"up"`;
+
+exports[`TrendRecorder > rising, falling and flat readings 20`] = `"down"`;
+
+exports[`TrendRecorder > rising, falling and flat readings 21`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 22`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 23`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 24`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 25`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 26`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 27`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 28`] = `"up"`;
+
+exports[`TrendRecorder > rising, falling and flat readings 29`] = `"down"`;
+
+exports[`TrendRecorder > rising, falling and flat readings 30`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 31`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 32`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 33`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 34`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 35`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 36`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 37`] = `"up"`;
+
+exports[`TrendRecorder > rising, falling and flat readings 38`] = `"down"`;
+
+exports[`TrendRecorder > rising, falling and flat readings 39`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 40`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 41`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 42`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 43`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 44`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 45`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 46`] = `"up"`;
+
+exports[`TrendRecorder > rising, falling and flat readings 47`] = `"up"`;
+
+exports[`TrendRecorder > rising, falling and flat readings 48`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 49`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 50`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 51`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 52`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 53`] = `null`;
+
+exports[`TrendRecorder > rising, falling and flat readings 54`] = `null`;

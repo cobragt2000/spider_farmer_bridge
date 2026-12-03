@@ -1,0 +1,42 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_outlet_config",
+   {
+    "entity_id": "select.sf_ac5_outlet_1_mode",
+    "mode": "Cycle",
+    "config": {
+     "cycle_start": "07:30",
+     "cycle_run": "15",
+     "cycle_off": "45",
+     "cycle_times": "3"
+    }
+   }
+  ]
+ ],
+ "labels": [
+  "Outlet 1",
+  "Outlet 2",
+  "Outlet 3",
+  "Outlet 4"
+ ],
+ "vals": [
+  "On",
+  "Off",
+  "On",
+  "Off"
+ ],
+ "subs": [
+  "Manual",
+  "Time Slot",
+  "Cycle",
+  "Humidity"
+ ],
+ "sub2": [
+  "08:00–20:00",
+  "30m on · 90m off · ×2 @ 06:00",
+  "Dehumidifying"
+ ],
+ "qta": 0
+}

@@ -1,0 +1,15 @@
+{
+ "calls": [
+  [
+   "fan",
+   "set_percentage",
+   {
+    "entity_id": "fan.sf_dp1_fan",
+    "percentage": 70
+   }
+  ]
+ ],
+ "bar": [
+  "Apply"
+ ]
+}

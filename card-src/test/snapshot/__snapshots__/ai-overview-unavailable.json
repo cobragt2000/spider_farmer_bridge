@@ -1,0 +1,36 @@
+{
+ "title": [
+  "AI Climate Stats"
+ ],
+ "tabs": [
+  "Overview",
+  "Settings"
+ ],
+ "active": [
+  "Overview"
+ ],
+ "regime": [],
+ "regimeOn": [],
+ "stats": [],
+ "gauge": [],
+ "gaugeLabel": [],
+ "zone": [],
+ "intake": [],
+ "live": [],
+ "secs": [],
+ "notes": [],
+ "empty": [
+  "No learning data yet To start, enable Adaptive climate (AI) in the integration options. It learns from live capture as soon as it's on — no device control needed."
+ ],
+ "heads": [],
+ "closed": 0,
+ "chips": [],
+ "gains": [],
+ "gainTitles": [],
+ "fills": [],
+ "fc": [],
+ "steps": [],
+ "grid": [],
+ "gridStyle": [],
+ "gridTitle": []
+}

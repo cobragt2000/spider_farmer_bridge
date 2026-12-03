@@ -1,0 +1,28 @@
+[
+ [
+  "sf",
+  "apply_bundle",
+  {
+   "entity_id": "select.sf_dp1_blower_mode_set",
+   "module": "blower",
+   "settings": {
+    "mode": "Manual"
+   }
+  }
+ ],
+ [
+  "fan",
+  "set_percentage",
+  {
+   "entity_id": "fan.sf_dp1_blower",
+   "percentage": 80
+  }
+ ],
+ [
+  "fan",
+  "turn_off",
+  {
+   "entity_id": "fan.sf_dp1_blower"
+  }
+ ]
+]

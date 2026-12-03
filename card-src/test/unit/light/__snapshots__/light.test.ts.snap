@@ -1,0 +1,41 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 1`] = `
+[
+  "se1",
+  "se2",
+  "se7",
+  "se10",
+]
+`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 2`] = `"SF SE5000 7B21"`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 3`] = `"Veg light"`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 4`] = `"SF SE7000 A1B2"`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 5`] = `""`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 6`] = `""`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 7`] = `
+[
+  "se1",
+  "se2",
+  "se7",
+  "se10",
+]
+`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 8`] = `"SF SE5000 7B21"`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 9`] = `""`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 10`] = `"SF SE7000 A1B2"`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 11`] = `""`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 12`] = `""`;
+
+exports[`SE light discovery > seLightSlots / slotDeviceName 13`] = `[]`;

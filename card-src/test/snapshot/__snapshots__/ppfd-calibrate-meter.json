@@ -1,0 +1,339 @@
+{
+ "snaps": [
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Have a PPFD/quantum meter? Turn the light to full brightness, hold the meter flat under the centre at 30 cm (and/or 61 cm), and enter the reading(s). The card scales to match your room and keeps the fixture's falloff with height."
+   ],
+   "cnote": [
+    "not calibrated"
+   ],
+   "placement": [
+    "Row"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "2",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Edge margin 14%",
+     [
+      "14",
+      false
+     ]
+    ],
+    [
+     "Width (m)",
+     [
+      "0.61",
+      false
+     ]
+    ],
+    [
+     "Length (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Height (m)",
+     [
+      "1.98",
+      false
+     ]
+    ],
+    [
+     "Reading at 30 cm",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 61 cm",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [],
+   "applyEnabled": false
+  },
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Have a PPFD/quantum meter? Turn the light to full brightness, hold the meter flat under the centre at 30 cm (and/or 61 cm), and enter the reading(s). The card scales to match your room and keeps the fixture's falloff with height."
+   ],
+   "cnote": [
+    "×0.81, set at 30 cm + 61 cm"
+   ],
+   "placement": [
+    "Row"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "2",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Edge margin 14%",
+     [
+      "14",
+      false
+     ]
+    ],
+    [
+     "Width (m)",
+     [
+      "0.61",
+      false
+     ]
+    ],
+    [
+     "Length (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Height (m)",
+     [
+      "1.98",
+      false
+     ]
+    ],
+    [
+     "Reading at 30 cm",
+     [
+      "1500",
+      false
+     ]
+    ],
+    [
+     "Reading at 61 cm",
+     [
+      "820",
+      false
+     ]
+    ]
+   ],
+   "dots": [],
+   "applyEnabled": false
+  },
+  {
+   "title": [
+    "PPFD visualizer"
+   ],
+   "model": "SF4000",
+   "tabs": [
+    "View"
+   ],
+   "stats": [
+    "Center PPFD1,826μmol/m²/s",
+    "Avg canopy1,069μmol/m²/s",
+    "Edge PPFD174μmol/m²/s",
+    "DLI @ 18h69.3mol/m²/d"
+   ],
+   "pnote": [
+    "2 plants · 1069–1069 μmol/m²/s at canopy · calibrated ×0.81 @ 30 cm + 61 cm"
+   ],
+   "zone": [
+    "High intensity — watch heat 15 cm light-to-canopy · 100% brightness · 18h light"
+   ],
+   "fields": [
+    [
+     "Light height 46 cm",
+     [
+      "46",
+      false
+     ]
+    ],
+    [
+     "Plant height 30 cm",
+     [
+      "30",
+      false
+     ]
+    ],
+    [
+     "Brightness 100%",
+     [
+      "100",
+      false
+     ]
+    ]
+   ]
+  },
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Have a PPFD/quantum meter? Turn the light to full brightness, hold the meter flat under the centre at 30 cm (and/or 61 cm), and enter the reading(s). The card scales to match your room and keeps the fixture's falloff with height."
+   ],
+   "cnote": [
+    "not calibrated"
+   ],
+   "placement": [
+    "Row"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "2",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Edge margin 14%",
+     [
+      "14",
+      false
+     ]
+    ],
+    [
+     "Width (m)",
+     [
+      "0.61",
+      false
+     ]
+    ],
+    [
+     "Length (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Height (m)",
+     [
+      "1.98",
+      false
+     ]
+    ],
+    [
+     "Reading at 30 cm",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 61 cm",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [],
+   "applyEnabled": false
+  }
+ ],
+ "labels": [
+  "1826",
+  "15 cm"
+ ],
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ppfd:g1",
+    "value": "{\"model\":\"SF4000\",\"hin\":18,\"plantIn\":12,\"numPlants\":2,\"photo\":18,\"dim\":100,\"placement\":\"row\",\"rows\":1,\"cols\":2,\"margin\":0.14,\"cal\":0.8092039072378634,\"calRef\":{\"src\":\"meter\",\"in\":[12,24]},\"custom\":[],\"tW\":0.6096,\"tL\":1.2192,\"tH\":1.9812,\"auto\":false,\"src\":\"\"}"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ppfd:g1",
+    "value": "{\"model\":\"SF4000\",\"hin\":18,\"plantIn\":12,\"numPlants\":2,\"photo\":18,\"dim\":100,\"placement\":\"row\",\"rows\":1,\"cols\":2,\"margin\":0.14,\"cal\":1,\"calRef\":\"\",\"custom\":[],\"tW\":0.6096,\"tL\":1.2192,\"tH\":1.9812,\"auto\":false,\"src\":\"\"}"
+   }
+  ]
+ ]
+}

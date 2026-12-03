@@ -1,0 +1,22 @@
+[
+ [
+  "sf",
+  "set_se_schedule",
+  {
+   "entity_id": "light.sf_se1_light",
+   "periods": [
+    {
+     "enabled": 1,
+     "days": [
+      0,
+      6
+     ],
+     "start": "08:00",
+     "end": "16:00",
+     "brightness": 40,
+     "fade": 0
+    }
+   ]
+  }
+ ]
+]

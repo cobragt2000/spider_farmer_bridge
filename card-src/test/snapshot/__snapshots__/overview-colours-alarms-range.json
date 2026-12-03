@@ -1,0 +1,23 @@
+{
+ "targets": [
+  "range 18–24 °C",
+  "range 40–70 %",
+  "target 0.80–1.20 kPa",
+  "range 400–800 ppm",
+  "range 100–900 µmol/m²/s",
+  "range 18–22 °C",
+  "range 42–60 %"
+ ],
+ "valStyles": [
+  "color:#ff6b6b",
+  null,
+  null,
+  null,
+  "color:#ff6b6b",
+  null,
+  null,
+  "color:#45b6ff",
+  null,
+  null
+ ]
+}

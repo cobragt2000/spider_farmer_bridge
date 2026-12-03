@@ -1,0 +1,19 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "outlet_name_ac5_1",
+    "value": ""
+   }
+  ]
+ ],
+ "labels": [
+  "Outlet 1",
+  "Light",
+  "Outlet 3",
+  "Outlet 4"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "graph_range",
+    "value": "24"
+   }
+  ]
+ ],
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-20T06:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_dp1_temperature"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-19T12:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_dp1_temperature"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  }
+ ],
+ "head": [
+  "Air Temp 1h 6h 12h 24h 7d"
+ ],
+ "note": [
+  "Not enough history yet for Air Temp at this range."
+ ],
+ "stats": [],
+ "yax": [],
+ "xax": [],
+ "legend": [],
+ "paths": [],
+ "active": [
+  "Air Temp"
+ ]
+}

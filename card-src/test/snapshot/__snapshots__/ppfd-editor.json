@@ -1,0 +1,243 @@
+{
+ "snaps": [
+  [
+   [
+    "Title",
+    "PPFD"
+   ],
+   [
+    "Light model",
+    "SE4500"
+   ],
+   [
+    "Units",
+    "metric"
+   ],
+   [
+    "Auto-read brightness from a light",
+    "on"
+   ],
+   [
+    "Light source",
+    ""
+   ],
+   [
+    "Light height (cm)",
+    "51"
+   ],
+   [
+    "Plant height (cm)",
+    "30"
+   ],
+   [
+    "Plants",
+    "2"
+   ],
+   [
+    "Brightness (%)",
+    "100"
+   ],
+   [
+    "Photoperiod (h)",
+    "18"
+   ],
+   [
+    "Width",
+    "0.61"
+   ],
+   [
+    "Length",
+    "1.22"
+   ],
+   [
+    "Height",
+    "1.98"
+   ]
+  ],
+  [
+   [
+    "Title",
+    "My PPFD"
+   ],
+   [
+    "Light model",
+    "G1000W"
+   ],
+   [
+    "Units",
+    "imperial"
+   ],
+   [
+    "Auto-read brightness from a light",
+    "on"
+   ],
+   [
+    "Light source",
+    "light.sf_dp1_light_1"
+   ],
+   [
+    "Light height (in)",
+    "24.02"
+   ],
+   [
+    "Plant height (in)",
+    "12"
+   ],
+   [
+    "Plants",
+    "4"
+   ],
+   [
+    "Brightness (%)",
+    "100"
+   ],
+   [
+    "Photoperiod (h)",
+    "18"
+   ],
+   [
+    "Width",
+    "3.9"
+   ],
+   [
+    "Length",
+    "4"
+   ],
+   [
+    "Height",
+    "6.5"
+   ]
+  ]
+ ],
+ "events": [
+  {
+   "type": "custom:ppfd-3d-card",
+   "title": "PPFD",
+   "unit_system": "metric",
+   "defaults": {
+    "height_inches": 20
+   },
+   "card_id": "ppfd_<random>"
+  },
+  {
+   "type": "custom:ppfd-3d-card",
+   "title": "My PPFD",
+   "unit_system": "metric",
+   "defaults": {
+    "height_inches": 20
+   },
+   "card_id": "ppfd_<random>"
+  },
+  {
+   "type": "custom:ppfd-3d-card",
+   "title": "My PPFD",
+   "unit_system": "metric",
+   "defaults": {
+    "height_inches": 20
+   },
+   "card_id": "ppfd_<random>",
+   "light_model": "G1000W"
+  },
+  {
+   "type": "custom:ppfd-3d-card",
+   "title": "My PPFD",
+   "unit_system": "metric",
+   "defaults": {
+    "height_inches": 24.02
+   },
+   "card_id": "ppfd_<random>",
+   "light_model": "G1000W"
+  },
+  {
+   "type": "custom:ppfd-3d-card",
+   "title": "My PPFD",
+   "unit_system": "metric",
+   "defaults": {
+    "height_inches": 24.02
+   },
+   "card_id": "ppfd_<random>",
+   "light_model": "G1000W",
+   "tent": {
+    "width_ft": 3.937
+   }
+  },
+  {
+   "type": "custom:ppfd-3d-card",
+   "title": "My PPFD",
+   "unit_system": "metric",
+   "defaults": {
+    "height_inches": 24.02,
+    "num_plants": 4
+   },
+   "card_id": "ppfd_<random>",
+   "light_model": "G1000W",
+   "tent": {
+    "width_ft": 3.937
+   }
+  },
+  {
+   "type": "custom:ppfd-3d-card",
+   "title": "My PPFD",
+   "unit_system": "metric",
+   "defaults": {
+    "height_inches": 24.02,
+    "num_plants": 4,
+    "auto_brightness": true
+   },
+   "card_id": "ppfd_<random>",
+   "light_model": "G1000W",
+   "tent": {
+    "width_ft": 3.937
+   }
+  },
+  {
+   "type": "custom:ppfd-3d-card",
+   "title": "My PPFD",
+   "unit_system": "metric",
+   "defaults": {
+    "height_inches": 24.02,
+    "num_plants": 4,
+    "auto_brightness": true,
+    "brightness_source": "light.sf_dp1_light_1"
+   },
+   "card_id": "ppfd_<random>",
+   "light_model": "G1000W",
+   "tent": {
+    "width_ft": 3.937
+   }
+  },
+  {
+   "type": "custom:ppfd-3d-card",
+   "title": "My PPFD",
+   "unit_system": "imperial",
+   "defaults": {
+    "height_inches": 24.02,
+    "num_plants": 4,
+    "auto_brightness": true,
+    "brightness_source": "light.sf_dp1_light_1"
+   },
+   "card_id": "ppfd_<random>",
+   "light_model": "G1000W",
+   "tent": {
+    "width_ft": 3.937
+   }
+  },
+  {
+   "type": "custom:ppfd-3d-card",
+   "title": "My PPFD",
+   "unit_system": "imperial",
+   "defaults": {
+    "height_inches": 24.02,
+    "num_plants": 4,
+    "auto_brightness": true,
+    "brightness_source": "light.sf_dp1_light_1"
+   },
+   "card_id": "ppfd_<random>",
+   "light_model": "G1000W",
+   "tent": {
+    "width_ft": 3.937,
+    "height_ft": 7
+   }
+  }
+ ]
+}

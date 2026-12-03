@@ -1,0 +1,33 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ai_closed_models",
+    "value": "{\"temperature\":true}"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ai_closed_models",
+    "value": "{\"temperature\":true,\"humidity\":true}"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ai_closed_models",
+    "value": "{\"temperature\":true,\"humidity\":true,\"vpd\":true}"
+   }
+  ]
+ ],
+ "closed": 3,
+ "notes": []
+}

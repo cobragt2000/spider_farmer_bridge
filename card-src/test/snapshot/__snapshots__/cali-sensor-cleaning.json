@@ -1,0 +1,23 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_sensor_heating",
+   {
+    "entity_id": "binary_sensor.sf_dp1_sensor_cleaning",
+    "on": true
+   }
+  ],
+  [
+   "sf",
+   "set_sensor_heating",
+   {
+    "entity_id": "binary_sensor.sf_dp1_sensor_cleaning",
+    "on": false
+   }
+  ]
+ ],
+ "text": [
+  "Air Calibration Air Temp Air Humidity PPFD CO2 Soil Calibration Front Left Temp Moisture EC Substrate Leaf VPD VPD referenced to the leaf surface, which runs cooler than the air. Under the light leaves transpire and sit well below air; lights-off they settle near air temp — so set a Day and Night offset. Calibrate the day value from measurements if you like, then Apply. Leaf offset (day) °C Leaf offset (night) °C Calibrate from 5 readings Point an IR thermometer at 5 leaf spots and enter each. The average becomes leaf temp; the implied offset (leaf − air) fills the offset you pick below — Apply to save it. Measure under the light for Day, lights-off for Night. Day Night Avg 24.6°C · offset +0.0°C Use for day Sensor Cleaning Runs a self-clean heat cycle on the air temp/humidity probe (~2 hours). The probe's device turns off during it, then a 5-minute cooldown follows — Air Temp, Humidity and VPD pause until it finishes. Cleaning sensor… 1h 5m left Start cleaning Stop cleaning Apply Discard"
+ ]
+}

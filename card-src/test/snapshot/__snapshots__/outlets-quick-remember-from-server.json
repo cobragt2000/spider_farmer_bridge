@@ -1,0 +1,23 @@
+[
+ [
+  "sf",
+  "set_outlet_config",
+  {
+   "entity_id": "select.sf_ac5_outlet_1_mode",
+   "mode": "Cycle",
+   "config": {
+    "cycle_run": "30",
+    "cycle_off": "60"
+   }
+  }
+ ],
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "olq_ac5_1",
+   "value": ""
+  }
+ ]
+]

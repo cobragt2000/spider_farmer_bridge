@@ -1,0 +1,313 @@
+{
+ "rows": [
+  "🌱 Seedling cultivation",
+  "🌿 Cloning and seedling",
+  "🌿 Vegetative growth",
+  "🌸 Flowering period",
+  "🍂 Dry",
+  "💾 Autoflower",
+  "💾 Quick"
+ ],
+ "calls": [
+  [
+   "sf",
+   "set_plan",
+   {
+    "entity_id": "sensor.sf_dp1_plan",
+    "stages": [
+     {
+      "stageId": 11,
+      "label": "Seedling",
+      "start": 132778497,
+      "end": 132778516,
+      "alarm": 1790843400,
+      "target": {
+       "temp": {
+        "day": 24,
+        "night": 22,
+        "dz": 2
+       },
+       "humi": {
+        "day": 70,
+        "night": 65,
+        "dz": 5
+       },
+       "co2": {
+        "day": 600,
+        "night": 400,
+        "dz": 100
+       }
+      },
+      "light1": {
+       "mode": "Time Slot",
+       "go_dark": 0,
+       "turn_off": 0,
+       "ts_start": "06:00",
+       "ts_stop": "00:00",
+       "ts_bri": 60,
+       "ts_fade": 10,
+       "ppfd_target": 300,
+       "ppfd_start": "06:00",
+       "ppfd_stop": "00:00",
+       "ppfd_fade": 0,
+       "ppfd_min": 11,
+       "ppfd_max": 100
+      },
+      "light2": {
+       "mode": "Time Slot",
+       "ts_start": "05:00",
+       "ts_stop": "23:00",
+       "ts_bri": 100,
+       "ts_fade": 0,
+       "ppfd_target": 300,
+       "ppfd_start": "05:00",
+       "ppfd_stop": "23:00",
+       "ppfd_fade": 0,
+       "ppfd_min": 11,
+       "ppfd_max": 100,
+       "go_dark": 0,
+       "turn_off": 0
+      }
+     },
+     {
+      "stageId": 12,
+      "label": "Veg",
+      "start": 132778517,
+      "end": 132779018,
+      "alarm": 1792584000,
+      "target": {
+       "temp": {
+        "day": 26.5,
+        "night": 21,
+        "dz": 1.5
+       },
+       "humi": {
+        "day": 60,
+        "night": 55,
+        "dz": 5
+       },
+       "co2": {
+        "day": 900,
+        "night": 500,
+        "dz": 100
+       }
+      },
+      "light1": {
+       "mode": "PPFD",
+       "go_dark": 35,
+       "turn_off": 40,
+       "ts_start": "05:00",
+       "ts_stop": "23:00",
+       "ts_bri": 100,
+       "ts_fade": 0,
+       "ppfd_target": 650,
+       "ppfd_start": "05:00",
+       "ppfd_stop": "23:00",
+       "ppfd_fade": 30,
+       "ppfd_min": 20,
+       "ppfd_max": 100
+      },
+      "light2": {
+       "mode": "Time Slot",
+       "go_dark": 0,
+       "turn_off": 0,
+       "ts_start": "05:00",
+       "ts_stop": "23:00",
+       "ts_bri": 80,
+       "ts_fade": 15,
+       "ppfd_target": 300,
+       "ppfd_start": "05:00",
+       "ppfd_stop": "23:00",
+       "ppfd_fade": 0,
+       "ppfd_min": 11,
+       "ppfd_max": 100
+      }
+     },
+     {
+      "stageId": 13,
+      "label": "Flower",
+      "start": 132779019,
+      "end": 132779535,
+      "alarm": 1796990400,
+      "target": {
+       "temp": {
+        "day": 25,
+        "night": 20,
+        "dz": 2
+       },
+       "humi": {
+        "day": 50,
+        "night": 45,
+        "dz": 5
+       },
+       "co2": {
+        "day": 1000,
+        "night": 400,
+        "dz": 200
+       }
+      },
+      "light1": {
+       "mode": "Manual",
+       "go_dark": 0,
+       "turn_off": 0,
+       "ts_start": "05:00",
+       "ts_stop": "17:00",
+       "ts_bri": 0,
+       "ts_fade": 0,
+       "ppfd_target": 0,
+       "ppfd_start": "05:00",
+       "ppfd_stop": "17:00",
+       "ppfd_fade": 0,
+       "ppfd_min": 0,
+       "ppfd_max": 0
+      },
+      "light2": {
+       "mode": "Time Slot",
+       "ts_start": "05:00",
+       "ts_stop": "23:00",
+       "ts_bri": 100,
+       "ts_fade": 0,
+       "ppfd_target": 300,
+       "ppfd_start": "05:00",
+       "ppfd_stop": "23:00",
+       "ppfd_fade": 0,
+       "ppfd_min": 11,
+       "ppfd_max": 100,
+       "go_dark": 0,
+       "turn_off": 0
+      }
+     },
+     {
+      "stageId": null,
+      "label": "Early",
+      "start": 132779009,
+      "end": 132779028,
+      "alarm": 1796126400,
+      "target": {
+       "temp": {
+        "day": 25,
+        "night": 20,
+        "dz": 1
+       },
+       "humi": {
+        "day": 65,
+        "night": 60,
+        "dz": 5
+       }
+      },
+      "light1": {
+       "mode": "Time Slot",
+       "ts_start": "05:00",
+       "ts_stop": "23:00",
+       "ts_bri": 100,
+       "ts_fade": 0,
+       "ppfd_target": 300,
+       "ppfd_start": "05:00",
+       "ppfd_stop": "23:00",
+       "ppfd_fade": 0,
+       "ppfd_min": 11,
+       "ppfd_max": 100,
+       "go_dark": 0,
+       "turn_off": 0
+      },
+      "light2": {
+       "mode": "Time Slot",
+       "ts_start": "05:00",
+       "ts_stop": "23:00",
+       "ts_bri": 100,
+       "ts_fade": 0,
+       "ppfd_target": 300,
+       "ppfd_start": "05:00",
+       "ppfd_stop": "23:00",
+       "ppfd_fade": 0,
+       "ppfd_min": 11,
+       "ppfd_max": 100,
+       "go_dark": 0,
+       "turn_off": 0
+      }
+     },
+     {
+      "stageId": null,
+      "label": "Late",
+      "start": 132779029,
+      "end": 132779295,
+      "alarm": 1797854400,
+      "target": {
+       "temp": {
+        "day": 24,
+        "night": 20,
+        "dz": 1
+       },
+       "humi": {
+        "day": 65,
+        "night": 60,
+        "dz": 5
+       }
+      },
+      "light1": {
+       "mode": "Time Slot",
+       "ts_start": "05:00",
+       "ts_stop": "23:00",
+       "ts_bri": 100,
+       "ts_fade": 0,
+       "ppfd_target": 300,
+       "ppfd_start": "05:00",
+       "ppfd_stop": "23:00",
+       "ppfd_fade": 0,
+       "ppfd_min": 11,
+       "ppfd_max": 100,
+       "go_dark": 0,
+       "turn_off": 0
+      },
+      "light2": {
+       "mode": "Time Slot",
+       "ts_start": "05:00",
+       "ts_stop": "23:00",
+       "ts_bri": 100,
+       "ts_fade": 0,
+       "ppfd_target": 300,
+       "ppfd_start": "05:00",
+       "ppfd_stop": "23:00",
+       "ppfd_fade": 0,
+       "ppfd_min": 11,
+       "ppfd_max": 100,
+       "go_dark": 0,
+       "turn_off": 0
+      }
+     }
+    ],
+    "enabled": true
+   }
+  ],
+  [
+   "select",
+   "select_option",
+   {
+    "entity_id": "select.sf_dp1_light_1_mode",
+    "option": "PPFD - Plan"
+   }
+  ],
+  [
+   "light",
+   "turn_on",
+   {
+    "entity_id": "light.sf_dp1_light_1"
+   }
+  ],
+  [
+   "select",
+   "select_option",
+   {
+    "entity_id": "select.sf_dp1_light_2_mode",
+    "option": "PPFD - Plan"
+   }
+  ],
+  [
+   "light",
+   "turn_on",
+   {
+    "entity_id": "light.sf_dp1_light_2"
+   }
+  ]
+ ]
+}

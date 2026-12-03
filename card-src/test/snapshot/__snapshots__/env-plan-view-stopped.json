@@ -1,0 +1,34 @@
+{
+ "seg": [
+  "Environment"
+ ],
+ "view": {
+  "seg": [
+   "Planting Plan"
+  ],
+  "title": [
+   "Planting plan stopped"
+  ],
+  "sub": [
+   "3 stages · running the manual Environment targets"
+  ],
+  "pct": [],
+  "stages": [
+   "Seedling"
+  ],
+  "current": [],
+  "dates": 1,
+  "metrics": [
+   "Temp N 22° D 24°",
+   "Humidity N 65% D 70%",
+   "CO₂ N 400 D 600",
+   "Light 1 06:00–00:00 60%"
+  ],
+  "buttons": [
+   "Show all 3 stages",
+   "+ Add stage",
+   "+ From template",
+   "Start Plan"
+  ]
+ }
+}

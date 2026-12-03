@@ -1,0 +1,31 @@
+[
+ [
+  "select",
+  "select_option",
+  {
+   "entity_id": "select.sf_ac5_outlet_1_mode",
+   "option": "Time Slot"
+  }
+ ],
+ [
+  "sf",
+  "set_outlet_env",
+  {
+   "entity_id": "select.sf_ac5_outlet_1_mode",
+   "enabled": false,
+   "mode": "Temperature",
+   "direction": "Cooling"
+  }
+ ],
+ [
+  "sf",
+  "set_outlet_config",
+  {
+   "entity_id": "select.sf_ac5_outlet_2_mode",
+   "mode": "Temperature",
+   "config": {
+    "temp_device": "Heating"
+   }
+  }
+ ]
+]

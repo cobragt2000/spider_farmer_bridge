@@ -1,0 +1,34 @@
+{
+ "calls": [
+  [
+   "sf",
+   "timelapse_clear",
+   {
+    "tl_id": "grow_tent_cam_5m"
+   }
+  ]
+ ],
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "grow_tent_cam_5m"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  },
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "grow_tent_cam_5m"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  }
+ ],
+ "count": [
+  "3/3"
+ ]
+}

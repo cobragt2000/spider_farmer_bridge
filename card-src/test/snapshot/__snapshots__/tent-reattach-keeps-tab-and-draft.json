@@ -1,0 +1,16 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "show_trend",
+    "value": "1"
+   }
+  ]
+ ],
+ "active": [
+  "Settings"
+ ]
+}

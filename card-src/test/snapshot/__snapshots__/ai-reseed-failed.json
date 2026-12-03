@@ -1,0 +1,15 @@
+{
+ "calls": [
+  [
+   "sf",
+   "ai_reseed",
+   {}
+  ]
+ ],
+ "msg": [
+  "Failed: the durable AI store is off"
+ ],
+ "reseedDisabled": [
+  false
+ ]
+}

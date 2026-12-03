@@ -1,0 +1,55 @@
+{
+ "sections": [
+  "Air Calibration",
+  "Soil Calibration",
+  "Leaf VPD",
+  "Sensor Cleaning"
+ ],
+ "ctl": [
+  "Air Temp",
+  "Air Humidity",
+  "PPFD",
+  "CO2",
+  "Temp",
+  "Moisture",
+  "EC",
+  "Substrate"
+ ],
+ "probes": [
+  "Front Left"
+ ],
+ "rows": [
+  "Leaf offset (day)",
+  "Leaf offset (night)"
+ ],
+ "offsets": [
+  "-2",
+  "-0.5"
+ ],
+ "spots": [
+  "24.6",
+  "24.6",
+  "24.6",
+  "24.6",
+  "24.6"
+ ],
+ "foot": [
+  "Avg 24.6°C · offset +0.0°C"
+ ],
+ "useBtn": [
+  "Use for day"
+ ],
+ "selected": [
+  "-4.9",
+  "-9",
+  "-99",
+  "-190",
+  "-4.9",
+  "-19",
+  "-1.9",
+  "Soil"
+ ],
+ "apply": [
+  false
+ ]
+}

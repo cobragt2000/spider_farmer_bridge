@@ -1,0 +1,34 @@
+{
+ "labels": [
+  "Air Temp",
+  "Air Humi",
+  "Air VPD",
+  "Leaf VPD",
+  "CO2",
+  "PPFD",
+  "Soil Temp",
+  "Moisture",
+  "Soil EC",
+  "All Soil Stats"
+ ],
+ "vals": [
+  "--",
+  "--",
+  "--",
+  "--",
+  "820ppm",
+  "640µmol/m²/s",
+  "21.4°C",
+  "41%",
+  "1.6mS/cm",
+  "2 probes"
+ ],
+ "targets": [
+  "Cleaning · 1h 31m",
+  "Cleaning · 1h 31m",
+  "Cleaning · 1h 31m",
+  "Cleaning · 1h 31m"
+ ],
+ "sections": [],
+ "broom": 4
+}

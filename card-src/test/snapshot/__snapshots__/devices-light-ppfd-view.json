@@ -1,0 +1,24 @@
+{
+ "rows": [
+  "Mode",
+  "Power",
+  "Current",
+  "DLI · duration",
+  "Lighting period",
+  "Target PPFD",
+  "Dimming Range Min",
+  "Dimming Range Max",
+  "Simulate Sunrise/Sunset",
+  "Go dark",
+  "Turn off"
+ ],
+ "vals": [
+  "75% · 640 µmol",
+  "38.88 mol/m²/day · 18h 00min",
+  "640 µmol"
+ ],
+ "dli": [
+  "600 µmol DLI 38.9",
+  "Osc 3"
+ ]
+}

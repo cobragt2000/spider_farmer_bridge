@@ -1,0 +1,23 @@
+{
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "veg_side_cam_1d"
+  }
+ ],
+ "head": [
+  "Grow"
+ ],
+ "sub": [
+  "idle · 1 day · 12 frames"
+ ],
+ "empty": [
+  "No frames yet"
+ ],
+ "count": [
+  "0/0"
+ ],
+ "controls": [
+  "Start capture"
+ ]
+}

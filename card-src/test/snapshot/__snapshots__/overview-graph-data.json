@@ -1,0 +1,36 @@
+{
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-20T06:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_dp1_temperature"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  }
+ ],
+ "head": [
+  "Air Temp 1h 6h 12h 24h 7d 24.6°C"
+ ],
+ "note": [],
+ "stats": [
+  "min 22.8avg 24.2 max 25.6 band 25.0–27.0 °C"
+ ],
+ "yax": [
+  "28.422.4"
+ ],
+ "xax": [
+  "06:00 AM07:00 AM08:00 AM09:00 AM10:00 AM11:00 AM12:00 PM"
+ ],
+ "legend": [],
+ "paths": [
+  "M6.0 106.6 L90.7 106.6 L90.7 95.8 L175.3 95.8 L175.3 83.3 L260.0 83.3 L260.0 56.4 L344.7 56.4 L344.7 69.0 L429.3 69.0 L429.3 81.5 L514.0 81.5 L514.0 74.3"
+ ],
+ "circles": [
+  "106.6",
+  "56.4",
+  "74.3"
+ ]
+}

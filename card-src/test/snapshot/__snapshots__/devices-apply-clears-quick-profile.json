@@ -1,0 +1,19 @@
+[
+ [
+  "fan",
+  "set_percentage",
+  {
+   "entity_id": "fan.sf_dp1_fan",
+   "percentage": 70
+  }
+ ],
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "dlq_fan",
+   "value": ""
+  }
+ ]
+]

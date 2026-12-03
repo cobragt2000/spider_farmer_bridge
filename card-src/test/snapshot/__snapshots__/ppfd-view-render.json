@@ -1,0 +1,53 @@
+{
+ "snaps": [
+  {
+   "title": [
+    "PPFD visualizer"
+   ],
+   "model": "SE4500",
+   "tabs": [
+    "View"
+   ],
+   "stats": [
+    "Center PPFD1,800μmol/m²/s",
+    "Avg canopy1,279μmol/m²/s",
+    "Edge PPFD900μmol/m²/s",
+    "DLI @ 18h82.9mol/m²/d"
+   ],
+   "pnote": [
+    "2 plants · 1279–1279 μmol/m²/s at canopy"
+   ],
+   "zone": [
+    "High intensity — watch heat 15 cm light-to-canopy · 100% brightness · 18h light"
+   ],
+   "fields": [
+    [
+     "Light height 46 cm",
+     [
+      "46",
+      false
+     ]
+    ],
+    [
+     "Plant height 30 cm",
+     [
+      "30",
+      false
+     ]
+    ],
+    [
+     "Brightness 100%",
+     [
+      "100",
+      false
+     ]
+    ]
+   ]
+  }
+ ],
+ "labels": [
+  "1800",
+  "15 cm"
+ ],
+ "calls": []
+}

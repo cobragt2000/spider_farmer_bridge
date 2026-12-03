@@ -1,0 +1,15 @@
+{
+ "calls": [
+  [
+   "sf",
+   "ai_load_profile",
+   {
+    "id": 3,
+    "panel": "dp1"
+   }
+  ]
+ ],
+ "msg": [
+  "Failed: profile 3 not found"
+ ]
+}

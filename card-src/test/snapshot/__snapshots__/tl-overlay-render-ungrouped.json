@@ -1,0 +1,27 @@
+[
+ {
+  "text": "2026-11-20 08:00:00",
+  "style": "left:2%; top:4%; text-align:left; font-size:12px; color:#ffffff",
+  "cls": "tl-ov"
+ },
+ {
+  "text": "26.1°C",
+  "style": "right:20%; top:12.5%; text-align:right; font-size:12px; color:#ffffff",
+  "cls": "tl-ov"
+ },
+ {
+  "text": "59%",
+  "style": "left:3%; top:50%; text-align:left; font-size:12px; color:#ffffff",
+  "cls": "tl-ov"
+ },
+ {
+  "text": "—",
+  "style": "left:2%; top:40%; text-align:left; font-size:12px; color:#ffffff",
+  "cls": "tl-ov"
+ },
+ {
+  "text": "Day 3",
+  "style": "left:2%; top:52%; text-align:left; font-size:12px; color:#ffffff",
+  "cls": "tl-ov"
+ }
+]

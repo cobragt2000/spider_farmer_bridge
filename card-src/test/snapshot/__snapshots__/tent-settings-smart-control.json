@@ -1,0 +1,11 @@
+[
+ [
+  "sf",
+  "set_smart_control",
+  {
+   "entity_id": "switch.sf_dp1_dehumidifier",
+   "enabled": true,
+   "settings": {}
+  }
+ ]
+]

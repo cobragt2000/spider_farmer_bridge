@@ -1,0 +1,40 @@
+{
+ "notes": [
+  "Set up the Adaptive-climate AI Stats card. It's read-only — it visualises what the integration has learned and never controls a device."
+ ],
+ "labels": [
+  "Title",
+  "Panel"
+ ],
+ "options": [
+  "Auto (first found)",
+  "dp1",
+  "dp2"
+ ],
+ "selected": [
+  ""
+ ],
+ "selectedAttr": [
+  ""
+ ],
+ "title": [
+  "Flower tent"
+ ],
+ "emitted": [
+  {
+   "type": "custom:spider-ai-card",
+   "title": "Tent AI",
+   "panel": "dp2"
+  },
+  {
+   "type": "custom:spider-ai-card",
+   "title": "Flower tent",
+   "panel": "dp2"
+  },
+  {
+   "type": "custom:spider-ai-card",
+   "title": "Flower tent",
+   "panel": ""
+  }
+ ]
+}

@@ -1,0 +1,2792 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`colour wheel and settings draft > draftFromStatus 1`] = `
+{
+  "align": true,
+  "daily_at": "00:00",
+  "enabled": false,
+  "interval": 300,
+  "overlay": false,
+  "overlay_burn": false,
+  "overlay_color": "#ffffff",
+  "overlay_fields": [
+    "temp",
+    "humidity",
+    "vpd",
+    "timestamp",
+  ],
+  "overlay_font": 12,
+  "overlay_grouped": true,
+  "overlay_labels": true,
+  "overlay_orient": "v",
+  "overlay_panel": "",
+  "overlay_pos": {},
+  "retention": 7,
+}
+`;
+
+exports[`colour wheel and settings draft > draftFromStatus 2`] = `
+{
+  "align": true,
+  "daily_at": "00:00",
+  "enabled": false,
+  "interval": 300,
+  "overlay": false,
+  "overlay_burn": false,
+  "overlay_color": "#ffffff",
+  "overlay_fields": [
+    "temp",
+    "humidity",
+    "vpd",
+    "timestamp",
+  ],
+  "overlay_font": 12,
+  "overlay_grouped": true,
+  "overlay_labels": true,
+  "overlay_orient": "v",
+  "overlay_panel": "dp1",
+  "overlay_pos": {},
+  "retention": 7,
+}
+`;
+
+exports[`colour wheel and settings draft > draftFromStatus 3`] = `
+{
+  "align": false,
+  "daily_at": "06:30",
+  "enabled": true,
+  "interval": 600,
+  "overlay": true,
+  "overlay_burn": false,
+  "overlay_color": "#ff0000",
+  "overlay_fields": [
+    "day",
+  ],
+  "overlay_font": 16,
+  "overlay_grouped": false,
+  "overlay_labels": false,
+  "overlay_orient": "h",
+  "overlay_panel": "dp2",
+  "overlay_pos": {
+    "group": [
+      1,
+      2,
+    ],
+  },
+  "retention": 14,
+}
+`;
+
+exports[`colour wheel and settings draft > draftFromStatus 4`] = `
+{
+  "align": false,
+  "daily_at": "06:30",
+  "enabled": true,
+  "interval": 600,
+  "overlay": true,
+  "overlay_burn": false,
+  "overlay_color": "#ff0000",
+  "overlay_fields": [
+    "day",
+  ],
+  "overlay_font": 16,
+  "overlay_grouped": false,
+  "overlay_labels": false,
+  "overlay_orient": "h",
+  "overlay_panel": "dp2",
+  "overlay_pos": {
+    "group": [
+      1,
+      2,
+    ],
+  },
+  "retention": 14,
+}
+`;
+
+exports[`colour wheel and settings draft > draftFromStatus 5`] = `
+{
+  "align": true,
+  "daily_at": "00:00",
+  "enabled": false,
+  "interval": 300,
+  "overlay": false,
+  "overlay_burn": false,
+  "overlay_color": "#ffffff",
+  "overlay_fields": [
+    "temp",
+    "humidity",
+    "vpd",
+    "timestamp",
+  ],
+  "overlay_font": 12,
+  "overlay_grouped": true,
+  "overlay_labels": true,
+  "overlay_orient": "v",
+  "overlay_panel": "",
+  "overlay_pos": {},
+  "retention": 7,
+}
+`;
+
+exports[`colour wheel and settings draft > draftFromStatus 6`] = `
+{
+  "align": true,
+  "daily_at": "00:00",
+  "enabled": false,
+  "interval": 300,
+  "overlay": false,
+  "overlay_burn": false,
+  "overlay_color": "#ffffff",
+  "overlay_fields": [
+    "temp",
+    "humidity",
+    "vpd",
+    "timestamp",
+  ],
+  "overlay_font": 12,
+  "overlay_grouped": true,
+  "overlay_labels": true,
+  "overlay_orient": "v",
+  "overlay_panel": "dp1",
+  "overlay_pos": {},
+  "retention": 7,
+}
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 1`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 2`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 3`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 4`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 5`] = `
+[
+  128,
+  89,
+  89,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 6`] = `
+[
+  255,
+  179,
+  179,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 7`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 8`] = `
+[
+  128,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 9`] = `
+[
+  255,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 10`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 11`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 12`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 13`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 14`] = `
+[
+  128,
+  108,
+  89,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 15`] = `
+[
+  255,
+  217,
+  179,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 16`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 17`] = `
+[
+  128,
+  64,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 18`] = `
+[
+  255,
+  128,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 19`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 20`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 21`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 22`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 23`] = `
+[
+  128,
+  127,
+  89,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 24`] = `
+[
+  255,
+  255,
+  179,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 25`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 26`] = `
+[
+  128,
+  127,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 27`] = `
+[
+  255,
+  255,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 28`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 29`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 30`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 31`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 32`] = `
+[
+  128,
+  128,
+  89,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 33`] = `
+[
+  255,
+  255,
+  179,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 34`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 35`] = `
+[
+  128,
+  128,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 36`] = `
+[
+  255,
+  255,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 37`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 38`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 39`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 40`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 41`] = `
+[
+  90,
+  128,
+  89,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 42`] = `
+[
+  180,
+  255,
+  179,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 43`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 44`] = `
+[
+  2,
+  128,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 45`] = `
+[
+  4,
+  255,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 46`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 47`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 48`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 49`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 50`] = `
+[
+  89,
+  128,
+  89,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 51`] = `
+[
+  179,
+  255,
+  179,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 52`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 53`] = `
+[
+  0,
+  128,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 54`] = `
+[
+  0,
+  255,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 55`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 56`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 57`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 58`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 59`] = `
+[
+  89,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 60`] = `
+[
+  179,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 61`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 62`] = `
+[
+  0,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 63`] = `
+[
+  0,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 64`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 65`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 66`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 67`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 68`] = `
+[
+  89,
+  90,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 69`] = `
+[
+  179,
+  180,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 70`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 71`] = `
+[
+  0,
+  2,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 72`] = `
+[
+  0,
+  4,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 73`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 74`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 75`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 76`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 77`] = `
+[
+  89,
+  89,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 78`] = `
+[
+  179,
+  179,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 79`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 80`] = `
+[
+  0,
+  0,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 81`] = `
+[
+  0,
+  0,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 82`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 83`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 84`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 85`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 86`] = `
+[
+  127,
+  89,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 87`] = `
+[
+  254,
+  179,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 88`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 89`] = `
+[
+  125,
+  0,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 90`] = `
+[
+  251,
+  0,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 91`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 92`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 93`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 94`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 95`] = `
+[
+  128,
+  89,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 96`] = `
+[
+  255,
+  179,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 97`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 98`] = `
+[
+  128,
+  0,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 99`] = `
+[
+  255,
+  0,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 100`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 101`] = `
+[
+  128,
+  128,
+  128,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 102`] = `
+[
+  255,
+  255,
+  255,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 103`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 104`] = `
+[
+  128,
+  89,
+  89,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 105`] = `
+[
+  255,
+  179,
+  179,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 106`] = `
+[
+  0,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 107`] = `
+[
+  128,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 108`] = `
+[
+  255,
+  0,
+  0,
+]
+`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 109`] = `"#ffffff"`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 110`] = `"#00ffff"`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 111`] = `"#ff0000"`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 112`] = `"#8000ff"`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 113`] = `"#80ff00"`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 114`] = `"#ff49e6"`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 115`] = `"#00ff33"`;
+
+exports[`colour wheel and settings draft > hsv2rgb / wheelColor 116`] = `"#ffbe00"`;
+
+exports[`drag placement > dragMove 1`] = `
+[
+  0,
+  0,
+]
+`;
+
+exports[`drag placement > dragMove 2`] = `
+[
+  0,
+  0,
+]
+`;
+
+exports[`drag placement > dragMove 3`] = `
+[
+  21.1,
+  23.6,
+]
+`;
+
+exports[`drag placement > dragMove 4`] = `
+[
+  33.6,
+  22.2,
+]
+`;
+
+exports[`drag placement > dragMove 5`] = `
+[
+  16.4,
+  34.7,
+]
+`;
+
+exports[`drag placement > dragMove 6`] = `
+[
+  100,
+  76.4,
+]
+`;
+
+exports[`drag placement > dragMove 7`] = `
+[
+  100,
+  83.3,
+]
+`;
+
+exports[`drag placement > dragMove 8`] = `
+[
+  69.5,
+  45.8,
+]
+`;
+
+exports[`drag placement > dragMove 9`] = `
+[
+  0,
+  83.3,
+]
+`;
+
+exports[`drag placement > dragMove 10`] = `
+[
+  0,
+  0,
+]
+`;
+
+exports[`drag placement > dragMove 11`] = `
+[
+  0,
+  0.3,
+]
+`;
+
+exports[`drag placement > dragMove 12`] = `
+[
+  20.3,
+  17.2,
+]
+`;
+
+exports[`drag placement > dragMove 13`] = `
+[
+  32.8,
+  17.2,
+]
+`;
+
+exports[`drag placement > dragMove 14`] = `
+[
+  15.6,
+  28.3,
+]
+`;
+
+exports[`drag placement > dragMove 15`] = `
+[
+  100,
+  76.7,
+]
+`;
+
+exports[`drag placement > dragMove 16`] = `
+[
+  100,
+  95,
+]
+`;
+
+exports[`drag placement > dragMove 17`] = `
+[
+  62.5,
+  46.1,
+]
+`;
+
+exports[`drag placement > dragMove 18`] = `
+[
+  0,
+  95,
+]
+`;
+
+exports[`drag placement > dragMove 19`] = `
+[
+  0,
+  0,
+]
+`;
+
+exports[`drag placement > dragMove 20`] = `
+[
+  0.8,
+  1.4,
+]
+`;
+
+exports[`drag placement > dragMove 21`] = `
+[
+  21.9,
+  25,
+]
+`;
+
+exports[`drag placement > dragMove 22`] = `
+[
+  34.4,
+  23.6,
+]
+`;
+
+exports[`drag placement > dragMove 23`] = `
+[
+  17.2,
+  36.1,
+]
+`;
+
+exports[`drag placement > dragMove 24`] = `
+[
+  92.2,
+  77.8,
+]
+`;
+
+exports[`drag placement > dragMove 25`] = `
+[
+  100,
+  100,
+]
+`;
+
+exports[`drag placement > dragMove 26`] = `
+[
+  51.6,
+  47.2,
+]
+`;
+
+exports[`drag placement > dragMove 27`] = `
+[
+  0,
+  100,
+]
+`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 1`] = `"2026-11-20 08:15:00"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 2`] = `"20261120-0815"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 3`] = `"x"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 4`] = `""`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 5`] = `""`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 6`] = `"2026-11-20 08:15:00"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 7`] = `""`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 8`] = `"1 B"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 9`] = `"512 B"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 10`] = `"1023 B"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 11`] = `"1.0 KB"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 12`] = `"1.5 KB"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 13`] = `"10 KB"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 14`] = `"1.0 MB"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 15`] = `"3.0 MB"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 16`] = `"4.7 GB"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 17`] = `"1.4 TB"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 18`] = `"8185 TB"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 19`] = `""`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 20`] = `"0s"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 21`] = `"30s"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 22`] = `"59s"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 23`] = `"1 min"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 24`] = `"5 min"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 25`] = `"10 min"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 26`] = `"15 min"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 27`] = `"20 min"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 28`] = `"30 min"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 29`] = `"45 min"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 30`] = `"1 hr"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 31`] = `"2 hr"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 32`] = `"2 hr"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 33`] = `"1 day"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 34`] = `"2 day"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 35`] = `"10 min"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 36`] = `"0s"`;
+
+exports[`format helpers > fmtStamp / fmtSize / fmtInterval 37`] = `"0s"`;
+
+exports[`format helpers > waitMsg 1`] = `"Waiting for the first frame…"`;
+
+exports[`format helpers > waitMsg 2`] = `"Waiting for the first frame…"`;
+
+exports[`format helpers > waitMsg 3`] = `"Capturing…"`;
+
+exports[`format helpers > waitMsg 4`] = `"Capturing…"`;
+
+exports[`format helpers > waitMsg 5`] = `"First frame at 12:00 PM · in 30s"`;
+
+exports[`format helpers > waitMsg 6`] = `"First frame at 12:05 PM · in 5m 0s"`;
+
+exports[`format helpers > waitMsg 7`] = `"First frame at 1:41 PM · in 101m 7s"`;
+
+exports[`format helpers > waitMsg 8`] = `"First frame at 12:10 AM · in 730m 0s"`;
+
+exports[`format helpers > waitMsg 9`] = `"First frame at 11:59 PM · in 720m 0s"`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 1`] = `2026-11-18T00:00:00.000Z`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 2`] = `2026-01-01T00:00:00.000Z`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 3`] = `null`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 4`] = `null`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 5`] = `null`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 6`] = `3`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 7`] = `1`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 8`] = `14`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 9`] = `3`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 10`] = `21`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 11`] = `19`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 12`] = `32`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 13`] = `21`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 14`] = `1`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 15`] = `1`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 16`] = `1`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 17`] = `1`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 18`] = `1`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 19`] = `1`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 20`] = `1`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 21`] = `1`;
+
+exports[`format helpers > ymdDate / dayNumber / nowStamp 22`] = `"2026-11-20 12:00:00"`;
+
+exports[`overlay items > source 0 editing=false frame=false live=0 1`] = `[]`;
+
+exports[`overlay items > source 0 editing=false frame=false live=2 1`] = `[]`;
+
+exports[`overlay items > source 0 editing=false frame=true live=0 1`] = `[]`;
+
+exports[`overlay items > source 0 editing=false frame=true live=2 1`] = `[]`;
+
+exports[`overlay items > source 0 editing=true frame=false live=0 1`] = `[]`;
+
+exports[`overlay items > source 0 editing=true frame=false live=2 1`] = `[]`;
+
+exports[`overlay items > source 0 editing=true frame=true live=0 1`] = `[]`;
+
+exports[`overlay items > source 0 editing=true frame=true live=2 1`] = `[]`;
+
+exports[`overlay items > source 1 editing=false frame=false live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp —
+RH —
+VPD —
+Time —",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 1 editing=false frame=false live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp —
+RH —
+VPD —
+Time —",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 1 editing=false frame=true live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 24.1°C
+RH 57%
+VPD 1.2kPa
+2026-11-20 08:00:00",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 1 editing=false frame=true live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 24.1°C
+RH 57%
+VPD 1.2kPa
+2026-11-20 08:00:00",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 1 editing=true frame=false live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp —
+RH —
+VPD —
+NOW",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 1 editing=true frame=false live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 25°C
+RH —
+VPD —
+NOW",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 1 editing=true frame=true live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 24.1°C
+RH 57%
+VPD 1.2kPa
+2026-11-20 08:00:00",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 1 editing=true frame=true live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 25°C
+RH —
+VPD —
+2026-11-20 08:00:00",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 2 editing=false frame=false live=0 1`] = `
+[
+  {
+    "key": "timestamp",
+    "text": "Time —",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "ppfd",
+    "text": "PPFD —",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "co2",
+    "text": "CO2 —",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "unknown",
+    "text": "unknown —",
+    "x": 2,
+    "y": 64,
+  },
+]
+`;
+
+exports[`overlay items > source 2 editing=false frame=false live=2 1`] = `
+[
+  {
+    "key": "timestamp",
+    "text": "Time —",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "ppfd",
+    "text": "PPFD —",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "co2",
+    "text": "CO2 —",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "unknown",
+    "text": "unknown —",
+    "x": 2,
+    "y": 64,
+  },
+]
+`;
+
+exports[`overlay items > source 2 editing=false frame=true live=0 1`] = `
+[
+  {
+    "key": "timestamp",
+    "text": "2026-11-20 08:00:00",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "ppfd",
+    "text": "PPFD 600 µmol",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "co2",
+    "text": "CO2 —",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "unknown",
+    "text": "unknown —",
+    "x": 2,
+    "y": 64,
+  },
+]
+`;
+
+exports[`overlay items > source 2 editing=false frame=true live=2 1`] = `
+[
+  {
+    "key": "timestamp",
+    "text": "2026-11-20 08:00:00",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "ppfd",
+    "text": "PPFD 600 µmol",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "co2",
+    "text": "CO2 —",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "unknown",
+    "text": "unknown —",
+    "x": 2,
+    "y": 64,
+  },
+]
+`;
+
+exports[`overlay items > source 2 editing=true frame=false live=0 1`] = `
+[
+  {
+    "key": "timestamp",
+    "text": "NOW",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "ppfd",
+    "text": "PPFD —",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "co2",
+    "text": "CO2 —",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "unknown",
+    "text": "unknown —",
+    "x": 2,
+    "y": 64,
+  },
+]
+`;
+
+exports[`overlay items > source 2 editing=true frame=false live=2 1`] = `
+[
+  {
+    "key": "timestamp",
+    "text": "NOW",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "ppfd",
+    "text": "PPFD 640µmol",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "co2",
+    "text": "CO2 —",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "unknown",
+    "text": "unknown —",
+    "x": 2,
+    "y": 64,
+  },
+]
+`;
+
+exports[`overlay items > source 2 editing=true frame=true live=0 1`] = `
+[
+  {
+    "key": "timestamp",
+    "text": "2026-11-20 08:00:00",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "ppfd",
+    "text": "PPFD 600 µmol",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "co2",
+    "text": "CO2 —",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "unknown",
+    "text": "unknown —",
+    "x": 2,
+    "y": 64,
+  },
+]
+`;
+
+exports[`overlay items > source 2 editing=true frame=true live=2 1`] = `
+[
+  {
+    "key": "timestamp",
+    "text": "2026-11-20 08:00:00",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "ppfd",
+    "text": "PPFD 640µmol",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "co2",
+    "text": "CO2 —",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "unknown",
+    "text": "unknown —",
+    "x": 2,
+    "y": 64,
+  },
+]
+`;
+
+exports[`overlay items > source 3 editing=false frame=false live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "—   —",
+    "x": 60,
+    "y": 20,
+  },
+]
+`;
+
+exports[`overlay items > source 3 editing=false frame=false live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "—   —",
+    "x": 60,
+    "y": 20,
+  },
+]
+`;
+
+exports[`overlay items > source 3 editing=false frame=true live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "24.1°C   600 µmol",
+    "x": 60,
+    "y": 20,
+  },
+]
+`;
+
+exports[`overlay items > source 3 editing=false frame=true live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "24.1°C   600 µmol",
+    "x": 60,
+    "y": 20,
+  },
+]
+`;
+
+exports[`overlay items > source 3 editing=true frame=false live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "—   —",
+    "x": 60,
+    "y": 20,
+  },
+]
+`;
+
+exports[`overlay items > source 3 editing=true frame=false live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "25°C   640µmol",
+    "x": 60,
+    "y": 20,
+  },
+]
+`;
+
+exports[`overlay items > source 3 editing=true frame=true live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "24.1°C   600 µmol",
+    "x": 60,
+    "y": 20,
+  },
+]
+`;
+
+exports[`overlay items > source 3 editing=true frame=true live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "25°C   640µmol",
+    "x": 60,
+    "y": 20,
+  },
+]
+`;
+
+exports[`overlay items > source 4 editing=false frame=false live=0 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 80,
+    "y": 5,
+  },
+  {
+    "key": "humidity",
+    "text": "RH —",
+    "x": 7,
+    "y": 9,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 28,
+  },
+]
+`;
+
+exports[`overlay items > source 4 editing=false frame=false live=2 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 80,
+    "y": 5,
+  },
+  {
+    "key": "humidity",
+    "text": "RH —",
+    "x": 7,
+    "y": 9,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 28,
+  },
+]
+`;
+
+exports[`overlay items > source 4 editing=false frame=true live=0 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 80,
+    "y": 5,
+  },
+  {
+    "key": "humidity",
+    "text": "RH 57%",
+    "x": 7,
+    "y": 9,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 28,
+  },
+]
+`;
+
+exports[`overlay items > source 4 editing=false frame=true live=2 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 80,
+    "y": 5,
+  },
+  {
+    "key": "humidity",
+    "text": "RH 57%",
+    "x": 7,
+    "y": 9,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 28,
+  },
+]
+`;
+
+exports[`overlay items > source 4 editing=true frame=false live=0 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 80,
+    "y": 5,
+  },
+  {
+    "key": "humidity",
+    "text": "RH —",
+    "x": 7,
+    "y": 9,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 28,
+  },
+]
+`;
+
+exports[`overlay items > source 4 editing=true frame=false live=2 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 80,
+    "y": 5,
+  },
+  {
+    "key": "humidity",
+    "text": "RH —",
+    "x": 7,
+    "y": 9,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 28,
+  },
+]
+`;
+
+exports[`overlay items > source 4 editing=true frame=true live=0 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 80,
+    "y": 5,
+  },
+  {
+    "key": "humidity",
+    "text": "RH 57%",
+    "x": 7,
+    "y": 9,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 28,
+  },
+]
+`;
+
+exports[`overlay items > source 4 editing=true frame=true live=2 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 80,
+    "y": 5,
+  },
+  {
+    "key": "humidity",
+    "text": "RH —",
+    "x": 7,
+    "y": 9,
+  },
+  {
+    "key": "day",
+    "text": "Day 4",
+    "x": 2,
+    "y": 28,
+  },
+]
+`;
+
+exports[`overlay items > source 5 editing=false frame=false live=0 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 64,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 76,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 88,
+  },
+]
+`;
+
+exports[`overlay items > source 5 editing=false frame=false live=2 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 64,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 76,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 88,
+  },
+]
+`;
+
+exports[`overlay items > source 5 editing=false frame=true live=0 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 64,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 76,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 88,
+  },
+]
+`;
+
+exports[`overlay items > source 5 editing=false frame=true live=2 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 64,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 76,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 88,
+  },
+]
+`;
+
+exports[`overlay items > source 5 editing=true frame=false live=0 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 64,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 76,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp —",
+    "x": 2,
+    "y": 88,
+  },
+]
+`;
+
+exports[`overlay items > source 5 editing=true frame=false live=2 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 64,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 76,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 88,
+  },
+]
+`;
+
+exports[`overlay items > source 5 editing=true frame=true live=0 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 64,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 76,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 88,
+  },
+]
+`;
+
+exports[`overlay items > source 5 editing=true frame=true live=2 1`] = `
+[
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 4,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 16,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 28,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 40,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 52,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 64,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 76,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 88,
+  },
+  {
+    "key": "temp",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 88,
+  },
+]
+`;
+
+exports[`overlay items > source 6 editing=false frame=false live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp —",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 6 editing=false frame=false live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp —",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 6 editing=false frame=true live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 6 editing=false frame=true live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 6 editing=true frame=false live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp —",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 6 editing=true frame=false live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 6 editing=true frame=true live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 24.1°C",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 6 editing=true frame=true live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 25°C",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 7 editing=false frame=false live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp —
+Time —",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 7 editing=false frame=false live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp —
+Time —",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 7 editing=false frame=true live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 24.1°C
+2026-11-20 08:00:00",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 7 editing=false frame=true live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 24.1°C
+2026-11-20 08:00:00",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 7 editing=true frame=false live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp —
+NOW",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 7 editing=true frame=false live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 25°C
+NOW",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 7 editing=true frame=true live=0 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 24.1°C
+2026-11-20 08:00:00",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;
+
+exports[`overlay items > source 7 editing=true frame=true live=2 1`] = `
+[
+  {
+    "key": "group",
+    "text": "Temp 25°C
+2026-11-20 08:00:00",
+    "x": 2,
+    "y": 70,
+  },
+]
+`;

@@ -1,0 +1,21 @@
+[
+ [
+  "sf",
+  "apply_bundle",
+  {
+   "entity_id": "select.sf_dp1_blower_mode_set",
+   "module": "blower",
+   "settings": {
+    "schedule_speed": 0,
+    "standby_speed": 39
+   }
+  }
+ ],
+ [
+  "switch",
+  "turn_on",
+  {
+   "entity_id": "switch.sf_dp1_blower_close_co2"
+  }
+ ]
+]

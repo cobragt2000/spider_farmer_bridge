@@ -1,0 +1,22 @@
+{
+ "title": [
+  "Spider Light"
+ ],
+ "device": [
+  "SF SE5000 7B21"
+ ],
+ "dial": [
+  "75%"
+ ],
+ "modes": [
+  "Manual",
+  "Automatic"
+ ],
+ "active": [
+  "Manual"
+ ],
+ "slider": "75",
+ "power": true,
+ "periods": 0,
+ "apply": false
+}

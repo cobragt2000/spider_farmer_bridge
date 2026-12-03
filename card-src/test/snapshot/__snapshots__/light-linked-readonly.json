@@ -1,0 +1,18 @@
+{
+ "calls": [],
+ "modes": [
+  "Manual",
+  "Automatic",
+  "Linked"
+ ],
+ "active": [
+  "Linked"
+ ],
+ "note": [
+  "Linked — a controller (cb/ac) connected by RJ12 is driving this light."
+ ],
+ "powerDisabled": true,
+ "sliderDisabled": true,
+ "applyBar": 0,
+ "periods": 0
+}

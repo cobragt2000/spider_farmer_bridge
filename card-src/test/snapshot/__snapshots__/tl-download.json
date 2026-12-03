@@ -1,0 +1,25 @@
+{
+ "calls": [],
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "grow_tent_cam_5m"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  },
+  {
+   "type": "sf/timelapse/export_url",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  }
+ ],
+ "opened": [
+  [
+   "/api/sf_timelapse/entry1/grow_tent_cam_5m/20261118-060000/timelapse.mp4?authSig=x",
+   "_blank"
+  ]
+ ]
+}

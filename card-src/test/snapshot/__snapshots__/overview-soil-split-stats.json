@@ -1,0 +1,51 @@
+{
+ "labels": [
+  "Air Temp",
+  "Air Humi",
+  "Air VPD",
+  "Leaf VPD",
+  "CO2",
+  "PPFD",
+  "Front Left Temp",
+  "Front Left Moisture",
+  "Front Left EC",
+  "Soil 2 Temp",
+  "Soil 2 Moisture",
+  "Soil 2 EC",
+  "All Soil Stats"
+ ],
+ "vals": [
+  "24.6°C",
+  "58.2%",
+  "1.28kPa",
+  "1.05kPa",
+  "820ppm",
+  "640µmol/m²/s",
+  "21.2°C",
+  "40%",
+  "1.5mS/cm",
+  "21.6°C",
+  "42%",
+  "1.7mS/cm",
+  "2 probes"
+ ],
+ "targets": [
+  "target 0.80–1.20 kPa"
+ ],
+ "sections": [],
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-20T06:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_dp1_soil2_ec"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  }
+ ],
+ "head": [
+  "Soil 2 · EC 1h 6h 12h 24h 7d"
+ ]
+}

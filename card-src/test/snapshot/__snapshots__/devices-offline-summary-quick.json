@@ -1,0 +1,20 @@
+{
+ "summary": [
+  "Manual",
+  "Manual",
+  "Manual",
+  "EnvironmentPri Humid60% · Stby 20%",
+  "Manual",
+  "Manual",
+  "EnvironmentHumidity · High"
+ ],
+ "quick": [
+  "Light 1",
+  "Light 2",
+  "Fan",
+  "Blower",
+  "Heater",
+  "Humidifier",
+  "Dehumidifier"
+ ]
+}

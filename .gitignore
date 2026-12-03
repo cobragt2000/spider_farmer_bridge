@@ -7,6 +7,13 @@ custom_components/sf/logs/
 config/sf/
 BACKLOG.md
 
+# Card build + harness artifacts (card-src)
+card-src/node_modules/
+card-src/dist/
+*.tsbuildinfo
+# Visual-check output — regenerate locally with card-src/test/visual/shoot.mjs
+card-src/test/visual/screens/
+
 # OS / editor / tooling artifacts
 .DS_Store
 .mypy_cache/

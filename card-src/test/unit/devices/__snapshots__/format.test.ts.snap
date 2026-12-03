@@ -1,0 +1,3920 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`device text helpers > deviceFault 1`] = `null`;
+
+exports[`device text helpers > deviceFault 2`] = `null`;
+
+exports[`device text helpers > deviceFault 3`] = `null`;
+
+exports[`device text helpers > deviceFault 4`] = `null`;
+
+exports[`device text helpers > deviceFault 5`] = `null`;
+
+exports[`device text helpers > deviceFault 6`] = `"EMPTY"`;
+
+exports[`device text helpers > deviceFault 7`] = `null`;
+
+exports[`device text helpers > deviceFault 8`] = `null`;
+
+exports[`device text helpers > deviceFault 9`] = `null`;
+
+exports[`device text helpers > deviceFault 10`] = `null`;
+
+exports[`device text helpers > deviceFault 11`] = `null`;
+
+exports[`device text helpers > deviceFault 12`] = `null`;
+
+exports[`device text helpers > deviceFault 13`] = `null`;
+
+exports[`device text helpers > deviceFault 14`] = `null`;
+
+exports[`device text helpers > deviceFault 15`] = `null`;
+
+exports[`device text helpers > deviceFault 16`] = `null`;
+
+exports[`device text helpers > deviceFault 17`] = `null`;
+
+exports[`device text helpers > deviceFault 18`] = `null`;
+
+exports[`device text helpers > deviceFault 19`] = `null`;
+
+exports[`device text helpers > deviceFault 20`] = `null`;
+
+exports[`device text helpers > deviceFault 21`] = `"FULL"`;
+
+exports[`device text helpers > deviceFault 22`] = `null`;
+
+exports[`device text helpers > deviceFault 23`] = `null`;
+
+exports[`device text helpers > deviceFault 24`] = `null`;
+
+exports[`device text helpers > deviceFault 25`] = `null`;
+
+exports[`device text helpers > deviceFault 26`] = `null`;
+
+exports[`device text helpers > deviceFault 27`] = `null`;
+
+exports[`device text helpers > deviceFault 28`] = `null`;
+
+exports[`device text helpers > deviceFault 29`] = `null`;
+
+exports[`device text helpers > deviceFault 30`] = `null`;
+
+exports[`device text helpers > deviceFault 31`] = `null`;
+
+exports[`device text helpers > deviceFault 32`] = `null`;
+
+exports[`device text helpers > deviceFault 33`] = `"Alarm"`;
+
+exports[`device text helpers > deviceFault 34`] = `null`;
+
+exports[`device text helpers > deviceFault 35`] = `null`;
+
+exports[`device text helpers > deviceFault 36`] = `null`;
+
+exports[`device text helpers > deviceFault 37`] = `null`;
+
+exports[`device text helpers > deviceFault 38`] = `null`;
+
+exports[`device text helpers > deviceFault 39`] = `null`;
+
+exports[`device text helpers > deviceFault 40`] = `null`;
+
+exports[`device text helpers > deviceFault 41`] = `null`;
+
+exports[`device text helpers > deviceFault 42`] = `null`;
+
+exports[`device text helpers > deviceLevelSensor 1`] = `
+{
+  "eid": "sensor.sf_dp1_light_1_brightness",
+  "word": "Brightness",
+}
+`;
+
+exports[`device text helpers > deviceLevelSensor 2`] = `null`;
+
+exports[`device text helpers > deviceLevelSensor 3`] = `
+{
+  "eid": "sensor.sf_dp1_fan_speed",
+  "word": "Speed",
+}
+`;
+
+exports[`device text helpers > deviceLevelSensor 4`] = `
+{
+  "eid": "sensor.sf_dp1_blower_speed",
+  "word": "Speed",
+}
+`;
+
+exports[`device text helpers > deviceLevelSensor 5`] = `
+{
+  "eid": "sensor.sf_dp1_heater_level",
+  "word": "Level",
+}
+`;
+
+exports[`device text helpers > deviceLevelSensor 6`] = `
+{
+  "eid": "sensor.sf_dp1_humidifier_level",
+  "word": "Level",
+}
+`;
+
+exports[`device text helpers > deviceLevelSensor 7`] = `null`;
+
+exports[`device text helpers > deviceLevelSensor 8`] = `null`;
+
+exports[`device text helpers > deviceLevelSensor 9`] = `null`;
+
+exports[`device text helpers > deviceLevelSensor 10`] = `
+{
+  "eid": "sensor.sf_dp1_fan_speed",
+  "word": "Speed",
+}
+`;
+
+exports[`device text helpers > deviceLevelSensor 11`] = `
+{
+  "eid": "sensor.sf_dp1_blower_speed",
+  "word": "Speed",
+}
+`;
+
+exports[`device text helpers > deviceLevelSensor 12`] = `null`;
+
+exports[`device text helpers > deviceLevelSensor 13`] = `
+{
+  "eid": "sensor.sf_dp1_humidifier_level",
+  "word": "Level",
+}
+`;
+
+exports[`device text helpers > deviceLevelSensor 14`] = `null`;
+
+exports[`device text helpers > deviceStateText for every device and state 1`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 2`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 3`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 4`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 5`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 6`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 7`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 8`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 9`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 10`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 11`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 12`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 13`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 14`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 15`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 16`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 17`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 18`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 19`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 20`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 21`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 22`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 23`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 24`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 25`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 26`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 27`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 28`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 29`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 30`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 31`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 32`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 33`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 34`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 35`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 36`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 37`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 38`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 39`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 40`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 41`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 42`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 43`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 44`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 45`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 46`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 47`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 48`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 49`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 50`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 51`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 52`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 53`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 54`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 55`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 56`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 57`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 58`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 59`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 60`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 61`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 62`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 63`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 64`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 65`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 66`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 67`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 68`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 69`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 70`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 71`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 72`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 73`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 74`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 75`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 76`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 77`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 78`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 79`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 80`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 81`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 82`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 83`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 84`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 85`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 86`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 87`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 88`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 89`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 90`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 91`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 92`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 93`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 94`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 95`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 96`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 97`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 98`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 99`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 100`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 101`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 102`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 103`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 104`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 105`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 106`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 107`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 108`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 109`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 110`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 111`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 112`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 113`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 114`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 115`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 116`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 117`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 118`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 119`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 120`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 121`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 122`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 123`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 124`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 125`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 126`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 127`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 128`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 129`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 130`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 131`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 132`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 133`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 134`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 135`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 136`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 137`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 138`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 139`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 140`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 141`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 142`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 143`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 144`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 145`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 146`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 147`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 148`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 149`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 150`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 151`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 152`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 153`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 154`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 155`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 156`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 157`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 158`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 159`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 160`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 161`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 162`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 163`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 164`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 165`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 166`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 167`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 168`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 169`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 170`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 171`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 172`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 173`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 174`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 175`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 176`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 177`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 178`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 179`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 180`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 181`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 182`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 183`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 184`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 185`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 186`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 187`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 188`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 189`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 190`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 191`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 192`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 193`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 194`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 195`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 196`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 197`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 198`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 199`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 200`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 201`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 202`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 203`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 204`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 205`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 206`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 207`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 208`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 209`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 210`] = `"50%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 211`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 212`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 213`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 214`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 215`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 216`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 217`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 218`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 219`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 220`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 221`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 222`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 223`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 224`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 225`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 226`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 227`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 228`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 229`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 230`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 231`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 232`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 233`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 234`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 235`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 236`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 237`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 238`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 239`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 240`] = `"0%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 241`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 242`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 243`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 244`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 245`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 246`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 247`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 248`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 249`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 250`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 251`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 252`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 253`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 254`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 255`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 256`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 257`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 258`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 259`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 260`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 261`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 262`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 263`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 264`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 265`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 266`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 267`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 268`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 269`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 270`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 271`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 272`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 273`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 274`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 275`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 276`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 277`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 278`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 279`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 280`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 281`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 282`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 283`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 284`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 285`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 286`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 287`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 288`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 289`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 290`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 291`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 292`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 293`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 294`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 295`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 296`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 297`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 298`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 299`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 300`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 301`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 302`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 303`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 304`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 305`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 306`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 307`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 308`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 309`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 310`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 311`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 312`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 313`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 314`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 315`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 316`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 317`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 318`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 319`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 320`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 321`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 322`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 323`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 324`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 325`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 326`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 327`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 328`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 329`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 330`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 331`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 332`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 333`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 334`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 335`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 336`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 337`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 338`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 339`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 340`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 341`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 342`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 343`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 344`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 345`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 346`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 347`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 348`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 349`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 350`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 351`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 352`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 353`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 354`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 355`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 356`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 357`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 358`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 359`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 360`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 361`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 362`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 363`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 364`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 365`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 366`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 367`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 368`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 369`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 370`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 371`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 372`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 373`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 374`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 375`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 376`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 377`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 378`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 379`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 380`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 381`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 382`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 383`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 384`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 385`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 386`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 387`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 388`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 389`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 390`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 391`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 392`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 393`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 394`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 395`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 396`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 397`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 398`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 399`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 400`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 401`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 402`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 403`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 404`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 405`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 406`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 407`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 408`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 409`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 410`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 411`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 412`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 413`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 414`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 415`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 416`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 417`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 418`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 419`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 420`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 421`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 422`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 423`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 424`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 425`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 426`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 427`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 428`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 429`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 430`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 431`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 432`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 433`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 434`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 435`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 436`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 437`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 438`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 439`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 440`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 441`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 442`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 443`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 444`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 445`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 446`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 447`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 448`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 449`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 450`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 451`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 452`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 453`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 454`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 455`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 456`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 457`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 458`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 459`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 460`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 461`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 462`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 463`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 464`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 465`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 466`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 467`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 468`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 469`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 470`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 471`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 472`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 473`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 474`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 475`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 476`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 477`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 478`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 479`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 480`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 481`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 482`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 483`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 484`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 485`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 486`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 487`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 488`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 489`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 490`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 491`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 492`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 493`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 494`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 495`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 496`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 497`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 498`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 499`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 500`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 501`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 502`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 503`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 504`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 505`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 506`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 507`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 508`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 509`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 510`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 511`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 512`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 513`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 514`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 515`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 516`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 517`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 518`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 519`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 520`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 521`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 522`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 523`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 524`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 525`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 526`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 527`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 528`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 529`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 530`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 531`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 532`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 533`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 534`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 535`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 536`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 537`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 538`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 539`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 540`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 541`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 542`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 543`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 544`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 545`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 546`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 547`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 548`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 549`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 550`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 551`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 552`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 553`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 554`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 555`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 556`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 557`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 558`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 559`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 560`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 561`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 562`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 563`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 564`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 565`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 566`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 567`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 568`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 569`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 570`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 571`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 572`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 573`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 574`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 575`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 576`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 577`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 578`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 579`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 580`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 581`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 582`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 583`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 584`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 585`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 586`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 587`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 588`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 589`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 590`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 591`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 592`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 593`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 594`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 595`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 596`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 597`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 598`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 599`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 600`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 601`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 602`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 603`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 604`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 605`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 606`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 607`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 608`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 609`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 610`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 611`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 612`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 613`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 614`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 615`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 616`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 617`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 618`] = `"33%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 619`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 620`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 621`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 622`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 623`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 624`] = `"100%"`;
+
+exports[`device text helpers > deviceStateText for every device and state 625`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 626`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 627`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 628`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 629`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 630`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 631`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 632`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 633`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 634`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 635`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 636`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 637`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 638`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 639`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 640`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 641`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 642`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 643`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 644`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 645`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 646`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 647`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 648`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 649`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 650`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 651`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 652`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 653`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 654`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 655`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 656`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 657`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 658`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 659`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 660`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 661`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 662`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 663`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 664`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 665`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 666`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 667`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 668`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 669`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 670`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 671`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 672`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 673`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 674`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 675`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 676`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 677`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 678`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 679`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 680`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 681`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 682`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 683`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 684`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 685`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 686`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 687`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 688`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 689`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 690`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 691`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 692`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 693`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 694`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 695`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 696`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 697`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 698`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 699`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 700`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 701`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 702`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 703`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 704`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 705`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 706`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 707`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 708`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 709`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 710`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 711`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 712`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 713`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 714`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 715`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 716`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 717`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 718`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 719`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 720`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 721`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 722`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 723`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 724`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 725`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 726`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 727`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 728`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 729`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 730`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 731`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 732`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 733`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 734`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 735`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 736`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 737`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 738`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 739`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 740`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 741`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 742`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 743`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 744`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 745`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 746`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 747`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 748`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 749`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 750`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 751`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 752`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 753`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 754`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 755`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 756`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 757`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 758`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 759`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 760`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 761`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 762`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 763`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 764`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 765`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 766`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 767`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 768`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 769`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 770`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 771`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 772`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 773`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 774`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 775`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 776`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 777`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 778`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 779`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 780`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 781`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 782`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 783`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 784`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 785`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 786`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 787`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 788`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 789`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 790`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 791`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 792`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 793`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 794`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 795`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 796`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 797`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 798`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 799`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 800`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 801`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 802`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 803`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 804`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 805`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 806`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 807`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 808`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 809`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 810`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 811`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 812`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 813`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 814`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 815`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 816`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 817`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 818`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 819`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 820`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 821`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 822`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 823`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 824`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 825`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 826`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 827`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 828`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 829`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 830`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 831`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 832`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 833`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 834`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 835`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 836`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 837`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 838`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 839`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 840`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 841`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 842`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 843`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 844`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 845`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 846`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 847`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 848`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 849`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 850`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 851`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 852`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 853`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 854`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 855`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 856`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 857`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 858`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 859`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 860`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 861`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 862`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 863`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 864`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 865`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 866`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 867`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 868`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 869`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 870`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 871`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 872`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 873`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 874`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 875`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 876`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 877`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 878`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 879`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 880`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 881`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 882`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 883`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 884`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 885`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 886`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 887`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 888`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 889`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 890`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 891`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 892`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 893`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 894`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 895`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 896`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 897`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 898`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 899`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 900`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 901`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 902`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 903`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 904`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 905`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 906`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 907`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 908`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 909`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 910`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 911`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 912`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 913`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 914`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 915`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 916`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 917`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 918`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 919`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 920`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 921`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 922`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 923`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 924`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 925`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 926`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 927`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 928`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 929`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 930`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 931`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 932`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 933`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 934`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 935`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 936`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 937`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 938`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 939`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 940`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 941`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 942`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 943`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 944`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 945`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 946`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 947`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 948`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 949`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 950`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 951`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 952`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 953`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 954`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 955`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 956`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 957`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 958`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 959`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 960`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 961`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 962`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 963`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 964`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 965`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 966`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 967`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 968`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 969`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 970`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 971`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 972`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 973`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 974`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 975`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 976`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 977`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 978`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 979`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 980`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 981`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 982`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 983`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 984`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 985`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 986`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 987`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 988`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 989`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 990`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 991`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 992`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 993`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 994`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 995`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 996`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 997`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 998`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 999`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1000`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1001`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1002`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1003`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1004`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1005`] = `"L3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1006`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1007`] = `"LOff"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1008`] = `"LHigh"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1009`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1010`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1011`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1012`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1013`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1014`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1015`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1016`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1017`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1018`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1019`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1020`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1021`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1022`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1023`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1024`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1025`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1026`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1027`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1028`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1029`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1030`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1031`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1032`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1033`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1034`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1035`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1036`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1037`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1038`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1039`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1040`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1041`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1042`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1043`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1044`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1045`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1046`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1047`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1048`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1049`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1050`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1051`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1052`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1053`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1054`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1055`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1056`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1057`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1058`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1059`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1060`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1061`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1062`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1063`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1064`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1065`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1066`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1067`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1068`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1069`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1070`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1071`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1072`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1073`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1074`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1075`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1076`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1077`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1078`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1079`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1080`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1081`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1082`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1083`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1084`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1085`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1086`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1087`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1088`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1089`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1090`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1091`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1092`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1093`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1094`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1095`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1096`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1097`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1098`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1099`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1100`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1101`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1102`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1103`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1104`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1105`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1106`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1107`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1108`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1109`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1110`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1111`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1112`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1113`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1114`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1115`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1116`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1117`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1118`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1119`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1120`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1121`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1122`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1123`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1124`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1125`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1126`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1127`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1128`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1129`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1130`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1131`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1132`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1133`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1134`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1135`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1136`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1137`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1138`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1139`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1140`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1141`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1142`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1143`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1144`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1145`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1146`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1147`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1148`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1149`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1150`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1151`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1152`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1153`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1154`] = `"0"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1155`] = `"3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1156`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1157`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1158`] = `"High"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1159`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1160`] = `"0"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1161`] = `"3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1162`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1163`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1164`] = `"High"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1165`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1166`] = `"0"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1167`] = `"3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1168`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1169`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1170`] = `"High"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1171`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1172`] = `"0"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1173`] = `"3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1174`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1175`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1176`] = `"High"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1177`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1178`] = `"0"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1179`] = `"3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1180`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1181`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1182`] = `"High"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1183`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1184`] = `"0"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1185`] = `"3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1186`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1187`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1188`] = `"High"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1189`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1190`] = `"0"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1191`] = `"3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1192`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1193`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1194`] = `"High"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1195`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1196`] = `"0"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1197`] = `"3"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1198`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1199`] = `"On"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1200`] = `"High"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1201`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1202`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1203`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1204`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1205`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1206`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1207`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1208`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1209`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1210`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1211`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1212`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1213`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1214`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1215`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1216`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1217`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1218`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1219`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1220`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1221`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1222`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1223`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1224`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1225`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1226`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1227`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1228`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1229`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1230`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1231`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1232`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1233`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1234`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1235`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1236`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1237`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1238`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1239`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1240`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1241`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1242`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1243`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1244`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1245`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1246`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1247`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1248`] = `"Off"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1249`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1250`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1251`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1252`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1253`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1254`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1255`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1256`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1257`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1258`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1259`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1260`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1261`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1262`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1263`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1264`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1265`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1266`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1267`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1268`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1269`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1270`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1271`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1272`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1273`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1274`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1275`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1276`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1277`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1278`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1279`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1280`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1281`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1282`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1283`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1284`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1285`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1286`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1287`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1288`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1289`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1290`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1291`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1292`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1293`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1294`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1295`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1296`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1297`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1298`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1299`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1300`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1301`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1302`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1303`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1304`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1305`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1306`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1307`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1308`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1309`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1310`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1311`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1312`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1313`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1314`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1315`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1316`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1317`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1318`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1319`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1320`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1321`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1322`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1323`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1324`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1325`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1326`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1327`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1328`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1329`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1330`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1331`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1332`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1333`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1334`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1335`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1336`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1337`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1338`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1339`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1340`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1341`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1342`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1343`] = `"Offline"`;
+
+exports[`device text helpers > deviceStateText for every device and state 1344`] = `"Offline"`;
+
+exports[`device text helpers > durMinutes / durationText over text entities 1`] = `1080`;
+
+exports[`device text helpers > durMinutes / durationText over text entities 2`] = `"18h 00min"`;
+
+exports[`device text helpers > durMinutes / durationText over text entities 3`] = `1440`;
+
+exports[`device text helpers > durMinutes / durationText over text entities 4`] = `"24h 00min"`;
+
+exports[`device text helpers > durMinutes / durationText over text entities 5`] = `390`;
+
+exports[`device text helpers > durMinutes / durationText over text entities 6`] = `"6h 30min"`;
+
+exports[`device text helpers > durMinutes / durationText over text entities 7`] = `null`;
+
+exports[`device text helpers > durMinutes / durationText over text entities 8`] = `null`;
+
+exports[`device text helpers > durMinutes / durationText over text entities 9`] = `735`;
+
+exports[`device text helpers > durMinutes / durationText over text entities 10`] = `"12h 15min"`;
+
+exports[`device text helpers > durMinutes / durationText over text entities 11`] = `null`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 1`] = `"00:00"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 2`] = `"05:00"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 3`] = `"5:07"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 4`] = `"11:59"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 5`] = `"12:00"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 6`] = `"12:30"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 7`] = `"23:59"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 8`] = `"24:00"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 9`] = `""`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 10`] = `"abc"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 11`] = `"7:5"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 12`] = `"06:00:00"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 13`] = `"12:00am"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 14`] = `"5:00am"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 15`] = `"5:07am"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 16`] = `"11:59am"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 17`] = `"12:00pm"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 18`] = `"12:30pm"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 19`] = `"11:59pm"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 20`] = `"12:00pm"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 21`] = `""`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 22`] = `"abc"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 23`] = `"7:5"`;
+
+exports[`device text helpers > fmtClock (24 h and 12 h) 24`] = `"6:00am"`;
+
+exports[`device text helpers > go-dark / turn-off options follow HA's temperature unit 1`] = `
+[
+  {
+    "label": "Off",
+    "value": "0",
+  },
+  {
+    "label": "15°C",
+    "value": "15",
+  },
+  {
+    "label": "16°C",
+    "value": "16",
+  },
+  {
+    "label": "17°C",
+    "value": "17",
+  },
+  {
+    "label": "18°C",
+    "value": "18",
+  },
+  {
+    "label": "19°C",
+    "value": "19",
+  },
+  {
+    "label": "20°C",
+    "value": "20",
+  },
+  {
+    "label": "21°C",
+    "value": "21",
+  },
+  {
+    "label": "22°C",
+    "value": "22",
+  },
+  {
+    "label": "23°C",
+    "value": "23",
+  },
+  {
+    "label": "24°C",
+    "value": "24",
+  },
+  {
+    "label": "25°C",
+    "value": "25",
+  },
+  {
+    "label": "26°C",
+    "value": "26",
+  },
+  {
+    "label": "27°C",
+    "value": "27",
+  },
+  {
+    "label": "28°C",
+    "value": "28",
+  },
+  {
+    "label": "29°C",
+    "value": "29",
+  },
+  {
+    "label": "30°C",
+    "value": "30",
+  },
+  {
+    "label": "31°C",
+    "value": "31",
+  },
+  {
+    "label": "32°C",
+    "value": "32",
+  },
+  {
+    "label": "33°C",
+    "value": "33",
+  },
+  {
+    "label": "34°C",
+    "value": "34",
+  },
+  {
+    "label": "35°C",
+    "value": "35",
+  },
+  {
+    "label": "36°C",
+    "value": "36",
+  },
+  {
+    "label": "37°C",
+    "value": "37",
+  },
+  {
+    "label": "38°C",
+    "value": "38",
+  },
+  {
+    "label": "39°C",
+    "value": "39",
+  },
+  {
+    "label": "40°C",
+    "value": "40",
+  },
+  {
+    "label": "41°C",
+    "value": "41",
+  },
+  {
+    "label": "42°C",
+    "value": "42",
+  },
+  {
+    "label": "43°C",
+    "value": "43",
+  },
+  {
+    "label": "44°C",
+    "value": "44",
+  },
+  {
+    "label": "45°C",
+    "value": "45",
+  },
+  {
+    "label": "46°C",
+    "value": "46",
+  },
+  {
+    "label": "47°C",
+    "value": "47",
+  },
+  {
+    "label": "48°C",
+    "value": "48",
+  },
+  {
+    "label": "49°C",
+    "value": "49",
+  },
+  {
+    "label": "50°C",
+    "value": "50",
+  },
+]
+`;
+
+exports[`device text helpers > go-dark / turn-off options follow HA's temperature unit 2`] = `
+[
+  {
+    "label": "Off",
+    "value": "0",
+  },
+  {
+    "label": "59°F",
+    "value": "59",
+  },
+  {
+    "label": "60°F",
+    "value": "60",
+  },
+  {
+    "label": "61°F",
+    "value": "61",
+  },
+  {
+    "label": "62°F",
+    "value": "62",
+  },
+  {
+    "label": "63°F",
+    "value": "63",
+  },
+  {
+    "label": "64°F",
+    "value": "64",
+  },
+  {
+    "label": "65°F",
+    "value": "65",
+  },
+  {
+    "label": "66°F",
+    "value": "66",
+  },
+  {
+    "label": "67°F",
+    "value": "67",
+  },
+  {
+    "label": "68°F",
+    "value": "68",
+  },
+  {
+    "label": "69°F",
+    "value": "69",
+  },
+  {
+    "label": "70°F",
+    "value": "70",
+  },
+  {
+    "label": "71°F",
+    "value": "71",
+  },
+  {
+    "label": "72°F",
+    "value": "72",
+  },
+  {
+    "label": "73°F",
+    "value": "73",
+  },
+  {
+    "label": "74°F",
+    "value": "74",
+  },
+  {
+    "label": "75°F",
+    "value": "75",
+  },
+  {
+    "label": "76°F",
+    "value": "76",
+  },
+  {
+    "label": "77°F",
+    "value": "77",
+  },
+  {
+    "label": "78°F",
+    "value": "78",
+  },
+  {
+    "label": "79°F",
+    "value": "79",
+  },
+  {
+    "label": "80°F",
+    "value": "80",
+  },
+  {
+    "label": "81°F",
+    "value": "81",
+  },
+  {
+    "label": "82°F",
+    "value": "82",
+  },
+  {
+    "label": "83°F",
+    "value": "83",
+  },
+  {
+    "label": "84°F",
+    "value": "84",
+  },
+  {
+    "label": "85°F",
+    "value": "85",
+  },
+  {
+    "label": "86°F",
+    "value": "86",
+  },
+  {
+    "label": "87°F",
+    "value": "87",
+  },
+  {
+    "label": "88°F",
+    "value": "88",
+  },
+  {
+    "label": "89°F",
+    "value": "89",
+  },
+  {
+    "label": "90°F",
+    "value": "90",
+  },
+  {
+    "label": "91°F",
+    "value": "91",
+  },
+  {
+    "label": "92°F",
+    "value": "92",
+  },
+  {
+    "label": "93°F",
+    "value": "93",
+  },
+  {
+    "label": "94°F",
+    "value": "94",
+  },
+  {
+    "label": "95°F",
+    "value": "95",
+  },
+  {
+    "label": "96°F",
+    "value": "96",
+  },
+  {
+    "label": "97°F",
+    "value": "97",
+  },
+  {
+    "label": "98°F",
+    "value": "98",
+  },
+  {
+    "label": "99°F",
+    "value": "99",
+  },
+  {
+    "label": "100°F",
+    "value": "100",
+  },
+  {
+    "label": "101°F",
+    "value": "101",
+  },
+  {
+    "label": "102°F",
+    "value": "102",
+  },
+  {
+    "label": "103°F",
+    "value": "103",
+  },
+  {
+    "label": "104°F",
+    "value": "104",
+  },
+  {
+    "label": "105°F",
+    "value": "105",
+  },
+  {
+    "label": "106°F",
+    "value": "106",
+  },
+  {
+    "label": "107°F",
+    "value": "107",
+  },
+  {
+    "label": "108°F",
+    "value": "108",
+  },
+  {
+    "label": "109°F",
+    "value": "109",
+  },
+  {
+    "label": "110°F",
+    "value": "110",
+  },
+  {
+    "label": "111°F",
+    "value": "111",
+  },
+  {
+    "label": "112°F",
+    "value": "112",
+  },
+  {
+    "label": "113°F",
+    "value": "113",
+  },
+  {
+    "label": "114°F",
+    "value": "114",
+  },
+  {
+    "label": "115°F",
+    "value": "115",
+  },
+  {
+    "label": "116°F",
+    "value": "116",
+  },
+  {
+    "label": "117°F",
+    "value": "117",
+  },
+  {
+    "label": "118°F",
+    "value": "118",
+  },
+  {
+    "label": "119°F",
+    "value": "119",
+  },
+  {
+    "label": "120°F",
+    "value": "120",
+  },
+  {
+    "label": "121°F",
+    "value": "121",
+  },
+  {
+    "label": "122°F",
+    "value": "122",
+  },
+]
+`;
+
+exports[`device text helpers > go-dark / turn-off options follow HA's temperature unit 3`] = `
+[
+  {
+    "label": "Off",
+    "value": "0",
+  },
+  {
+    "label": "59°F",
+    "value": "59",
+  },
+  {
+    "label": "60°F",
+    "value": "60",
+  },
+  {
+    "label": "61°F",
+    "value": "61",
+  },
+  {
+    "label": "62°F",
+    "value": "62",
+  },
+  {
+    "label": "63°F",
+    "value": "63",
+  },
+  {
+    "label": "64°F",
+    "value": "64",
+  },
+  {
+    "label": "65°F",
+    "value": "65",
+  },
+  {
+    "label": "66°F",
+    "value": "66",
+  },
+  {
+    "label": "67°F",
+    "value": "67",
+  },
+  {
+    "label": "68°F",
+    "value": "68",
+  },
+  {
+    "label": "69°F",
+    "value": "69",
+  },
+  {
+    "label": "70°F",
+    "value": "70",
+  },
+  {
+    "label": "71°F",
+    "value": "71",
+  },
+  {
+    "label": "72°F",
+    "value": "72",
+  },
+  {
+    "label": "73°F",
+    "value": "73",
+  },
+  {
+    "label": "74°F",
+    "value": "74",
+  },
+  {
+    "label": "75°F",
+    "value": "75",
+  },
+  {
+    "label": "76°F",
+    "value": "76",
+  },
+  {
+    "label": "77°F",
+    "value": "77",
+  },
+  {
+    "label": "78°F",
+    "value": "78",
+  },
+  {
+    "label": "79°F",
+    "value": "79",
+  },
+  {
+    "label": "80°F",
+    "value": "80",
+  },
+  {
+    "label": "81°F",
+    "value": "81",
+  },
+  {
+    "label": "82°F",
+    "value": "82",
+  },
+  {
+    "label": "83°F",
+    "value": "83",
+  },
+  {
+    "label": "84°F",
+    "value": "84",
+  },
+  {
+    "label": "85°F",
+    "value": "85",
+  },
+  {
+    "label": "86°F",
+    "value": "86",
+  },
+  {
+    "label": "87°F",
+    "value": "87",
+  },
+  {
+    "label": "88°F",
+    "value": "88",
+  },
+  {
+    "label": "89°F",
+    "value": "89",
+  },
+  {
+    "label": "90°F",
+    "value": "90",
+  },
+  {
+    "label": "91°F",
+    "value": "91",
+  },
+  {
+    "label": "92°F",
+    "value": "92",
+  },
+  {
+    "label": "93°F",
+    "value": "93",
+  },
+  {
+    "label": "94°F",
+    "value": "94",
+  },
+  {
+    "label": "95°F",
+    "value": "95",
+  },
+  {
+    "label": "96°F",
+    "value": "96",
+  },
+  {
+    "label": "97°F",
+    "value": "97",
+  },
+  {
+    "label": "98°F",
+    "value": "98",
+  },
+  {
+    "label": "99°F",
+    "value": "99",
+  },
+  {
+    "label": "100°F",
+    "value": "100",
+  },
+  {
+    "label": "101°F",
+    "value": "101",
+  },
+  {
+    "label": "102°F",
+    "value": "102",
+  },
+  {
+    "label": "103°F",
+    "value": "103",
+  },
+  {
+    "label": "104°F",
+    "value": "104",
+  },
+  {
+    "label": "105°F",
+    "value": "105",
+  },
+  {
+    "label": "106°F",
+    "value": "106",
+  },
+  {
+    "label": "107°F",
+    "value": "107",
+  },
+  {
+    "label": "108°F",
+    "value": "108",
+  },
+  {
+    "label": "109°F",
+    "value": "109",
+  },
+  {
+    "label": "110°F",
+    "value": "110",
+  },
+  {
+    "label": "111°F",
+    "value": "111",
+  },
+  {
+    "label": "112°F",
+    "value": "112",
+  },
+  {
+    "label": "113°F",
+    "value": "113",
+  },
+  {
+    "label": "114°F",
+    "value": "114",
+  },
+  {
+    "label": "115°F",
+    "value": "115",
+  },
+  {
+    "label": "116°F",
+    "value": "116",
+  },
+  {
+    "label": "117°F",
+    "value": "117",
+  },
+  {
+    "label": "118°F",
+    "value": "118",
+  },
+  {
+    "label": "119°F",
+    "value": "119",
+  },
+  {
+    "label": "120°F",
+    "value": "120",
+  },
+  {
+    "label": "121°F",
+    "value": "121",
+  },
+  {
+    "label": "122°F",
+    "value": "122",
+  },
+]
+`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 1`] = `"15m"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 2`] = `"1h30m"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 3`] = `"1h"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 4`] = `"45s"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 5`] = `"1m5s"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 6`] = `"12h"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 7`] = `"0s"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 8`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 9`] = `"x"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 10`] = `"2h5m"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 11`] = `"0:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 12`] = `"5:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 13`] = `"5:07hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 14`] = `"11:59hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 15`] = `"12:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 16`] = `"12:30hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 17`] = `"23:59hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 18`] = `"0:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 19`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 20`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 21`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 22`] = `"6:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 23`] = `"19:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 24`] = `"0:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 25`] = `"0:07hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 26`] = `"6:59hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 27`] = `"7:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 28`] = `"7:30hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 29`] = `"18:59hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 30`] = `"19:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 31`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 32`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 33`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 34`] = `"1:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 35`] = `"18:53hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 36`] = `"23:53hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 37`] = `"0:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 38`] = `"6:52hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 39`] = `"6:53hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 40`] = `"7:23hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 41`] = `"18:52hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 42`] = `"18:53hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 43`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 44`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 45`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 46`] = `"0:53hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 47`] = `"12:01hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 48`] = `"17:01hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 49`] = `"17:08hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 50`] = `"0:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 51`] = `"0:01hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 52`] = `"0:31hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 53`] = `"12:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 54`] = `"12:01hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 55`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 56`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 57`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 58`] = `"18:01hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 59`] = `"12:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 60`] = `"17:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 61`] = `"17:07hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 62`] = `"23:59hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 63`] = `"0:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 64`] = `"0:30hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 65`] = `"11:59hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 66`] = `"12:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 67`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 68`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 69`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 70`] = `"18:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 71`] = `"11:30hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 72`] = `"16:30hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 73`] = `"16:37hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 74`] = `"23:29hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 75`] = `"23:30hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 76`] = `"0:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 77`] = `"11:29hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 78`] = `"11:30hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 79`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 80`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 81`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 82`] = `"17:30hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 83`] = `"0:01hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 84`] = `"5:01hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 85`] = `"5:08hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 86`] = `"12:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 87`] = `"12:01hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 88`] = `"12:31hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 89`] = `"0:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 90`] = `"0:01hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 91`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 92`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 93`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 94`] = `"6:01hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 95`] = `"0:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 96`] = `"5:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 97`] = `"5:07hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 98`] = `"11:59hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 99`] = `"12:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 100`] = `"12:30hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 101`] = `"23:59hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 102`] = `"0:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 103`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 104`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 105`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 106`] = `"6:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 107`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 108`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 109`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 110`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 111`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 112`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 113`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 114`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 115`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 116`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 117`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 118`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 119`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 120`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 121`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 122`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 123`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 124`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 125`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 126`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 127`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 128`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 129`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 130`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 131`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 132`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 133`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 134`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 135`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 136`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 137`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 138`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 139`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 140`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 141`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 142`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 143`] = `"18:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 144`] = `"23:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 145`] = `"23:07hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 146`] = `"5:59hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 147`] = `"6:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 148`] = `"6:30hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 149`] = `"17:59hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 150`] = `"18:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 151`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 152`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 153`] = `""`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 154`] = `"0:00hrs"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 155`] = `"0:00"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 156`] = `"0:01"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 157`] = `"0:59"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 158`] = `"1:00"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 159`] = `"1:01"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 160`] = `"2:59"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 161`] = `"3:00"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 162`] = `"60:00"`;
+
+exports[`device text helpers > shortDur / hrsText / fmtMMSS 163`] = `"0:00"`;

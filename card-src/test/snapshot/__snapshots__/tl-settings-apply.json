@@ -1,0 +1,57 @@
+{
+ "calls": [
+  [
+   "sf",
+   "timelapse_configure",
+   {
+    "tl_id": "grow_tent_cam_5m",
+    "name": "Grow lapse",
+    "interval": 600,
+    "retention": 14,
+    "enabled": true,
+    "overlay": true,
+    "overlay_burn": true,
+    "overlay_panel": "dp2",
+    "overlay_fields": [
+     "temp",
+     "humidity",
+     "timestamp",
+     "day",
+     "ppfd"
+    ],
+    "overlay_color": "#ffffff",
+    "overlay_font": 16,
+    "overlay_grouped": true,
+    "overlay_pos": {},
+    "overlay_orient": "h",
+    "overlay_labels": false,
+    "align": false,
+    "daily_at": "00:00"
+   }
+  ]
+ ],
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "grow_tent_cam_5m"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  },
+  {
+   "type": "sf/timelapse/list"
+  },
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "grow_tent_cam_5m"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  }
+ ],
+ "open": 0
+}

@@ -1,0 +1,21 @@
+{
+ "section": [
+  "Schedule"
+ ],
+ "tf": [
+  "Start",
+  "Stop"
+ ],
+ "nr": [
+  "Brightness",
+  "Sunrise / sunset fade"
+ ],
+ "vals": [
+  "70%",
+  "15min"
+ ],
+ "times": [
+  "06:00",
+  ""
+ ]
+}

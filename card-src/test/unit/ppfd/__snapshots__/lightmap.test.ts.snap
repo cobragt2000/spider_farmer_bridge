@@ -1,0 +1,1231 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 1`] = `
+[
+  464,
+  533,
+  602,
+  533,
+  464,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 2`] = `
+[
+  543,
+  624,
+  704,
+  624,
+  543,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 3`] = `
+[
+  392,
+  392,
+  464,
+  464,
+  392,
+  392,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 4`] = `
+[
+  459,
+  459,
+  543,
+  543,
+  459,
+  459,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 5`] = `
+[
+  392,
+  437,
+  461,
+  461,
+  437,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 6`] = `
+[
+  459,
+  512,
+  540,
+  540,
+  512,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 7`] = `
+[
+  521,
+  379,
+  602,
+  477,
+  433,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 8`] = `
+[
+  609,
+  443,
+  704,
+  558,
+  506,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 9`] = `
+[
+  419,
+  515,
+  602,
+  515,
+  419,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 10`] = `
+[
+  491,
+  602,
+  704,
+  602,
+  491,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 11`] = `
+[
+  392,
+  392,
+  515,
+  515,
+  392,
+  392,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 12`] = `
+[
+  459,
+  459,
+  602,
+  602,
+  459,
+  459,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 13`] = `
+[
+  392,
+  432,
+  490,
+  418,
+  508,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 14`] = `
+[
+  459,
+  506,
+  574,
+  489,
+  594,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 15`] = `
+[
+  507,
+  379,
+  602,
+  513,
+  377,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 16`] = `
+[
+  594,
+  443,
+  704,
+  601,
+  441,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 17`] = `
+[
+  429,
+  518,
+  602,
+  518,
+  429,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 18`] = `
+[
+  502,
+  607,
+  704,
+  607,
+  502,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 19`] = `
+[
+  392,
+  392,
+  429,
+  429,
+  392,
+  392,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 20`] = `
+[
+  459,
+  459,
+  502,
+  502,
+  459,
+  459,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 21`] = `
+[
+  392,
+  491,
+  429,
+  485,
+  407,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 22`] = `
+[
+  459,
+  575,
+  501,
+  567,
+  476,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 23`] = `
+[
+  533,
+  379,
+  602,
+  454,
+  481,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 24`] = `
+[
+  624,
+  443,
+  704,
+  532,
+  563,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 25`] = `
+[
+  429,
+  487,
+  546,
+  487,
+  429,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 26`] = `
+[
+  502,
+  570,
+  639,
+  570,
+  502,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 27`] = `
+[
+  359,
+  359,
+  429,
+  429,
+  359,
+  359,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 28`] = `
+[
+  420,
+  420,
+  502,
+  502,
+  420,
+  420,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 29`] = `
+[
+  359,
+  403,
+  426,
+  426,
+  403,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 30`] = `
+[
+  420,
+  472,
+  499,
+  499,
+  472,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 31`] = `
+[
+  477,
+  346,
+  546,
+  440,
+  399,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 32`] = `
+[
+  558,
+  404,
+  639,
+  514,
+  467,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 33`] = `
+[
+  386,
+  472,
+  546,
+  472,
+  386,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 34`] = `
+[
+  451,
+  552,
+  639,
+  552,
+  451,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 35`] = `
+[
+  359,
+  359,
+  472,
+  472,
+  359,
+  359,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 36`] = `
+[
+  420,
+  420,
+  552,
+  552,
+  420,
+  420,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 37`] = `
+[
+  359,
+  399,
+  451,
+  385,
+  466,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 38`] = `
+[
+  420,
+  466,
+  528,
+  450,
+  545,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 39`] = `
+[
+  465,
+  346,
+  546,
+  471,
+  344,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 40`] = `
+[
+  545,
+  404,
+  639,
+  551,
+  402,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 41`] = `
+[
+  395,
+  475,
+  546,
+  475,
+  395,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 42`] = `
+[
+  462,
+  556,
+  639,
+  556,
+  462,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 43`] = `
+[
+  359,
+  359,
+  395,
+  395,
+  359,
+  359,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 44`] = `
+[
+  420,
+  420,
+  462,
+  462,
+  420,
+  420,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 45`] = `
+[
+  359,
+  452,
+  395,
+  446,
+  374,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 46`] = `
+[
+  420,
+  529,
+  462,
+  522,
+  437,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 47`] = `
+[
+  488,
+  346,
+  546,
+  420,
+  443,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 48`] = `
+[
+  570,
+  404,
+  639,
+  492,
+  519,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 49`] = `
+[
+  314,
+  391,
+  468,
+  391,
+  314,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 50`] = `
+[
+  368,
+  458,
+  548,
+  458,
+  368,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 51`] = `
+[
+  232,
+  232,
+  314,
+  314,
+  232,
+  232,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 52`] = `
+[
+  271,
+  271,
+  368,
+  368,
+  271,
+  271,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 53`] = `
+[
+  232,
+  284,
+  311,
+  311,
+  284,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 54`] = `
+[
+  271,
+  332,
+  364,
+  364,
+  332,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 55`] = `
+[
+  378,
+  216,
+  468,
+  329,
+  278,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 56`] = `
+[
+  442,
+  253,
+  548,
+  384,
+  326,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 57`] = `
+[
+  263,
+  371,
+  468,
+  371,
+  263,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 58`] = `
+[
+  308,
+  434,
+  548,
+  434,
+  308,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 59`] = `
+[
+  232,
+  232,
+  371,
+  371,
+  232,
+  232,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 60`] = `
+[
+  271,
+  271,
+  434,
+  434,
+  271,
+  271,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 61`] = `
+[
+  232,
+  278,
+  344,
+  262,
+  363,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 62`] = `
+[
+  271,
+  325,
+  402,
+  306,
+  425,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 63`] = `
+[
+  363,
+  216,
+  468,
+  369,
+  214,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 64`] = `
+[
+  424,
+  253,
+  548,
+  432,
+  250,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 65`] = `
+[
+  274,
+  375,
+  468,
+  375,
+  274,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 66`] = `
+[
+  320,
+  439,
+  548,
+  439,
+  320,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 67`] = `
+[
+  232,
+  232,
+  274,
+  274,
+  232,
+  232,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 68`] = `
+[
+  271,
+  271,
+  320,
+  320,
+  271,
+  271,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 69`] = `
+[
+  232,
+  345,
+  274,
+  338,
+  249,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 70`] = `
+[
+  271,
+  403,
+  320,
+  395,
+  291,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 71`] = `
+[
+  391,
+  216,
+  468,
+  304,
+  333,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 72`] = `
+[
+  458,
+  253,
+  548,
+  355,
+  390,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 73`] = `
+[
+  985,
+  1042,
+  1100,
+  1042,
+  985,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 74`] = `
+[
+  1152,
+  1219,
+  1287,
+  1219,
+  1152,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 75`] = `
+[
+  931,
+  931,
+  985,
+  985,
+  931,
+  931,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 76`] = `
+[
+  1089,
+  1089,
+  1152,
+  1152,
+  1089,
+  1089,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 77`] = `
+[
+  931,
+  964,
+  982,
+  982,
+  964,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 78`] = `
+[
+  1089,
+  1127,
+  1149,
+  1149,
+  1127,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 79`] = `
+[
+  1032,
+  921,
+  1100,
+  995,
+  960,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 80`] = `
+[
+  1207,
+  1077,
+  1287,
+  1164,
+  1124,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 81`] = `
+[
+  950,
+  1027,
+  1100,
+  1027,
+  950,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 82`] = `
+[
+  1112,
+  1202,
+  1287,
+  1202,
+  1112,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 83`] = `
+[
+  931,
+  931,
+  1027,
+  1027,
+  931,
+  931,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 84`] = `
+[
+  1089,
+  1089,
+  1202,
+  1202,
+  1089,
+  1089,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 85`] = `
+[
+  931,
+  960,
+  1006,
+  950,
+  1021,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 86`] = `
+[
+  1089,
+  1123,
+  1178,
+  1111,
+  1195,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 87`] = `
+[
+  1021,
+  921,
+  1100,
+  1026,
+  919,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 88`] = `
+[
+  1194,
+  1077,
+  1287,
+  1200,
+  1075,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 89`] = `
+[
+  957,
+  1030,
+  1100,
+  1030,
+  957,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 90`] = `
+[
+  1120,
+  1205,
+  1287,
+  1205,
+  1120,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 91`] = `
+[
+  931,
+  931,
+  957,
+  957,
+  931,
+  931,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 92`] = `
+[
+  1089,
+  1089,
+  1120,
+  1120,
+  1089,
+  1089,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 93`] = `
+[
+  931,
+  1007,
+  957,
+  1002,
+  942,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 94`] = `
+[
+  1089,
+  1179,
+  1120,
+  1172,
+  1102,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 95`] = `
+[
+  1042,
+  921,
+  1100,
+  976,
+  999,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 96`] = `
+[
+  1220,
+  1077,
+  1287,
+  1142,
+  1169,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 97`] = `
+[
+  96,
+  107,
+  118,
+  107,
+  96,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 98`] = `
+[
+  112,
+  125,
+  138,
+  125,
+  112,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 99`] = `
+[
+  79,
+  79,
+  96,
+  96,
+  79,
+  79,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 100`] = `
+[
+  92,
+  92,
+  112,
+  112,
+  92,
+  92,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 101`] = `
+[
+  79,
+  90,
+  95,
+  95,
+  90,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 102`] = `
+[
+  92,
+  105,
+  111,
+  111,
+  105,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 103`] = `
+[
+  105,
+  76,
+  118,
+  98,
+  89,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 104`] = `
+[
+  123,
+  88,
+  138,
+  114,
+  104,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 105`] = `
+[
+  85,
+  104,
+  118,
+  104,
+  85,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 106`] = `
+[
+  100,
+  122,
+  138,
+  122,
+  100,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 107`] = `
+[
+  79,
+  79,
+  104,
+  104,
+  79,
+  79,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 108`] = `
+[
+  92,
+  92,
+  122,
+  122,
+  92,
+  92,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 109`] = `
+[
+  79,
+  89,
+  100,
+  85,
+  103,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 110`] = `
+[
+  92,
+  104,
+  117,
+  100,
+  120,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 111`] = `
+[
+  103,
+  76,
+  118,
+  104,
+  75,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 112`] = `
+[
+  120,
+  88,
+  138,
+  121,
+  88,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 113`] = `
+[
+  88,
+  104,
+  118,
+  104,
+  88,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 114`] = `
+[
+  103,
+  122,
+  138,
+  122,
+  103,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 115`] = `
+[
+  79,
+  79,
+  88,
+  88,
+  79,
+  79,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 116`] = `
+[
+  92,
+  92,
+  103,
+  103,
+  92,
+  92,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 117`] = `
+[
+  79,
+  100,
+  88,
+  99,
+  83,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 118`] = `
+[
+  92,
+  117,
+  103,
+  116,
+  97,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 119`] = `
+[
+  107,
+  76,
+  118,
+  94,
+  98,
+]
+`;
+
+exports[`field sampling equals the model > a probe at every plant equals plantPpfds 120`] = `
+[
+  125,
+  88,
+  138,
+  110,
+  115,
+]
+`;

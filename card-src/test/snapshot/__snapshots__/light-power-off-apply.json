@@ -1,0 +1,9 @@
+[
+ [
+  "light",
+  "turn_off",
+  {
+   "entity_id": "light.sf_se1_light"
+  }
+ ]
+]

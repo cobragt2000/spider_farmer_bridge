@@ -27,6 +27,7 @@
           "mappings": "Asignación de dispositivos (huecos lógicos para los ID de entidad)",
           "components": "Accesorios del dispositivo (Luz 2 / Ventilador por equipo)",
           "ai_zones": "Zonas de clima adaptativo (juntar controladores de un mismo cultivo)",
+          "ai_panels": "Paneles de clima adaptativo (elige qué controladores aprende la IA)",
           "migrate": "Migrar dispositivo (sustituir hardware conservando el historial)",
           "replace_soil": "Sustituir sonda de sustrato (cambiar el aparato y conservar el historial)"
         }
@@ -77,6 +78,17 @@
           "device_panels": "Controladores adicionales (sus aparatos afectan a este cultivo)",
           "external": "Aparatos externos de HA (interruptores que calientan / humedecen / enfrían, etc.)",
           "delete": "Borrar esta zona"
+        }
+      },
+      "ai_zone_roles": {
+        "title": "Funciones de los dispositivos externos",
+        "description": "Indica a la IA de clima adaptativo qué hace cada dispositivo externo (no SF) en \"{zone}\": elige una función para cada uno. La función permite que el modelo térmico trate correctamente un enchufe de terceros: un calefactor aporta calor, un humidificador/deshumidificador mueve humedad, un refrigerador/AC extrae calor, un ventilador ventila."
+      },
+      "ai_panels": {
+        "title": "Paneles de clima adaptativo",
+        "description": "Elige qué controladores captura y aprende la IA de clima adaptativo. Déjalo vacío para aprender en todos los controladores (predeterminado). Selecciona uno o varios para limitar el aprendizaje solo a esos: útil cuando un controlador solo tiene una luz y un sensor (sin calefactor, humidificador ni ventilador) y no es una zona de clima que quieras modelar o almacenar.",
+        "data": {
+          "panels": "Controladores que aprende la IA (vacío = todos)"
         }
       },
       "migrate": {
@@ -727,6 +739,18 @@
     },
     "device_offline_reboot": {
       "message": "El equipo está desconectado: tiene que estar conectado al puente para reiniciarlo"
+    },
+    "device_offline": {
+      "message": "El dispositivo {device} no está conectado al puente"
+    },
+    "block_not_loaded": {
+      "message": "El dispositivo no ha notificado sus ajustes actuales ({detail}); no se ha enviado nada"
+    },
+    "command_refused": {
+      "message": "No se ha enviado la orden ({reason}): {detail}"
+    },
+    "feature_unavailable": {
+      "message": "La función {feature} no está disponible en esta instalación"
     }
   },
   "services": {

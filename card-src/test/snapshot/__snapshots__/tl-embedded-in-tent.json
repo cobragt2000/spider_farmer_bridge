@@ -1,0 +1,23 @@
+{
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "dp1_main"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "dp1_main",
+   "session": "20261118-060000"
+  }
+ ],
+ "calls": [],
+ "head": [
+  "Grow Time-lapse"
+ ],
+ "sub": [
+  "● capturing · 5 min · 3 frames · 3.0 MB"
+ ],
+ "btn": [
+  "⏸"
+ ]
+}

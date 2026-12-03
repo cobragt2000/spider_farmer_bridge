@@ -1,0 +1,16 @@
+{
+ "calls": [],
+ "rwraps": 0,
+ "labels": [
+  "Air Temp",
+  "Air Humi",
+  "Air VPD",
+  "Leaf VPD",
+  "CO2",
+  "PPFD",
+  "Soil Temp",
+  "Moisture",
+  "Soil EC",
+  "All Soil Stats"
+ ]
+}

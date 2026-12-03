@@ -1,0 +1,31 @@
+[
+ [
+  "sf",
+  "set_outlet_env",
+  {
+   "entity_id": "select.sf_st1_outlet_1_mode",
+   "enabled": false
+  }
+ ],
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_st1_alarm_settings",
+   "key": "oletdir_st1_1",
+   "value": ""
+  }
+ ],
+ [
+  "sf",
+  "set_outlet_config",
+  {
+   "entity_id": "select.sf_st1_outlet_1_mode",
+   "mode": "Temperature",
+   "config": {
+    "dev_type": "6",
+    "temp_device": "Heating"
+   }
+  }
+ ]
+]

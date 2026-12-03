@@ -1,0 +1,113 @@
+{
+ "snaps": [
+  {
+   "title": [
+    "Tent A"
+   ],
+   "model": "SE4500",
+   "tabs": [
+    "View"
+   ],
+   "stats": [
+    "Center PPFD1,800μmol/m²/s",
+    "Avg canopy1,279μmol/m²/s",
+    "Edge PPFD900μmol/m²/s",
+    "DLI @ 18h82.9mol/m²/d"
+   ],
+   "pnote": [
+    "2 plants · 1279–1279 μmol/m²/s at canopy"
+   ],
+   "zone": [
+    "High intensity — watch heat 6\" light-to-canopy · 100% brightness · 18h light"
+   ],
+   "fields": [
+    [
+     "Light height 18\"",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant height 12\"",
+     [
+      "12",
+      false
+     ]
+    ],
+    [
+     "Brightness 100%",
+     [
+      "100",
+      false
+     ]
+    ]
+   ]
+  },
+  {
+   "callsBeforeDebounce": 0
+  },
+  {
+   "title": [
+    "Tent A"
+   ],
+   "model": "SF2000",
+   "tabs": [
+    "View"
+   ],
+   "stats": [
+    "Center PPFD546μmol/m²/s",
+    "Avg canopy323μmol/m²/s",
+    "Edge PPFD161μmol/m²/s",
+    "DLI @ 18h20.9mol/m²/d"
+   ],
+   "pnote": [
+    "2 plants · 323–323 μmol/m²/s at canopy"
+   ],
+   "zone": [
+    "Seedling / early veg 16\" light-to-canopy · 70% brightness · 18h light"
+   ],
+   "fields": [
+    [
+     "Light height 30\"",
+     [
+      "30",
+      false
+     ]
+    ],
+    [
+     "Plant height 14\"",
+     [
+      "14",
+      false
+     ]
+    ],
+    [
+     "Brightness 70%",
+     [
+      "70",
+      false
+     ]
+    ]
+   ]
+  }
+ ],
+ "labels": [
+  "546",
+  "16\""
+ ],
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ppfd:g1",
+    "value": "{\"model\":\"SF2000\",\"hin\":30,\"plantIn\":14,\"numPlants\":2,\"photo\":18,\"dim\":70,\"placement\":\"row\",\"rows\":1,\"cols\":2,\"margin\":0.14,\"cal\":1,\"calRef\":\"\",\"custom\":[],\"tW\":0.6096,\"tL\":1.2192,\"tH\":1.9812,\"auto\":false,\"src\":\"\"}"
+   }
+  ]
+ ],
+ "storage": {
+  "ppfd3d:dp1:ppfd:g1": "{\"model\":\"SF2000\",\"hin\":30,\"plantIn\":14,\"numPlants\":2,\"photo\":18,\"dim\":70,\"placement\":\"row\",\"rows\":1,\"cols\":2,\"margin\":0.14,\"cal\":1,\"calRef\":\"\",\"custom\":[],\"tW\":0.6096,\"tL\":1.2192,\"tH\":1.9812,\"auto\":false,\"src\":\"\"}"
+ }
+}

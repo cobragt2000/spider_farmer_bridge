@@ -1,0 +1,1095 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AI model helpers > allowedSign 1`] = `1`;
+
+exports[`AI model helpers > allowedSign 2`] = `0`;
+
+exports[`AI model helpers > allowedSign 3`] = `0`;
+
+exports[`AI model helpers > allowedSign 4`] = `0`;
+
+exports[`AI model helpers > allowedSign 5`] = `1`;
+
+exports[`AI model helpers > allowedSign 6`] = `-1`;
+
+exports[`AI model helpers > allowedSign 7`] = `0`;
+
+exports[`AI model helpers > allowedSign 8`] = `0`;
+
+exports[`AI model helpers > allowedSign 9`] = `-1`;
+
+exports[`AI model helpers > allowedSign 10`] = `0`;
+
+exports[`AI model helpers > allowedSign 11`] = `0`;
+
+exports[`AI model helpers > allowedSign 12`] = `0`;
+
+exports[`AI model helpers > allowedSign 13`] = `0`;
+
+exports[`AI model helpers > allowedSign 14`] = `1`;
+
+exports[`AI model helpers > allowedSign 15`] = `0`;
+
+exports[`AI model helpers > allowedSign 16`] = `0`;
+
+exports[`AI model helpers > allowedSign 17`] = `0`;
+
+exports[`AI model helpers > allowedSign 18`] = `-1`;
+
+exports[`AI model helpers > allowedSign 19`] = `0`;
+
+exports[`AI model helpers > allowedSign 20`] = `0`;
+
+exports[`AI model helpers > allowedSign 21`] = `0`;
+
+exports[`AI model helpers > allowedSign 22`] = `0`;
+
+exports[`AI model helpers > allowedSign 23`] = `0`;
+
+exports[`AI model helpers > allowedSign 24`] = `0`;
+
+exports[`AI model helpers > allowedSign 25`] = `0`;
+
+exports[`AI model helpers > allowedSign 26`] = `0`;
+
+exports[`AI model helpers > allowedSign 27`] = `0`;
+
+exports[`AI model helpers > allowedSign 28`] = `0`;
+
+exports[`AI model helpers > allowedSign 29`] = `0`;
+
+exports[`AI model helpers > allowedSign 30`] = `0`;
+
+exports[`AI model helpers > allowedSign 31`] = `0`;
+
+exports[`AI model helpers > allowedSign 32`] = `0`;
+
+exports[`AI model helpers > allowedSign 33`] = `0`;
+
+exports[`AI model helpers > allowedSign 34`] = `0`;
+
+exports[`AI model helpers > allowedSign 35`] = `0`;
+
+exports[`AI model helpers > allowedSign 36`] = `0`;
+
+exports[`AI model helpers > confColor and fmtBytes 1`] = `"#d1495b"`;
+
+exports[`AI model helpers > confColor and fmtBytes 2`] = `"#d1495b"`;
+
+exports[`AI model helpers > confColor and fmtBytes 3`] = `"#e0a53b"`;
+
+exports[`AI model helpers > confColor and fmtBytes 4`] = `"#e0a53b"`;
+
+exports[`AI model helpers > confColor and fmtBytes 5`] = `"#3bbf6b"`;
+
+exports[`AI model helpers > confColor and fmtBytes 6`] = `"#3bbf6b"`;
+
+exports[`AI model helpers > confColor and fmtBytes 7`] = `"#d1495b"`;
+
+exports[`AI model helpers > confColor and fmtBytes 8`] = `"—"`;
+
+exports[`AI model helpers > confColor and fmtBytes 9`] = `"1 B"`;
+
+exports[`AI model helpers > confColor and fmtBytes 10`] = `"1023 B"`;
+
+exports[`AI model helpers > confColor and fmtBytes 11`] = `"1 KB"`;
+
+exports[`AI model helpers > confColor and fmtBytes 12`] = `"5 KB"`;
+
+exports[`AI model helpers > confColor and fmtBytes 13`] = `"1024 KB"`;
+
+exports[`AI model helpers > confColor and fmtBytes 14`] = `"1.0 MB"`;
+
+exports[`AI model helpers > confColor and fmtBytes 15`] = `"7.0 MB"`;
+
+exports[`AI model helpers > confColor and fmtBytes 16`] = `"1024.0 MB"`;
+
+exports[`AI model helpers > confColor and fmtBytes 17`] = `"1.00 GB"`;
+
+exports[`AI model helpers > confColor and fmtBytes 18`] = `"46.57 GB"`;
+
+exports[`AI model helpers > confColor and fmtBytes 19`] = `"—"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 1`] = `"humidifier"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 2`] = `""`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 3`] = `""`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 4`] = `"other"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 5`] = `""`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 6`] = `"light"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 7`] = `"heater"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 8`] = `"heater"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 9`] = `"other"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 10`] = `"cooler"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 11`] = `""`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 12`] = `"blower"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 13`] = `"fan"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 14`] = `"heater"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 15`] = `"humidifier"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 16`] = `"dehumidifier"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 17`] = `"light"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 18`] = `"light"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 19`] = `"light"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 20`] = `"light"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 21`] = `"cooler"`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 22`] = `""`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 23`] = `""`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 24`] = `""`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 25`] = `""`;
+
+exports[`AI model helpers > devKind (with staged outlet roles) 26`] = `""`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 1`] = `"AC5-O1 · Humidifier"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 2`] = `"AC5-O2 · Cooling"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 3`] = `"AC5 · Heater"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 4`] = `"AC10-O3"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 5`] = `"Outlet 4 · Humidifying"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 6`] = `"Outlet 5 · Light"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 7`] = `"Outlet 6"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 8`] = `"Space Heater · Heater"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 9`] = `"External (external)"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 10`] = `"Cooler (external)"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 11`] = `"Big Fan · External"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 12`] = `"Blower"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 13`] = `"Fan"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 14`] = `"Heater"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 15`] = `"Humidifier"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 16`] = `"Dehumidifier"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 17`] = `"Light 1"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 18`] = `"Light 2"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 19`] = `"light_3"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 20`] = `"se_light"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 21`] = `"cooler"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 22`] = `"Outlet 7"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 23`] = `"External (external)"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 24`] = `"dp2:fan"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 25`] = `"weird:thing"`;
+
+exports[`AI model helpers > devLabel (built-ins, outlets, zone devices, externals) 26`] = `"plain"`;
+
+exports[`AI model helpers > regimeData and the devices of the models 1`] = `
+{
+  "confidence": 47.3,
+  "models": {
+    "humidity": {
+      "confidence": 0.55,
+      "drift": -0.04102,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": -0.051,
+        "status": "failed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": 0.02881,
+        "blower": -0.01204,
+        "dehumidifier": -0.03914,
+        "ext_1": -0.00193,
+        "fan": 0.0002,
+        "heater": 0.00451,
+        "light_1": -0.00813,
+      },
+      "n": 5120,
+      "r2": 0.48,
+      "vent": {
+        "blower": 0.000603,
+      },
+    },
+    "temperature": {
+      "confidence": 0.71,
+      "drift": 0.01234,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0.312,
+        "status": "passed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00521,
+        "blower": -0.0021,
+        "dehumidifier": 0.00311,
+        "ext_1": 0.00612,
+        "fan": -0.0004,
+        "heater": 0.01873,
+        "light_1": 0.00942,
+      },
+      "n": 5120,
+      "r2": 0.62,
+      "vent": {
+        "blower": -0.000412,
+      },
+    },
+    "vpd": {
+      "confidence": 0.22,
+      "drift": 0.00091,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0,
+        "status": "pending",
+        "windows": 0,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00244,
+        "blower": 0.00112,
+        "dehumidifier": 0.00192,
+        "heater": 0.00213,
+        "light_1": 0.00131,
+      },
+      "n": 5120,
+      "r2": 0.29,
+      "vent": {},
+    },
+  },
+  "samples": 18234,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 2`] = `
+[
+  "ac5:outlet_1",
+  "blower",
+  "dehumidifier",
+  "ext_1",
+  "fan",
+  "heater",
+  "light_1",
+]
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 3`] = `
+{
+  "confidence": 58.2,
+  "models": {
+    "humidity": {
+      "confidence": 0.49,
+      "drift": -0.0512,
+      "gains": {
+        "blower": -0.0144,
+        "dehumidifier": -0.0402,
+        "light_1": -0.0099,
+      },
+      "n": 3100,
+      "r2": 0.41,
+      "vent": {},
+    },
+    "temperature": {
+      "confidence": 0.64,
+      "drift": 0.02105,
+      "gains": {
+        "blower": -0.0035,
+        "heater": 0.0102,
+        "light_1": 0.0151,
+      },
+      "n": 3100,
+      "r2": 0.57,
+      "vent": {},
+    },
+  },
+  "samples": 11021,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 4`] = `
+[
+  "blower",
+  "dehumidifier",
+  "heater",
+  "light_1",
+]
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 5`] = `
+{
+  "confidence": 31.4,
+  "models": {
+    "temperature": {
+      "confidence": 0.31,
+      "drift": -0.00811,
+      "gains": {
+        "blower": -0.0012,
+        "heater": 0.0221,
+      },
+      "n": 2020,
+      "r2": 0.33,
+      "vent": {},
+    },
+  },
+  "samples": 7213,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 6`] = `
+[
+  "blower",
+  "heater",
+]
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 7`] = `
+{
+  "confidence": 0,
+  "models": {
+    "humidity": {
+      "confidence": 0.55,
+      "drift": -0.04102,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": -0.051,
+        "status": "failed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": 0.02881,
+        "blower": -0.01204,
+        "dehumidifier": -0.03914,
+        "ext_1": -0.00193,
+        "fan": 0.0002,
+        "heater": 0.00451,
+        "light_1": -0.00813,
+      },
+      "n": 5120,
+      "r2": 0.48,
+      "vent": {
+        "blower": 0.000603,
+      },
+    },
+    "temperature": {
+      "confidence": 0.71,
+      "drift": 0.01234,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0.312,
+        "status": "passed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00521,
+        "blower": -0.0021,
+        "dehumidifier": 0.00311,
+        "ext_1": 0.00612,
+        "fan": -0.0004,
+        "heater": 0.01873,
+        "light_1": 0.00942,
+      },
+      "n": 5120,
+      "r2": 0.62,
+      "vent": {
+        "blower": -0.000412,
+      },
+    },
+    "vpd": {
+      "confidence": 0.22,
+      "drift": 0.00091,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0,
+        "status": "pending",
+        "windows": 0,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00244,
+        "blower": 0.00112,
+        "dehumidifier": 0.00192,
+        "heater": 0.00213,
+        "light_1": 0.00131,
+      },
+      "n": 5120,
+      "r2": 0.29,
+      "vent": {},
+    },
+  },
+  "samples": 18234,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 8`] = `
+[
+  "ac5:outlet_1",
+  "blower",
+  "dehumidifier",
+  "ext_1",
+  "fan",
+  "heater",
+  "light_1",
+]
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 9`] = `
+{
+  "confidence": 0,
+  "models": {
+    "humidity": {
+      "confidence": 0.55,
+      "drift": -0.04102,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": -0.051,
+        "status": "failed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": 0.02881,
+        "blower": -0.01204,
+        "dehumidifier": -0.03914,
+        "ext_1": -0.00193,
+        "fan": 0.0002,
+        "heater": 0.00451,
+        "light_1": -0.00813,
+      },
+      "n": 5120,
+      "r2": 0.48,
+      "vent": {
+        "blower": 0.000603,
+      },
+    },
+    "temperature": {
+      "confidence": 0.71,
+      "drift": 0.01234,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0.312,
+        "status": "passed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00521,
+        "blower": -0.0021,
+        "dehumidifier": 0.00311,
+        "ext_1": 0.00612,
+        "fan": -0.0004,
+        "heater": 0.01873,
+        "light_1": 0.00942,
+      },
+      "n": 5120,
+      "r2": 0.62,
+      "vent": {
+        "blower": -0.000412,
+      },
+    },
+    "vpd": {
+      "confidence": 0.22,
+      "drift": 0.00091,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0,
+        "status": "pending",
+        "windows": 0,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00244,
+        "blower": 0.00112,
+        "dehumidifier": 0.00192,
+        "heater": 0.00213,
+        "light_1": 0.00131,
+      },
+      "n": 5120,
+      "r2": 0.29,
+      "vent": {},
+    },
+  },
+  "samples": 18234,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 10`] = `
+[
+  "ac5:outlet_1",
+  "blower",
+  "dehumidifier",
+  "ext_1",
+  "fan",
+  "heater",
+  "light_1",
+]
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 11`] = `
+{
+  "confidence": 0,
+  "models": {
+    "humidity": {
+      "confidence": 0.55,
+      "drift": -0.04102,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": -0.051,
+        "status": "failed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": 0.02881,
+        "blower": -0.01204,
+        "dehumidifier": -0.03914,
+        "ext_1": -0.00193,
+        "fan": 0.0002,
+        "heater": 0.00451,
+        "light_1": -0.00813,
+      },
+      "n": 5120,
+      "r2": 0.48,
+      "vent": {
+        "blower": 0.000603,
+      },
+    },
+    "temperature": {
+      "confidence": 0.71,
+      "drift": 0.01234,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0.312,
+        "status": "passed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00521,
+        "blower": -0.0021,
+        "dehumidifier": 0.00311,
+        "ext_1": 0.00612,
+        "fan": -0.0004,
+        "heater": 0.01873,
+        "light_1": 0.00942,
+      },
+      "n": 5120,
+      "r2": 0.62,
+      "vent": {
+        "blower": -0.000412,
+      },
+    },
+    "vpd": {
+      "confidence": 0.22,
+      "drift": 0.00091,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0,
+        "status": "pending",
+        "windows": 0,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00244,
+        "blower": 0.00112,
+        "dehumidifier": 0.00192,
+        "heater": 0.00213,
+        "light_1": 0.00131,
+      },
+      "n": 5120,
+      "r2": 0.29,
+      "vent": {},
+    },
+  },
+  "samples": 18234,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 12`] = `
+[
+  "ac5:outlet_1",
+  "blower",
+  "dehumidifier",
+  "ext_1",
+  "fan",
+  "heater",
+  "light_1",
+]
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 13`] = `
+{
+  "confidence": 12,
+  "models": {},
+  "samples": 0,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 14`] = `[]`;
+
+exports[`AI model helpers > regimeData and the devices of the models 15`] = `
+{
+  "confidence": 58.2,
+  "models": {
+    "humidity": {
+      "confidence": 0.49,
+      "drift": -0.0512,
+      "gains": {
+        "blower": -0.0144,
+        "dehumidifier": -0.0402,
+        "light_1": -0.0099,
+      },
+      "n": 3100,
+      "r2": 0.41,
+      "vent": {},
+    },
+    "temperature": {
+      "confidence": 0.64,
+      "drift": 0.02105,
+      "gains": {
+        "blower": -0.0035,
+        "heater": 0.0102,
+        "light_1": 0.0151,
+      },
+      "n": 3100,
+      "r2": 0.57,
+      "vent": {},
+    },
+  },
+  "samples": 11021,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 16`] = `
+[
+  "blower",
+  "dehumidifier",
+  "heater",
+  "light_1",
+]
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 17`] = `
+{
+  "confidence": 31.4,
+  "models": {
+    "temperature": {
+      "confidence": 0.31,
+      "drift": -0.00811,
+      "gains": {
+        "blower": -0.0012,
+        "heater": 0.0221,
+      },
+      "n": 2020,
+      "r2": 0.33,
+      "vent": {},
+    },
+  },
+  "samples": 7213,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 18`] = `
+[
+  "blower",
+  "heater",
+]
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 19`] = `
+{
+  "confidence": 5,
+  "models": {
+    "humidity": {
+      "confidence": 0.55,
+      "drift": -0.04102,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": -0.051,
+        "status": "failed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": 0.02881,
+        "blower": -0.01204,
+        "dehumidifier": -0.03914,
+        "ext_1": -0.00193,
+        "fan": 0.0002,
+        "heater": 0.00451,
+        "light_1": -0.00813,
+      },
+      "n": 5120,
+      "r2": 0.48,
+      "vent": {
+        "blower": 0.000603,
+      },
+    },
+    "temperature": {
+      "confidence": 0.71,
+      "drift": 0.01234,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0.312,
+        "status": "passed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00521,
+        "blower": -0.0021,
+        "dehumidifier": 0.00311,
+        "ext_1": 0.00612,
+        "fan": -0.0004,
+        "heater": 0.01873,
+        "light_1": 0.00942,
+      },
+      "n": 5120,
+      "r2": 0.62,
+      "vent": {
+        "blower": -0.000412,
+      },
+    },
+    "vpd": {
+      "confidence": 0.22,
+      "drift": 0.00091,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0,
+        "status": "pending",
+        "windows": 0,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00244,
+        "blower": 0.00112,
+        "dehumidifier": 0.00192,
+        "heater": 0.00213,
+        "light_1": 0.00131,
+      },
+      "n": 5120,
+      "r2": 0.29,
+      "vent": {},
+    },
+  },
+  "samples": 18234,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 20`] = `
+[
+  "ac5:outlet_1",
+  "blower",
+  "dehumidifier",
+  "ext_1",
+  "fan",
+  "heater",
+  "light_1",
+]
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 21`] = `
+{
+  "confidence": 0,
+  "models": {},
+  "samples": 3,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 22`] = `[]`;
+
+exports[`AI model helpers > regimeData and the devices of the models 23`] = `
+{
+  "confidence": 0,
+  "models": {},
+  "samples": 0,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 24`] = `[]`;
+
+exports[`AI model helpers > regimeData and the devices of the models 25`] = `
+{
+  "confidence": 5,
+  "models": {
+    "humidity": {
+      "confidence": 0.55,
+      "drift": -0.04102,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": -0.051,
+        "status": "failed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": 0.02881,
+        "blower": -0.01204,
+        "dehumidifier": -0.03914,
+        "ext_1": -0.00193,
+        "fan": 0.0002,
+        "heater": 0.00451,
+        "light_1": -0.00813,
+      },
+      "n": 5120,
+      "r2": 0.48,
+      "vent": {
+        "blower": 0.000603,
+      },
+    },
+    "temperature": {
+      "confidence": 0.71,
+      "drift": 0.01234,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0.312,
+        "status": "passed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00521,
+        "blower": -0.0021,
+        "dehumidifier": 0.00311,
+        "ext_1": 0.00612,
+        "fan": -0.0004,
+        "heater": 0.01873,
+        "light_1": 0.00942,
+      },
+      "n": 5120,
+      "r2": 0.62,
+      "vent": {
+        "blower": -0.000412,
+      },
+    },
+    "vpd": {
+      "confidence": 0.22,
+      "drift": 0.00091,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0,
+        "status": "pending",
+        "windows": 0,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00244,
+        "blower": 0.00112,
+        "dehumidifier": 0.00192,
+        "heater": 0.00213,
+        "light_1": 0.00131,
+      },
+      "n": 5120,
+      "r2": 0.29,
+      "vent": {},
+    },
+  },
+  "samples": 18234,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 26`] = `
+[
+  "ac5:outlet_1",
+  "blower",
+  "dehumidifier",
+  "ext_1",
+  "fan",
+  "heater",
+  "light_1",
+]
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 27`] = `
+{
+  "confidence": 5,
+  "models": {
+    "humidity": {
+      "confidence": 0.55,
+      "drift": -0.04102,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": -0.051,
+        "status": "failed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": 0.02881,
+        "blower": -0.01204,
+        "dehumidifier": -0.03914,
+        "ext_1": -0.00193,
+        "fan": 0.0002,
+        "heater": 0.00451,
+        "light_1": -0.00813,
+      },
+      "n": 5120,
+      "r2": 0.48,
+      "vent": {
+        "blower": 0.000603,
+      },
+    },
+    "temperature": {
+      "confidence": 0.71,
+      "drift": 0.01234,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0.312,
+        "status": "passed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00521,
+        "blower": -0.0021,
+        "dehumidifier": 0.00311,
+        "ext_1": 0.00612,
+        "fan": -0.0004,
+        "heater": 0.01873,
+        "light_1": 0.00942,
+      },
+      "n": 5120,
+      "r2": 0.62,
+      "vent": {
+        "blower": -0.000412,
+      },
+    },
+    "vpd": {
+      "confidence": 0.22,
+      "drift": 0.00091,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0,
+        "status": "pending",
+        "windows": 0,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00244,
+        "blower": 0.00112,
+        "dehumidifier": 0.00192,
+        "heater": 0.00213,
+        "light_1": 0.00131,
+      },
+      "n": 5120,
+      "r2": 0.29,
+      "vent": {},
+    },
+  },
+  "samples": 18234,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 28`] = `
+[
+  "ac5:outlet_1",
+  "blower",
+  "dehumidifier",
+  "ext_1",
+  "fan",
+  "heater",
+  "light_1",
+]
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 29`] = `
+{
+  "confidence": 5,
+  "models": {
+    "humidity": {
+      "confidence": 0.55,
+      "drift": -0.04102,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": -0.051,
+        "status": "failed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": 0.02881,
+        "blower": -0.01204,
+        "dehumidifier": -0.03914,
+        "ext_1": -0.00193,
+        "fan": 0.0002,
+        "heater": 0.00451,
+        "light_1": -0.00813,
+      },
+      "n": 5120,
+      "r2": 0.48,
+      "vent": {
+        "blower": 0.000603,
+      },
+    },
+    "temperature": {
+      "confidence": 0.71,
+      "drift": 0.01234,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0.312,
+        "status": "passed",
+        "windows": 42,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00521,
+        "blower": -0.0021,
+        "dehumidifier": 0.00311,
+        "ext_1": 0.00612,
+        "fan": -0.0004,
+        "heater": 0.01873,
+        "light_1": 0.00942,
+      },
+      "n": 5120,
+      "r2": 0.62,
+      "vent": {
+        "blower": -0.000412,
+      },
+    },
+    "vpd": {
+      "confidence": 0.22,
+      "drift": 0.00091,
+      "forecast": {
+        "horizon_min": 15,
+        "skill": 0,
+        "status": "pending",
+        "windows": 0,
+      },
+      "gains": {
+        "ac5:outlet_1": -0.00244,
+        "blower": 0.00112,
+        "dehumidifier": 0.00192,
+        "heater": 0.00213,
+        "light_1": 0.00131,
+      },
+      "n": 5120,
+      "r2": 0.29,
+      "vent": {},
+    },
+  },
+  "samples": 18234,
+}
+`;
+
+exports[`AI model helpers > regimeData and the devices of the models 30`] = `
+[
+  "ac5:outlet_1",
+  "blower",
+  "dehumidifier",
+  "ext_1",
+  "fan",
+  "heater",
+  "light_1",
+]
+`;

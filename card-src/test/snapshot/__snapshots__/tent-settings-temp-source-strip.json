@@ -1,0 +1,12 @@
+[
+ [
+  "sf",
+  "set_strip_sensor",
+  {
+   "entity_id": "switch.sf_st1_indicator_light",
+   "source": "external",
+   "temp_entity": "sensor.room_temperature",
+   "humi_entity": "sensor.room_humidity"
+  }
+ ]
+]

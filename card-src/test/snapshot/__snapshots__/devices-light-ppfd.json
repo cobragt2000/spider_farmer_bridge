@@ -1,0 +1,16 @@
+[
+ [
+  "sf",
+  "apply_bundle",
+  {
+   "entity_id": "select.sf_dp1_light_1_mode",
+   "module": "light",
+   "settings": {
+    "mode": "PPFD",
+    "ppfd_target": 700,
+    "ppfd_min": 40,
+    "dim_threshold": 30
+   }
+  }
+ ]
+]

@@ -1,0 +1,66 @@
+{
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions",
+   "tl_id": "grow_tent_cam_5m"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "tl_id": "grow_tent_cam_5m",
+   "session": "20261118-060000"
+  },
+  {
+   "type": "sf/timelapse/list"
+  }
+ ],
+ "rows": [
+  "Tent Cam (this card) tent_cam · 3 frames 🗑",
+  "Veg side_cam · 12 frames 🗑",
+  "Tent Cam — · 0 frames 🗑"
+ ],
+ "checks": [
+  "Enable capture",
+  "Env overlay",
+  "Burn into video",
+  "Start on the mark",
+  "All together",
+  "Show labels"
+ ],
+ "checked": [
+  true,
+  true,
+  false,
+  true,
+  true,
+  true
+ ],
+ "chips": [
+  "Timestamp",
+  "Day",
+  "Temp",
+  "Humidity",
+  "VPD",
+  "CO2",
+  "PPFD"
+ ],
+ "on": [
+  "Timestamp",
+  "Temp",
+  "Humidity",
+  "VPD"
+ ],
+ "hint": [
+  "Readings stack in one box, in the order selected. Drag the box on the image to place it."
+ ],
+ "fields": [
+  "Snapshot interval",
+  "Keep (days)"
+ ],
+ "est": [
+  "≈ 2.0 GB at full retention"
+ ],
+ "panels": [
+  "dp1",
+  "dp2"
+ ]
+}

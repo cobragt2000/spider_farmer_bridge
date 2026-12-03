@@ -1,0 +1,36 @@
+{
+ "calls": [
+  [
+   "select",
+   "select_option",
+   {
+    "entity_id": "select.sf_ac5_outlet_4_mode",
+    "option": "Light Env"
+   }
+  ],
+  [
+   "sf",
+   "set_outlet_env",
+   {
+    "entity_id": "select.sf_ac5_outlet_4_mode",
+    "enabled": true,
+    "mode": "Light Env",
+    "direction": "Night"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "oletdir_ac5_4",
+    "value": "Night"
+   }
+  ]
+ ],
+ "sub2": [
+  "08:00–20:00",
+  "30m on · 90m off · ×2 @ 06:00",
+  "Dehumidifying"
+ ]
+}

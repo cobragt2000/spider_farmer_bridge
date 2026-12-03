@@ -1,0 +1,207 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PPFD settings > adopting stored blobs (old and odd values) is stable 1`] = `
+{
+  "auto": true,
+  "blob": "{"model":"SE5000","hin":30,"plantIn":14,"numPlants":5,"photo":20,"dim":70,"placement":"perimeter","rows":2,"cols":3,"margin":0.2,"cal":1.1,"calRef":{"src":"meter","in":[12,24]},"custom":[[0.1,0.1]],"tW":1.2,"tL":1.2,"tH":2,"auto":true,"src":"light.sf_dp1_light_1"}",
+  "brightSrc": "light.sf_dp1_light_1",
+  "dirty": true,
+  "manualDim": 70,
+  "s": "{"tW":1.2,"tL":1.2,"tH":2,"model":"SE5000","hin":30,"plantIn":14,"numPlants":5,"dim":70,"photo":20,"metric":true,"placement":"perimeter","rows":2,"cols":3,"margin":0.2,"cal":1.1,"calRef":{"src":"meter","in":[12,24]},"custom":[[0.1,0.1]]}",
+  "saved": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+}
+`;
+
+exports[`PPFD settings > adopting stored blobs (old and odd values) is stable 2`] = `
+{
+  "auto": false,
+  "blob": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":0.8,"calRef":{"src":"sensor"},"custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": true,
+  "manualDim": 80,
+  "s": "{"tW":1.2192,"tL":1.2192,"tH":2.1336,"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"dim":80,"photo":12,"metric":true,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":0.8,"calRef":{"src":"sensor"},"custom":[]}",
+  "saved": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+}
+`;
+
+exports[`PPFD settings > adopting stored blobs (old and odd values) is stable 3`] = `
+{
+  "auto": false,
+  "blob": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":{"src":"meter","in":[12,24]},"custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": true,
+  "manualDim": 80,
+  "s": "{"tW":1.2192,"tL":1.2192,"tH":2.1336,"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"dim":80,"photo":12,"metric":true,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":{"src":"meter","in":[12,24]},"custom":[]}",
+  "saved": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+}
+`;
+
+exports[`PPFD settings > adopting stored blobs (old and odd values) is stable 4`] = `
+{
+  "auto": false,
+  "blob": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":{"src":"meter","in":[12]},"custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": true,
+  "manualDim": 80,
+  "s": "{"tW":1.2192,"tL":1.2192,"tH":2.1336,"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"dim":80,"photo":12,"metric":true,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":{"src":"meter","in":[12]},"custom":[]}",
+  "saved": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+}
+`;
+
+exports[`PPFD settings > adopting stored blobs (old and odd values) is stable 5`] = `
+{
+  "auto": false,
+  "blob": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":12,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": true,
+  "manualDim": 80,
+  "s": "{"tW":1.2192,"tL":1.2192,"tH":2.1336,"model":"SF2000","hin":24,"plantIn":10,"numPlants":12,"dim":80,"photo":12,"metric":true,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[]}",
+  "saved": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+}
+`;
+
+exports[`PPFD settings > adopting stored blobs (old and odd values) is stable 6`] = `
+{
+  "auto": false,
+  "blob": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":144,"photo":12,"dim":80,"placement":"grid","rows":12,"cols":12,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": true,
+  "manualDim": 80,
+  "s": "{"tW":1.2192,"tL":1.2192,"tH":2.1336,"model":"SF2000","hin":24,"plantIn":10,"numPlants":144,"dim":80,"photo":12,"metric":true,"placement":"grid","rows":12,"cols":12,"margin":0.14,"cal":1,"calRef":"","custom":[]}",
+  "saved": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+}
+`;
+
+exports[`PPFD settings > adopting stored blobs (old and odd values) is stable 7`] = `
+{
+  "auto": false,
+  "blob": "{"model":"SF1000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": true,
+  "manualDim": 80,
+  "s": "{"tW":1.2192,"tL":1.2192,"tH":2.1336,"model":"SF1000","hin":24,"plantIn":10,"numPlants":4,"dim":80,"photo":12,"metric":true,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[]}",
+  "saved": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+}
+`;
+
+exports[`PPFD settings > adopting stored blobs (old and odd values) is stable 8`] = `
+{
+  "auto": false,
+  "blob": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": true,
+  "manualDim": 80,
+  "s": "{"tW":1.2192,"tL":1.2192,"tH":2.1336,"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"dim":80,"photo":12,"metric":true,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[]}",
+  "saved": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+}
+`;
+
+exports[`PPFD settings > adopting stored blobs (old and odd values) is stable 9`] = `
+{
+  "auto": true,
+  "blob": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+  "brightSrc": "light.sf_dp1_light_1",
+  "dirty": false,
+  "manualDim": 80,
+  "s": "{"tW":1.2192,"tL":1.2192,"tH":2.1336,"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"dim":80,"photo":12,"metric":true,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[]}",
+  "saved": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+}
+`;
+
+exports[`PPFD settings > configure() gives stable values and blob 1`] = `
+{
+  "auto": false,
+  "blob": "{"model":"SE4500","hin":18,"plantIn":12,"numPlants":2,"photo":18,"dim":100,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":0.6096,"tL":1.2192,"tH":1.9812,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": false,
+  "manualDim": 100,
+  "s": "{"tW":0.6096,"tL":1.2192,"tH":1.9812,"model":"SE4500","hin":18,"plantIn":12,"numPlants":2,"dim":100,"photo":18,"metric":true,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[]}",
+  "saved": "{"model":"SE4500","hin":18,"plantIn":12,"numPlants":2,"photo":18,"dim":100,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":0.6096,"tL":1.2192,"tH":1.9812,"auto":false,"src":""}",
+}
+`;
+
+exports[`PPFD settings > configure() gives stable values and blob 2`] = `
+{
+  "auto": false,
+  "blob": "{"model":"SE4500","hin":18,"plantIn":12,"numPlants":2,"photo":18,"dim":100,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":0.6096,"tL":1.2192,"tH":1.9812,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": false,
+  "manualDim": 100,
+  "s": "{"tW":0.6096,"tL":1.2192,"tH":1.9812,"model":"SE4500","hin":18,"plantIn":12,"numPlants":2,"dim":100,"photo":18,"metric":false,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[]}",
+  "saved": "{"model":"SE4500","hin":18,"plantIn":12,"numPlants":2,"photo":18,"dim":100,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":0.6096,"tL":1.2192,"tH":1.9812,"auto":false,"src":""}",
+}
+`;
+
+exports[`PPFD settings > configure() gives stable values and blob 3`] = `
+{
+  "auto": true,
+  "blob": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+  "brightSrc": "light.sf_dp1_light_1",
+  "dirty": false,
+  "manualDim": 80,
+  "s": "{"tW":1.2192,"tL":1.2192,"tH":2.1336,"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"dim":80,"photo":12,"metric":true,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[]}",
+  "saved": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+}
+`;
+
+exports[`PPFD settings > configure() gives stable values and blob 4`] = `
+{
+  "auto": true,
+  "blob": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+  "brightSrc": "light.sf_dp1_light_1",
+  "dirty": false,
+  "manualDim": 80,
+  "s": "{"tW":1.2192,"tL":1.2192,"tH":2.1336,"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"dim":80,"photo":12,"metric":true,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[]}",
+  "saved": "{"model":"SF2000","hin":24,"plantIn":10,"numPlants":4,"photo":12,"dim":80,"placement":"row","rows":1,"cols":2,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":1.2192,"tL":1.2192,"tH":2.1336,"auto":true,"src":"light.sf_dp1_light_1"}",
+}
+`;
+
+exports[`PPFD settings > configure() gives stable values and blob 5`] = `
+{
+  "auto": false,
+  "blob": "{"model":"G1000W","hin":18,"plantIn":12,"numPlants":3,"photo":18,"dim":100,"placement":"custom","rows":2,"cols":3,"margin":0.2,"cal":0.9,"calRef":{"src":"meter","in":[12,24]},"custom":[[0.1,0.2],[-0.2,0.3]],"tW":1.524,"tL":0.9144000000000001,"tH":1.9812,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": false,
+  "manualDim": 100,
+  "s": "{"tW":1.524,"tL":0.9144000000000001,"tH":1.9812,"model":"G1000W","hin":18,"plantIn":12,"numPlants":3,"dim":100,"photo":18,"metric":false,"placement":"custom","rows":2,"cols":3,"margin":0.2,"cal":0.9,"calRef":{"src":"meter","in":[12,24]},"custom":[[0.1,0.2],[-0.2,0.3]]}",
+  "saved": "{"model":"G1000W","hin":18,"plantIn":12,"numPlants":3,"photo":18,"dim":100,"placement":"custom","rows":2,"cols":3,"margin":0.2,"cal":0.9,"calRef":{"src":"meter","in":[12,24]},"custom":[[0.1,0.2],[-0.2,0.3]],"tW":1.524,"tL":0.9144000000000001,"tH":1.9812,"auto":false,"src":""}",
+}
+`;
+
+exports[`PPFD settings > configure() gives stable values and blob 6`] = `
+{
+  "auto": false,
+  "blob": "{"model":"G1000W","hin":18,"plantIn":12,"numPlants":3,"photo":18,"dim":100,"placement":"custom","rows":2,"cols":3,"margin":0.2,"cal":0.9,"calRef":{"src":"meter","in":[12,24]},"custom":[[0.1,0.2],[-0.2,0.3]],"tW":1.524,"tL":0.9144000000000001,"tH":1.9812,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": false,
+  "manualDim": 100,
+  "s": "{"tW":1.524,"tL":0.9144000000000001,"tH":1.9812,"model":"G1000W","hin":18,"plantIn":12,"numPlants":3,"dim":100,"photo":18,"metric":false,"placement":"custom","rows":2,"cols":3,"margin":0.2,"cal":0.9,"calRef":{"src":"meter","in":[12,24]},"custom":[[0.1,0.2],[-0.2,0.3]]}",
+  "saved": "{"model":"G1000W","hin":18,"plantIn":12,"numPlants":3,"photo":18,"dim":100,"placement":"custom","rows":2,"cols":3,"margin":0.2,"cal":0.9,"calRef":{"src":"meter","in":[12,24]},"custom":[[0.1,0.2],[-0.2,0.3]],"tW":1.524,"tL":0.9144000000000001,"tH":1.9812,"auto":false,"src":""}",
+}
+`;
+
+exports[`PPFD settings > configure() gives stable values and blob 7`] = `
+{
+  "auto": false,
+  "blob": "{"model":"SE4500","hin":18,"plantIn":12,"numPlants":144,"photo":18,"dim":100,"placement":"grid","rows":12,"cols":12,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":0.6096,"tL":1.2192,"tH":1.9812,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": false,
+  "manualDim": 100,
+  "s": "{"tW":0.6096,"tL":1.2192,"tH":1.9812,"model":"SE4500","hin":18,"plantIn":12,"numPlants":144,"dim":100,"photo":18,"metric":true,"placement":"grid","rows":12,"cols":12,"margin":0.14,"cal":1,"calRef":"","custom":[]}",
+  "saved": "{"model":"SE4500","hin":18,"plantIn":12,"numPlants":144,"photo":18,"dim":100,"placement":"grid","rows":12,"cols":12,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":0.6096,"tL":1.2192,"tH":1.9812,"auto":false,"src":""}",
+}
+`;
+
+exports[`PPFD settings > configure() gives stable values and blob 8`] = `
+{
+  "auto": false,
+  "blob": "{"model":"SE4500","hin":18,"plantIn":12,"numPlants":144,"photo":18,"dim":100,"placement":"grid","rows":12,"cols":12,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":0.6096,"tL":1.2192,"tH":1.9812,"auto":false,"src":""}",
+  "brightSrc": "",
+  "dirty": false,
+  "manualDim": 100,
+  "s": "{"tW":0.6096,"tL":1.2192,"tH":1.9812,"model":"SE4500","hin":18,"plantIn":12,"numPlants":144,"dim":100,"photo":18,"metric":false,"placement":"grid","rows":12,"cols":12,"margin":0.14,"cal":1,"calRef":"","custom":[]}",
+  "saved": "{"model":"SE4500","hin":18,"plantIn":12,"numPlants":144,"photo":18,"dim":100,"placement":"grid","rows":12,"cols":12,"margin":0.14,"cal":1,"calRef":"","custom":[],"tW":0.6096,"tL":1.2192,"tH":1.9812,"auto":false,"src":""}",
+}
+`;
+
+exports[`PPFD settings > random edit sequences give stable JSON 1`] = `"5f1e916"`;

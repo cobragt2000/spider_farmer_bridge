@@ -1,0 +1,3042 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 1`] = `"1"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 2`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 3`] = `"1"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 4`] = `"1"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 5`] = `"0"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 6`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 7`] = `"0"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 8`] = `"0"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 9`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 10`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 11`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 12`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 13`] = `"true"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 14`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 15`] = `"true"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 16`] = `"true"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 17`] = `"2"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 18`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 19`] = `"2"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 20`] = `"2"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 21`] = `"yes"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 22`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 23`] = `"yes"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 24`] = `"yes"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 25`] = `"10"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 26`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 27`] = `"10"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 28`] = `"10"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 29`] = `"90"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 30`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 31`] = `"90"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 32`] = `"90"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 33`] = `"91"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 34`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 35`] = `"91"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 36`] = `"91"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 37`] = `"-5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 38`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 39`] = `"-5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 40`] = `"-5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 41`] = `"2.5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 42`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 43`] = `"2.5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 44`] = `"2.5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 45`] = `" 7 "`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 46`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 47`] = `" 7 "`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 48`] = `" 7 "`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 49`] = `"0x1e"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 50`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 51`] = `"0x1e"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 52`] = `"0x1e"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 53`] = `"1e1"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 54`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 55`] = `"1e1"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 56`] = `"1e1"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 57`] = `"abc"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 58`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 59`] = `"abc"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 60`] = `"abc"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 61`] = `"Infinity"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 62`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 63`] = `"Infinity"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 64`] = `"Infinity"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 65`] = `"{"temperature":true}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 66`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 67`] = `"{"temperature":true}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 68`] = `"{"temperature":true}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 69`] = `"{"ac5:outlet_1":"heater","dp1:outlet_2":"light"}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 70`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 71`] = `"{"ac5:outlet_1":"heater","dp1:outlet_2":"light"}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 72`] = `"{"ac5:outlet_1":"heater","dp1:outlet_2":"light"}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 73`] = `"{}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 74`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 75`] = `"{}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 76`] = `"{}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 77`] = `"[1,2]"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 78`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 79`] = `"[1,2]"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 80`] = `"[1,2]"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 81`] = `"null"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 82`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 83`] = `"null"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 84`] = `"null"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 85`] = `"5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 86`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 87`] = `"5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 88`] = `"5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 89`] = `""str""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 90`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 91`] = `""str""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 92`] = `""str""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 93`] = `"{bad"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 94`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 95`] = `"{bad"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 96`] = `"{bad"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 97`] = `"sensor.room_temperature"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 98`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 99`] = `"sensor.room_temperature"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 100`] = `"sensor.room_temperature"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 101`] = `" sensor.x "`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 102`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 103`] = `" sensor.x "`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 104`] = `" sensor.x "`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 105`] = `"slow"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 106`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 107`] = `"slow"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 108`] = `"slow"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 109`] = `"medium"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 110`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 111`] = `"medium"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 112`] = `"medium"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 113`] = `"fast"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 114`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 115`] = `"fast"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 116`] = `"fast"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 117`] = `"now"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 118`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 119`] = `"now"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 120`] = `"now"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 121`] = `"FAST"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 122`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 123`] = `"FAST"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 124`] = `"FAST"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 125`] = `"Now"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 126`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 127`] = `"Now"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 128`] = `"Now"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 129`] = `"turbo"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 130`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 131`] = `"turbo"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 132`] = `"turbo"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 133`] = `" fast"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 134`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 135`] = `" fast"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 136`] = `" fast"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 1`] = `"1"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 2`] = `"0"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 3`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 4`] = `"true"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 5`] = `"2"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 6`] = `"yes"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 7`] = `"10"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 8`] = `"90"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 9`] = `"91"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 10`] = `"-5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 11`] = `"2.5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 12`] = `" 7 "`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 13`] = `"0x1e"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 14`] = `"1e1"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 15`] = `"abc"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 16`] = `"Infinity"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 17`] = `"{"temperature":true}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 18`] = `"{"ac5:outlet_1":"heater","dp1:outlet_2":"light"}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 19`] = `"{}"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 20`] = `"[1,2]"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 21`] = `"null"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 22`] = `"5"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 23`] = `""str""`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 24`] = `"{bad"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 25`] = `"sensor.room_temperature"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 26`] = `" sensor.x "`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 27`] = `"slow"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 28`] = `"medium"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 29`] = `"fast"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 30`] = `"now"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 31`] = `"FAST"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 32`] = `"Now"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 33`] = `"turbo"`;
+
+exports[`AI card_options registry > ai_ambient_humidity > reads every encoding 34`] = `" fast"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 1`] = `"1"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 2`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 3`] = `"1"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 4`] = `"1"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 5`] = `"0"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 6`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 7`] = `"0"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 8`] = `"0"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 9`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 10`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 11`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 12`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 13`] = `"true"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 14`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 15`] = `"true"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 16`] = `"true"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 17`] = `"2"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 18`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 19`] = `"2"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 20`] = `"2"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 21`] = `"yes"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 22`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 23`] = `"yes"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 24`] = `"yes"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 25`] = `"10"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 26`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 27`] = `"10"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 28`] = `"10"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 29`] = `"90"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 30`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 31`] = `"90"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 32`] = `"90"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 33`] = `"91"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 34`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 35`] = `"91"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 36`] = `"91"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 37`] = `"-5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 38`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 39`] = `"-5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 40`] = `"-5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 41`] = `"2.5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 42`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 43`] = `"2.5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 44`] = `"2.5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 45`] = `" 7 "`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 46`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 47`] = `" 7 "`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 48`] = `" 7 "`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 49`] = `"0x1e"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 50`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 51`] = `"0x1e"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 52`] = `"0x1e"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 53`] = `"1e1"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 54`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 55`] = `"1e1"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 56`] = `"1e1"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 57`] = `"abc"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 58`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 59`] = `"abc"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 60`] = `"abc"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 61`] = `"Infinity"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 62`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 63`] = `"Infinity"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 64`] = `"Infinity"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 65`] = `"{"temperature":true}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 66`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 67`] = `"{"temperature":true}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 68`] = `"{"temperature":true}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 69`] = `"{"ac5:outlet_1":"heater","dp1:outlet_2":"light"}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 70`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 71`] = `"{"ac5:outlet_1":"heater","dp1:outlet_2":"light"}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 72`] = `"{"ac5:outlet_1":"heater","dp1:outlet_2":"light"}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 73`] = `"{}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 74`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 75`] = `"{}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 76`] = `"{}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 77`] = `"[1,2]"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 78`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 79`] = `"[1,2]"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 80`] = `"[1,2]"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 81`] = `"null"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 82`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 83`] = `"null"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 84`] = `"null"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 85`] = `"5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 86`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 87`] = `"5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 88`] = `"5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 89`] = `""str""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 90`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 91`] = `""str""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 92`] = `""str""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 93`] = `"{bad"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 94`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 95`] = `"{bad"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 96`] = `"{bad"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 97`] = `"sensor.room_temperature"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 98`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 99`] = `"sensor.room_temperature"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 100`] = `"sensor.room_temperature"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 101`] = `" sensor.x "`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 102`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 103`] = `" sensor.x "`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 104`] = `" sensor.x "`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 105`] = `"slow"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 106`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 107`] = `"slow"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 108`] = `"slow"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 109`] = `"medium"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 110`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 111`] = `"medium"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 112`] = `"medium"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 113`] = `"fast"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 114`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 115`] = `"fast"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 116`] = `"fast"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 117`] = `"now"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 118`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 119`] = `"now"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 120`] = `"now"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 121`] = `"FAST"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 122`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 123`] = `"FAST"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 124`] = `"FAST"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 125`] = `"Now"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 126`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 127`] = `"Now"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 128`] = `"Now"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 129`] = `"turbo"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 130`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 131`] = `"turbo"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 132`] = `"turbo"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 133`] = `" fast"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 134`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 135`] = `" fast"`;
+
+exports[`AI card_options registry > ai_ambient_temp > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 136`] = `" fast"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 1`] = `"1"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 2`] = `"0"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 3`] = `""`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 4`] = `"true"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 5`] = `"2"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 6`] = `"yes"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 7`] = `"10"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 8`] = `"90"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 9`] = `"91"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 10`] = `"-5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 11`] = `"2.5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 12`] = `" 7 "`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 13`] = `"0x1e"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 14`] = `"1e1"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 15`] = `"abc"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 16`] = `"Infinity"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 17`] = `"{"temperature":true}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 18`] = `"{"ac5:outlet_1":"heater","dp1:outlet_2":"light"}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 19`] = `"{}"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 20`] = `"[1,2]"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 21`] = `"null"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 22`] = `"5"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 23`] = `""str""`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 24`] = `"{bad"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 25`] = `"sensor.room_temperature"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 26`] = `" sensor.x "`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 27`] = `"slow"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 28`] = `"medium"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 29`] = `"fast"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 30`] = `"now"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 31`] = `"FAST"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 32`] = `"Now"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 33`] = `"turbo"`;
+
+exports[`AI card_options registry > ai_ambient_temp > reads every encoding 34`] = `" fast"`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 1`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 2`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 3`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 4`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 5`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 6`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 7`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 8`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 9`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 10`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 11`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 12`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 13`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 14`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 15`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 16`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 17`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 18`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 19`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 20`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 21`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 22`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 23`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 24`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 25`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 26`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 27`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 28`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 29`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 30`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 31`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 32`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 33`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 34`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 35`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 36`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 37`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 38`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 39`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 40`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 41`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 42`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 43`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 44`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 45`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 46`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 47`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 48`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 49`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 50`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 51`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 52`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 53`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 54`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 55`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 56`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 57`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 58`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 59`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 60`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 61`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 62`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 63`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 64`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 65`] = `
+{
+  "temperature": true,
+}
+`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 66`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 67`] = `
+{
+  "temperature": true,
+}
+`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 68`] = `
+{
+  "temperature": true,
+}
+`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 69`] = `
+{
+  "ac5:outlet_1": "heater",
+  "dp1:outlet_2": "light",
+}
+`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 70`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 71`] = `
+{
+  "ac5:outlet_1": "heater",
+  "dp1:outlet_2": "light",
+}
+`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 72`] = `
+{
+  "ac5:outlet_1": "heater",
+  "dp1:outlet_2": "light",
+}
+`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 73`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 74`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 75`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 76`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 77`] = `
+[
+  1,
+  2,
+]
+`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 78`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 79`] = `
+[
+  1,
+  2,
+]
+`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 80`] = `
+[
+  1,
+  2,
+]
+`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 81`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 82`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 83`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 84`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 85`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 86`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 87`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 88`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 89`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 90`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 91`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 92`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 93`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 94`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 95`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 96`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 97`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 98`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 99`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 100`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 101`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 102`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 103`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 104`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 105`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 106`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 107`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 108`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 109`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 110`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 111`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 112`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 113`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 114`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 115`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 116`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 117`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 118`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 119`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 120`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 121`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 122`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 123`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 124`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 125`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 126`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 127`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 128`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 129`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 130`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 131`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 132`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 133`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 134`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 135`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 136`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 1`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 2`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 3`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 4`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 5`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 6`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 7`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 8`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 9`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 10`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 11`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 12`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 13`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 14`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 15`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 16`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 17`] = `
+{
+  "temperature": true,
+}
+`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 18`] = `
+{
+  "ac5:outlet_1": "heater",
+  "dp1:outlet_2": "light",
+}
+`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 19`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 20`] = `
+[
+  1,
+  2,
+]
+`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 21`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 22`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 23`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 24`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 25`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 26`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 27`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 28`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 29`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 30`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 31`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 32`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 33`] = `{}`;
+
+exports[`AI card_options registry > ai_closed_models > reads every encoding 34`] = `{}`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 1`] = `1`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 2`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 3`] = `1`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 4`] = `1`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 5`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 6`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 7`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 8`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 9`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 10`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 11`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 12`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 13`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 14`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 15`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 16`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 17`] = `2`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 18`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 19`] = `2`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 20`] = `2`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 21`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 22`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 23`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 24`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 25`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 26`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 27`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 28`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 29`] = `90`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 30`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 31`] = `90`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 32`] = `90`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 33`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 34`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 35`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 36`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 37`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 38`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 39`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 40`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 41`] = `2.5`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 42`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 43`] = `2.5`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 44`] = `2.5`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 45`] = `7`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 46`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 47`] = `7`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 48`] = `7`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 49`] = `30`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 50`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 51`] = `30`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 52`] = `30`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 53`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 54`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 55`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 56`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 57`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 58`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 59`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 60`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 61`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 62`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 63`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 64`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 65`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 66`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 67`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 68`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 69`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 70`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 71`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 72`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 73`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 74`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 75`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 76`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 77`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 78`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 79`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 80`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 81`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 82`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 83`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 84`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 85`] = `5`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 86`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 87`] = `5`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 88`] = `5`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 89`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 90`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 91`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 92`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 93`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 94`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 95`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 96`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 97`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 98`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 99`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 100`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 101`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 102`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 103`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 104`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 105`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 106`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 107`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 108`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 109`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 110`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 111`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 112`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 113`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 114`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 115`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 116`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 117`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 118`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 119`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 120`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 121`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 122`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 123`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 124`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 125`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 126`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 127`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 128`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 129`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 130`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 131`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 132`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 133`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 134`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 135`] = `10`;
+
+exports[`AI card_options registry > ai_days > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 136`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 1`] = `1`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 2`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 3`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 4`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 5`] = `2`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 6`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 7`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 8`] = `90`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 9`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 10`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 11`] = `2.5`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 12`] = `7`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 13`] = `30`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 14`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 15`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 16`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 17`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 18`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 19`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 20`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 21`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 22`] = `5`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 23`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 24`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 25`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 26`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 27`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 28`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 29`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 30`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 31`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 32`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 33`] = `10`;
+
+exports[`AI card_options registry > ai_days > reads every encoding 34`] = `10`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 1`] = `true`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 2`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 3`] = `true`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 4`] = `true`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 5`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 6`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 7`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 8`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 9`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 10`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 11`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 12`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 13`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 14`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 15`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 16`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 17`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 18`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 19`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 20`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 21`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 22`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 23`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 24`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 25`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 26`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 27`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 28`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 29`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 30`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 31`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 32`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 33`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 34`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 35`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 36`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 37`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 38`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 39`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 40`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 41`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 42`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 43`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 44`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 45`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 46`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 47`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 48`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 49`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 50`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 51`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 52`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 53`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 54`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 55`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 56`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 57`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 58`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 59`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 60`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 61`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 62`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 63`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 64`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 65`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 66`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 67`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 68`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 69`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 70`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 71`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 72`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 73`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 74`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 75`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 76`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 77`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 78`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 79`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 80`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 81`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 82`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 83`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 84`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 85`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 86`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 87`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 88`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 89`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 90`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 91`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 92`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 93`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 94`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 95`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 96`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 97`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 98`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 99`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 100`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 101`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 102`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 103`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 104`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 105`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 106`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 107`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 108`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 109`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 110`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 111`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 112`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 113`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 114`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 115`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 116`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 117`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 118`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 119`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 120`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 121`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 122`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 123`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 124`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 125`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 126`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 127`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 128`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 129`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 130`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 131`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 132`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 133`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 134`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 135`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 136`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 1`] = `true`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 2`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 3`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 4`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 5`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 6`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 7`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 8`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 9`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 10`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 11`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 12`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 13`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 14`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 15`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 16`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 17`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 18`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 19`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 20`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 21`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 22`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 23`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 24`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 25`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 26`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 27`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 28`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 29`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 30`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 31`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 32`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 33`] = `false`;
+
+exports[`AI card_options registry > ai_hide_tabs > reads every encoding 34`] = `false`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 1`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 2`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 3`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 4`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 5`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 6`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 7`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 8`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 9`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 10`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 11`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 12`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 13`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 14`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 15`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 16`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 17`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 18`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 19`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 20`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 21`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 22`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 23`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 24`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 25`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 26`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 27`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 28`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 29`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 30`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 31`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 32`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 33`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 34`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 35`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 36`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 37`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 38`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 39`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 40`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 41`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 42`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 43`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 44`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 45`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 46`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 47`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 48`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 49`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 50`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 51`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 52`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 53`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 54`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 55`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 56`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 57`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 58`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 59`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 60`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 61`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 62`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 63`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 64`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 65`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 66`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 67`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 68`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 69`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 70`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 71`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 72`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 73`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 74`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 75`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 76`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 77`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 78`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 79`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 80`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 81`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 82`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 83`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 84`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 85`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 86`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 87`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 88`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 89`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 90`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 91`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 92`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 93`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 94`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 95`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 96`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 97`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 98`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 99`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 100`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 101`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 102`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 103`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 104`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 105`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 106`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 107`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 108`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 109`] = `"medium"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 110`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 111`] = `"medium"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 112`] = `"medium"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 113`] = `"fast"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 114`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 115`] = `"fast"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 116`] = `"fast"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 117`] = `"now"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 118`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 119`] = `"now"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 120`] = `"now"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 121`] = `"fast"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 122`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 123`] = `"fast"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 124`] = `"fast"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 125`] = `"now"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 126`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 127`] = `"now"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 128`] = `"now"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 129`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 130`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 131`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 132`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 133`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 134`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 135`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 136`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 1`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 2`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 3`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 4`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 5`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 6`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 7`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 8`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 9`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 10`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 11`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 12`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 13`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 14`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 15`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 16`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 17`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 18`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 19`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 20`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 21`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 22`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 23`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 24`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 25`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 26`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 27`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 28`] = `"medium"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 29`] = `"fast"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 30`] = `"now"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 31`] = `"fast"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 32`] = `"now"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 33`] = `"slow"`;
+
+exports[`AI card_options registry > ai_learn_level > reads every encoding 34`] = `"slow"`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 1`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 2`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 3`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 4`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 5`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 6`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 7`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 8`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 9`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 10`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 11`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 12`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 13`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 14`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 15`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 16`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 17`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 18`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 19`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 20`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 21`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 22`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 23`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 24`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 25`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 26`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 27`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 28`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 29`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 30`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 31`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 32`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 33`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 34`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 35`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 36`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 37`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 38`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 39`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 40`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 41`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 42`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 43`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 44`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 45`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 46`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 47`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 48`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 49`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 50`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 51`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 52`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 53`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 54`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 55`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 56`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 57`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 58`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 59`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 60`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 61`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 62`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 63`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 64`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 65`] = `
+{
+  "temperature": true,
+}
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 66`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 67`] = `
+{
+  "temperature": true,
+}
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 68`] = `
+{
+  "temperature": true,
+}
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 69`] = `
+{
+  "ac5:outlet_1": "heater",
+  "dp1:outlet_2": "light",
+}
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 70`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 71`] = `
+{
+  "ac5:outlet_1": "heater",
+  "dp1:outlet_2": "light",
+}
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 72`] = `
+{
+  "ac5:outlet_1": "heater",
+  "dp1:outlet_2": "light",
+}
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 73`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 74`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 75`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 76`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 77`] = `
+[
+  1,
+  2,
+]
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 78`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 79`] = `
+[
+  1,
+  2,
+]
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 80`] = `
+[
+  1,
+  2,
+]
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 81`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 82`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 83`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 84`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 85`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 86`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 87`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 88`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 89`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 90`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 91`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 92`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 93`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 94`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 95`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 96`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 97`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 98`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 99`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 100`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 101`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 102`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 103`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 104`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 105`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 106`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 107`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 108`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 109`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 110`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 111`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 112`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 113`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 114`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 115`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 116`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 117`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 118`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 119`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 120`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 121`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 122`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 123`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 124`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 125`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 126`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 127`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 128`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 129`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 130`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 131`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 132`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 133`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 134`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 135`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 136`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 1`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 2`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 3`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 4`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 5`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 6`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 7`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 8`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 9`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 10`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 11`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 12`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 13`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 14`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 15`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 16`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 17`] = `
+{
+  "temperature": true,
+}
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 18`] = `
+{
+  "ac5:outlet_1": "heater",
+  "dp1:outlet_2": "light",
+}
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 19`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 20`] = `
+[
+  1,
+  2,
+]
+`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 21`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 22`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 23`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 24`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 25`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 26`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 27`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 28`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 29`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 30`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 31`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 32`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 33`] = `{}`;
+
+exports[`AI card_options registry > ai_outlet_roles > reads every encoding 34`] = `{}`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 1`] = `true`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 2`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 3`] = `true`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 4`] = `true`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 5`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 6`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 7`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 8`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 9`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 10`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 11`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 12`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 13`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 14`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 15`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 16`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 17`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 18`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 19`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 20`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 21`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 22`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 23`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 24`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 25`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 26`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 27`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 28`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 29`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 30`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 31`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 32`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 33`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 34`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 35`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 36`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 37`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 38`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 39`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 40`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 41`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 42`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 43`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 44`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 45`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 46`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 47`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 48`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 49`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 50`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 51`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 52`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 53`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 54`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 55`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 56`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 57`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 58`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 59`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 60`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 61`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 62`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 63`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 64`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 65`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 66`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 67`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 68`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 69`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 70`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 71`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 72`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 73`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 74`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 75`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 76`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 77`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 78`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 79`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 80`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 81`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 82`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 83`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 84`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 85`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 86`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 87`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 88`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 89`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 90`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 91`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 92`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 93`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 94`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 95`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 96`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 97`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 98`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 99`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 100`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 101`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 102`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 103`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 104`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 105`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 106`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 107`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 108`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 109`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 110`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 111`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 112`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 113`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 114`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 115`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 116`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 117`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 118`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 119`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 120`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 121`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 122`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 123`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 124`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 125`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 126`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 127`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 128`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 129`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 130`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 131`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 132`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 133`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 134`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 135`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > falls back to dev_ai_* only while ai_* is absent (like \`??\`) 136`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 1`] = `true`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 2`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 3`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 4`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 5`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 6`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 7`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 8`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 9`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 10`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 11`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 12`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 13`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 14`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 15`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 16`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 17`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 18`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 19`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 20`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 21`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 22`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 23`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 24`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 25`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 26`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 27`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 28`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 29`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 30`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 31`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 32`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 33`] = `false`;
+
+exports[`AI card_options registry > ai_time_12h > reads every encoding 34`] = `false`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 1`] = `10`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 2`] = `1`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 3`] = `1`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 4`] = `2`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 5`] = `7`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 6`] = `90`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 7`] = `90`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 8`] = `90`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 9`] = `90`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 10`] = `1`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 11`] = `10`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 12`] = `90`;
+
+exports[`AI card_options registry > clampDays rounds and clamps to 1..90 13`] = `10`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 1`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 2`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 3`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 4`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 5`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 6`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 7`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 8`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 9`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 10`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 11`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 12`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 13`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 14`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 15`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 16`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 17`] = `
+{
+  "temperature": true,
+}
+`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 18`] = `
+{
+  "ac5:outlet_1": "heater",
+  "dp1:outlet_2": "light",
+}
+`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 19`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 20`] = `
+[
+  1,
+  2,
+]
+`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 21`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 22`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 23`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 24`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 25`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 26`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 27`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 28`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 29`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 30`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 31`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 32`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 33`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 34`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 35`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 36`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 37`] = `{}`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 38`] = `
+{
+  "a": "b",
+}
+`;
+
+exports[`AI card_options registry > parseMap, also for non-string input 39`] = `
+[
+  "x",
+]
+`;
+
+exports[`AI options: apply and dirty > Apply writes the changed keys 1`] = `
+[
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "ai_hide_tabs",
+      "value": "1",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "ai_days",
+      "value": "30",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "ai_outlet_roles",
+      "value": "{"ac5:outlet_1":"light"}",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "ai_ambient_temp",
+      "value": "sensor.room_temperature",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "ai_ambient_humidity",
+      "value": "sensor.room_humidity",
+    },
+  ],
+  [
+    "sf",
+    "set_card_option",
+    {
+      "entity_id": "sensor.sf_dp1_alarm_settings",
+      "key": "ai_learn_level",
+      "value": "fast",
+    },
+  ],
+]
+`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 1`] = `false`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 2`] = `false`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 3`] = `true`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 4`] = `false`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 5`] = `true`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 6`] = `false`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 7`] = `true`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 8`] = `false`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 9`] = `true`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 10`] = `false`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 11`] = `true`;
+
+exports[`AI options: apply and dirty > dirty tracks the committed values (dev_ai_* fallback included) 12`] = `false`;

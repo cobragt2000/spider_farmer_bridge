@@ -1,0 +1,19 @@
+{
+ "dli": [
+  "20 µmol DLI 1.3",
+  "Osc 3"
+ ],
+ "summary": [
+  "PPFD - Plan05:00–23:00LD - 18:00hrs",
+  "Manual",
+  "Manual",
+  "EnvironmentPri Humid60% · Stby 20%",
+  "Manual",
+  "Manual",
+  "EnvironmentHumidity · High"
+ ],
+ "modes": [
+  "Manual",
+  "PPFD - Plan"
+ ]
+}

@@ -1,0 +1,18 @@
+[
+ [
+  "sf",
+  "apply_bundle",
+  {
+   "entity_id": "select.sf_dp1_fan_mode_set",
+   "module": "fan",
+   "settings": {
+    "mode": "Cycle",
+    "cycle_start": "09:30",
+    "cycle_run": "01:15:00",
+    "cycle_times": 5,
+    "schedule_speed": 6,
+    "standby_speed": 3
+   }
+  }
+ ]
+]

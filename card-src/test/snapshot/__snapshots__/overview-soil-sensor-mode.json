@@ -1,0 +1,65 @@
+{
+ "labels": [
+  "Air Temp",
+  "Air Humi",
+  "Air VPD",
+  "Leaf VPD",
+  "CO2",
+  "PPFD",
+  "Front Left",
+  "Soil 2"
+ ],
+ "vals": [
+  "24.6°C",
+  "58.2%",
+  "1.28kPa",
+  "1.05kPa",
+  "820ppm",
+  "640µmol/m²/s"
+ ],
+ "targets": [
+  "target 0.80–1.20 kPa"
+ ],
+ "sections": [],
+ "rows": [
+  "Temp 21.2°C",
+  "Moisture 40%",
+  "EC 1.5mS/cm",
+  "Temp 21.6°C",
+  "Moisture 42%",
+  "EC 1.7mS/cm"
+ ],
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-20T06:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_dp1_soil1_temperature"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-20T06:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_dp1_soil1_moisture"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  }
+ ],
+ "head": [
+  "Front Left · Moisture Temp Moisture EC 1h 6h 12h 24h 7d"
+ ],
+ "note": [
+  "Not enough history yet for Front Left · Moisture at this range."
+ ],
+ "stats": [],
+ "yax": [],
+ "xax": [],
+ "legend": [],
+ "paths": []
+}

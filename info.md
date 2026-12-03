@@ -26,6 +26,8 @@ live HA entity and (optionally) HA can send commands back.
   preservation across reinstall, and a diagnostic log with novel-field
   detection
 - **Read-only by default** — device control is opt-in
+- **Six languages** — the integration and all cards follow your Home Assistant
+  language (English, German, Spanish, French, Italian, Polish)
 - **Adaptive-climate learning** (opt-in, observe-only) — learns how your
   heater / humidifier / dehumidifier and lights move temperature, humidity and
   VPD, shown in the **AI Climate Stats** card; plus a **3D PPFD visualizer**

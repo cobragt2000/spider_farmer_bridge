@@ -1,0 +1,69 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_outlet_config",
+   {
+    "entity_id": "select.sf_ac5_outlet_1_mode",
+    "mode": "Time Slot",
+    "config": {
+     "ts_start": "08:00",
+     "ts_stop": "20:00"
+    }
+   }
+  ],
+  [
+   "sf",
+   "set_outlet_schedule",
+   {
+    "entity_id": "select.sf_ac5_outlet_1_mode",
+    "periods": [
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "start": "08:00",
+      "end": "20:00"
+     }
+    ]
+   }
+  ],
+  [
+   "sf",
+   "set_outlet_config",
+   {
+    "entity_id": "select.sf_ac5_outlet_4_mode",
+    "mode": "Time Slot",
+    "config": {
+     "ts_start": "08:00",
+     "ts_stop": "20:00"
+    }
+   }
+  ],
+  [
+   "sf",
+   "set_outlet_schedule",
+   {
+    "entity_id": "select.sf_ac5_outlet_4_mode",
+    "periods": [
+     {
+      "days": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "start": "08:00",
+      "end": "20:00"
+     }
+    ]
+   }
+  ]
+ ],
+ "panel": 0
+}

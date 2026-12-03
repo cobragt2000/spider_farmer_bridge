@@ -1,0 +1,22 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "plan_templates",
+    "value": "[{\"name\":\"My grow\",\"stages\":[{\"stageId\":11,\"label\":\"Seedling\",\"start\":\"2026-10-01\",\"end\":\"2026-10-20\",\"alarm\":\"2026-10-01T08:30\",\"temp_day\":24,\"temp_night\":22,\"temp_dz\":2,\"humi_day\":70,\"humi_night\":65,\"humi_dz\":5,\"co2_day\":600,\"co2_night\":400,\"co2_dz\":100,\"light1\":{\"mode\":\"Time Slot\",\"go_dark\":\"0\",\"turn_off\":\"0\",\"ts_start\":\"06:00\",\"ts_stop\":\"00:00\",\"ts_bri\":60,\"ts_fade\":10,\"ppfd_target\":300,\"ppfd_start\":\"06:00\",\"ppfd_stop\":\"00:00\",\"ppfd_fade\":0,\"ppfd_min\":11,\"ppfd_max\":100},\"light2\":null},{\"stageId\":12,\"label\":\"Veg\",\"start\":\"2026-10-21\",\"end\":\"2026-12-10\",\"alarm\":\"2026-10-21T12:00\",\"temp_day\":26.5,\"temp_night\":21,\"temp_dz\":1.5,\"humi_day\":\"62\",\"humi_night\":55,\"humi_dz\":5,\"co2_day\":900,\"co2_night\":500,\"co2_dz\":100,\"light1\":{\"mode\":\"PPFD\",\"go_dark\":\"35\",\"turn_off\":\"40\",\"ts_start\":\"05:00\",\"ts_stop\":\"23:00\",\"ts_bri\":100,\"ts_fade\":0,\"ppfd_target\":650,\"ppfd_start\":\"05:00\",\"ppfd_stop\":\"23:00\",\"ppfd_fade\":30,\"ppfd_min\":20,\"ppfd_max\":100},\"light2\":{\"mode\":\"Time Slot\",\"go_dark\":\"0\",\"turn_off\":\"0\",\"ts_start\":\"05:00\",\"ts_stop\":\"23:00\",\"ts_bri\":80,\"ts_fade\":15,\"ppfd_target\":300,\"ppfd_start\":\"05:00\",\"ppfd_stop\":\"23:00\",\"ppfd_fade\":0,\"ppfd_min\":11,\"ppfd_max\":100}},{\"stageId\":13,\"label\":\"Flower\",\"start\":\"2026-12-11\",\"end\":\"2027-02-15\",\"alarm\":\"\",\"temp_day\":25,\"temp_night\":20,\"temp_dz\":2,\"humi_day\":50,\"humi_night\":45,\"humi_dz\":5,\"co2_day\":1000,\"co2_night\":400,\"co2_dz\":200,\"light1\":{\"mode\":\"Manual\",\"go_dark\":\"0\",\"turn_off\":\"0\",\"ts_start\":\"05:00\",\"ts_stop\":\"17:00\",\"ts_bri\":0,\"ts_fade\":0,\"ppfd_target\":0,\"ppfd_start\":\"05:00\",\"ppfd_stop\":\"17:00\",\"ppfd_fade\":0,\"ppfd_min\":0,\"ppfd_max\":0},\"light2\":null}]}]"
+   }
+  ]
+ ],
+ "msg": true,
+ "rows": [
+  "🌱 Seedling cultivation",
+  "🌿 Cloning and seedling",
+  "🌿 Vegetative growth",
+  "🌸 Flowering period",
+  "🍂 Dry",
+  "💾 My grow"
+ ]
+}

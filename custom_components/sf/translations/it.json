@@ -1,0 +1,1160 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Spider Farmer Bridge",
+        "description": "Intercetta il traffico dei controller Spider Farmer GGS e rende disponibili i dispositivi direttamente in Home Assistant. I certificati TLS sono inclusi: non serve alcuna configurazione manuale.\n\nAssicurati che i tuoi controller GGS vengano reindirizzati alla porta di ascolto del proxy di questa istanza HA.",
+        "data": {
+          "listen_port": "Porta di ascolto del proxy",
+          "upstream_host": "Host MQTT di Spider Farmer",
+          "upstream_port": "Porta MQTT di Spider Farmer",
+          "allow_control": "Consenti il controllo dei dispositivi (attivalo per inviare comandi ai dispositivi)",
+          "keep_offline_entities": "Mantieni i dispositivi offline (non rimuovere le entità dei dispositivi che smettono di comunicare; deseleziona per eliminare quelle fantasma)",
+          "environment_entities": "Crea le entità delle impostazioni ambientali (per ogni Display Panel: obiettivi di temperatura, umidità e CO2)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Spider Farmer Bridge è già configurato."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Spider Farmer Bridge",
+        "menu_options": {
+          "settings": "Impostazioni (porte, controllo, registro diagnostico)",
+          "mappings": "Assegnazione dispositivi (slot logici per gli ID delle entità)",
+          "components": "Accessori dei dispositivi (Luce 2 / Ventilatore per dispositivo)",
+          "ai_zones": "Zone del clima adattivo (raggruppa i controller di una coltivazione)",
+          "ai_panels": "Pannelli clima adattivo (scegli quali controller apprende l'IA)",
+          "migrate": "Migra dispositivo (sostituisci l'hardware, mantieni la cronologia)",
+          "replace_soil": "Sostituisci sonda del terreno (cambia l'hardware, mantieni la cronologia)"
+        }
+      },
+      "settings": {
+        "title": "Impostazioni",
+        "data": {
+          "preserve_on_remove": "Conserva personalizzazioni e cronologia alla rimozione (deseleziona per eliminare tutto alla rimozione)",
+          "keep_offline_entities": "Mantieni i dispositivi offline (non rimuovere le entità dei dispositivi che smettono di comunicare; deseleziona per eliminare quelle fantasma)",
+          "diagnostic_log_per_boot": "Crea un registro diagnostico (nuovo file a ogni riavvio, con versione e data/ora nel nome)",
+          "environment_entities": "Crea le entità delle impostazioni ambientali (per ogni Display Panel: obiettivi di temperatura, umidità e CO2)",
+          "install_lovelace_card": "Installa le schede Spider Farmer per la plancia (aggiunge custom:spider-farmer-card e custom:ppfd-3d-card; deseleziona per rimuoverle)",
+          "listen_port": "Porta di ascolto del proxy (la porta a cui vengono reindirizzati i controller GGS)",
+          "upstream_host": "Host cloud di Spider Farmer (server MQTT upstream)",
+          "upstream_port": "Porta cloud di Spider Farmer",
+          "allow_control": "Attiva il controllo dei dispositivi (invia comandi ai dispositivi; disattivato = solo monitoraggio)",
+          "block_cloud": "Blocca il cloud (solo locale: i dispositivi non raggiungono mai i server di Spider Farmer; HA mantiene il controllo, ma l'app per smartphone e gli aggiornamenti firmware dal cloud smettono di funzionare)",
+          "diagnostic_log_path": "Percorso del file di registro diagnostico",
+          "diagnostic_log_days": "Conservazione del registro diagnostico (giorni)",
+          "ai_learn": "Attiva il clima adattivo (IA): impara come i tuoi dispositivi influenzano il clima",
+          "ai_store": "Mantieni un archivio dedicato per l'addestramento dell'IA (indipendente dal recorder)",
+          "ai_retention_days": "Conservazione dell'archivio IA (giorni) – 0 = conserva tutto",
+          "offline_timeout": "Timeout offline dei dispositivi (secondi): segna un controller come non disponibile dopo questo tempo senza dati; 0 = disattivato"
+        },
+        "data_description": {
+          "ai_learn": "⚠ Sperimentale. L'IA impara dall'acquisizione in tempo reale come i dispositivi di ogni tenda influenzano temperatura, umidità e VPD, e lo mostra nella scheda “Statistiche clima IA Spider”. Si limita a osservare: non controlla mai alcun dispositivo, quindi non richiede il controllo dei dispositivi.",
+          "ai_store": "Il recorder di Home Assistant elimina i dati vecchi (per impostazione predefinita dopo circa 10 giorni) e questo limita quanto indietro nel tempo l'IA può imparare. Attiva questa opzione perché l'integrazione conservi una propria copia compatta dei tuoi dati climatici SF (in /config/sf/), così l'apprendimento continua a crescere oltre la finestra del recorder. Lasciala disattivata se conservi già a lungo i dati SF nel recorder o se hai escluso SF dall'eliminazione. Vale solo se il clima adattivo è attivo.",
+          "ai_retention_days": "Per quanto tempo l'archivio IA dedicato conserva i dati. 0 conserva tutto (non elimina mai): circa 2–16 MB al mese per tenda (circa 0,2–0,4 KB per istantanea salvata; una tenda stabile ne salva una ogni 5 minuti, una molto attiva fino a una ogni pochi secondi). I dati caricati da un profilo di apprendimento salvato restano finché non cancelli i dati di apprendimento. Imposta un numero di giorni per eliminare i dati più vecchi."
+        }
+      },
+      "components": {
+        "title": "Accessori dei dispositivi",
+        "description": "Ogni controller è elencato con una casella per ogni accessorio che segnala: Luce 1, Luce 2 e Ventilatore (gli accessori che un dispositivo non segnala vengono omessi). Vengono creati automaticamente; deselezionane uno per nasconderlo e rimuoverlo (utile per una luce o un ventilatore fantasma, o per una configurazione con solo ventilatore in cui il canale luce deve restare spento). Tutto il resto (estrattore, umidificatore, sensori, prese) viene rilevato automaticamente."
+      },
+      "ai_zones": {
+        "title": "Zone del clima adattivo",
+        "description": "Una zona raggruppa UN controller con sensore e i dispositivi di altri controller (e dispositivi HA esterni), così una coltivazione distribuita su più unità SF viene appresa insieme: ad es. un DP misura la tenda mentre un AC5/AC10 senza DP gestisce le prese. Il risultato della zona compare sul sensore Affidabilità IA del suo controller con sensore; i controller aggiunti a una zona smettono di apprendere da soli. Scegli una zona da modificare o aggiungine una nuova.\n\n{zones}",
+        "data": {
+          "zone": "Zona"
+        }
+      },
+      "ai_zone_edit": {
+        "title": "Modifica zona del clima adattivo",
+        "description": "Scegli il controller il cui sensore di temperatura/umidità misura questa coltivazione, poi aggiungi gli altri controller i cui dispositivi influenzano lo stesso spazio ed eventuali interruttori esterni di Home Assistant (ad es. un umidificatore non SF). Tutto viene appreso insieme rispetto alle letture del controller con sensore.",
+        "data": {
+          "name": "Nome della zona",
+          "sensor_panel": "Controller con sensore (la sua temperatura/umidità è la fonte delle misure)",
+          "device_panels": "Controller aggiuntivi (i loro dispositivi influenzano questa coltivazione)",
+          "external": "Dispositivi HA esterni (interruttori che riscaldano / umidificano / raffreddano ecc., o i loro sensori di potenza in W)",
+          "delete": "Elimina questa zona"
+        }
+      },
+      "ai_zone_roles": {
+        "title": "Ruoli dei dispositivi esterni",
+        "description": "Indica all'IA del clima adattivo cosa fa ogni dispositivo esterno (non SF) in \"{zone}\": scegli un ruolo per ciascuno. Il ruolo permette al modello termico di trattare correttamente una presa di terze parti: un riscaldatore aggiunge calore, un umidificatore/deumidificatore sposta l'umidità, un raffrescatore/AC sottrae calore, una ventola ventila."
+      },
+      "ai_panels": {
+        "title": "Pannelli clima adattivo",
+        "description": "Scegli quali controller l'IA del clima adattivo acquisisce e apprende. Lascia vuoto per apprendere su tutti i controller (predefinito). Seleziona uno o più per limitare l'apprendimento solo a quelli: utile quando un controller ha solo una luce e un sensore (nessun riscaldatore, umidificatore o ventola) e non è una zona climatica da modellare o memorizzare.",
+        "data": {
+          "panels": "Controller appresi dall'IA (vuoto = tutti)"
+        }
+      },
+      "migrate": {
+        "title": "Migra dispositivo",
+        "description": "Sostituisci l'hardware mantenendo ID delle entità, cronologia e automazioni. Scegli il VECCHIO dispositivo da dismettere e il NUOVO dispositivo che lo sostituisce. Il nuovo dispositivo deve essersi connesso almeno una volta. Il vecchio dispositivo viene rimosso dopo una migrazione riuscita.",
+        "data": {
+          "old_device": "Vecchio dispositivo (da sostituire)",
+          "new_device": "Nuovo dispositivo (sostituto)"
+        }
+      },
+      "mappings": {
+        "title": "Assegnazione slot dei dispositivi",
+        "description": "Ogni dispositivo e ogni sonda del terreno ha uno slot logico da cui derivano i suoi ID entità (sf_dp1_temperature, sf_dp1_soil1_moisture). Le sonde del terreno appartengono al dispositivo a cui sono collegate: dp1_soil1 e dp2_soil1 sono sonde diverse. Assegnazioni attuali:\n\n{mappings}\n\nModifica qui sotto qualsiasi slot. I campi delle sonde accettano valori con prefisso del dispositivo (dp1_soil2) o senza (soil2); il prefisso è determinato dal dispositivo a cui la sonda è fisicamente collegata. Per SOSTITUIRE una sonda, assegna il vecchio slot al nuovo numero di serie e SVUOTA il campo del vecchio numero di serie (vuoto = dismessa). Gli ID delle entità si riallineano dopo il ricaricamento dell'integrazione."
+      },
+      "replace_soil": {
+        "title": "Sostituisci sonda del terreno",
+        "description": "La NUOVA sonda prende lo slot della VECCHIA, così ID delle entità e cronologia proseguono; la vecchia sonda viene poi rimossa. Entrambe le sonde devono essere sullo stesso dispositivo e aver inviato dati almeno una volta.",
+        "data": {
+          "old_probe": "Vecchia sonda (da sostituire)",
+          "new_probe": "Nuova sonda (sostituta)"
+        }
+      },
+      "timelapse": {
+        "title": "Time-lapse",
+        "description": "Acquisisce le immagini di una telecamera a intervalli regolari in una cartella protetta; dalla scheda puoi poi scorrerle ed esportarle. Scegli un percorso di archiviazione privato, mai una cartella /www (viene servita senza accesso). Predefinito: {default_dir}. Con un percorso sotto /media il video esportato compare anche in “Media” di Home Assistant.",
+        "data": {
+          "timelapse_camera": "Telecamera da acquisire",
+          "timelapse_dir": "Cartella di archiviazione (protetta, non /www)",
+          "timelapse_interval": "Intervallo di acquisizione (secondi)",
+          "timelapse_retention": "Conserva i fotogrammi per (giorni)",
+          "timelapse_enabled": "Attiva l'acquisizione time-lapse"
+        }
+      }
+    },
+    "error": {
+      "same_device": "Origine e destinazione devono essere dispositivi diversi.",
+      "migration_failed": "Migrazione non riuscita: consulta il registro per i dettagli. Nessun dispositivo è stato rimosso.",
+      "nothing_to_migrate": "Nessuna entità da migrare trovata sul vecchio dispositivo selezionato.",
+      "type_mismatch": "I tipi di dispositivo non corrispondono: puoi migrare solo verso un dispositivo dello stesso tipo (da Display Panel a Display Panel, da Power Strip AC10 a Power Strip AC10, ecc.).",
+      "bad_slot": "Gli slot possono contenere solo lettere minuscole, numeri e trattini bassi.",
+      "duplicate_slot": "Ogni slot deve essere univoco.",
+      "wrong_cb_prefix": "Il prefisso del dispositivo di una sonda del terreno dipende dal dispositivo a cui è collegata: non puoi spostare una sonda modificandone lo slot. Usa il prefisso della sonda stessa o solo il nome senza prefisso.",
+      "same_probe": "La vecchia e la nuova sonda devono essere diverse.",
+      "different_cb": "Entrambe le sonde devono essere sullo stesso dispositivo.",
+      "tl_dir_required": "Inserisci il percorso di una cartella di archiviazione.",
+      "tl_dir_insecure": "Questa cartella è servita sul web senza accesso (un percorso /www). Scegli un percorso privato come /media/sf_timelapse.",
+      "tl_dir_unwritable": "Home Assistant non può creare questa cartella o scriverci. Controlla il percorso e i permessi.",
+      "ai_needs_control": "Abilita prima l'opzione “Attiva il controllo dei dispositivi”: il clima adattivo (IA) ne ha bisogno e senza non può funzionare.",
+      "zone_no_name": "Dai un nome alla zona.",
+      "zone_no_sensor": "Scegli il controller il cui sensore misura questa coltivazione."
+    },
+    "abort": {
+      "no_devices": "A nessun dispositivo è stato ancora assegnato uno slot: collega prima un dispositivo.",
+      "need_two_probes": "Per una sostituzione servono almeno due sonde del terreno.",
+      "no_components": "Non è stato ancora trovato alcun dispositivo con Luce 2 o Ventilatore disattivabile: collega prima il dispositivo."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "active": {
+        "name": "Attivo"
+      },
+      "daytime_light_sensor": {
+        "name": "Giorno (sensore di luce)"
+      },
+      "daytime_schedule": {
+        "name": "Giorno (programma)"
+      },
+      "dehumidifier_active": {
+        "name": "Deumidificatore attivo"
+      },
+      "ethernet_connected": {
+        "name": "Ethernet connesso"
+      },
+      "fan_natural_wind": {
+        "name": "Vento naturale ventilatore"
+      },
+      "heater_active": {
+        "name": "Riscaldatore attivo"
+      },
+      "humidifier_active": {
+        "name": "Umidificatore attivo"
+      },
+      "sensor_cleaning": {
+        "name": "Pulizia sensore"
+      },
+      "wifi_connected": {
+        "name": "Wi-Fi connesso"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "Riavvia"
+      }
+    },
+    "fan": {
+      "blower": {
+        "name": "Estrattore"
+      },
+      "fan": {
+        "name": "Ventilatore"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Luce"
+      },
+      "light_n": {
+        "name": "Luce {n}"
+      }
+    },
+    "number": {
+      "air_humidity_calibration": {
+        "name": "Calibrazione umidità aria"
+      },
+      "air_temp_calibration": {
+        "name": "Calibrazione temperatura aria"
+      },
+      "blower_cycle_times": {
+        "name": "Cicli estrattore"
+      },
+      "blower_running_speed": {
+        "name": "Velocità estrattore in funzione"
+      },
+      "blower_speed_set": {
+        "name": "Velocità estrattore (impostata)"
+      },
+      "blower_standby_speed": {
+        "name": "Velocità estrattore in standby"
+      },
+      "co2_calibration": {
+        "name": "Calibrazione CO2"
+      },
+      "co2_dead_zone": {
+        "name": "Tolleranza CO2"
+      },
+      "co2_target_day": {
+        "name": "Obiettivo CO2 giorno"
+      },
+      "co2_target_night": {
+        "name": "Obiettivo CO2 notte"
+      },
+      "dehumidifier_cycle_times": {
+        "name": "Cicli deumidificatore"
+      },
+      "display_off": {
+        "name": "Spegnimento display"
+      },
+      "fan_cycle_times": {
+        "name": "Cicli ventilatore"
+      },
+      "fan_oscillation_set": {
+        "name": "Oscillazione ventilatore (impostata)"
+      },
+      "fan_schedule_gear": {
+        "name": "Velocità ventilatore nel programma"
+      },
+      "fan_speed_set": {
+        "name": "Velocità ventilatore (impostata)"
+      },
+      "fan_standby_speed": {
+        "name": "Velocità ventilatore in standby"
+      },
+      "heater_cycle_times": {
+        "name": "Cicli riscaldatore"
+      },
+      "heater_level_set": {
+        "name": "Livello riscaldatore (impostato)"
+      },
+      "humidifier_cycle_times": {
+        "name": "Cicli umidificatore"
+      },
+      "humidifier_level_set": {
+        "name": "Livello umidificatore (impostato)"
+      },
+      "humidity_dead_zone": {
+        "name": "Tolleranza umidità"
+      },
+      "humidity_target_day": {
+        "name": "Obiettivo umidità giorno"
+      },
+      "humidity_target_night": {
+        "name": "Obiettivo umidità notte"
+      },
+      "leaf_offset_day": {
+        "name": "Offset foglia (giorno)"
+      },
+      "leaf_offset_night": {
+        "name": "Offset foglia (notte)"
+      },
+      "leaf_vpd_max": {
+        "name": "VPD fogliare max"
+      },
+      "leaf_vpd_min": {
+        "name": "VPD fogliare min"
+      },
+      "light_n_dimming_range_max": {
+        "name": "Dimmerazione max luce {n}"
+      },
+      "light_n_dimming_range_min": {
+        "name": "Dimmerazione min luce {n}"
+      },
+      "light_n_fade": {
+        "name": "Transizione luce {n}"
+      },
+      "light_n_go_dark": {
+        "name": "Soglia attenuazione luce {n}"
+      },
+      "light_n_ppfd_fade": {
+        "name": "Transizione PPFD luce {n}"
+      },
+      "light_n_ppfd_target": {
+        "name": "Obiettivo PPFD luce {n}"
+      },
+      "light_n_schedule_brightness": {
+        "name": "Luminosità programmata luce {n}"
+      },
+      "light_n_turn_off": {
+        "name": "Soglia spegnimento luce {n}"
+      },
+      "outlet_n_average_target": {
+        "name": "Obiettivo medio presa {n}"
+      },
+      "outlet_n_execution_times": {
+        "name": "Ripetizioni presa {n}"
+      },
+      "outlet_n_off_duration_min": {
+        "name": "Durata pausa presa {n} (min)"
+      },
+      "outlet_n_run_duration_min": {
+        "name": "Durata accensione presa {n} (min)"
+      },
+      "ppfd_calibration": {
+        "name": "Calibrazione PPFD"
+      },
+      "schedule_brightness": {
+        "name": "Luminosità programmata"
+      },
+      "soil_probe_cal_ec": {
+        "name": "Calibrazione EC terreno {probe}"
+      },
+      "soil_probe_cal_moisture": {
+        "name": "Calibrazione umidità terreno {probe}"
+      },
+      "soil_probe_cal_temp": {
+        "name": "Calibrazione temperatura terreno {probe}"
+      },
+      "sunrise_sunset_fade": {
+        "name": "Transizione alba/tramonto"
+      },
+      "temp_dead_zone": {
+        "name": "Tolleranza temperatura"
+      },
+      "temp_target_day": {
+        "name": "Obiettivo temperatura giorno"
+      },
+      "temp_target_night": {
+        "name": "Obiettivo temperatura notte"
+      }
+    },
+    "select": {
+      "blower_mode_set": {
+        "name": "Modalità estrattore (impostata)"
+      },
+      "blower_run_mode": {
+        "name": "Modalità di funzionamento estrattore"
+      },
+      "dehumidifier_level_set": {
+        "name": "Livello deumidificatore (impostato)"
+      },
+      "dehumidifier_mode_set": {
+        "name": "Modalità deumidificatore (impostata)"
+      },
+      "fan_mode_set": {
+        "name": "Modalità ventilatore (impostata)"
+      },
+      "fan_run_mode": {
+        "name": "Modalità di funzionamento ventilatore"
+      },
+      "heater_gear": {
+        "name": "Livello riscaldatore"
+      },
+      "heater_mode_set": {
+        "name": "Modalità riscaldatore (impostata)"
+      },
+      "humidifier_gear": {
+        "name": "Livello umidificatore"
+      },
+      "humidifier_mode_set": {
+        "name": "Modalità umidificatore (impostata)"
+      },
+      "light_n_mode": {
+        "name": "Modalità luce {n}"
+      },
+      "mode_set": {
+        "name": "Modalità (impostata)"
+      },
+      "operating_mode": {
+        "name": "Modalità operativa"
+      },
+      "outlet_n_device_type": {
+        "name": "Tipo di dispositivo presa {n}"
+      },
+      "outlet_n_mode": {
+        "name": "Modalità presa {n}"
+      },
+      "outlet_n_sensor": {
+        "name": "Sensore presa {n}"
+      },
+      "outlet_n_week": {
+        "name": "Giorni presa {n}"
+      },
+      "soil_probe_substrate": {
+        "name": "Substrato terreno {probe}"
+      }
+    },
+    "sensor": {
+      "ai_confidence": {
+        "name": "Affidabilità IA"
+      },
+      "alarm_settings": {
+        "name": "Impostazioni allarmi"
+      },
+      "alarms": {
+        "name": "Allarmi"
+      },
+      "blower_mode": {
+        "name": "Modalità estrattore"
+      },
+      "blower_speed": {
+        "name": "Velocità estrattore"
+      },
+      "brightness": {
+        "name": "Luminosità"
+      },
+      "co2": {
+        "name": "CO2"
+      },
+      "current": {
+        "name": "Corrente"
+      },
+      "dehumidifier_level": {
+        "name": "Livello deumidificatore"
+      },
+      "dehumidifier_mode": {
+        "name": "Modalità deumidificatore"
+      },
+      "dehumidifier_tank": {
+        "name": "Serbatoio deumidificatore"
+      },
+      "energy": {
+        "name": "Energia"
+      },
+      "fan_mode": {
+        "name": "Modalità ventilatore"
+      },
+      "fan_oscillation": {
+        "name": "Oscillazione ventilatore"
+      },
+      "fan_speed": {
+        "name": "Velocità ventilatore"
+      },
+      "firmware_version": {
+        "name": "Versione firmware"
+      },
+      "hardware_version": {
+        "name": "Versione hardware"
+      },
+      "heater_level": {
+        "name": "Livello riscaldatore"
+      },
+      "heater_mode": {
+        "name": "Modalità riscaldatore"
+      },
+      "heater_status": {
+        "name": "Stato riscaldatore"
+      },
+      "humidifier_level": {
+        "name": "Livello umidificatore"
+      },
+      "humidifier_mode": {
+        "name": "Modalità umidificatore"
+      },
+      "humidifier_tank": {
+        "name": "Serbatoio umidificatore"
+      },
+      "humidity": {
+        "name": "Umidità"
+      },
+      "light_n_brightness": {
+        "name": "Luminosità luce {n}"
+      },
+      "mode": {
+        "name": "Modalità"
+      },
+      "operations": {
+        "name": "Registro operazioni"
+      },
+      "outlet_n_schedule": {
+        "name": "Programma presa {n}"
+      },
+      "planting_plan": {
+        "name": "Piano di coltivazione"
+      },
+      "power": {
+        "name": "Potenza"
+      },
+      "ppfd": {
+        "name": "PPFD"
+      },
+      "schedule": {
+        "name": "Programma"
+      },
+      "sensor_cleaning_phase": {
+        "name": "Fase pulizia sensore"
+      },
+      "sensor_cleaning_time": {
+        "name": "Tempo pulizia sensore"
+      },
+      "soil_avg_ec": {
+        "name": "EC media terreno"
+      },
+      "soil_avg_moisture": {
+        "name": "Umidità media terreno"
+      },
+      "soil_avg_temperature": {
+        "name": "Temperatura media terreno"
+      },
+      "soil_named_ec": {
+        "name": "EC {label}"
+      },
+      "soil_named_moisture": {
+        "name": "Umidità {label}"
+      },
+      "soil_named_temperature": {
+        "name": "Temperatura {label}"
+      },
+      "soil_probe_ec": {
+        "name": "EC terreno {probe}"
+      },
+      "soil_probe_moisture": {
+        "name": "Umidità terreno {probe}"
+      },
+      "soil_probe_temperature": {
+        "name": "Temperatura terreno {probe}"
+      },
+      "temperature": {
+        "name": "Temperatura"
+      },
+      "timelapse": {
+        "name": "SF Time-lapse {name}",
+        "state": {
+          "capturing": "Acquisizione in corso",
+          "idle": "Inattivo"
+        }
+      },
+      "uptime": {
+        "name": "Tempo di attività"
+      },
+      "voltage": {
+        "name": "Tensione"
+      },
+      "vpd_air": {
+        "name": "VPD aria"
+      },
+      "vpd_leaf": {
+        "name": "VPD fogliare"
+      },
+      "wifi_signal": {
+        "name": "Segnale Wi-Fi"
+      }
+    },
+    "switch": {
+      "blower_close_co2": {
+        "name": "Chiusura CO2 con estrattore"
+      },
+      "dehumidifier": {
+        "name": "Deumidificatore"
+      },
+      "fan_natural_wind_set": {
+        "name": "Vento naturale ventilatore (impostato)"
+      },
+      "heater": {
+        "name": "Riscaldatore"
+      },
+      "humidifier": {
+        "name": "Umidificatore"
+      },
+      "indicator_light": {
+        "name": "Spia luminosa"
+      },
+      "outlet_n": {
+        "name": "Presa {n}"
+      },
+      "planting_plan_enabled": {
+        "name": "Piano di coltivazione attivo"
+      }
+    },
+    "text": {
+      "blower_cycle_off": {
+        "name": "Durata pausa ciclo estrattore"
+      },
+      "blower_cycle_run": {
+        "name": "Durata accensione ciclo estrattore"
+      },
+      "blower_cycle_start": {
+        "name": "Inizio ciclo estrattore"
+      },
+      "blower_schedule_start": {
+        "name": "Inizio programma estrattore"
+      },
+      "blower_schedule_stop": {
+        "name": "Fine programma estrattore"
+      },
+      "day_cycle_start": {
+        "name": "Inizio fase diurna"
+      },
+      "day_cycle_stop": {
+        "name": "Fine fase diurna"
+      },
+      "dehumidifier_cycle_off": {
+        "name": "Durata pausa ciclo deumidificatore"
+      },
+      "dehumidifier_cycle_run": {
+        "name": "Durata accensione ciclo deumidificatore"
+      },
+      "dehumidifier_cycle_start": {
+        "name": "Inizio ciclo deumidificatore"
+      },
+      "dehumidifier_schedule_start": {
+        "name": "Inizio programma deumidificatore"
+      },
+      "dehumidifier_schedule_stop": {
+        "name": "Fine programma deumidificatore"
+      },
+      "fan_cycle_off": {
+        "name": "Durata pausa ciclo ventilatore"
+      },
+      "fan_cycle_run": {
+        "name": "Durata accensione ciclo ventilatore"
+      },
+      "fan_cycle_start": {
+        "name": "Inizio ciclo ventilatore"
+      },
+      "fan_schedule_start": {
+        "name": "Inizio programma ventilatore"
+      },
+      "fan_schedule_stop": {
+        "name": "Fine programma ventilatore"
+      },
+      "heater_cycle_off": {
+        "name": "Durata pausa ciclo riscaldatore"
+      },
+      "heater_cycle_run": {
+        "name": "Durata accensione ciclo riscaldatore"
+      },
+      "heater_cycle_start": {
+        "name": "Inizio ciclo riscaldatore"
+      },
+      "heater_schedule_start": {
+        "name": "Inizio programma riscaldatore"
+      },
+      "heater_schedule_stop": {
+        "name": "Fine programma riscaldatore"
+      },
+      "humidifier_cycle_off": {
+        "name": "Durata pausa ciclo umidificatore"
+      },
+      "humidifier_cycle_run": {
+        "name": "Durata accensione ciclo umidificatore"
+      },
+      "humidifier_cycle_start": {
+        "name": "Inizio ciclo umidificatore"
+      },
+      "humidifier_schedule_start": {
+        "name": "Inizio programma umidificatore"
+      },
+      "humidifier_schedule_stop": {
+        "name": "Fine programma umidificatore"
+      },
+      "light_n_ppfd_start": {
+        "name": "Inizio PPFD luce {n}"
+      },
+      "light_n_ppfd_stop": {
+        "name": "Fine PPFD luce {n}"
+      },
+      "light_n_schedule_start": {
+        "name": "Inizio programma luce {n}"
+      },
+      "light_n_schedule_stop": {
+        "name": "Fine programma luce {n}"
+      },
+      "outlet_n_start": {
+        "name": "Inizio presa {n}"
+      },
+      "outlet_n_stop": {
+        "name": "Fine presa {n}"
+      },
+      "schedule_start": {
+        "name": "Inizio programma"
+      },
+      "schedule_stop": {
+        "name": "Fine programma"
+      }
+    }
+  },
+  "device": {
+    "environment": {
+      "name": "Ambiente {device}"
+    }
+  },
+  "selector": {
+    "accessory": {
+      "options": {
+        "light": "Luce 1",
+        "light2": "Luce 2",
+        "fan": "Ventilatore"
+      }
+    },
+    "strip_sensor_source": {
+      "options": {
+        "sf": "Sensore Spider Farmer",
+        "external": "Sensore esterno"
+      }
+    },
+    "ai_zone": {
+      "options": {
+        "new": "➕ Aggiungi una nuova zona",
+        "sensor": "sensore",
+        "devices": "dispositivi",
+        "external": "esterni",
+        "none": "Ancora nessuna zona: ogni controller apprende da solo."
+      }
+    }
+  },
+  "exceptions": {
+    "proxy_not_running": {
+      "message": "Il proxy di Spider Farmer Bridge non è in esecuzione"
+    },
+    "control_disabled": {
+      "message": "Il controllo dei dispositivi è disattivato: attivalo nelle opzioni dell'integrazione Spider Farmer Bridge"
+    },
+    "control_disabled_reboot": {
+      "message": "Il controllo dei dispositivi è disattivato: attivalo nelle opzioni dell'integrazione Spider Farmer Bridge per riavviare un dispositivo"
+    },
+    "control_disabled_cleaning": {
+      "message": "Il controllo dei dispositivi è disattivato: attivalo nelle opzioni dell'integrazione Spider Farmer Bridge per avviare/arrestare la pulizia del sensore"
+    },
+    "device_offline_reboot": {
+      "message": "Il dispositivo è offline: per essere riavviato deve essere connesso al bridge"
+    },
+    "device_offline": {
+      "message": "Il dispositivo {device} non è connesso al bridge"
+    },
+    "block_not_loaded": {
+      "message": "Il dispositivo non ha comunicato le sue impostazioni attuali ({detail}); non è stato inviato nulla"
+    },
+    "command_refused": {
+      "message": "Il comando non è stato inviato ({reason}): {detail}"
+    },
+    "feature_unavailable": {
+      "message": "La funzione {feature} non è disponibile in questa installazione"
+    }
+  },
+  "services": {
+    "set_se_schedule": {
+      "name": "Imposta il programma della lampada SE",
+      "description": "Scrive il programma completo, con più periodi e giorni della settimana, in una lampada Spider Farmer della serie SE. Usato dalla scheda Spider Light; può essere richiamato anche dalle automazioni.",
+      "fields": {
+        "entity_id": {
+          "name": "Lampada",
+          "description": "La lampada SE (o una qualsiasi delle sue entità) in cui scrivere il programma."
+        },
+        "periods": {
+          "name": "Periodi",
+          "description": "Elenco dei periodi del programma. Ogni periodo è una mappatura con le chiavi: days (elenco di 0-6, 0=domenica), start (\"HH:MM\"), end (\"HH:MM\"), brightness (11-100), fade (minuti di alba/tramonto, 0-30), enabled (0 o 1)."
+        }
+      }
+    },
+    "set_outlet_schedule": {
+      "name": "Imposta le fasce orarie di una presa",
+      "description": "Scrive il programma a fasce orarie di una presa (fino a 12 fasce di accensione/spegnimento con giorni della settimana) in una ciabatta o un Display Panel Spider Farmer. Usato dalla tab Prese della scheda tenda; può essere richiamato anche dalle automazioni.",
+      "fields": {
+        "entity_id": {
+          "name": "Presa",
+          "description": "Qualsiasi entità della presa da programmare (ad es. il suo interruttore o la sua modalità)."
+        },
+        "periods": {
+          "name": "Fasce",
+          "description": "Elenco di massimo 12 fasce orarie. Ognuna è una mappatura con le chiavi: days (elenco di 0-6, 0=domenica), start (\"HH:MM\"), end (\"HH:MM\")."
+        }
+      }
+    },
+    "set_outlet_config": {
+      "name": "Imposta modalità e configurazione di una presa",
+      "description": "Imposta la modalità di una presa e i suoi campi di configurazione (tempi del ciclo, selezione del dispositivo) in un'unica scrittura atomica, così la scelta della modalità e la sua configurazione vengono applicate insieme. Usato dalla tab Prese della scheda tenda.",
+      "fields": {
+        "entity_id": {
+          "name": "Presa",
+          "description": "Qualsiasi entità della presa (ad es. il suo interruttore o il selettore della modalità)."
+        },
+        "mode": {
+          "name": "Modalità",
+          "description": "Modalità della presa: Manual, Time Slot, Cycle, Temperature, Humidity, CO2."
+        },
+        "config": {
+          "name": "Configurazione",
+          "description": "Mappatura dei sottocampi di configurazione della modalità ai rispettivi valori, ad es. per Cycle: cycle_start \"12:00\", cycle_run 5, cycle_off 7, cycle_times 3."
+        }
+      }
+    },
+    "set_alarm_settings": {
+      "name": "Imposta le soglie di allarme",
+      "description": "Scrive le impostazioni delle soglie di allarme del controller (clima, substrato e altri dispositivi). Usato dalla tab Allarmi della scheda tenda; può essere richiamato anche dalle automazioni.",
+      "fields": {
+        "entity_id": {
+          "name": "Controller",
+          "description": "Qualsiasi entità del controller di cui impostare gli allarmi (ad es. il suo sensore Impostazioni allarmi)."
+        },
+        "settings": {
+          "name": "Impostazioni",
+          "description": "I gruppi di soglie decodificati (climate, substrate, other). Ogni misura è una mappatura con key, enabled (0/1) e max/min (temperature in °F)."
+        }
+      }
+    },
+    "apply_bundle": {
+      "name": "Applica pacchetto di impostazioni",
+      "description": "Applica più impostazioni in sospeso a un modulo del dispositivo (fan, blower, heater, humidifier, dehumidifier, light, light2) con un'unica scrittura che preserva il resto del blocco. Usato dai pulsanti Salva della scheda tenda; può essere richiamato anche dalle automazioni.",
+      "fields": {
+        "entity_id": {
+          "name": "Entità del dispositivo",
+          "description": "Qualsiasi entità del dispositivo in cui scrivere (ad es. il suo selettore della modalità)."
+        },
+        "module": {
+          "name": "Modulo",
+          "description": "Il modulo del dispositivo in cui scrivere: fan, blower, heater, humidifier, dehumidifier, light, light2 (accettati anche light_1/light_2)."
+        },
+        "settings": {
+          "name": "Impostazioni",
+          "description": "Mappatura delle chiavi delle impostazioni ai rispettivi valori, ad es. mode \"Cycle\", cycle_start \"08:00\", cycle_times 4."
+        }
+      }
+    },
+    "set_card_option": {
+      "name": "Imposta opzione della scheda",
+      "description": "Salva un'opzione di visualizzazione della scheda per singolo pannello (ad es. la modalità colore per i valori fuori intervallo) nella voce di configurazione, così resta dopo gli aggiornamenti e si sincronizza tra i dispositivi. Usato dalla tab Impostazioni della scheda tenda; di solito non si richiama a mano.",
+      "fields": {
+        "entity_id": {
+          "name": "Entità del pannello",
+          "description": "Il sensore Impostazioni allarmi del pannello (identifica il controller)."
+        },
+        "key": {
+          "name": "Chiave",
+          "description": "Nome dell'opzione, ad es. \"colors\"."
+        },
+        "value": {
+          "name": "Valore",
+          "description": "Valore dell'opzione, ad es. \"tile\", \"text\" o \"off\"."
+        }
+      }
+    },
+    "set_sensor_heating": {
+      "name": "Pulizia sensore (avvia/arresta)",
+      "description": "Avvia o arresta il ciclo di autopulizia a caldo del sensore di temperatura/umidità dell'aria (“Sensor cleaning” nell'app SF). Richiede “Consenti il controllo dei dispositivi”. Usato dalla tab Calibrazione della scheda tenda.",
+      "fields": {
+        "entity_id": {
+          "name": "Entità del controller",
+          "description": "Qualsiasi entità Spider Farmer del controller di destinazione."
+        },
+        "on": {
+          "name": "Avvia",
+          "description": "Attivato = avvia la pulizia, disattivato = la arresta."
+        }
+      }
+    },
+    "set_strip_sensor": {
+      "name": "Fonte di temperatura della ciabatta",
+      "description": "Sceglie la fonte di temperatura/umidità per una ciabatta con sole prese (AC5/AC10/S-Station): il suo sensore SF oppure un'entità di temperatura/umidità HA di terze parti, replicata sulla ciabatta per le automazioni delle prese. Usato dalla tab Impostazioni della scheda tenda.",
+      "fields": {
+        "entity_id": {
+          "name": "Entità della ciabatta",
+          "description": "Qualsiasi entità Spider Farmer della ciabatta di destinazione."
+        },
+        "source": {
+          "name": "Fonte",
+          "description": "sf = il sensore della ciabatta; external = un sensore HA di terze parti."
+        },
+        "temp_entity": {
+          "name": "Entità temperatura esterna",
+          "description": "Entità di temperatura HA da replicare (quando source = external)."
+        },
+        "humi_entity": {
+          "name": "Entità umidità esterna",
+          "description": "Entità di umidità HA da replicare (quando source = external)."
+        }
+      }
+    },
+    "set_smart_control": {
+      "name": "Controllo smart (deumidificatore)",
+      "description": "Attiva/disattiva e regola il controllo dell'umidità ad anello chiuso dell'integrazione per un dispositivo. ATTENZIONE: quando è attivo, l'integrazione gestisce il livello del deumidificatore (in modalità completamente manuale) e scavalca l'automazione di SF. Usato dalla tab Impostazioni della scheda tenda.",
+      "fields": {
+        "entity_id": {
+          "name": "Entità del dispositivo",
+          "description": "Qualsiasi entità Spider Farmer del dispositivo di destinazione."
+        },
+        "enabled": {
+          "name": "Attivo",
+          "description": "Attivato = l'integrazione gestisce il deumidificatore; disattivato = il controllo torna manuale."
+        },
+        "settings": {
+          "name": "Impostazioni",
+          "description": "Dizionario di regolazione: humidity (entity_id), target, deadband, escalate_after_s, escalate_drop, ease_band, min_on_s, min_off_s."
+        }
+      }
+    },
+    "set_outlet_env": {
+      "name": "Controllo ambientale della presa (ciabatta senza sensore)",
+      "description": "Attiva/disattiva il controllo della temperatura (raffreddamento/riscaldamento) gestito dall'integrazione per una singola presa di una ciabatta senza sensore d'aria SF (AC5/AC10 con fonte di temperatura esterna). La presa non può farlo sul dispositivo, quindi l'integrazione la gestisce in base alla temperatura replicata e all'obiettivo ambientale della ciabatta. ATTENZIONE: quando è attivo, l'integrazione prende il controllo di quella presa (mantenuta in Manual sul dispositivo); la scheda continua a mostrare la modalità Temperatura/Raffreddamento scelta. Usato dal popup delle prese della scheda tenda sulle ciabatte esterne.",
+      "fields": {
+        "entity_id": {
+          "name": "Entità della presa",
+          "description": "Qualsiasi entità della presa di destinazione (il suo interruttore o il selettore della modalità)."
+        },
+        "enabled": {
+          "name": "Attivo",
+          "description": "Attivato = l'integrazione gestisce la presa; disattivato = il controllo torna al dispositivo."
+        },
+        "mode": {
+          "name": "Modalità",
+          "description": "Modalità ambientale da mantenere: Temperature o Humidity."
+        },
+        "direction": {
+          "name": "Direzione",
+          "description": "Temperature: Cooling (accesa quando fa caldo) o Heating (accesa quando fa freddo). Humidity: Dehumidifying (accesa quando è umido) o Humidifying (accesa quando è secco)."
+        },
+        "settings": {
+          "name": "Impostazioni",
+          "description": "Dizionario di regolazione facoltativo: deadband, min_on_s, min_off_s."
+        }
+      }
+    },
+    "reboot_device": {
+      "name": "Riavvia dispositivo",
+      "description": "Riavvia un controller Spider Farmer tramite il bridge (setDevRestart del firmware). Il controller si riconnette da solo appena è di nuovo attivo. Richiede che “Consenti il controllo dei dispositivi” sia attivo nelle opzioni dell'integrazione; un controller offline viene saltato.",
+      "fields": {
+        "entity_id": {
+          "name": "Dispositivo",
+          "description": "Qualsiasi entità appartenente al controller da riavviare."
+        }
+      }
+    },
+    "timelapse_configure": {
+      "name": "Configura time-lapse",
+      "description": "Crea o aggiorna un'istanza di time-lapse. Indica tl_id (uno slug) o lascialo derivare da nome/telecamera; un nuovo tl_id crea un nuovo time-lapse. L'archiviazione deve essere in una cartella protetta e non servita sul web (mai sotto /www o /config/www).",
+      "fields": {
+        "tl_id": {
+          "name": "ID istanza",
+          "description": "Slug stabile per questo time-lapse. Nuovo ID = nuova istanza."
+        },
+        "name": {
+          "name": "Nome",
+          "description": "Nome dell'istanza (da cui deriva lo slug tl_id). Se vuoto, viene preso dalla telecamera."
+        },
+        "label": {
+          "name": "Nome visualizzato",
+          "description": "Titolo facoltativo mostrato nell'intestazione della scheda. Lascia vuoto per usare il nome della telecamera. Non modifica il tl_id."
+        },
+        "camera": {
+          "name": "Telecamera"
+        },
+        "storage_dir": {
+          "name": "Cartella di archiviazione",
+          "description": "Percorso assoluto protetto (mai /www o /config/www)."
+        },
+        "interval": {
+          "name": "Intervallo (s)"
+        },
+        "retention": {
+          "name": "Conserva (giorni)"
+        },
+        "enabled": {
+          "name": "Attiva acquisizione"
+        },
+        "overlay": {
+          "name": "Sovrimpressione clima"
+        },
+        "overlay_burn": {
+          "name": "Imprimi la sovrimpressione nel video"
+        },
+        "overlay_panel": {
+          "name": "Leggi i dati ambientali dal pannello"
+        },
+        "overlay_fields": {
+          "name": "Campi in sovrimpressione",
+          "description": "Uno o più tra: temp, humidity, vpd, co2, ppfd, timestamp, day."
+        },
+        "overlay_color": {
+          "name": "Colore del testo in sovrimpressione",
+          "description": "Colore esadecimale, ad es. \"#ffffff\"."
+        },
+        "overlay_grouped": {
+          "name": "Sovrimpressione raggruppata",
+          "description": "Tutti i valori in un unico riquadro (nell'ordine di selezione) invece che posizionati singolarmente."
+        },
+        "overlay_orient": {
+          "name": "Disposizione della sovrimpressione",
+          "description": "\"v\" (in colonna) o \"h\" (su una riga) per il riquadro raggruppato."
+        },
+        "overlay_labels": {
+          "name": "Etichette in sovrimpressione",
+          "description": "Disattivato mostra solo i valori (ad es. 72°F) senza le etichette Temp./UR."
+        },
+        "overlay_font": {
+          "name": "Dimensione del testo in sovrimpressione",
+          "description": "Dimensione del testo in sovrimpressione in px, come appare nella scheda (predefinita 12)."
+        },
+        "overlay_pos": {
+          "name": "Posizioni della sovrimpressione",
+          "description": "Posizioni di ancoraggio: campo o \"group\" associato a [xPct, yPct]."
+        },
+        "align": {
+          "name": "Allinea all'orologio",
+          "description": "Attivato = primo fotogramma al prossimo orario tondo; disattivato = inizia subito."
+        },
+        "daily_at": {
+          "name": "Acquisisci ogni giorno alle",
+          "description": "Ora del giorno \"HH:MM\" per un intervallo di 1 giorno."
+        }
+      }
+    },
+    "timelapse_start": {
+      "name": "Avvia time-lapse",
+      "description": "Avvia o riprende l'acquisizione di un'istanza.",
+      "fields": {
+        "tl_id": {
+          "name": "ID istanza"
+        },
+        "interval": {
+          "name": "Intervallo (s)"
+        }
+      }
+    },
+    "timelapse_stop": {
+      "name": "Arresta time-lapse",
+      "description": "Arresta l'acquisizione di un'istanza (non riprende dopo un riavvio).",
+      "fields": {
+        "tl_id": {
+          "name": "ID istanza"
+        }
+      }
+    },
+    "timelapse_set_interval": {
+      "name": "Imposta intervallo time-lapse",
+      "description": "Modifica l'intervallo di acquisizione di un'istanza (durante l'acquisizione).",
+      "fields": {
+        "tl_id": {
+          "name": "ID istanza"
+        },
+        "interval": {
+          "name": "Intervallo (s)"
+        }
+      }
+    },
+    "timelapse_export": {
+      "name": "Esporta time-lapse in MP4",
+      "description": "Genera un file .mp4 dai fotogrammi di una sessione, nella stessa cartella protetta.",
+      "fields": {
+        "tl_id": {
+          "name": "ID istanza"
+        },
+        "session": {
+          "name": "Sessione"
+        },
+        "fps": {
+          "name": "Fotogrammi al secondo"
+        },
+        "name": {
+          "name": "Nome del file di output"
+        }
+      }
+    },
+    "timelapse_remove": {
+      "name": "Rimuovi time-lapse",
+      "description": "Elimina un'istanza di time-lapse (arresta l'acquisizione, rimuove il suo sensore di stato). Con delete_images attivo viene eliminata anche la sua cartella di fotogrammi/sessioni/esportazioni.",
+      "fields": {
+        "tl_id": {
+          "name": "ID istanza"
+        },
+        "delete_images": {
+          "name": "Elimina immagini",
+          "description": "Elimina dal disco anche i fotogrammi, le sessioni e le esportazioni acquisiti."
+        }
+      }
+    },
+    "timelapse_clear": {
+      "name": "Svuota immagini time-lapse",
+      "description": "Elimina TUTTE le immagini acquisite, le sessioni e i video esportati di un'istanza di time-lapse (l'istanza resta). Se era in acquisizione, prosegue in una nuova sessione vuota. L'operazione non può essere annullata.",
+      "fields": {
+        "tl_id": {
+          "name": "ID istanza"
+        }
+      }
+    },
+    "ai_learn": {
+      "name": "Apprendimento IA (clima adattivo)",
+      "description": "Esegue ora un ciclo di apprendimento del clima adattivo in sola osservazione: calcola per ogni pannello i modelli di risposta dispositivo → misura dalla cronologia del recorder di Home Assistant e aggiorna il sensore Affidabilità IA. Utile come recupero una tantum della cronologia. NON controlla alcun dispositivo.",
+      "fields": {
+        "days": {
+          "name": "Finestra di cronologia (giorni)",
+          "description": "Quanto indietro leggere la cronologia del recorder (predefinito 10)."
+        }
+      }
+    },
+    "ai_reseed": {
+      "name": "IA: cancella i dati di apprendimento (ricomincia da capo)",
+      "description": "Cancella TUTTI i dati di apprendimento raccolti e ricomincia da capo: l'apprendimento riparte dall'acquisizione in tempo reale. I profili di apprendimento salvati vengono MANTENUTI (archiviati separatamente) e possono essere ricaricati in seguito. I modelli vengono poi ricalcolati sull'archivio ora vuoto. Non viene importata alcuna cronologia. Vale solo se l'archivio dedicato è attivo. Non può essere annullato. NON controlla alcun dispositivo."
+    },
+    "ai_save_profile": {
+      "name": "IA: salva profilo di apprendimento",
+      "description": "Salva i dati di addestramento raccolti nella coltivazione attuale come profilo di apprendimento con nome, così una futura coltivazione con la stessa configurazione fisica può partire da lì. Vale solo se l'archivio dedicato è attivo. NON controlla alcun dispositivo.",
+      "fields": {
+        "name": {
+          "name": "Nome del profilo",
+          "description": "Un nome per questo profilo salvato (riutilizzare un nome lo sovrascrive)."
+        },
+        "panel": {
+          "name": "Pannello/zona",
+          "description": "Quale pannello di apprendimento salvare (predefinito: quello principale)."
+        }
+      }
+    },
+    "ai_load_profile": {
+      "name": "IA: carica profilo di apprendimento",
+      "description": "Carica i dati di un profilo di apprendimento salvato, così l'apprendimento parte da lì. Ideale all'inizio di una nuova coltivazione con la stessa configurazione del profilo salvato. NON controlla alcun dispositivo.",
+      "fields": {
+        "name": {
+          "name": "Nome del profilo",
+          "description": "Il profilo da caricare (oppure usa l'ID)."
+        },
+        "id": {
+          "name": "ID del profilo",
+          "description": "L'ID del profilo da caricare (in alternativa al nome)."
+        },
+        "replace": {
+          "name": "Sostituisci i dati attuali",
+          "description": "Attivato = riparti da zero con il profilo; disattivato (predefinito) = unisci ai dati attuali."
+        },
+        "panel": {
+          "name": "Pannello/zona",
+          "description": "In quale pannello di apprendimento caricare (predefinito: quello principale)."
+        }
+      }
+    },
+    "ai_delete_profile": {
+      "name": "IA: elimina profilo di apprendimento",
+      "description": "Elimina un profilo di apprendimento salvato e i suoi dati.",
+      "fields": {
+        "name": {
+          "name": "Nome del profilo",
+          "description": "Il profilo da eliminare (oppure usa l'ID)."
+        },
+        "id": {
+          "name": "ID del profilo",
+          "description": "L'ID del profilo da eliminare (in alternativa al nome)."
+        }
+      }
+    }
+  }
+}

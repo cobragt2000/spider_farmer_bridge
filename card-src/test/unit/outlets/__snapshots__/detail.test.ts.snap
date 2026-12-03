@@ -1,0 +1,695 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`S-Station device type > env modes 1`] = `false`;
+
+exports[`S-Station device type > env modes 2`] = `false`;
+
+exports[`S-Station device type > env modes 3`] = `true`;
+
+exports[`S-Station device type > env modes 4`] = `false`;
+
+exports[`S-Station device type > env modes 5`] = `false`;
+
+exports[`S-Station device type > env modes 6`] = `false`;
+
+exports[`S-Station device type > env modes 7`] = `false`;
+
+exports[`S-Station device type > env modes 8`] = `true`;
+
+exports[`S-Station device type > env modes 9`] = `true`;
+
+exports[`S-Station device type > env modes 10`] = `false`;
+
+exports[`S-Station device type > env modes 11`] = `false`;
+
+exports[`S-Station device type > label from mode + direction 1`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 2`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 3`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 4`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 5`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 6`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 7`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 8`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 9`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 10`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 11`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 12`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 13`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 14`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 15`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 16`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 17`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 18`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 19`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 20`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 21`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 22`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 23`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 24`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 25`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 26`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 27`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 28`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 29`] = `"Light Env"`;
+
+exports[`S-Station device type > label from mode + direction 30`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 31`] = `"Light Env"`;
+
+exports[`S-Station device type > label from mode + direction 32`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 33`] = `"Light Env"`;
+
+exports[`S-Station device type > label from mode + direction 34`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 35`] = `"Light Env"`;
+
+exports[`S-Station device type > label from mode + direction 36`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 37`] = `"Light Env"`;
+
+exports[`S-Station device type > label from mode + direction 38`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 39`] = `"Light Env"`;
+
+exports[`S-Station device type > label from mode + direction 40`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 41`] = `"Light Env"`;
+
+exports[`S-Station device type > label from mode + direction 42`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 43`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 44`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 45`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 46`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 47`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 48`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 49`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 50`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 51`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 52`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 53`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 54`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 55`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 56`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 57`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 58`] = `"Humidity Priority"`;
+
+exports[`S-Station device type > label from mode + direction 59`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 60`] = `"Humidity Priority"`;
+
+exports[`S-Station device type > label from mode + direction 61`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 62`] = `"Humidity Priority"`;
+
+exports[`S-Station device type > label from mode + direction 63`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 64`] = `"Humidity Priority"`;
+
+exports[`S-Station device type > label from mode + direction 65`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 66`] = `"Humidity Priority"`;
+
+exports[`S-Station device type > label from mode + direction 67`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 68`] = `"Humidity Priority"`;
+
+exports[`S-Station device type > label from mode + direction 69`] = `"Blower"`;
+
+exports[`S-Station device type > label from mode + direction 70`] = `"Humidity Priority"`;
+
+exports[`S-Station device type > label from mode + direction 71`] = `"Timer period"`;
+
+exports[`S-Station device type > label from mode + direction 72`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 73`] = `"Timer period"`;
+
+exports[`S-Station device type > label from mode + direction 74`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 75`] = `"Timer period"`;
+
+exports[`S-Station device type > label from mode + direction 76`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 77`] = `"Timer period"`;
+
+exports[`S-Station device type > label from mode + direction 78`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 79`] = `"Timer period"`;
+
+exports[`S-Station device type > label from mode + direction 80`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 81`] = `"Timer period"`;
+
+exports[`S-Station device type > label from mode + direction 82`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 83`] = `"Timer period"`;
+
+exports[`S-Station device type > label from mode + direction 84`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 85`] = `"Timer loop"`;
+
+exports[`S-Station device type > label from mode + direction 86`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 87`] = `"Timer loop"`;
+
+exports[`S-Station device type > label from mode + direction 88`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 89`] = `"Timer loop"`;
+
+exports[`S-Station device type > label from mode + direction 90`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 91`] = `"Timer loop"`;
+
+exports[`S-Station device type > label from mode + direction 92`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 93`] = `"Timer loop"`;
+
+exports[`S-Station device type > label from mode + direction 94`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 95`] = `"Timer loop"`;
+
+exports[`S-Station device type > label from mode + direction 96`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 97`] = `"Timer loop"`;
+
+exports[`S-Station device type > label from mode + direction 98`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 99`] = `"Heater"`;
+
+exports[`S-Station device type > label from mode + direction 100`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 101`] = `"Cooler"`;
+
+exports[`S-Station device type > label from mode + direction 102`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 103`] = `"Heater"`;
+
+exports[`S-Station device type > label from mode + direction 104`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 105`] = `"Heater"`;
+
+exports[`S-Station device type > label from mode + direction 106`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 107`] = `"Heater"`;
+
+exports[`S-Station device type > label from mode + direction 108`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 109`] = `"Heater"`;
+
+exports[`S-Station device type > label from mode + direction 110`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 111`] = `"Heater"`;
+
+exports[`S-Station device type > label from mode + direction 112`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 113`] = `"Humidification"`;
+
+exports[`S-Station device type > label from mode + direction 114`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 115`] = `"Humidification"`;
+
+exports[`S-Station device type > label from mode + direction 116`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 117`] = `"Humidification"`;
+
+exports[`S-Station device type > label from mode + direction 118`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 119`] = `"Dehumidification"`;
+
+exports[`S-Station device type > label from mode + direction 120`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 121`] = `"Humidification"`;
+
+exports[`S-Station device type > label from mode + direction 122`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 123`] = `"Humidification"`;
+
+exports[`S-Station device type > label from mode + direction 124`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 125`] = `"Humidification"`;
+
+exports[`S-Station device type > label from mode + direction 126`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 127`] = `"CO2 Injection"`;
+
+exports[`S-Station device type > label from mode + direction 128`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 129`] = `"CO2 Injection"`;
+
+exports[`S-Station device type > label from mode + direction 130`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 131`] = `"CO2 Injection"`;
+
+exports[`S-Station device type > label from mode + direction 132`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 133`] = `"CO2 Injection"`;
+
+exports[`S-Station device type > label from mode + direction 134`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 135`] = `"CO2 Injection"`;
+
+exports[`S-Station device type > label from mode + direction 136`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 137`] = `"Exhaust fan"`;
+
+exports[`S-Station device type > label from mode + direction 138`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 139`] = `"CO2 Injection"`;
+
+exports[`S-Station device type > label from mode + direction 140`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 141`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 142`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 143`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 144`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 145`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 146`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 147`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 148`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 149`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 150`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 151`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 152`] = `"Temperature Priority"`;
+
+exports[`S-Station device type > label from mode + direction 153`] = `"General device"`;
+
+exports[`S-Station device type > label from mode + direction 154`] = `"Temperature Priority"`;
+
+exports[`fmtClock > hour12=false 1`] = `"00:00"`;
+
+exports[`fmtClock > hour12=false 2`] = `"05:00"`;
+
+exports[`fmtClock > hour12=false 3`] = `"11:59"`;
+
+exports[`fmtClock > hour12=false 4`] = `"12:00"`;
+
+exports[`fmtClock > hour12=false 5`] = `"12:30"`;
+
+exports[`fmtClock > hour12=false 6`] = `"13:05"`;
+
+exports[`fmtClock > hour12=false 7`] = `"23:59"`;
+
+exports[`fmtClock > hour12=false 8`] = `"7:5"`;
+
+exports[`fmtClock > hour12=false 9`] = `"9:30"`;
+
+exports[`fmtClock > hour12=false 10`] = `""`;
+
+exports[`fmtClock > hour12=false 11`] = `"x"`;
+
+exports[`fmtClock > hour12=false 12`] = `"24:10:00"`;
+
+exports[`fmtClock > hour12=true 1`] = `"12:00am"`;
+
+exports[`fmtClock > hour12=true 2`] = `"5:00am"`;
+
+exports[`fmtClock > hour12=true 3`] = `"11:59am"`;
+
+exports[`fmtClock > hour12=true 4`] = `"12:00pm"`;
+
+exports[`fmtClock > hour12=true 5`] = `"12:30pm"`;
+
+exports[`fmtClock > hour12=true 6`] = `"1:05pm"`;
+
+exports[`fmtClock > hour12=true 7`] = `"11:59pm"`;
+
+exports[`fmtClock > hour12=true 8`] = `"7:5"`;
+
+exports[`fmtClock > hour12=true 9`] = `"9:30am"`;
+
+exports[`fmtClock > hour12=true 10`] = `""`;
+
+exports[`fmtClock > hour12=true 11`] = `"x"`;
+
+exports[`fmtClock > hour12=true 12`] = `"12:10pm"`;
+
+exports[`names > outlet names (custom names off) 1`] = `"Outlet 1"`;
+
+exports[`names > outlet names (custom names off) 2`] = `"Outlet 2"`;
+
+exports[`names > outlet names (custom names off) 3`] = `"Outlet 3"`;
+
+exports[`names > outlet names (custom names on) 1`] = `"Fan"`;
+
+exports[`names > outlet names (custom names on) 2`] = `"Outlet 2"`;
+
+exports[`names > outlet names (custom names on) 3`] = `"Outlet 3"`;
+
+exports[`outlet snapshot (quick toggle / copy) > snapshot for every outlet 1`] = `
+{
+  "config": {},
+  "mode": "Manual",
+}
+`;
+
+exports[`outlet snapshot (quick toggle / copy) > snapshot for every outlet 2`] = `
+{
+  "config": {
+    "ts_start": "08:00",
+    "ts_stop": "20:00",
+  },
+  "mode": "Time Slot",
+}
+`;
+
+exports[`outlet snapshot (quick toggle / copy) > snapshot for every outlet 3`] = `
+{
+  "config": {
+    "cycle_off": "90",
+    "cycle_run": "30",
+    "cycle_start": "06:00",
+    "cycle_times": "2",
+  },
+  "mode": "Cycle",
+}
+`;
+
+exports[`outlet snapshot (quick toggle / copy) > snapshot for every outlet 4`] = `
+{
+  "config": {
+    "humidity_device": "Dehumidifying",
+  },
+  "mode": "Humidity",
+}
+`;
+
+exports[`outlet snapshot (quick toggle / copy) > unknown / missing outlet 1`] = `
+{
+  "config": {},
+  "mode": "Blower (Humidity Priority)",
+}
+`;
+
+exports[`outlet snapshot (quick toggle / copy) > unknown / missing outlet 2`] = `
+{
+  "config": {},
+  "mode": "Manual",
+}
+`;
+
+exports[`outletModeDetail > CO2  pick=Exhaust light= h12=false 1`] = `null`;
+
+exports[`outletModeDetail > CO2  pick=Exhaust light= h12=true 1`] = `null`;
+
+exports[`outletModeDetail > CO2 Aeration pick= light= h12=false 1`] = `
+{
+  "cls": "od-aer",
+  "text": "Aeration",
+}
+`;
+
+exports[`outletModeDetail > CO2 Aeration pick= light= h12=true 1`] = `
+{
+  "cls": "od-aer",
+  "text": "Aeration",
+}
+`;
+
+exports[`outletModeDetail > CO2 Exhaust pick= light= h12=false 1`] = `
+{
+  "cls": "od-exh",
+  "text": "Exhaust",
+}
+`;
+
+exports[`outletModeDetail > CO2 Exhaust pick= light= h12=true 1`] = `
+{
+  "cls": "od-exh",
+  "text": "Exhaust",
+}
+`;
+
+exports[`outletModeDetail > Cycle 30 pick= light= h12=false 1`] = `null`;
+
+exports[`outletModeDetail > Cycle 30 pick= light= h12=true 1`] = `null`;
+
+exports[`outletModeDetail > Cycle 30,90 pick= light= h12=false 1`] = `
+{
+  "cls": "od-sched",
+  "text": "30m on · 90m off",
+}
+`;
+
+exports[`outletModeDetail > Cycle 30,90 pick= light= h12=true 1`] = `
+{
+  "cls": "od-sched",
+  "text": "30m on · 90m off",
+}
+`;
+
+exports[`outletModeDetail > Cycle 45,15,1,00:00 pick= light= h12=false 1`] = `
+{
+  "cls": "od-sched",
+  "text": "45m on · 15m off",
+}
+`;
+
+exports[`outletModeDetail > Cycle 45,15,1,00:00 pick= light= h12=true 1`] = `
+{
+  "cls": "od-sched",
+  "text": "45m on · 15m off",
+}
+`;
+
+exports[`outletModeDetail > Cycle 120,60,3.4,07:15 pick= light= h12=false 1`] = `
+{
+  "cls": "od-sched",
+  "text": "2h on · 1h off · ×3 @ 07:15",
+}
+`;
+
+exports[`outletModeDetail > Cycle 120,60,3.4,07:15 pick= light= h12=true 1`] = `
+{
+  "cls": "od-sched",
+  "text": "2h on · 1h off · ×3 @ 7:15am",
+}
+`;
+
+exports[`outletModeDetail > Drip Irrigation  pick= light= h12=false 1`] = `null`;
+
+exports[`outletModeDetail > Drip Irrigation  pick= light= h12=true 1`] = `null`;
+
+exports[`outletModeDetail > Humidity  pick=Dehumidifying light= h12=false 1`] = `
+{
+  "cls": "od-dehum",
+  "text": "Dehumidifying",
+}
+`;
+
+exports[`outletModeDetail > Humidity  pick=Dehumidifying light= h12=true 1`] = `
+{
+  "cls": "od-dehum",
+  "text": "Dehumidifying",
+}
+`;
+
+exports[`outletModeDetail > Humidity Humidifying pick= light= h12=false 1`] = `
+{
+  "cls": "od-hum",
+  "text": "Humidifying",
+}
+`;
+
+exports[`outletModeDetail > Humidity Humidifying pick= light= h12=true 1`] = `
+{
+  "cls": "od-hum",
+  "text": "Humidifying",
+}
+`;
+
+exports[`outletModeDetail > Light Env  pick= light= h12=false 1`] = `
+{
+  "cls": "od-day",
+  "text": "Day",
+}
+`;
+
+exports[`outletModeDetail > Light Env  pick= light= h12=true 1`] = `
+{
+  "cls": "od-day",
+  "text": "Day",
+}
+`;
+
+exports[`outletModeDetail > Light Env  pick= light=Night h12=false 1`] = `
+{
+  "cls": "od-night",
+  "text": "Night",
+}
+`;
+
+exports[`outletModeDetail > Light Env  pick= light=Night h12=true 1`] = `
+{
+  "cls": "od-night",
+  "text": "Night",
+}
+`;
+
+exports[`outletModeDetail > Light Env  pick=Day light=Night h12=false 1`] = `
+{
+  "cls": "od-day",
+  "text": "Day",
+}
+`;
+
+exports[`outletModeDetail > Light Env  pick=Day light=Night h12=true 1`] = `
+{
+  "cls": "od-day",
+  "text": "Day",
+}
+`;
+
+exports[`outletModeDetail > Light Env  pick=Night light= h12=false 1`] = `
+{
+  "cls": "od-night",
+  "text": "Night",
+}
+`;
+
+exports[`outletModeDetail > Light Env  pick=Night light= h12=true 1`] = `
+{
+  "cls": "od-night",
+  "text": "Night",
+}
+`;
+
+exports[`outletModeDetail > Manual  pick= light= h12=false 1`] = `null`;
+
+exports[`outletModeDetail > Manual  pick= light= h12=true 1`] = `null`;
+
+exports[`outletModeDetail > Temperature  pick= light= h12=false 1`] = `null`;
+
+exports[`outletModeDetail > Temperature  pick= light= h12=true 1`] = `null`;
+
+exports[`outletModeDetail > Temperature  pick=Heating light= h12=false 1`] = `
+{
+  "cls": "od-heat",
+  "text": "Heating",
+}
+`;
+
+exports[`outletModeDetail > Temperature  pick=Heating light= h12=true 1`] = `
+{
+  "cls": "od-heat",
+  "text": "Heating",
+}
+`;
+
+exports[`outletModeDetail > Temperature Cooling pick=Heating light= h12=false 1`] = `
+{
+  "cls": "od-cool",
+  "text": "Cooling",
+}
+`;
+
+exports[`outletModeDetail > Temperature Cooling pick=Heating light= h12=true 1`] = `
+{
+  "cls": "od-cool",
+  "text": "Cooling",
+}
+`;
+
+exports[`outletModeDetail > Temperature Other pick= light= h12=false 1`] = `null`;
+
+exports[`outletModeDetail > Temperature Other pick= light= h12=true 1`] = `null`;
+
+exports[`outletModeDetail > Time Slot  pick= light= h12=false 1`] = `
+{
+  "cls": "od-sched",
+  "text": "08:00–20:00",
+}
+`;
+
+exports[`outletModeDetail > Time Slot  pick= light= h12=false 2`] = `
+{
+  "cls": "od-sched",
+  "text": "08:00–20:00 +2",
+}
+`;
+
+exports[`outletModeDetail > Time Slot  pick= light= h12=true 1`] = `
+{
+  "cls": "od-sched",
+  "text": "8:00am–8:00pm",
+}
+`;
+
+exports[`outletModeDetail > Time Slot  pick= light= h12=true 2`] = `
+{
+  "cls": "od-sched",
+  "text": "8:00am–8:00pm +2",
+}
+`;
+
+exports[`outletModeDetail > Time Slot 06:00 pick= light= h12=false 1`] = `null`;
+
+exports[`outletModeDetail > Time Slot 06:00 pick= light= h12=true 1`] = `null`;
+
+exports[`outletModeDetail > Time Slot 06:00,18:30 pick= light= h12=false 1`] = `
+{
+  "cls": "od-sched",
+  "text": "06:00–18:30",
+}
+`;
+
+exports[`outletModeDetail > Time Slot 06:00,18:30 pick= light= h12=true 1`] = `
+{
+  "cls": "od-sched",
+  "text": "6:00am–6:30pm",
+}
+`;

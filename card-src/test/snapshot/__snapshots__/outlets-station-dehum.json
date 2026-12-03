@@ -1,0 +1,14 @@
+[
+ [
+  "sf",
+  "set_outlet_config",
+  {
+   "entity_id": "select.sf_st1_outlet_1_mode",
+   "mode": "Humidity",
+   "config": {
+    "dev_type": "5",
+    "humidity_device": "Dehumidifying"
+   }
+  }
+ ]
+]

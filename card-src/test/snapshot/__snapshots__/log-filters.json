@@ -1,0 +1,560 @@
+{
+ "calls": [],
+ "views": [
+  {
+   "count": [
+    "12 entries — scroll for more"
+   ],
+   "rows": [
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "SF Display Panel 4E01 VPD Above threshold",
+     "time": "11/20/2026, 11:30:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "SF Power Strip AC5 9A3C Dehumidification Dehumidifier water tank is full",
+     "time": "11/20/2026, 11:15:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "restore"
+     ],
+     "title": "SF Display Panel 4E01 VPD Restoring normal",
+     "time": "11/20/2026, 11:00:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "SF Display Panel 4E01 VPD Above threshold",
+     "time": "11/20/2026, 10:50:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "restore"
+     ],
+     "title": "SF Display Panel 4E01 VPD Restoring normal",
+     "time": "11/20/2026, 10:40:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "SF Display Panel 4E01 VPD Below threshold",
+     "time": "11/20/2026, 10:30:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "restore"
+     ],
+     "title": "SF Display Panel 4E01 Humidity Restoring normal",
+     "time": "11/20/2026, 10:00:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "SF Display Panel 4E01 Humidity Above threshold",
+     "time": "11/20/2026, 09:30:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "SF Display Panel 4E01 4-in-1 Sensor Current device is offline",
+     "time": "11/20/2026, 09:00:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "restore"
+     ],
+     "title": "SF Display Panel 4E01 Air Temp Restoring normal",
+     "time": "11/20/2026, 08:45:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "SF Display Panel 4E01 Air Temp Above threshold",
+     "time": "11/20/2026, 08:15:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "SF Display Panel 4E01 Device 42 Alarm 7",
+     "time": "11/20/2026, 07:00:00 AM"
+    }
+   ],
+   "empty": [],
+   "filters": [
+    "Device",
+    "Type",
+    "Date"
+   ],
+   "options": [
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "dp1",
+      "SF Display Panel 4E01"
+     ],
+     [
+      "ac5",
+      "SF Power Strip AC5 9A3C"
+     ]
+    ],
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "4-in-1 Sensor",
+      "4-in-1 Sensor"
+     ],
+     [
+      "Air Temp",
+      "Air Temp"
+     ],
+     [
+      "Dehumidification",
+      "Dehumidification"
+     ],
+     [
+      "Humidity",
+      "Humidity"
+     ],
+     [
+      "VPD",
+      "VPD"
+     ]
+    ]
+   ],
+   "date": [
+    "2026-11-20"
+   ]
+  },
+  {
+   "count": [
+    "5 entries"
+   ],
+   "rows": [
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "SF Display Panel 4E01 VPD Above threshold",
+     "time": "11/20/2026, 11:30:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "restore"
+     ],
+     "title": "SF Display Panel 4E01 VPD Restoring normal",
+     "time": "11/20/2026, 11:00:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "SF Display Panel 4E01 VPD Above threshold",
+     "time": "11/20/2026, 10:50:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "restore"
+     ],
+     "title": "SF Display Panel 4E01 VPD Restoring normal",
+     "time": "11/20/2026, 10:40:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "SF Display Panel 4E01 VPD Below threshold",
+     "time": "11/20/2026, 10:30:00 AM"
+    }
+   ],
+   "empty": [],
+   "filters": [
+    "Device",
+    "Type",
+    "Date"
+   ],
+   "options": [
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "dp1",
+      "SF Display Panel 4E01"
+     ],
+     [
+      "ac5",
+      "SF Power Strip AC5 9A3C"
+     ]
+    ],
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "4-in-1 Sensor",
+      "4-in-1 Sensor"
+     ],
+     [
+      "Air Temp",
+      "Air Temp"
+     ],
+     [
+      "Dehumidification",
+      "Dehumidification"
+     ],
+     [
+      "Humidity",
+      "Humidity"
+     ],
+     [
+      "VPD",
+      "VPD"
+     ]
+    ]
+   ],
+   "date": [
+    "2026-11-20"
+   ]
+  },
+  {
+   "count": [],
+   "rows": [],
+   "empty": [
+    "No log entries on this date."
+   ],
+   "filters": [
+    "Device",
+    "Type",
+    "Date"
+   ],
+   "options": [
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "dp1",
+      "SF Display Panel 4E01"
+     ],
+     [
+      "ac5",
+      "SF Power Strip AC5 9A3C"
+     ]
+    ],
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "Dehumidification",
+      "Dehumidification"
+     ]
+    ]
+   ],
+   "date": [
+    "2026-11-20"
+   ]
+  },
+  {
+   "count": [
+    "1 entry"
+   ],
+   "rows": [
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "Dehumidification Dehumidifier water tank is full",
+     "time": "11/20/2026, 11:15:00 AM"
+    }
+   ],
+   "empty": [],
+   "filters": [
+    "Device",
+    "Type",
+    "Date"
+   ],
+   "options": [
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "dp1",
+      "SF Display Panel 4E01"
+     ],
+     [
+      "ac5",
+      "SF Power Strip AC5 9A3C"
+     ]
+    ],
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "Dehumidification",
+      "Dehumidification"
+     ]
+    ]
+   ],
+   "date": [
+    "2026-11-20"
+   ]
+  },
+  {
+   "count": [
+    "2 entries"
+   ],
+   "rows": [
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "Humidity Below threshold",
+     "time": "11/19/2026, 10:00:00 PM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "restore"
+     ],
+     "title": "Humidity Restoring normal",
+     "time": "11/19/2026, 09:00:00 PM"
+    }
+   ],
+   "empty": [],
+   "filters": [
+    "Device",
+    "Type",
+    "Date"
+   ],
+   "options": [
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "dp1",
+      "SF Display Panel 4E01"
+     ],
+     [
+      "ac5",
+      "SF Power Strip AC5 9A3C"
+     ]
+    ],
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "4-in-1 Sensor",
+      "4-in-1 Sensor"
+     ],
+     [
+      "Air Temp",
+      "Air Temp"
+     ],
+     [
+      "Humidity",
+      "Humidity"
+     ],
+     [
+      "VPD",
+      "VPD"
+     ]
+    ]
+   ],
+   "date": [
+    "2026-11-19"
+   ]
+  },
+  {
+   "count": [
+    "11 entries — scroll for more"
+   ],
+   "rows": [
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "VPD Above threshold",
+     "time": "11/20/2026, 11:30:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "restore"
+     ],
+     "title": "VPD Restoring normal",
+     "time": "11/20/2026, 11:00:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "VPD Above threshold",
+     "time": "11/20/2026, 10:50:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "restore"
+     ],
+     "title": "VPD Restoring normal",
+     "time": "11/20/2026, 10:40:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "VPD Below threshold",
+     "time": "11/20/2026, 10:30:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "restore"
+     ],
+     "title": "Humidity Restoring normal",
+     "time": "11/20/2026, 10:00:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "Humidity Above threshold",
+     "time": "11/20/2026, 09:30:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "4-in-1 Sensor Current device is offline",
+     "time": "11/20/2026, 09:00:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "restore"
+     ],
+     "title": "Air Temp Restoring normal",
+     "time": "11/20/2026, 08:45:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "Air Temp Above threshold",
+     "time": "11/20/2026, 08:15:00 AM"
+    },
+    {
+     "cls": [
+      "log-row",
+      "raise"
+     ],
+     "title": "Device 42 Alarm 7",
+     "time": "11/20/2026, 07:00:00 AM"
+    }
+   ],
+   "empty": [],
+   "filters": [
+    "Device",
+    "Type",
+    "Date"
+   ],
+   "options": [
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "dp1",
+      "SF Display Panel 4E01"
+     ],
+     [
+      "ac5",
+      "SF Power Strip AC5 9A3C"
+     ]
+    ],
+    [
+     [
+      "all",
+      "All"
+     ],
+     [
+      "4-in-1 Sensor",
+      "4-in-1 Sensor"
+     ],
+     [
+      "Air Temp",
+      "Air Temp"
+     ],
+     [
+      "Humidity",
+      "Humidity"
+     ],
+     [
+      "VPD",
+      "VPD"
+     ]
+    ]
+   ],
+   "date": [
+    "2026-11-20"
+   ]
+  }
+ ]
+}

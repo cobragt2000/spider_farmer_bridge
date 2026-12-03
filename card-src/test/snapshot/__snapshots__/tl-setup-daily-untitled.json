@@ -1,0 +1,13 @@
+[
+ [
+  "sf",
+  "timelapse_configure",
+  {
+   "tl_id": "side_cam_1d",
+   "camera": "camera.side_cam",
+   "label": "",
+   "interval": 86400,
+   "daily_at": "07:00"
+  }
+ ]
+]

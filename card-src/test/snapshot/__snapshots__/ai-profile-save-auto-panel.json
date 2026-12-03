@@ -1,0 +1,15 @@
+{
+ "calls": [
+  [
+   "sf",
+   "ai_save_profile",
+   {
+    "name": "Auto grow",
+    "panel": "dp1"
+   }
+  ]
+ ],
+ "msg": [
+  "Saved \"Auto grow\"."
+ ]
+}

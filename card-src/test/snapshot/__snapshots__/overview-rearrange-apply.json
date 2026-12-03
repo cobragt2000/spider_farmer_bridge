@@ -1,0 +1,26 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "tile_order",
+    "value": "{\"params\":[\"temperature\",\"humidity\",\"vpd\",\"leaf_vpd\",\"co2\",\"ppfd\",\"soil_avg_temperature\",\"soil_avg_moisture\",\"soil_avg_ec\",\"soil_stats\"],\"devices\":[],\"outlets\":[],\"all\":[\"temperature\",\"humidity\",\"vpd\",\"leaf_vpd\",\"co2\",\"ppfd\",\"soil_avg_temperature\",\"soil_avg_moisture\",\"soil_avg_ec\",\"soil_stats\"]}"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "hidden_tiles",
+    "value": "humidity"
+   }
+  ]
+ ],
+ "active": [
+  "Overview"
+ ],
+ "rwraps": 0
+}

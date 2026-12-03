@@ -27,6 +27,7 @@
           "mappings": "Device mappings (logical slots for entity IDs)",
           "components": "Device accessories (Light 2 / Fan per device)",
           "ai_zones": "Adaptive climate zones (group controllers for one grow)",
+          "ai_panels": "Adaptive climate panels (choose which controllers the AI learns)",
           "migrate": "Migrate device (replace hardware, keep history)",
           "replace_soil": "Replace soil probe (swap hardware, keep history)"
         }
@@ -75,8 +76,19 @@
           "name": "Zone name",
           "sensor_panel": "Sensor controller (its temp/humidity is the metric source)",
           "device_panels": "Additional controllers (their devices affect this grow)",
-          "external": "External HA devices (switches that heat / humidify / cool, etc.)",
+          "external": "External HA devices (switches that heat / humidify / cool, etc., or their power sensors in W)",
           "delete": "Delete this zone"
+        }
+      },
+      "ai_zone_roles": {
+        "title": "External device roles",
+        "description": "Tell the adaptive climate AI what each external (non-SF) device in \"{zone}\" does — pick a role for each. The role lets the heat model treat a third-party plug correctly: a heater adds heat, a humidifier/dehumidifier moves moisture, a cooler/AC removes heat, a fan ventilates."
+      },
+      "ai_panels": {
+        "title": "Adaptive climate panels",
+        "description": "Choose which controllers the adaptive climate AI captures and learns from. Leave empty to learn on every controller (the default). Pick one or more to restrict learning to just those — useful when a controller only has a light and a sensor (no heater, humidifier or blower) and isn't a climate zone you want modelled or stored.",
+        "data": {
+          "panels": "Controllers the AI learns (leave empty for all)"
         }
       },
       "migrate": {
@@ -727,6 +739,18 @@
     },
     "device_offline_reboot": {
       "message": "Device is offline — it must be connected to the bridge to reboot"
+    },
+    "device_offline": {
+      "message": "The device {device} is not connected to the bridge"
+    },
+    "block_not_loaded": {
+      "message": "The device did not report its current settings ({detail}); nothing was sent"
+    },
+    "command_refused": {
+      "message": "The command was not sent ({reason}): {detail}"
+    },
+    "feature_unavailable": {
+      "message": "The {feature} feature is not available in this installation"
     }
   },
   "services": {

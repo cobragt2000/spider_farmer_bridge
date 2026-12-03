@@ -1,0 +1,1823 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=custom 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=custom 3`] = `"Clone"`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=flower 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=flower 3`] = `"Clone"`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=prop 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=prop 3`] = `"Clone"`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=veg 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=false stage=veg 3`] = `"Clone"`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=custom 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=custom 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=custom 3`] = `"Clone"`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=flower 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=flower 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=flower 3`] = `"Clone"`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=prop 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=prop 3`] = `"Clone"`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=veg 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=veg 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Clone"} planSource=true stage=veg 3`] = `"Clone"`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=custom 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=custom 3`] = `"Drying"`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=flower 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=flower 3`] = `"Drying"`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=prop 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=prop 3`] = `"Drying"`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=veg 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=false stage=veg 3`] = `"Drying"`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=custom 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=custom 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=custom 3`] = `"Drying"`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=flower 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=flower 3`] = `"Drying"`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=prop 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=prop 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=prop 3`] = `"Drying"`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=veg 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=veg 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Drying"} planSource=true stage=veg 3`] = `"Drying"`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=custom 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=custom 3`] = `"Flowering"`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=flower 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=flower 3`] = `"Flowering"`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=prop 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=prop 3`] = `"Flowering"`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=veg 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=false stage=veg 3`] = `"Flowering"`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=custom 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=custom 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=custom 3`] = `"Flowering"`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=flower 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=flower 3`] = `"Flowering"`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=prop 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=prop 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=prop 3`] = `"Flowering"`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=veg 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=veg 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Flowering"} planSource=true stage=veg 3`] = `"Flowering"`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=custom 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=custom 3`] = `"Fruiting"`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=flower 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=flower 3`] = `"Fruiting"`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=prop 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=prop 3`] = `"Fruiting"`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=veg 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=false stage=veg 3`] = `"Fruiting"`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=custom 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=custom 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=custom 3`] = `"Fruiting"`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=flower 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=flower 3`] = `"Fruiting"`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=prop 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=prop 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=prop 3`] = `"Fruiting"`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=veg 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=veg 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Fruiting"} planSource=true stage=veg 3`] = `"Fruiting"`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=custom 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=custom 3`] = `"Germination"`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=flower 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=flower 3`] = `"Germination"`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=prop 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=prop 3`] = `"Germination"`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=veg 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=false stage=veg 3`] = `"Germination"`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=custom 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=custom 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=custom 3`] = `"Germination"`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=flower 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=flower 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=flower 3`] = `"Germination"`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=prop 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=prop 3`] = `"Germination"`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=veg 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=veg 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Germination"} planSource=true stage=veg 3`] = `"Germination"`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=custom 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=custom 3`] = `"Late bloom"`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=flower 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=flower 3`] = `"Late bloom"`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=prop 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=prop 3`] = `"Late bloom"`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=veg 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=false stage=veg 3`] = `"Late bloom"`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=custom 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=custom 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=custom 3`] = `"Late bloom"`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=flower 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=flower 3`] = `"Late bloom"`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=prop 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=prop 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=prop 3`] = `"Late bloom"`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=veg 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=veg 2`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Late bloom"} planSource=true stage=veg 3`] = `"Late bloom"`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=custom 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=custom 3`] = `"Propagation"`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=flower 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=flower 3`] = `"Propagation"`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=prop 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=prop 3`] = `"Propagation"`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=veg 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=false stage=veg 3`] = `"Propagation"`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=custom 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=custom 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=custom 3`] = `"Propagation"`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=flower 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=flower 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=flower 3`] = `"Propagation"`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=prop 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=prop 3`] = `"Propagation"`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=veg 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=veg 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Propagation"} planSource=true stage=veg 3`] = `"Propagation"`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=custom 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=custom 3`] = `"Seedling"`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=flower 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=flower 3`] = `"Seedling"`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=prop 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=prop 3`] = `"Seedling"`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=veg 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=false stage=veg 3`] = `"Seedling"`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=custom 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=custom 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=custom 3`] = `"Seedling"`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=flower 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=flower 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=flower 3`] = `"Seedling"`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=prop 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=prop 3`] = `"Seedling"`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=veg 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=veg 2`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Seedling"} planSource=true stage=veg 3`] = `"Seedling"`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=custom 2`] = `null`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=custom 3`] = `"Something else"`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=flower 2`] = `null`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=flower 3`] = `"Something else"`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=prop 2`] = `null`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=prop 3`] = `"Something else"`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=veg 2`] = `null`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=false stage=veg 3`] = `"Something else"`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=custom 2`] = `null`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=custom 3`] = `"Something else"`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=flower 2`] = `null`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=flower 3`] = `"Something else"`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=prop 2`] = `null`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=prop 3`] = `"Something else"`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=veg 2`] = `null`;
+
+exports[`VPD bands > {"name":"Something else"} planSource=true stage=veg 3`] = `"Something else"`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=custom 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=custom 3`] = `"Veg week 2"`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=flower 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=flower 3`] = `"Veg week 2"`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=prop 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=prop 3`] = `"Veg week 2"`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=veg 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=false stage=veg 3`] = `"Veg week 2"`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=custom 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=custom 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=custom 3`] = `"Veg week 2"`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=flower 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=flower 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=flower 3`] = `"Veg week 2"`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=prop 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=prop 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=prop 3`] = `"Veg week 2"`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=veg 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":"Veg week 2"} planSource=true stage=veg 3`] = `"Veg week 2"`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=custom 2`] = `null`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=custom 3`] = `"3"`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=flower 2`] = `null`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=flower 3`] = `"3"`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=prop 2`] = `null`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=prop 3`] = `"3"`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=veg 2`] = `null`;
+
+exports[`VPD bands > {"name":3} planSource=false stage=veg 3`] = `"3"`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=custom 2`] = `null`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=custom 3`] = `"3"`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=flower 2`] = `null`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=flower 3`] = `"3"`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=prop 2`] = `null`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=prop 3`] = `"3"`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=veg 2`] = `null`;
+
+exports[`VPD bands > {"name":3} planSource=true stage=veg 3`] = `"3"`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=custom 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=custom 3`] = `"VEGETATIVE"`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=flower 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=flower 3`] = `"VEGETATIVE"`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=prop 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=prop 3`] = `"VEGETATIVE"`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=veg 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=false stage=veg 3`] = `"VEGETATIVE"`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=custom 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=custom 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=custom 3`] = `"VEGETATIVE"`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=flower 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=flower 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=flower 3`] = `"VEGETATIVE"`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=prop 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=prop 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=prop 3`] = `"VEGETATIVE"`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=veg 2`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"VEGETATIVE"} planSource=true stage=veg 3`] = `"VEGETATIVE"`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=custom 2`] = `null`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=custom 3`] = `"flush"`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=flower 2`] = `null`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=flower 3`] = `"flush"`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=prop 2`] = `null`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=prop 3`] = `"flush"`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=veg 2`] = `null`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=false stage=veg 3`] = `"flush"`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=custom 2`] = `null`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=custom 3`] = `"flush"`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=flower 2`] = `null`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=flower 3`] = `"flush"`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=prop 2`] = `null`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=prop 3`] = `"flush"`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=veg 2`] = `null`;
+
+exports[`VPD bands > {"stageName":"flush"} planSource=true stage=veg 3`] = `"flush"`;
+
+exports[`VPD bands > {} planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {} planSource=false stage=custom 2`] = `null`;
+
+exports[`VPD bands > {} planSource=false stage=custom 3`] = `""`;
+
+exports[`VPD bands > {} planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {} planSource=false stage=flower 2`] = `null`;
+
+exports[`VPD bands > {} planSource=false stage=flower 3`] = `""`;
+
+exports[`VPD bands > {} planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {} planSource=false stage=prop 2`] = `null`;
+
+exports[`VPD bands > {} planSource=false stage=prop 3`] = `""`;
+
+exports[`VPD bands > {} planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {} planSource=false stage=veg 2`] = `null`;
+
+exports[`VPD bands > {} planSource=false stage=veg 3`] = `""`;
+
+exports[`VPD bands > {} planSource=true stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > {} planSource=true stage=custom 2`] = `null`;
+
+exports[`VPD bands > {} planSource=true stage=custom 3`] = `""`;
+
+exports[`VPD bands > {} planSource=true stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > {} planSource=true stage=flower 2`] = `null`;
+
+exports[`VPD bands > {} planSource=true stage=flower 3`] = `""`;
+
+exports[`VPD bands > {} planSource=true stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > {} planSource=true stage=prop 2`] = `null`;
+
+exports[`VPD bands > {} planSource=true stage=prop 3`] = `""`;
+
+exports[`VPD bands > {} planSource=true stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > {} planSource=true stage=veg 2`] = `null`;
+
+exports[`VPD bands > {} planSource=true stage=veg 3`] = `""`;
+
+exports[`VPD bands > null planSource=false stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > null planSource=false stage=custom 2`] = `null`;
+
+exports[`VPD bands > null planSource=false stage=custom 3`] = `""`;
+
+exports[`VPD bands > null planSource=false stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > null planSource=false stage=flower 2`] = `null`;
+
+exports[`VPD bands > null planSource=false stage=flower 3`] = `""`;
+
+exports[`VPD bands > null planSource=false stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > null planSource=false stage=prop 2`] = `null`;
+
+exports[`VPD bands > null planSource=false stage=prop 3`] = `""`;
+
+exports[`VPD bands > null planSource=false stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > null planSource=false stage=veg 2`] = `null`;
+
+exports[`VPD bands > null planSource=false stage=veg 3`] = `""`;
+
+exports[`VPD bands > null planSource=true stage=custom 1`] = `
+[
+  0.95,
+  1.35,
+]
+`;
+
+exports[`VPD bands > null planSource=true stage=custom 2`] = `null`;
+
+exports[`VPD bands > null planSource=true stage=custom 3`] = `""`;
+
+exports[`VPD bands > null planSource=true stage=flower 1`] = `
+[
+  1.2,
+  1.6,
+]
+`;
+
+exports[`VPD bands > null planSource=true stage=flower 2`] = `null`;
+
+exports[`VPD bands > null planSource=true stage=flower 3`] = `""`;
+
+exports[`VPD bands > null planSource=true stage=prop 1`] = `
+[
+  0.4,
+  0.8,
+]
+`;
+
+exports[`VPD bands > null planSource=true stage=prop 2`] = `null`;
+
+exports[`VPD bands > null planSource=true stage=prop 3`] = `""`;
+
+exports[`VPD bands > null planSource=true stage=veg 1`] = `
+[
+  0.8,
+  1.2,
+]
+`;
+
+exports[`VPD bands > null planSource=true stage=veg 2`] = `null`;
+
+exports[`VPD bands > null planSource=true stage=veg 3`] = `""`;
+
+exports[`VPD readings > humidity missing 1`] = `null`;
+
+exports[`VPD readings > leaf sensor unavailable 1`] = `
+{
+  "air": 1.2926963212159073,
+  "airT": 24.6,
+  "isF": false,
+  "leaf": 0.9418529903194404,
+  "leafT": 22.6,
+  "rh": 58.2,
+  "unit": "°C",
+}
+`;
+
+exports[`VPD readings > negative leaf VPD 1`] = `
+{
+  "air": 0.10318256434714779,
+  "airT": 18,
+  "isF": false,
+  "leaf": -0.3,
+  "leafT": 14.58898660813136,
+  "rh": 95,
+  "unit": "°C",
+}
+`;
+
+exports[`VPD readings > no unit (defaults to °C) 1`] = `
+{
+  "air": 0.7930494985672882,
+  "airT": 22,
+  "isF": false,
+  "leaf": 0.4,
+  "leafT": 19.385622248893352,
+  "rh": 70,
+  "unit": "°C",
+}
+`;
+
+exports[`VPD readings > temperature missing 1`] = `null`;
+
+exports[`VPD readings > temperature unavailable 1`] = `null`;
+
+exports[`VPD readings > very dry 1`] = `
+{
+  "air": 5.059584625269521,
+  "airT": 35,
+  "isF": false,
+  "leaf": 4.1,
+  "leafT": 31.655303276525082,
+  "rh": 10,
+  "unit": "°C",
+}
+`;
+
+exports[`VPD readings > °C with leaf sensor 1`] = `
+{
+  "air": 1.2926963212159073,
+  "airT": 24.6,
+  "isF": false,
+  "leaf": 1.05,
+  "leafT": 23.2392210929324,
+  "rh": 58.2,
+  "unit": "°C",
+}
+`;
+
+exports[`VPD readings > °C without leaf sensor 1`] = `
+{
+  "air": 1.2926963212159073,
+  "airT": 24.6,
+  "isF": false,
+  "leaf": 0.9418529903194404,
+  "leafT": 22.6,
+  "rh": 58.2,
+  "unit": "°C",
+}
+`;
+
+exports[`VPD readings > °F with leaf sensor 1`] = `
+{
+  "air": 1.2035584541436544,
+  "airT": 77,
+  "isF": true,
+  "leaf": 0.9,
+  "leafT": 73.97489471521837,
+  "rh": 62,
+  "unit": "°F",
+}
+`;
+
+exports[`VPD readings > °F without leaf sensor 1`] = `
+{
+  "air": 1.954234896173978,
+  "airT": 80.5,
+  "isF": true,
+  "leaf": 1.5578736941706117,
+  "leafT": 76.9,
+  "rh": 45,
+  "unit": "°F",
+}
+`;

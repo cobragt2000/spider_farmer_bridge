@@ -1,0 +1,67 @@
+{
+ "calls": [
+  [
+   "number",
+   "set_value",
+   {
+    "entity_id": "number.sf_dp1_cal_air_temp",
+    "value": 0.5
+   }
+  ],
+  [
+   "number",
+   "set_value",
+   {
+    "entity_id": "number.sf_dp1_cal_co2",
+    "value": -30
+   }
+  ],
+  [
+   "number",
+   "set_value",
+   {
+    "entity_id": "number.sf_dp1_soil1_cal_moisture",
+    "value": 2
+   }
+  ],
+  [
+   "select",
+   "select_option",
+   {
+    "entity_id": "select.sf_dp1_soil1_substrate",
+    "option": "Coco"
+   }
+  ],
+  [
+   "number",
+   "set_value",
+   {
+    "entity_id": "number.sf_dp1_leaf_offset",
+    "value": -1.9
+   }
+  ],
+  [
+   "number",
+   "set_value",
+   {
+    "entity_id": "number.sf_dp1_leaf_offset_night",
+    "value": -2.1
+   }
+  ]
+ ],
+ "snaps": [
+  [
+   "Avg 22.7°C · offset -1.9°C"
+  ],
+  [
+   "Use for night"
+  ],
+  [
+   "Avg 22.6°C · offset -2.1°C"
+  ],
+  [
+   "-1.9",
+   "-2.1"
+  ]
+ ]
+}

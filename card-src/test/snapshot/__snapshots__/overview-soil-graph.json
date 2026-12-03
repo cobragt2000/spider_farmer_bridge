@@ -1,0 +1,55 @@
+{
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-20T06:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_dp1_soil1_temperature"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-20T06:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_dp1_soil2_temperature"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  },
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-20T06:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_dp1_soil_avg_temperature"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  }
+ ],
+ "head": [
+  "Soil Temp · By Probe 1h 6h 12h 24h 7d"
+ ],
+ "note": [],
+ "stats": [],
+ "yax": [
+  "22.020.7"
+ ],
+ "xax": [
+  "09:0009:3010:0010:3011:0011:3012:00"
+ ],
+ "legend": [
+  "Front Left 21.2°C",
+  "Soil 2 21.6°C",
+  "Average 21.4°C"
+ ],
+ "paths": [
+  "M6.0 106.6 L175.3 106.6 L175.3 89.6 L344.7 89.6 L344.7 72.7 L514.0 72.7 L514.0 72.7",
+  "M6.0 13.4 L175.3 13.4 L175.3 30.4 L344.7 30.4 L344.7 38.8 L514.0 38.8 L514.0 38.8",
+  "M6.0 64.2 L175.3 64.2 L175.3 60.0 L344.7 60.0 L344.7 55.8 L514.0 55.8 L514.0 55.8"
+ ]
+}

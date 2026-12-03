@@ -1,0 +1,21 @@
+{
+ "names": [
+  "Light 1",
+  "Light 2",
+  "Fan",
+  "Blower",
+  "Heater",
+  "Humidifier",
+  "Dehumidifier"
+ ],
+ "vals": [
+  "75%",
+  "Off",
+  "40%",
+  "60%",
+  "Off",
+  "Off",
+  "High"
+ ],
+ "graphs": 1
+}

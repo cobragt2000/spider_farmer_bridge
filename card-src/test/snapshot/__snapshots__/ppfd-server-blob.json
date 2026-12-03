@@ -1,0 +1,170 @@
+{
+ "snaps": [
+  {
+   "title": [
+    "PPFD visualizer"
+   ],
+   "model": "SE5000",
+   "tabs": [
+    "View"
+   ],
+   "stats": [
+    "Center PPFD976μmol/m²/s",
+    "Avg canopy748μmol/m²/s",
+    "Edge PPFD546μmol/m²/s",
+    "DLI @ 20h53.9mol/m²/d"
+   ],
+   "pnote": [
+    "9 plants · 677–976 μmol/m²/s at canopy · calibrated ×1.10 @ 30 cm + 61 cm"
+   ],
+   "zone": [
+    "Transition / early flower 41 cm light-to-canopy · 70% brightness · 20h light"
+   ],
+   "fields": [
+    [
+     "Light height 76 cm",
+     [
+      "76",
+      false
+     ]
+    ],
+    [
+     "Plant height 36 cm",
+     [
+      "36",
+      false
+     ]
+    ],
+    [
+     "Brightness 70%",
+     [
+      "70",
+      false
+     ]
+    ]
+   ]
+  },
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Uses this panel's own PPFD sensor at the current height and brightness — no meter needed. Or enter a handheld reading below."
+   ],
+   "cnote": [
+    "reads 640 now",
+    "×1.10, set at 30 cm + 61 cm"
+   ],
+   "placement": [
+    "Grid"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "9",
+      true
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "20",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Rows",
+     [
+      "3",
+      false
+     ]
+    ],
+    [
+     "Columns",
+     [
+      "3",
+      false
+     ]
+    ],
+    [
+     "Edge margin 20%",
+     [
+      "20",
+      false
+     ]
+    ],
+    [
+     "Width (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Length (m)",
+     [
+      "1.22",
+      false
+     ]
+    ],
+    [
+     "Height (m)",
+     [
+      "2.13",
+      false
+     ]
+    ],
+    [
+     "Reading at 30 cm",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 61 cm",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [],
+   "applyEnabled": false
+  }
+ ],
+ "labels": [
+  "767",
+  "41 cm"
+ ],
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "ppfd:g1",
+    "value": "{\"model\":\"SE5000\",\"hin\":30,\"plantIn\":14,\"numPlants\":9,\"photo\":20,\"dim\":55,\"placement\":\"grid\",\"rows\":3,\"cols\":3,\"margin\":0.2,\"cal\":1.1,\"calRef\":{\"src\":\"meter\",\"in\":[12,24]},\"custom\":[],\"tW\":1.2192,\"tL\":1.2192,\"tH\":2.1336,\"auto\":false,\"src\":\"\"}"
+   }
+  ]
+ ],
+ "storage": {
+  "ppfd3d:dp1:ppfd:g1": "{\"model\":\"SE5000\",\"hin\":30,\"plantIn\":14,\"numPlants\":9,\"photo\":20,\"dim\":55,\"placement\":\"grid\",\"rows\":3,\"cols\":3,\"margin\":0.2,\"cal\":1.1,\"calRef\":{\"src\":\"meter\",\"in\":[12,24]},\"custom\":[],\"tW\":1.2192,\"tL\":1.2192,\"tH\":2.1336,\"auto\":false,\"src\":\"\"}"
+ }
+}

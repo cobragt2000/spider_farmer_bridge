@@ -1,0 +1,127 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_view",
+    "value": "trend"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_view",
+    "value": "grid"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_view",
+    "value": "grid"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_stage",
+    "value": "flower"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_stage",
+    "value": "custom"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_custom",
+    "value": "[1,1.45]"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_custom",
+    "value": "[1,1.5]"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_custom",
+    "value": "[0.95,1.5]"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_custom",
+    "value": "[1,1.5]"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_custom",
+    "value": "[1.05,1.5]"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_highlight",
+    "value": "1"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_highlight",
+    "value": "0"
+   }
+  ]
+ ],
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "entity_ids": [
+    "sensor.sf_dp1_vpd"
+   ],
+   "minimal_response": true,
+   "no_attributes": true,
+   "window_h": 24,
+   "ended_within_5s": true
+  }
+ ],
+ "text": [
+  "VAPOR PRESSURE DEFICIT Grid Trend Highlight 🌱 Propagation 🌿 Vegetative 🌸 Flowering ⚙ Custom Target source: Growth-stage buttons use planting plan instead → Custom band (kPa): min −1.05+ max −1.50+ 1.29 kPa air VPD In range · 1.1–1.5 kPa Air 24.6°C · RH 58% <0.4 0.4–0.8 0.8–1.2 1.2–1.6 1.6–2.0 ≥2.0 air"
+ ]
+}

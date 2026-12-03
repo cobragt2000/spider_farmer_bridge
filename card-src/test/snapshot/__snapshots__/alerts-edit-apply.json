@@ -1,0 +1,133 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_alarm_settings",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "settings": {
+     "climate": [
+      {
+       "key": "temp",
+       "label": "Air Temp",
+       "unit": "°C",
+       "kind": "range",
+       "step": 1,
+       "is_temp": true,
+       "enabled": 1,
+       "max": 30,
+       "min": 17
+      },
+      {
+       "key": "humi",
+       "label": "Air Humi",
+       "unit": "%",
+       "kind": "range",
+       "step": 1,
+       "is_temp": false,
+       "enabled": 0,
+       "max": 70,
+       "min": 40
+      },
+      {
+       "key": "vpd",
+       "label": "VPD",
+       "unit": "kPa",
+       "kind": "range",
+       "step": 0.1,
+       "is_temp": false,
+       "enabled": 1,
+       "max": 1.6,
+       "min": 0.4
+      },
+      {
+       "key": "co2",
+       "label": "CO2",
+       "unit": "ppm",
+       "kind": "range",
+       "step": 10,
+       "is_temp": false,
+       "enabled": 0,
+       "max": 1500,
+       "min": 400
+      },
+      {
+       "key": "ppfd",
+       "label": "PPFD",
+       "unit": "µmol/m²/s",
+       "kind": "range",
+       "step": 10,
+       "is_temp": false,
+       "enabled": 1,
+       "max": 1200,
+       "min": 200
+      }
+     ],
+     "substrate": [
+      {
+       "key": "tempSoil",
+       "label": "Soil Temp",
+       "unit": "°C",
+       "kind": "range",
+       "step": 1,
+       "is_temp": true,
+       "enabled": 0,
+       "max": 28,
+       "min": 15
+      },
+      {
+       "key": "humiSoil",
+       "label": "WC",
+       "unit": "%",
+       "kind": "range",
+       "step": 1,
+       "is_temp": false,
+       "enabled": 1,
+       "max": 80,
+       "min": 20
+      },
+      {
+       "key": "ECSoil",
+       "label": "Soil EC",
+       "unit": "mS/cm",
+       "kind": "max",
+       "step": 0.1,
+       "is_temp": false,
+       "enabled": 1,
+       "max": 2.5
+      }
+     ],
+     "other": [
+      {
+       "key": "devOffline",
+       "label": "Device Offline",
+       "kind": "bool",
+       "enabled": 0
+      },
+      {
+       "key": "dehumiWaterFull",
+       "label": "Dehumidifier Water Full",
+       "kind": "bool",
+       "enabled": 1
+      }
+     ]
+    }
+   }
+  ]
+ ],
+ "snaps": [
+  [
+   false,
+   true,
+   false,
+   true,
+   false,
+   true,
+   false,
+   false
+  ]
+ ],
+ "apply": [
+  false
+ ]
+}

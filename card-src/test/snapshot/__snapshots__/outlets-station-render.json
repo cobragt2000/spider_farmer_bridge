@@ -1,0 +1,29 @@
+{
+ "labels": [
+  "Outlet 1"
+ ],
+ "vals": [
+  "On"
+ ],
+ "subs": [
+  "Manual"
+ ],
+ "sub2": [],
+ "qta": 0,
+ "options": [
+  "General device",
+  "Timer period",
+  "Timer loop",
+  "Blower",
+  "Humidification",
+  "Dehumidification",
+  "Heater",
+  "Cooler",
+  "CO2 Injection",
+  "Exhaust fan",
+  "Light Env"
+ ],
+ "rows": [
+  "Device Type"
+ ]
+}

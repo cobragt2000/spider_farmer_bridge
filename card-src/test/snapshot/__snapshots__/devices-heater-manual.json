@@ -1,0 +1,14 @@
+[
+ [
+  "sf",
+  "apply_bundle",
+  {
+   "entity_id": "select.sf_dp1_heater_mode_set",
+   "module": "heater",
+   "settings": {
+    "gear": 5,
+    "onoff": "on"
+   }
+  }
+ ]
+]

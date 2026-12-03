@@ -1,0 +1,3638 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`My templates > parse the stored templates (server value) 1`] = `
+[
+  {
+    "name": "Autoflower",
+    "stages": [
+      {
+        "alarm": "",
+        "co2_day": "",
+        "co2_dz": "",
+        "co2_night": "",
+        "end": "2026-12-20",
+        "humi_day": 65,
+        "humi_dz": 5,
+        "humi_night": "60",
+        "label": "Early",
+        "light1": {
+          "go_dark": "0",
+          "mode": "Time Slot",
+          "ppfd_fade": 0,
+          "ppfd_max": 100,
+          "ppfd_min": 11,
+          "ppfd_start": "05:00",
+          "ppfd_stop": "23:00",
+          "ppfd_target": 300,
+          "ts_bri": 100,
+          "ts_fade": 0,
+          "ts_start": "05:00",
+          "ts_stop": "23:00",
+          "turn_off": "0",
+        },
+        "light2": null,
+        "stageId": null,
+        "start": "2026-12-01",
+        "temp_day": 25,
+        "temp_dz": 1,
+        "temp_night": 20,
+      },
+      {
+        "alarm": "",
+        "co2_day": "",
+        "co2_dz": "",
+        "co2_night": "",
+        "end": "2027-01-31",
+        "humi_day": 65,
+        "humi_dz": 5,
+        "humi_night": "60",
+        "label": "Late",
+        "light1": {
+          "go_dark": "0",
+          "mode": "Time Slot",
+          "ppfd_fade": 0,
+          "ppfd_max": 100,
+          "ppfd_min": 11,
+          "ppfd_start": "05:00",
+          "ppfd_stop": "23:00",
+          "ppfd_target": 300,
+          "ts_bri": 100,
+          "ts_fade": 0,
+          "ts_start": "05:00",
+          "ts_stop": "23:00",
+          "turn_off": "0",
+        },
+        "light2": null,
+        "stageId": null,
+        "start": "2026-12-21",
+        "temp_day": "24",
+        "temp_dz": 1,
+        "temp_night": 20,
+      },
+    ],
+  },
+  {
+    "name": "Quick",
+    "stages": [
+      {
+        "alarm": "",
+        "co2_day": "",
+        "co2_dz": "",
+        "co2_night": "",
+        "end": "",
+        "humi_day": 65,
+        "humi_dz": 5,
+        "humi_night": "60",
+        "label": "Only",
+        "light1": {
+          "go_dark": "0",
+          "mode": "Time Slot",
+          "ppfd_fade": 0,
+          "ppfd_max": 100,
+          "ppfd_min": 11,
+          "ppfd_start": "05:00",
+          "ppfd_stop": "23:00",
+          "ppfd_target": 300,
+          "ts_bri": 100,
+          "ts_fade": 0,
+          "ts_start": "05:00",
+          "ts_stop": "23:00",
+          "turn_off": "0",
+        },
+        "light2": null,
+        "stageId": null,
+        "start": "",
+        "temp_day": 26,
+        "temp_dz": 1,
+        "temp_night": 20,
+      },
+    ],
+  },
+]
+`;
+
+exports[`My templates > parse the stored templates (server value) 2`] = `[]`;
+
+exports[`My templates > parse the stored templates (server value) 3`] = `[]`;
+
+exports[`My templates > parse the stored templates (server value) 4`] = `[]`;
+
+exports[`My templates > parse the stored templates (server value) 5`] = `[]`;
+
+exports[`My templates > parse the stored templates (server value) 6`] = `[]`;
+
+exports[`date codes > alarm epoch <-> datetime-local 1`] = `"2026-10-01T08:30"`;
+
+exports[`date codes > alarm epoch <-> datetime-local 2`] = `"2026-10-21T12:00"`;
+
+exports[`date codes > alarm epoch <-> datetime-local 3`] = `""`;
+
+exports[`date codes > alarm epoch <-> datetime-local 4`] = `""`;
+
+exports[`date codes > alarm epoch <-> datetime-local 5`] = `"2026-10-01T08:30"`;
+
+exports[`date codes > alarm epoch <-> datetime-local 6`] = `""`;
+
+exports[`date codes > alarm epoch <-> datetime-local 7`] = `""`;
+
+exports[`date codes > alarm epoch <-> datetime-local 8`] = `1790843400`;
+
+exports[`date codes > alarm epoch <-> datetime-local 9`] = `1790843400`;
+
+exports[`date codes > alarm epoch <-> datetime-local 10`] = `undefined`;
+
+exports[`date codes > alarm epoch <-> datetime-local 11`] = `undefined`;
+
+exports[`date codes > alarm epoch <-> datetime-local 12`] = `undefined`;
+
+exports[`date codes > decode / encode / input date 1`] = `2026-01-01T00:00:00.000Z`;
+
+exports[`date codes > decode / encode / input date 2`] = `"2026-01-01"`;
+
+exports[`date codes > decode / encode / input date 3`] = `2026-12-31T00:00:00.000Z`;
+
+exports[`date codes > decode / encode / input date 4`] = `"2026-12-31"`;
+
+exports[`date codes > decode / encode / input date 5`] = `2027-03-02T00:00:00.000Z`;
+
+exports[`date codes > decode / encode / input date 6`] = `"2027-03-02"`;
+
+exports[`date codes > decode / encode / input date 7`] = `2024-02-29T00:00:00.000Z`;
+
+exports[`date codes > decode / encode / input date 8`] = `"2024-02-29"`;
+
+exports[`date codes > decode / encode / input date 9`] = `null`;
+
+exports[`date codes > decode / encode / input date 10`] = `""`;
+
+exports[`date codes > decode / encode / input date 11`] = `null`;
+
+exports[`date codes > decode / encode / input date 12`] = `""`;
+
+exports[`date codes > decode / encode / input date 13`] = `null`;
+
+exports[`date codes > decode / encode / input date 14`] = `""`;
+
+exports[`date codes > decode / encode / input date 15`] = `null`;
+
+exports[`date codes > decode / encode / input date 16`] = `""`;
+
+exports[`date codes > decode / encode / input date 17`] = `null`;
+
+exports[`date codes > decode / encode / input date 18`] = `""`;
+
+exports[`date codes > decode / encode / input date 19`] = `null`;
+
+exports[`date codes > decode / encode / input date 20`] = `""`;
+
+exports[`date codes > decode / encode / input date 21`] = `null`;
+
+exports[`date codes > decode / encode / input date 22`] = `""`;
+
+exports[`date codes > decode / encode / input date 23`] = `null`;
+
+exports[`date codes > decode / encode / input date 24`] = `""`;
+
+exports[`date codes > decode / encode / input date 25`] = `2026-10-21T00:00:00.000Z`;
+
+exports[`date codes > decode / encode / input date 26`] = `"2026-10-21"`;
+
+exports[`date codes > decode / encode / input date 27`] = `132778772`;
+
+exports[`date codes > decode / encode / input date 28`] = `null`;
+
+exports[`date codes > decode / encode / input date 29`] = `null`;
+
+exports[`date codes > decode / encode / input date 30`] = `132776479`;
+
+exports[`date codes > decode / encode / input date 31`] = `null`;
+
+exports[`date codes > decode / encode / input date 32`] = `null`;
+
+exports[`date codes > decode / encode / input date 33`] = `132779265`;
+
+exports[`date codes > stage date text (English) 1`] = `"Oct 1 – Oct 20 · 20 days"`;
+
+exports[`date codes > stage date text (English) 2`] = `"Dec 11 – Feb 15, 2027 · 67 days"`;
+
+exports[`date codes > stage date text (English) 3`] = `"May 3 – May 3 · 1 day"`;
+
+exports[`date codes > stage date text (English) 4`] = `""`;
+
+exports[`date codes > stage date text (English) 5`] = `""`;
+
+exports[`draft > built-in templates 1`] = `
+[
+  {
+    "cDz": 200,
+    "cd": 600,
+    "cn": 400,
+    "emoji": "🌱",
+    "fade": 30,
+    "hDz": 10,
+    "hd": 75,
+    "hn": 75,
+    "key": "seedling",
+    "label": "Seedling cultivation",
+    "off": "23:00",
+    "on": "05:00",
+    "ppfd": 200,
+    "tC": 22.78,
+    "tCn": 22.78,
+    "tDz": 2.78,
+  },
+  {
+    "cDz": 100,
+    "cd": 400,
+    "cn": 400,
+    "emoji": "🌿",
+    "fade": 30,
+    "hDz": 10,
+    "hd": 75,
+    "hn": 75,
+    "key": "clone",
+    "label": "Cloning and seedling",
+    "off": "23:00",
+    "on": "05:00",
+    "ppfd": 150,
+    "tC": 23.89,
+    "tCn": 22.22,
+    "tDz": 2.78,
+  },
+  {
+    "cDz": 200,
+    "cd": 1000,
+    "cn": 500,
+    "emoji": "🌿",
+    "fade": 30,
+    "hDz": 10,
+    "hd": 70,
+    "hn": 65,
+    "key": "veg",
+    "label": "Vegetative growth",
+    "off": "23:00",
+    "on": "05:00",
+    "ppfd": 600,
+    "tC": 29.4444,
+    "tCn": 23.8889,
+    "tDz": 2.7778,
+  },
+  {
+    "cDz": 200,
+    "cd": 1000,
+    "cn": 400,
+    "emoji": "🌸",
+    "fade": 30,
+    "hDz": 5,
+    "hd": 55,
+    "hn": 55,
+    "key": "flower",
+    "label": "Flowering period",
+    "off": "17:00",
+    "on": "05:00",
+    "ppfd": 900,
+    "tC": 25,
+    "tCn": 22.7778,
+    "tDz": 2.7778,
+  },
+  {
+    "emoji": "🍂",
+    "hDz": 5,
+    "hd": 55,
+    "hn": 55,
+    "key": "dry",
+    "label": "Dry",
+    "ppfd": 0,
+    "tC": 15.56,
+    "tCn": 15.56,
+    "tDz": 1.67,
+  },
+]
+`;
+
+exports[`draft > built-in templates 2`] = `
+{
+  "alarm": "",
+  "co2_day": 600,
+  "co2_dz": 200,
+  "co2_night": 400,
+  "end": "",
+  "humi_day": 75,
+  "humi_dz": 10,
+  "humi_night": 75,
+  "label": "Seedling cultivation",
+  "light1": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 200,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "light2": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 200,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "stageId": null,
+  "start": "",
+  "temp_day": 22.8,
+  "temp_dz": 2.8,
+  "temp_night": 22.8,
+}
+`;
+
+exports[`draft > built-in templates 3`] = `
+{
+  "alarm": "",
+  "co2_day": 400,
+  "co2_dz": 100,
+  "co2_night": 400,
+  "end": "",
+  "humi_day": 75,
+  "humi_dz": 10,
+  "humi_night": 75,
+  "label": "Cloning and seedling",
+  "light1": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 150,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "light2": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 150,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "stageId": null,
+  "start": "",
+  "temp_day": 23.9,
+  "temp_dz": 2.8,
+  "temp_night": 22.2,
+}
+`;
+
+exports[`draft > built-in templates 4`] = `
+{
+  "alarm": "",
+  "co2_day": 1000,
+  "co2_dz": 200,
+  "co2_night": 500,
+  "end": "",
+  "humi_day": 70,
+  "humi_dz": 10,
+  "humi_night": 65,
+  "label": "Vegetative growth",
+  "light1": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 600,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "light2": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 600,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "stageId": null,
+  "start": "",
+  "temp_day": 29.4,
+  "temp_dz": 2.8,
+  "temp_night": 23.9,
+}
+`;
+
+exports[`draft > built-in templates 5`] = `
+{
+  "alarm": "",
+  "co2_day": 1000,
+  "co2_dz": 200,
+  "co2_night": 400,
+  "end": "",
+  "humi_day": 55,
+  "humi_dz": 5,
+  "humi_night": 55,
+  "label": "Flowering period",
+  "light1": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "17:00",
+    "ppfd_target": 900,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "light2": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "17:00",
+    "ppfd_target": 900,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "stageId": null,
+  "start": "",
+  "temp_day": 25,
+  "temp_dz": 2.8,
+  "temp_night": 22.8,
+}
+`;
+
+exports[`draft > built-in templates 6`] = `
+{
+  "alarm": "",
+  "co2_day": "",
+  "co2_dz": "",
+  "co2_night": "",
+  "end": "",
+  "humi_day": 55,
+  "humi_dz": 5,
+  "humi_night": 55,
+  "label": "Dry",
+  "light1": {
+    "go_dark": 0,
+    "mode": "Time Slot",
+    "ppfd_fade": 0,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 300,
+    "ts_bri": 11,
+    "ts_fade": 0,
+    "ts_start": "00:00",
+    "ts_stop": "00:00",
+    "turn_off": 0,
+  },
+  "light2": {
+    "go_dark": 0,
+    "mode": "Time Slot",
+    "ppfd_fade": 0,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 300,
+    "ts_bri": 11,
+    "ts_fade": 0,
+    "ts_start": "00:00",
+    "ts_stop": "00:00",
+    "turn_off": 0,
+  },
+  "stageId": null,
+  "start": "",
+  "temp_day": 15.6,
+  "temp_dz": 1.7,
+  "temp_night": 15.6,
+}
+`;
+
+exports[`draft > built-in templates 7`] = `
+{
+  "alarm": "",
+  "co2_day": 600,
+  "co2_dz": 200,
+  "co2_night": 400,
+  "end": "",
+  "humi_day": 75,
+  "humi_dz": 10,
+  "humi_night": 75,
+  "label": "Seedling cultivation",
+  "light1": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 200,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "light2": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 200,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "stageId": null,
+  "start": "",
+  "temp_day": 73,
+  "temp_dz": 5,
+  "temp_night": 73,
+}
+`;
+
+exports[`draft > built-in templates 8`] = `
+{
+  "alarm": "",
+  "co2_day": 400,
+  "co2_dz": 100,
+  "co2_night": 400,
+  "end": "",
+  "humi_day": 75,
+  "humi_dz": 10,
+  "humi_night": 75,
+  "label": "Cloning and seedling",
+  "light1": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 150,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "light2": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 150,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "stageId": null,
+  "start": "",
+  "temp_day": 75,
+  "temp_dz": 5,
+  "temp_night": 72,
+}
+`;
+
+exports[`draft > built-in templates 9`] = `
+{
+  "alarm": "",
+  "co2_day": 1000,
+  "co2_dz": 200,
+  "co2_night": 500,
+  "end": "",
+  "humi_day": 70,
+  "humi_dz": 10,
+  "humi_night": 65,
+  "label": "Vegetative growth",
+  "light1": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 600,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "light2": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 600,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "stageId": null,
+  "start": "",
+  "temp_day": 85,
+  "temp_dz": 5,
+  "temp_night": 75,
+}
+`;
+
+exports[`draft > built-in templates 10`] = `
+{
+  "alarm": "",
+  "co2_day": 1000,
+  "co2_dz": 200,
+  "co2_night": 400,
+  "end": "",
+  "humi_day": 55,
+  "humi_dz": 5,
+  "humi_night": 55,
+  "label": "Flowering period",
+  "light1": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "17:00",
+    "ppfd_target": 900,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "light2": {
+    "go_dark": 0,
+    "mode": "PPFD",
+    "ppfd_fade": 30,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "17:00",
+    "ppfd_target": 900,
+    "ts_bri": 100,
+    "ts_fade": 0,
+    "ts_start": "05:00",
+    "ts_stop": "23:00",
+    "turn_off": 0,
+  },
+  "stageId": null,
+  "start": "",
+  "temp_day": 77,
+  "temp_dz": 5,
+  "temp_night": 73,
+}
+`;
+
+exports[`draft > built-in templates 11`] = `
+{
+  "alarm": "",
+  "co2_day": "",
+  "co2_dz": "",
+  "co2_night": "",
+  "end": "",
+  "humi_day": 55,
+  "humi_dz": 5,
+  "humi_night": 55,
+  "label": "Dry",
+  "light1": {
+    "go_dark": 0,
+    "mode": "Time Slot",
+    "ppfd_fade": 0,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 300,
+    "ts_bri": 11,
+    "ts_fade": 0,
+    "ts_start": "00:00",
+    "ts_stop": "00:00",
+    "turn_off": 0,
+  },
+  "light2": {
+    "go_dark": 0,
+    "mode": "Time Slot",
+    "ppfd_fade": 0,
+    "ppfd_max": 100,
+    "ppfd_min": 11,
+    "ppfd_start": "05:00",
+    "ppfd_stop": "23:00",
+    "ppfd_target": 300,
+    "ts_bri": 11,
+    "ts_fade": 0,
+    "ts_start": "00:00",
+    "ts_stop": "00:00",
+    "turn_off": 0,
+  },
+  "stageId": null,
+  "start": "",
+  "temp_day": 60,
+  "temp_dz": 3,
+  "temp_night": 60,
+}
+`;
+
+exports[`draft > default / off lights and a blank stage 1`] = `
+{
+  "go_dark": 0,
+  "mode": "Time Slot",
+  "ppfd_fade": 0,
+  "ppfd_max": 100,
+  "ppfd_min": 11,
+  "ppfd_start": "05:00",
+  "ppfd_stop": "23:00",
+  "ppfd_target": 300,
+  "ts_bri": 100,
+  "ts_fade": 0,
+  "ts_start": "05:00",
+  "ts_stop": "23:00",
+  "turn_off": 0,
+}
+`;
+
+exports[`draft > default / off lights and a blank stage 2`] = `
+{
+  "go_dark": 0,
+  "mode": "Manual",
+  "ppfd_fade": 0,
+  "ppfd_max": 0,
+  "ppfd_min": 0,
+  "ppfd_start": "05:00",
+  "ppfd_stop": "23:00",
+  "ppfd_target": 0,
+  "ts_bri": 0,
+  "ts_fade": 0,
+  "ts_start": "05:00",
+  "ts_stop": "23:00",
+  "turn_off": 0,
+}
+`;
+
+exports[`draft > default / off lights and a blank stage 3`] = `
+[
+  {
+    "alarm": "",
+    "co2_day": "",
+    "co2_dz": "",
+    "co2_night": "",
+    "end": "",
+    "humi_day": "",
+    "humi_dz": "",
+    "humi_night": "",
+    "label": "New stage",
+    "light1": {
+      "go_dark": 0,
+      "mode": "Time Slot",
+      "ppfd_fade": 0,
+      "ppfd_max": 100,
+      "ppfd_min": 11,
+      "ppfd_start": "05:00",
+      "ppfd_stop": "23:00",
+      "ppfd_target": 300,
+      "ts_bri": 100,
+      "ts_fade": 0,
+      "ts_start": "05:00",
+      "ts_stop": "23:00",
+      "turn_off": 0,
+    },
+    "light2": {
+      "go_dark": 0,
+      "mode": "Time Slot",
+      "ppfd_fade": 0,
+      "ppfd_max": 100,
+      "ppfd_min": 11,
+      "ppfd_start": "05:00",
+      "ppfd_stop": "23:00",
+      "ppfd_target": 300,
+      "ts_bri": 100,
+      "ts_fade": 0,
+      "ts_start": "05:00",
+      "ts_stop": "23:00",
+      "turn_off": 0,
+    },
+    "stageId": null,
+    "start": "",
+    "temp_day": "",
+    "temp_dz": "",
+    "temp_night": "",
+  },
+]
+`;
+
+exports[`draft > draft from the plan sensor 1`] = `
+[
+  {
+    "alarm": "2026-10-01T08:30",
+    "co2_day": 600,
+    "co2_dz": 100,
+    "co2_night": 400,
+    "end": "2026-10-20",
+    "humi_day": 70,
+    "humi_dz": 5,
+    "humi_night": 65,
+    "label": "Seedling",
+    "light1": {
+      "go_dark": "0",
+      "mode": "Time Slot",
+      "ppfd_fade": 0,
+      "ppfd_max": 100,
+      "ppfd_min": 11,
+      "ppfd_start": "06:00",
+      "ppfd_stop": "00:00",
+      "ppfd_target": 300,
+      "ts_bri": 60,
+      "ts_fade": 10,
+      "ts_start": "06:00",
+      "ts_stop": "00:00",
+      "turn_off": "0",
+    },
+    "light2": null,
+    "stageId": 11,
+    "start": "2026-10-01",
+    "temp_day": 24,
+    "temp_dz": 2,
+    "temp_night": 22,
+  },
+  {
+    "alarm": "2026-10-21T12:00",
+    "co2_day": 900,
+    "co2_dz": 100,
+    "co2_night": 500,
+    "end": "2026-12-10",
+    "humi_day": 60,
+    "humi_dz": 5,
+    "humi_night": 55,
+    "label": "Veg",
+    "light1": {
+      "go_dark": "35",
+      "mode": "PPFD",
+      "ppfd_fade": 30,
+      "ppfd_max": 100,
+      "ppfd_min": 20,
+      "ppfd_start": "05:00",
+      "ppfd_stop": "23:00",
+      "ppfd_target": 650,
+      "ts_bri": 100,
+      "ts_fade": 0,
+      "ts_start": "05:00",
+      "ts_stop": "23:00",
+      "turn_off": "40",
+    },
+    "light2": {
+      "go_dark": "0",
+      "mode": "Time Slot",
+      "ppfd_fade": 0,
+      "ppfd_max": 100,
+      "ppfd_min": 11,
+      "ppfd_start": "05:00",
+      "ppfd_stop": "23:00",
+      "ppfd_target": 300,
+      "ts_bri": 80,
+      "ts_fade": 15,
+      "ts_start": "05:00",
+      "ts_stop": "23:00",
+      "turn_off": "0",
+    },
+    "stageId": 12,
+    "start": "2026-10-21",
+    "temp_day": 26.5,
+    "temp_dz": 1.5,
+    "temp_night": 21,
+  },
+  {
+    "alarm": "",
+    "co2_day": 1000,
+    "co2_dz": 200,
+    "co2_night": 400,
+    "end": "2027-02-15",
+    "humi_day": 50,
+    "humi_dz": 5,
+    "humi_night": 45,
+    "label": "Flower",
+    "light1": {
+      "go_dark": "0",
+      "mode": "Manual",
+      "ppfd_fade": 0,
+      "ppfd_max": 0,
+      "ppfd_min": 0,
+      "ppfd_start": "05:00",
+      "ppfd_stop": "17:00",
+      "ppfd_target": 0,
+      "ts_bri": 0,
+      "ts_fade": 0,
+      "ts_start": "05:00",
+      "ts_stop": "17:00",
+      "turn_off": "0",
+    },
+    "light2": null,
+    "stageId": 13,
+    "start": "2026-12-11",
+    "temp_day": 25,
+    "temp_dz": 2,
+    "temp_night": 20,
+  },
+]
+`;
+
+exports[`draft > draft from the plan sensor 2`] = `
+[
+  {
+    "alarm": "",
+    "co2_day": "",
+    "co2_dz": 0,
+    "co2_night": "",
+    "end": "",
+    "humi_day": "",
+    "humi_dz": "",
+    "humi_night": "",
+    "label": "",
+    "light1": {
+      "go_dark": 0,
+      "mode": "Time Slot",
+      "ppfd_fade": 0,
+      "ppfd_max": 100,
+      "ppfd_min": 11,
+      "ppfd_start": "05:00",
+      "ppfd_stop": "23:00",
+      "ppfd_target": 300,
+      "ts_bri": 100,
+      "ts_fade": 0,
+      "ts_start": "05:00",
+      "ts_stop": "23:00",
+      "turn_off": 0,
+    },
+    "light2": {
+      "go_dark": "30",
+      "mode": "PPFD",
+      "turn_off": "0",
+    },
+    "stageId": 5,
+    "start": "",
+    "temp_day": "",
+    "temp_dz": "",
+    "temp_night": "",
+  },
+]
+`;
+
+exports[`draft > draft from the plan sensor 3`] = `
+[
+  {
+    "alarm": "2026-10-01T08:30",
+    "co2_day": 600,
+    "co2_dz": 100,
+    "co2_night": 400,
+    "end": "2026-10-20",
+    "humi_day": 70,
+    "humi_dz": 5,
+    "humi_night": 65,
+    "label": "Seedling",
+    "light1": {
+      "go_dark": "0",
+      "mode": "Time Slot",
+      "ppfd_fade": 0,
+      "ppfd_max": 100,
+      "ppfd_min": 11,
+      "ppfd_start": "06:00",
+      "ppfd_stop": "00:00",
+      "ppfd_target": 300,
+      "ts_bri": 60,
+      "ts_fade": 10,
+      "ts_start": "06:00",
+      "ts_stop": "00:00",
+      "turn_off": "0",
+    },
+    "light2": null,
+    "stageId": 11,
+    "start": "2026-10-01",
+    "temp_day": 75,
+    "temp_dz": 4,
+    "temp_night": 72,
+  },
+  {
+    "alarm": "2026-10-21T12:00",
+    "co2_day": 900,
+    "co2_dz": 100,
+    "co2_night": 500,
+    "end": "2026-12-10",
+    "humi_day": 60,
+    "humi_dz": 5,
+    "humi_night": 55,
+    "label": "Veg",
+    "light1": {
+      "go_dark": "95",
+      "mode": "PPFD",
+      "ppfd_fade": 30,
+      "ppfd_max": 100,
+      "ppfd_min": 20,
+      "ppfd_start": "05:00",
+      "ppfd_stop": "23:00",
+      "ppfd_target": 650,
+      "ts_bri": 100,
+      "ts_fade": 0,
+      "ts_start": "05:00",
+      "ts_stop": "23:00",
+      "turn_off": "104",
+    },
+    "light2": {
+      "go_dark": "0",
+      "mode": "Time Slot",
+      "ppfd_fade": 0,
+      "ppfd_max": 100,
+      "ppfd_min": 11,
+      "ppfd_start": "05:00",
+      "ppfd_stop": "23:00",
+      "ppfd_target": 300,
+      "ts_bri": 80,
+      "ts_fade": 15,
+      "ts_start": "05:00",
+      "ts_stop": "23:00",
+      "turn_off": "0",
+    },
+    "stageId": 12,
+    "start": "2026-10-21",
+    "temp_day": 80,
+    "temp_dz": 3,
+    "temp_night": 70,
+  },
+  {
+    "alarm": "",
+    "co2_day": 1000,
+    "co2_dz": 200,
+    "co2_night": 400,
+    "end": "2027-02-15",
+    "humi_day": 50,
+    "humi_dz": 5,
+    "humi_night": 45,
+    "label": "Flower",
+    "light1": {
+      "go_dark": "0",
+      "mode": "Manual",
+      "ppfd_fade": 0,
+      "ppfd_max": 0,
+      "ppfd_min": 0,
+      "ppfd_start": "05:00",
+      "ppfd_stop": "17:00",
+      "ppfd_target": 0,
+      "ts_bri": 0,
+      "ts_fade": 0,
+      "ts_start": "05:00",
+      "ts_stop": "17:00",
+      "turn_off": "0",
+    },
+    "light2": null,
+    "stageId": 13,
+    "start": "2026-12-11",
+    "temp_day": 77,
+    "temp_dz": 4,
+    "temp_night": 68,
+  },
+]
+`;
+
+exports[`draft > draft from the plan sensor 4`] = `
+[
+  {
+    "alarm": "",
+    "co2_day": "",
+    "co2_dz": 0,
+    "co2_night": "",
+    "end": "",
+    "humi_day": "",
+    "humi_dz": "",
+    "humi_night": "",
+    "label": "",
+    "light1": {
+      "go_dark": 0,
+      "mode": "Time Slot",
+      "ppfd_fade": 0,
+      "ppfd_max": 100,
+      "ppfd_min": 11,
+      "ppfd_start": "05:00",
+      "ppfd_stop": "23:00",
+      "ppfd_target": 300,
+      "ts_bri": 100,
+      "ts_fade": 0,
+      "ts_start": "05:00",
+      "ts_stop": "23:00",
+      "turn_off": 0,
+    },
+    "light2": {
+      "go_dark": "86",
+      "mode": "PPFD",
+      "turn_off": "0",
+    },
+    "stageId": 5,
+    "start": "",
+    "temp_day": "",
+    "temp_dz": "",
+    "temp_night": "",
+  },
+]
+`;
+
+exports[`set_plan payload > stages for save across °C/°F and every capability mix 1`] = `
+{
+  "enabled": true,
+  "entity_id": "sensor.sf_dp1_plan",
+  "stages": [
+    {
+      "alarm": 1790843400,
+      "end": 132778516,
+      "label": "Seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "06:00",
+        "ppfd_stop": "00:00",
+        "ppfd_target": 300,
+        "ts_bri": 60,
+        "ts_fade": 10,
+        "ts_start": "06:00",
+        "ts_stop": "00:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 11,
+      "start": 132778497,
+      "target": {
+        "co2": {
+          "day": 600,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 70,
+          "dz": 5,
+          "night": 65,
+        },
+        "temp": {
+          "day": 24,
+          "dz": 2,
+          "night": 22,
+        },
+      },
+    },
+    {
+      "alarm": 1792584000,
+      "end": 132779023,
+      "label": "Veg",
+      "light1": {
+        "go_dark": 35,
+        "mode": "Time Slot",
+        "ppfd_fade": 30,
+        "ppfd_max": 100,
+        "ppfd_min": 20,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 650,
+        "ts_bri": "85",
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 40,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 80,
+        "ts_fade": 15,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 12,
+      "start": 132778517,
+      "target": {
+        "co2": {
+          "day": 900,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 60,
+          "dz": 8,
+          "night": 55,
+        },
+        "temp": {
+          "day": 27,
+          "dz": 1.5,
+          "night": 21,
+        },
+      },
+    },
+    {
+      "alarm": 1796990400,
+      "end": 132779535,
+      "label": "Flower",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "17:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "17:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 13,
+      "start": 132779019,
+      "target": {
+        "co2": {
+          "day": 1000,
+          "dz": 200,
+          "night": 400,
+        },
+        "humi": {
+          "day": 50,
+          "dz": 5,
+          "night": 45,
+        },
+        "temp": {
+          "day": 25,
+          "dz": 2,
+          "night": 20,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "New stage",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {},
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Dry",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 11,
+        "ts_fade": 0,
+        "ts_start": "00:00",
+        "ts_stop": "00:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 11,
+        "ts_fade": 0,
+        "ts_start": "00:00",
+        "ts_stop": "00:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "humi": {
+          "day": 55,
+          "dz": 5,
+          "night": 55,
+        },
+        "temp": {
+          "day": 15.6,
+          "dz": 1.7,
+          "night": 15.6,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Cloning and seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "PPFD",
+        "ppfd_fade": 30,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 150,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "PPFD",
+        "ppfd_fade": 30,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 150,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 400,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 75,
+          "dz": 10,
+          "night": 75,
+        },
+        "temp": {
+          "day": 23.9,
+          "dz": 2.8,
+          "night": 22.2,
+        },
+      },
+    },
+  ],
+}
+`;
+
+exports[`set_plan payload > stages for save across °C/°F and every capability mix 2`] = `
+{
+  "enabled": true,
+  "entity_id": "sensor.sf_dp1_plan",
+  "stages": [
+    {
+      "alarm": 1790843400,
+      "end": 132778516,
+      "label": "Seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "06:00",
+        "ppfd_stop": "00:00",
+        "ppfd_target": 300,
+        "ts_bri": 60,
+        "ts_fade": 10,
+        "ts_start": "06:00",
+        "ts_stop": "00:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 11,
+      "start": 132778497,
+      "target": {
+        "co2": {
+          "day": 600,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 70,
+          "dz": 5,
+          "night": 65,
+        },
+        "temp": {
+          "day": 24,
+          "dz": 2,
+          "night": 22,
+        },
+      },
+    },
+    {
+      "alarm": 1792584000,
+      "end": 132779023,
+      "label": "Veg",
+      "light1": {
+        "go_dark": 35,
+        "mode": "Time Slot",
+        "ppfd_fade": 30,
+        "ppfd_max": 100,
+        "ppfd_min": 20,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 650,
+        "ts_bri": "85",
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 40,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 12,
+      "start": 132778517,
+      "target": {
+        "co2": {
+          "day": 900,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 60,
+          "dz": 8,
+          "night": 55,
+        },
+        "temp": {
+          "day": 27,
+          "dz": 1.5,
+          "night": 21,
+        },
+      },
+    },
+    {
+      "alarm": 1796990400,
+      "end": 132779535,
+      "label": "Flower",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "17:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "17:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 13,
+      "start": 132779019,
+      "target": {
+        "co2": {
+          "day": 1000,
+          "dz": 200,
+          "night": 400,
+        },
+        "humi": {
+          "day": 50,
+          "dz": 5,
+          "night": 45,
+        },
+        "temp": {
+          "day": 25,
+          "dz": 2,
+          "night": 20,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "New stage",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 500,
+          "dz": 100,
+          "night": 500,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Dry",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 11,
+        "ts_fade": 0,
+        "ts_start": "00:00",
+        "ts_stop": "00:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 500,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 55,
+          "dz": 5,
+          "night": 55,
+        },
+        "temp": {
+          "day": 15.6,
+          "dz": 1.7,
+          "night": 15.6,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Cloning and seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "PPFD",
+        "ppfd_fade": 30,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 150,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 400,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 75,
+          "dz": 10,
+          "night": 75,
+        },
+        "temp": {
+          "day": 23.9,
+          "dz": 2.8,
+          "night": 22.2,
+        },
+      },
+    },
+  ],
+}
+`;
+
+exports[`set_plan payload > stages for save across °C/°F and every capability mix 3`] = `
+{
+  "enabled": true,
+  "entity_id": "sensor.sf_dp1_plan",
+  "stages": [
+    {
+      "alarm": 1790843400,
+      "end": 132778516,
+      "label": "Seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 11,
+      "start": 132778497,
+      "target": {
+        "co2": {
+          "day": 600,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 70,
+          "dz": 5,
+          "night": 65,
+        },
+        "temp": {
+          "day": 24,
+          "dz": 2,
+          "night": 22,
+        },
+      },
+    },
+    {
+      "alarm": 1792584000,
+      "end": 132779023,
+      "label": "Veg",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 12,
+      "start": 132778517,
+      "target": {
+        "co2": {
+          "day": 900,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 60,
+          "dz": 8,
+          "night": 55,
+        },
+        "temp": {
+          "day": 27,
+          "dz": 1.5,
+          "night": 21,
+        },
+      },
+    },
+    {
+      "alarm": 1796990400,
+      "end": 132779535,
+      "label": "Flower",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 13,
+      "start": 132779019,
+      "target": {
+        "co2": {
+          "day": 1000,
+          "dz": 200,
+          "night": 400,
+        },
+        "humi": {
+          "day": 50,
+          "dz": 5,
+          "night": 45,
+        },
+        "temp": {
+          "day": 25,
+          "dz": 2,
+          "night": 20,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "New stage",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 500,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 60,
+          "dz": 5,
+          "night": 55,
+        },
+        "temp": {
+          "day": 25,
+          "dz": 2,
+          "night": 20,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Dry",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 500,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 55,
+          "dz": 5,
+          "night": 55,
+        },
+        "temp": {
+          "day": 15.6,
+          "dz": 1.7,
+          "night": 15.6,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Cloning and seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 400,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 75,
+          "dz": 10,
+          "night": 75,
+        },
+        "temp": {
+          "day": 23.9,
+          "dz": 2.8,
+          "night": 22.2,
+        },
+      },
+    },
+  ],
+}
+`;
+
+exports[`set_plan payload > stages for save across °C/°F and every capability mix 4`] = `
+{
+  "enabled": true,
+  "entity_id": "sensor.sf_dp1_plan",
+  "stages": [
+    {
+      "alarm": 1790843400,
+      "end": 132778516,
+      "label": "Seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "06:00",
+        "ppfd_stop": "00:00",
+        "ppfd_target": 300,
+        "ts_bri": 60,
+        "ts_fade": 10,
+        "ts_start": "06:00",
+        "ts_stop": "00:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 11,
+      "start": 132778497,
+      "target": {
+        "co2": {
+          "day": 600,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 70,
+          "dz": 5,
+          "night": 65,
+        },
+        "temp": {
+          "day": 23.8889,
+          "dz": 2.2222,
+          "night": 22.2222,
+        },
+      },
+    },
+    {
+      "alarm": 1792584000,
+      "end": 132779023,
+      "label": "Veg",
+      "light1": {
+        "go_dark": 35,
+        "mode": "Time Slot",
+        "ppfd_fade": 30,
+        "ppfd_max": 100,
+        "ppfd_min": 20,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 650,
+        "ts_bri": "85",
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 40,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 80,
+        "ts_fade": 15,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 12,
+      "start": 132778517,
+      "target": {
+        "co2": {
+          "day": 900,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 60,
+          "dz": 8,
+          "night": 55,
+        },
+        "temp": {
+          "day": 27.2222,
+          "dz": 1.6667,
+          "night": 21.1111,
+        },
+      },
+    },
+    {
+      "alarm": 1796990400,
+      "end": 132779535,
+      "label": "Flower",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "17:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "17:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 13,
+      "start": 132779019,
+      "target": {
+        "co2": {
+          "day": 1000,
+          "dz": 200,
+          "night": 400,
+        },
+        "humi": {
+          "day": 50,
+          "dz": 5,
+          "night": 45,
+        },
+        "temp": {
+          "day": 25,
+          "dz": 2.2222,
+          "night": 20,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "New stage",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {},
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Dry",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 11,
+        "ts_fade": 0,
+        "ts_start": "00:00",
+        "ts_stop": "00:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 11,
+        "ts_fade": 0,
+        "ts_start": "00:00",
+        "ts_stop": "00:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "humi": {
+          "day": 55,
+          "dz": 5,
+          "night": 55,
+        },
+        "temp": {
+          "day": 15.5556,
+          "dz": 1.6667,
+          "night": 15.5556,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Cloning and seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "PPFD",
+        "ppfd_fade": 30,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 150,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "PPFD",
+        "ppfd_fade": 30,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 150,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 400,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 75,
+          "dz": 10,
+          "night": 75,
+        },
+        "temp": {
+          "day": 23.8889,
+          "dz": 2.7778,
+          "night": 22.2222,
+        },
+      },
+    },
+  ],
+}
+`;
+
+exports[`set_plan payload > stages for save across °C/°F and every capability mix 5`] = `
+{
+  "enabled": true,
+  "entity_id": "sensor.sf_dp1_plan",
+  "stages": [
+    {
+      "alarm": 1790843400,
+      "end": 132778516,
+      "label": "Seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "06:00",
+        "ppfd_stop": "00:00",
+        "ppfd_target": 300,
+        "ts_bri": 60,
+        "ts_fade": 10,
+        "ts_start": "06:00",
+        "ts_stop": "00:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 11,
+      "start": 132778497,
+      "target": {
+        "co2": {
+          "day": 600,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 70,
+          "dz": 5,
+          "night": 65,
+        },
+        "temp": {
+          "day": 23.8889,
+          "dz": 2.2222,
+          "night": 22.2222,
+        },
+      },
+    },
+    {
+      "alarm": 1792584000,
+      "end": 132779023,
+      "label": "Veg",
+      "light1": {
+        "go_dark": 35,
+        "mode": "Time Slot",
+        "ppfd_fade": 30,
+        "ppfd_max": 100,
+        "ppfd_min": 20,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 650,
+        "ts_bri": "85",
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 40,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 12,
+      "start": 132778517,
+      "target": {
+        "co2": {
+          "day": 900,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 60,
+          "dz": 8,
+          "night": 55,
+        },
+        "temp": {
+          "day": 27.2222,
+          "dz": 1.6667,
+          "night": 21.1111,
+        },
+      },
+    },
+    {
+      "alarm": 1796990400,
+      "end": 132779535,
+      "label": "Flower",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "17:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "17:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 13,
+      "start": 132779019,
+      "target": {
+        "co2": {
+          "day": 1000,
+          "dz": 200,
+          "night": 400,
+        },
+        "humi": {
+          "day": 50,
+          "dz": 5,
+          "night": 45,
+        },
+        "temp": {
+          "day": 25,
+          "dz": 2.2222,
+          "night": 20,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "New stage",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 500,
+          "dz": 100,
+          "night": 500,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Dry",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Time Slot",
+        "ppfd_fade": 0,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 300,
+        "ts_bri": 11,
+        "ts_fade": 0,
+        "ts_start": "00:00",
+        "ts_stop": "00:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 500,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 55,
+          "dz": 5,
+          "night": 55,
+        },
+        "temp": {
+          "day": 15.5556,
+          "dz": 1.6667,
+          "night": 15.5556,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Cloning and seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "PPFD",
+        "ppfd_fade": 30,
+        "ppfd_max": 100,
+        "ppfd_min": 11,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 150,
+        "ts_bri": 100,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 400,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 75,
+          "dz": 10,
+          "night": 75,
+        },
+        "temp": {
+          "day": 23.8889,
+          "dz": 2.7778,
+          "night": 22.2222,
+        },
+      },
+    },
+  ],
+}
+`;
+
+exports[`set_plan payload > stages for save across °C/°F and every capability mix 6`] = `
+{
+  "enabled": true,
+  "entity_id": "sensor.sf_dp1_plan",
+  "stages": [
+    {
+      "alarm": 1790843400,
+      "end": 132778516,
+      "label": "Seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 11,
+      "start": 132778497,
+      "target": {
+        "co2": {
+          "day": 600,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 70,
+          "dz": 5,
+          "night": 65,
+        },
+        "temp": {
+          "day": 23.8889,
+          "dz": 2.2222,
+          "night": 22.2222,
+        },
+      },
+    },
+    {
+      "alarm": 1792584000,
+      "end": 132779023,
+      "label": "Veg",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 12,
+      "start": 132778517,
+      "target": {
+        "co2": {
+          "day": 900,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 60,
+          "dz": 8,
+          "night": 55,
+        },
+        "temp": {
+          "day": 27.2222,
+          "dz": 1.6667,
+          "night": 21.1111,
+        },
+      },
+    },
+    {
+      "alarm": 1796990400,
+      "end": 132779535,
+      "label": "Flower",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": 13,
+      "start": 132779019,
+      "target": {
+        "co2": {
+          "day": 1000,
+          "dz": 200,
+          "night": 400,
+        },
+        "humi": {
+          "day": 50,
+          "dz": 5,
+          "night": 45,
+        },
+        "temp": {
+          "day": 25,
+          "dz": 2.2222,
+          "night": 20,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "New stage",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 500,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 60,
+          "dz": 5,
+          "night": 55,
+        },
+        "temp": {
+          "day": 25,
+          "dz": 2,
+          "night": 20,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Dry",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 500,
+          "dz": 100,
+          "night": 500,
+        },
+        "humi": {
+          "day": 55,
+          "dz": 5,
+          "night": 55,
+        },
+        "temp": {
+          "day": 15.5556,
+          "dz": 1.6667,
+          "night": 15.5556,
+        },
+      },
+    },
+    {
+      "alarm": undefined,
+      "end": null,
+      "label": "Cloning and seedling",
+      "light1": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "light2": {
+        "go_dark": 0,
+        "mode": "Manual",
+        "ppfd_fade": 0,
+        "ppfd_max": 0,
+        "ppfd_min": 0,
+        "ppfd_start": "05:00",
+        "ppfd_stop": "23:00",
+        "ppfd_target": 0,
+        "ts_bri": 0,
+        "ts_fade": 0,
+        "ts_start": "05:00",
+        "ts_stop": "23:00",
+        "turn_off": 0,
+      },
+      "stageId": null,
+      "start": null,
+      "target": {
+        "co2": {
+          "day": 400,
+          "dz": 100,
+          "night": 400,
+        },
+        "humi": {
+          "day": 75,
+          "dz": 10,
+          "night": 75,
+        },
+        "temp": {
+          "day": 23.8889,
+          "dz": 2.7778,
+          "night": 22.2222,
+        },
+      },
+    },
+  ],
+}
+`;
+
+exports[`thresholds and durations > durText 1`] = `"18h 00m"`;
+
+exports[`thresholds and durations > durText 2`] = `"18h 00m"`;
+
+exports[`thresholds and durations > durText 3`] = `"0h 00m"`;
+
+exports[`thresholds and durations > durText 4`] = `"1h 45m"`;
+
+exports[`thresholds and durations > durText 5`] = `""`;
+
+exports[`thresholds and durations > durText 6`] = `""`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 1`] = `"0"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 2`] = `0`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 3`] = `"0"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 4`] = `0`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 5`] = `"35"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 6`] = `35`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 7`] = `"41"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 8`] = `40.5`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 9`] = `"95"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 10`] = `95`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 11`] = `"0"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 12`] = `0`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 13`] = `"0"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 14`] = `0`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 15`] = `"0"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 16`] = `0`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 17`] = `"-3"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 18`] = `-3`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 19`] = `
+[
+  {
+    "label": "Off",
+    "value": "0",
+  },
+  {
+    "label": "15°C",
+    "value": "15",
+  },
+  {
+    "label": "16°C",
+    "value": "16",
+  },
+  {
+    "label": "17°C",
+    "value": "17",
+  },
+  {
+    "label": "18°C",
+    "value": "18",
+  },
+  {
+    "label": "19°C",
+    "value": "19",
+  },
+  {
+    "label": "20°C",
+    "value": "20",
+  },
+  {
+    "label": "21°C",
+    "value": "21",
+  },
+  {
+    "label": "22°C",
+    "value": "22",
+  },
+  {
+    "label": "23°C",
+    "value": "23",
+  },
+  {
+    "label": "24°C",
+    "value": "24",
+  },
+  {
+    "label": "25°C",
+    "value": "25",
+  },
+  {
+    "label": "26°C",
+    "value": "26",
+  },
+  {
+    "label": "27°C",
+    "value": "27",
+  },
+  {
+    "label": "28°C",
+    "value": "28",
+  },
+  {
+    "label": "29°C",
+    "value": "29",
+  },
+  {
+    "label": "30°C",
+    "value": "30",
+  },
+  {
+    "label": "31°C",
+    "value": "31",
+  },
+  {
+    "label": "32°C",
+    "value": "32",
+  },
+  {
+    "label": "33°C",
+    "value": "33",
+  },
+  {
+    "label": "34°C",
+    "value": "34",
+  },
+  {
+    "label": "35°C",
+    "value": "35",
+  },
+  {
+    "label": "36°C",
+    "value": "36",
+  },
+  {
+    "label": "37°C",
+    "value": "37",
+  },
+  {
+    "label": "38°C",
+    "value": "38",
+  },
+  {
+    "label": "39°C",
+    "value": "39",
+  },
+  {
+    "label": "40°C",
+    "value": "40",
+  },
+  {
+    "label": "41°C",
+    "value": "41",
+  },
+  {
+    "label": "42°C",
+    "value": "42",
+  },
+  {
+    "label": "43°C",
+    "value": "43",
+  },
+  {
+    "label": "44°C",
+    "value": "44",
+  },
+  {
+    "label": "45°C",
+    "value": "45",
+  },
+  {
+    "label": "46°C",
+    "value": "46",
+  },
+  {
+    "label": "47°C",
+    "value": "47",
+  },
+  {
+    "label": "48°C",
+    "value": "48",
+  },
+  {
+    "label": "49°C",
+    "value": "49",
+  },
+  {
+    "label": "50°C",
+    "value": "50",
+  },
+]
+`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 20`] = `"0"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 21`] = `0`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 22`] = `"0"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 23`] = `0`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 24`] = `"95"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 25`] = `1.6667`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 26`] = `"105"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 27`] = `4.7222`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 28`] = `"203"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 29`] = `35`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 30`] = `"0"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 31`] = `0`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 32`] = `"0"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 33`] = `0`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 34`] = `"0"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 35`] = `0`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 36`] = `"27"`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 37`] = `-19.4444`;
+
+exports[`thresholds and durations > threshold display / parse in °C and °F 38`] = `
+[
+  {
+    "label": "Off",
+    "value": "0",
+  },
+  {
+    "label": "59°F",
+    "value": "59",
+  },
+  {
+    "label": "60°F",
+    "value": "60",
+  },
+  {
+    "label": "61°F",
+    "value": "61",
+  },
+  {
+    "label": "62°F",
+    "value": "62",
+  },
+  {
+    "label": "63°F",
+    "value": "63",
+  },
+  {
+    "label": "64°F",
+    "value": "64",
+  },
+  {
+    "label": "65°F",
+    "value": "65",
+  },
+  {
+    "label": "66°F",
+    "value": "66",
+  },
+  {
+    "label": "67°F",
+    "value": "67",
+  },
+  {
+    "label": "68°F",
+    "value": "68",
+  },
+  {
+    "label": "69°F",
+    "value": "69",
+  },
+  {
+    "label": "70°F",
+    "value": "70",
+  },
+  {
+    "label": "71°F",
+    "value": "71",
+  },
+  {
+    "label": "72°F",
+    "value": "72",
+  },
+  {
+    "label": "73°F",
+    "value": "73",
+  },
+  {
+    "label": "74°F",
+    "value": "74",
+  },
+  {
+    "label": "75°F",
+    "value": "75",
+  },
+  {
+    "label": "76°F",
+    "value": "76",
+  },
+  {
+    "label": "77°F",
+    "value": "77",
+  },
+  {
+    "label": "78°F",
+    "value": "78",
+  },
+  {
+    "label": "79°F",
+    "value": "79",
+  },
+  {
+    "label": "80°F",
+    "value": "80",
+  },
+  {
+    "label": "81°F",
+    "value": "81",
+  },
+  {
+    "label": "82°F",
+    "value": "82",
+  },
+  {
+    "label": "83°F",
+    "value": "83",
+  },
+  {
+    "label": "84°F",
+    "value": "84",
+  },
+  {
+    "label": "85°F",
+    "value": "85",
+  },
+  {
+    "label": "86°F",
+    "value": "86",
+  },
+  {
+    "label": "87°F",
+    "value": "87",
+  },
+  {
+    "label": "88°F",
+    "value": "88",
+  },
+  {
+    "label": "89°F",
+    "value": "89",
+  },
+  {
+    "label": "90°F",
+    "value": "90",
+  },
+  {
+    "label": "91°F",
+    "value": "91",
+  },
+  {
+    "label": "92°F",
+    "value": "92",
+  },
+  {
+    "label": "93°F",
+    "value": "93",
+  },
+  {
+    "label": "94°F",
+    "value": "94",
+  },
+  {
+    "label": "95°F",
+    "value": "95",
+  },
+  {
+    "label": "96°F",
+    "value": "96",
+  },
+  {
+    "label": "97°F",
+    "value": "97",
+  },
+  {
+    "label": "98°F",
+    "value": "98",
+  },
+  {
+    "label": "99°F",
+    "value": "99",
+  },
+  {
+    "label": "100°F",
+    "value": "100",
+  },
+  {
+    "label": "101°F",
+    "value": "101",
+  },
+  {
+    "label": "102°F",
+    "value": "102",
+  },
+  {
+    "label": "103°F",
+    "value": "103",
+  },
+  {
+    "label": "104°F",
+    "value": "104",
+  },
+  {
+    "label": "105°F",
+    "value": "105",
+  },
+  {
+    "label": "106°F",
+    "value": "106",
+  },
+  {
+    "label": "107°F",
+    "value": "107",
+  },
+  {
+    "label": "108°F",
+    "value": "108",
+  },
+  {
+    "label": "109°F",
+    "value": "109",
+  },
+  {
+    "label": "110°F",
+    "value": "110",
+  },
+  {
+    "label": "111°F",
+    "value": "111",
+  },
+  {
+    "label": "112°F",
+    "value": "112",
+  },
+  {
+    "label": "113°F",
+    "value": "113",
+  },
+  {
+    "label": "114°F",
+    "value": "114",
+  },
+  {
+    "label": "115°F",
+    "value": "115",
+  },
+  {
+    "label": "116°F",
+    "value": "116",
+  },
+  {
+    "label": "117°F",
+    "value": "117",
+  },
+  {
+    "label": "118°F",
+    "value": "118",
+  },
+  {
+    "label": "119°F",
+    "value": "119",
+  },
+  {
+    "label": "120°F",
+    "value": "120",
+  },
+  {
+    "label": "121°F",
+    "value": "121",
+  },
+  {
+    "label": "122°F",
+    "value": "122",
+  },
+]
+`;

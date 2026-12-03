@@ -1,0 +1,54 @@
+{
+ "calls": [
+  [
+   "switch",
+   "turn_off",
+   {
+    "entity_id": "switch.sf_dp1_plan_enabled"
+   }
+  ],
+  [
+   "select",
+   "select_option",
+   {
+    "entity_id": "select.sf_dp1_light_1_mode",
+    "option": "Manual"
+   }
+  ],
+  [
+   "light",
+   "turn_off",
+   {
+    "entity_id": "light.sf_dp1_light_1"
+   }
+  ],
+  [
+   "select",
+   "select_option",
+   {
+    "entity_id": "select.sf_dp1_light_2_mode",
+    "option": "Manual"
+   }
+  ],
+  [
+   "light",
+   "turn_off",
+   {
+    "entity_id": "light.sf_dp1_light_2"
+   }
+  ]
+ ],
+ "waiting": [
+  "+ Add stage",
+  "+ From template",
+  "Stopping — Please Wait…"
+ ],
+ "after": [
+  "+ Add stage",
+  "+ From template",
+  "Start Plan"
+ ],
+ "seg": [
+  "Planting Plan"
+ ]
+}

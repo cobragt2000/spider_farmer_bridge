@@ -1,0 +1,14 @@
+{
+ "btns": [
+  "1",
+  "2-Heater",
+  "3",
+  "4"
+ ],
+ "titles": [
+  "Outlet 1",
+  "Heater",
+  "Outlet 3",
+  "Outlet 4"
+ ]
+}

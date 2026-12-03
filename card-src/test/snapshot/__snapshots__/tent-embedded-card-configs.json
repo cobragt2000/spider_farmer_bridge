@@ -1,0 +1,37 @@
+{
+ "configs": [
+  {
+   "tag": "ppfd-3d-card",
+   "config": {
+    "type": "custom:ppfd-3d-card",
+    "panel": "dp1",
+    "card_id": "ppfd_tab_dp1",
+    "title": "Bench",
+    "defaults": {
+     "auto_brightness": true,
+     "brightness_source": "light.sf_dp1_light_1"
+    }
+   }
+  },
+  {
+   "tag": "spider-ai-card",
+   "config": {
+    "type": "custom:spider-ai-card",
+    "panel": "dp1"
+   }
+  },
+  {
+   "tag": "spider-timelapse-card",
+   "config": {
+    "type": "custom:spider-timelapse-card",
+    "panel": "dp1",
+    "camera": "camera.tent_cam",
+    "title": "Bench Time-lapse",
+    "tl_id": "dp1_main",
+    "interval": 86400,
+    "daily_at": "07:30"
+   }
+  }
+ ],
+ "calls": []
+}

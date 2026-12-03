@@ -1,0 +1,293 @@
+{
+ "snaps": [
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Uses this panel's own PPFD sensor at the current height and brightness — no meter needed. Or enter a handheld reading below."
+   ],
+   "cnote": [
+    "reads 640 now",
+    "not calibrated"
+   ],
+   "placement": [
+    "Grid"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "12",
+      true
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Rows",
+     [
+      "3",
+      false
+     ]
+    ],
+    [
+     "Columns",
+     [
+      "4",
+      false
+     ]
+    ],
+    [
+     "Edge margin 14%",
+     [
+      "14",
+      false
+     ]
+    ],
+    [
+     "Width (ft)",
+     [
+      "2.0",
+      false
+     ]
+    ],
+    [
+     "Length (ft)",
+     [
+      "8.0",
+      false
+     ]
+    ],
+    [
+     "Height (ft)",
+     [
+      "6.5",
+      false
+     ]
+    ],
+    [
+     "Reading at 12\"",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 24\"",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [],
+   "applyEnabled": true
+  },
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Uses this panel's own PPFD sensor at the current height and brightness — no meter needed. Or enter a handheld reading below."
+   ],
+   "cnote": [
+    "reads 640 now",
+    "not calibrated"
+   ],
+   "placement": [
+    "Row"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "2",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Edge margin 14%",
+     [
+      "14",
+      false
+     ]
+    ],
+    [
+     "Width (ft)",
+     [
+      "2.0",
+      false
+     ]
+    ],
+    [
+     "Length (ft)",
+     [
+      "4.0",
+      false
+     ]
+    ],
+    [
+     "Height (ft)",
+     [
+      "6.5",
+      false
+     ]
+    ],
+    [
+     "Reading at 12\"",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 24\"",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [],
+   "applyEnabled": false
+  },
+  {
+   "sec": [
+    "Brightness",
+    "Plants & photoperiod",
+    "Tent dimensions",
+    "PPFD calibration"
+   ],
+   "hints": [
+    "Pick a Spider Farmer light (live brightness) or a Schedule Brightness (target) and the value tracks it live.",
+    "Uses this panel's own PPFD sensor at the current height and brightness — no meter needed. Or enter a handheld reading below."
+   ],
+   "cnote": [
+    "reads 640 now",
+    "not calibrated"
+   ],
+   "placement": [
+    "Row"
+   ],
+   "auto": false,
+   "fields": [
+    [
+     "Light source",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Number of plants",
+     [
+      "12",
+      false
+     ]
+    ],
+    [
+     "Photoperiod (h)",
+     [
+      "18",
+      false
+     ]
+    ],
+    [
+     "Plant placement"
+    ],
+    [
+     "Edge margin 14%",
+     [
+      "14",
+      false
+     ]
+    ],
+    [
+     "Width (ft)",
+     [
+      "2.0",
+      false
+     ]
+    ],
+    [
+     "Length (ft)",
+     [
+      "4.0",
+      false
+     ]
+    ],
+    [
+     "Height (ft)",
+     [
+      "6.5",
+      false
+     ]
+    ],
+    [
+     "Reading at 12\"",
+     [
+      "",
+      false
+     ]
+    ],
+    [
+     "Reading at 24\"",
+     [
+      "",
+      false
+     ]
+    ]
+   ],
+   "dots": [],
+   "applyEnabled": true
+  }
+ ],
+ "labels": [
+  "1800",
+  "6\""
+ ],
+ "calls": []
+}

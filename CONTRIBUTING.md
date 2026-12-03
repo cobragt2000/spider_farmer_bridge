@@ -51,10 +51,11 @@ Run the test suite from the repository root:
 pytest tests/ -q
 ```
 
-Every push and pull request also runs the **Validate ** workflow
-(`.github/workflows/validate.yml`) and **Home Assistant Python Scan ** workflow
-(`.github/workflows/code-scan.yml`): the pytest suite, HACS validation, and
-hassfest. A PR needs these green before it can be merged.
+Every push and pull request also runs the **Validate** workflow
+(`.github/workflows/validate.yml` — the pytest suite, HACS validation, and
+hassfest) and the **Home Assistant Python Scan** workflow
+(`.github/workflows/code-scan.yml` — Ruff bug/security linting). A PR needs these
+green before it can be merged.
 
 ### Building the card
 
@@ -117,13 +118,13 @@ Everything users see can be translated; English is the reference.
 - **Integration** (`custom_components/sf/translations/`): copy `en.json` to
   `<language>.json` (e.g. `fr.json`) and translate the values; keep the keys and the
   `{placeholders}`. Entity names come from the `entity` section. A new entity name in
-  `entity_defs.py` needs an `en.json` entry — `tests/test_i18n.py` names the key and
-  the English text to add.
-- **Cards** (`card-src/src/translations/`): copy `de.ts` to `<language>.ts`, translate
-  the values (the keys are the English texts), add the import + table entry in
-  `card-src/src/i18n.ts`, rebuild. Wrap new card texts in `loc("…")` (placeholders:
-  `loc("{n} stages", { n })`); `tests/test_card_i18n.py` checks every table covers
-  every `loc("…")` text.
+  the entity descriptions (`custom_components/sf/ha/descriptions/`) needs a matching
+  `en.json` entry — `tests/ha/test_translation_files.py` checks the translation files.
+- **Cards** (`card-src/src/i18n/`): copy an existing language directory (e.g. `de/`) to
+  `<language>/` and translate the values (the keys are the English texts), then register it
+  with an import + table entry in `card-src/src/core/i18n.ts`, and rebuild. Wrap new card
+  texts in `loc("…")` (placeholders: `loc("{n} stages", { n })`); the card i18n tests
+  (`card-src/test/unit/i18n.test.ts`) check every table covers every `loc("…")` text.
 
 ## License
 

@@ -1,0 +1,26 @@
+{
+ "calls": [
+  [
+   "sf",
+   "timelapse_start",
+   {
+    "interval": 86400
+   }
+  ]
+ ],
+ "ws": [
+  {
+   "type": "sf/timelapse/sessions"
+  },
+  {
+   "type": "sf/timelapse/frames",
+   "session": "20261118-060000"
+  }
+ ],
+ "head": [
+  "Veg"
+ ],
+ "sub": [
+  "idle · 1 day · 12 frames · 3.0 MB"
+ ]
+}

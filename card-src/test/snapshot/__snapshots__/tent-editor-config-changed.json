@@ -1,0 +1,45 @@
+[
+ {
+  "options": [
+   "ac5 — SF Power Strip AC5 9A3C",
+   "dp1 — SF Display Panel 4E01",
+   "Overview",
+   "Environment",
+   "Outlets",
+   "Outlets Log",
+   "VPD",
+   "Calibration",
+   "Alerts",
+   "Log"
+  ]
+ },
+ {
+  "type": "custom:spider-farmer-card",
+  "panel": "dp1",
+  "title": "My Tent"
+ },
+ {
+  "type": "custom:spider-farmer-card",
+  "panel": "dp1",
+  "title": "My Tent",
+  "default_tab": "outlets_log"
+ },
+ {
+  "type": "custom:spider-farmer-card",
+  "panel": "dp1",
+  "title": "My Tent",
+  "default_tab": "outlets_log",
+  "outlets": [
+   "ac5"
+  ]
+ },
+ {
+  "type": "custom:spider-farmer-card",
+  "panel": "ac5",
+  "title": "My Tent",
+  "default_tab": "outlets_log",
+  "outlets": [
+   "ac5"
+  ]
+ }
+]

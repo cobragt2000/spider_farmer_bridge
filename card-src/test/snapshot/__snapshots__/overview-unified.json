@@ -1,0 +1,50 @@
+{
+ "labels": [
+  "PPFD",
+  "Air Humi",
+  "Air Temp",
+  "Air VPD",
+  "CO2",
+  "Soil Temp",
+  "Moisture",
+  "Soil EC",
+  "All Soil Stats",
+  "Learning"
+ ],
+ "vals": [
+  "640µmol/m²/s",
+  "58.2%",
+  "24.6°C",
+  "1.28kPa",
+  "820ppm",
+  "21.4°C",
+  "41%",
+  "1.6mS/cm",
+  "2 probes",
+  "33%"
+ ],
+ "targets": [
+  "confidence"
+ ],
+ "sections": [
+  "Climate AI"
+ ],
+ "head": [],
+ "grids": [
+  "grid ugrid",
+  "grid"
+ ],
+ "exp": 1,
+ "ws": [
+  {
+   "type": "history/history_during_period",
+   "start_time": "2026-11-20T06:00:00.000Z",
+   "end_time": "2026-11-20T12:00:00.000Z",
+   "entity_ids": [
+    "sensor.sf_dp1_humidity"
+   ],
+   "minimal_response": true,
+   "no_attributes": true
+  }
+ ]
+}

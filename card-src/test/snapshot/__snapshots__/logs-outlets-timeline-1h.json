@@ -1,0 +1,38 @@
+{
+ "ranges": [
+  "1h",
+  "6h",
+  "12h",
+  "24h",
+  "7d"
+ ],
+ "on": [
+  "1h"
+ ],
+ "names": [
+  "Outlet 1On now",
+  "Outlet 2Off · 1h ago"
+ ],
+ "cur": [
+  "On now",
+  "Off · 1h ago"
+ ],
+ "segs": [
+  "left:16.67%;width:25.00%",
+  "left:66.67%;width:33.33%"
+ ],
+ "axis": [
+  "1h",
+  "45m",
+  "30m",
+  "15m",
+  "now"
+ ],
+ "tick": "background-image:repeating-linear-gradient(to right,rgba(255,255,255,0.12) 0,rgba(255,255,255,0.12) 1px,transparent 1px,transparent 16.6667%)",
+ "events": [
+  "On · 11:40 20m",
+  "Off · 11:25 —",
+  "On · 11:10 15m",
+  "Off · 11:00 —"
+ ]
+}

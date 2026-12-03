@@ -1,0 +1,1160 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Spider Farmer Bridge",
+        "description": "Przechwytuje ruch kontrolerów Spider Farmer GGS i udostępnia urządzenia bezpośrednio w Home Assistant. Certyfikaty TLS są dołączone — nie trzeba niczego konfigurować ręcznie.\n\nUpewnij się, że kontrolery GGS są przekierowane na port nasłuchu proxy tej instancji HA.",
+        "data": {
+          "listen_port": "Port nasłuchu proxy",
+          "upstream_host": "Host MQTT Spider Farmer",
+          "upstream_port": "Port MQTT Spider Farmer",
+          "allow_control": "Zezwalaj na sterowanie urządzeniami (włącz, aby wysyłać polecenia do urządzeń)",
+          "keep_offline_entities": "Zachowaj urządzenia offline (nie usuwaj encji sprzętu, który przestał się zgłaszać; odznacz, aby usunąć fantomy)",
+          "environment_entities": "Utwórz encje ustawień środowiska (dla każdego panelu: cele temperatury, wilgotności i CO2)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Spider Farmer Bridge jest już skonfigurowany."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Spider Farmer Bridge",
+        "menu_options": {
+          "settings": "Ustawienia (porty, sterowanie, dziennik diagnostyczny)",
+          "mappings": "Przypisania urządzeń (sloty logiczne dla identyfikatorów encji)",
+          "components": "Akcesoria urządzeń (Lampa 2 / Wentylator dla każdego urządzenia)",
+          "ai_zones": "Strefy klimatu adaptacyjnego (grupowanie kontrolerów jednej uprawy)",
+          "ai_panels": "Panele klimatu adaptacyjnego (wybierz, których kontrolerów uczy się AI)",
+          "migrate": "Migracja urządzenia (wymiana sprzętu z zachowaniem historii)",
+          "replace_soil": "Wymiana sondy glebowej (wymiana sprzętu z zachowaniem historii)"
+        }
+      },
+      "settings": {
+        "title": "Ustawienia",
+        "data": {
+          "preserve_on_remove": "Zachowaj dostosowania i historię przy usuwaniu (odznacz, aby przy usuwaniu wszystko wyczyścić)",
+          "keep_offline_entities": "Zachowaj urządzenia offline (nie usuwaj encji sprzętu, który przestał się zgłaszać; odznacz, aby usunąć fantomy)",
+          "diagnostic_log_per_boot": "Twórz dziennik diagnostyczny (nowy plik po każdym restarcie, z wersją oraz datą i godziną w nazwie)",
+          "environment_entities": "Utwórz encje ustawień środowiska (dla każdego panelu: cele temperatury, wilgotności i CO2)",
+          "install_lovelace_card": "Zainstaluj karty dashboardu Spider Farmer (dodaje custom:spider-farmer-card i custom:ppfd-3d-card; odznacz, aby je usunąć)",
+          "listen_port": "Port nasłuchu proxy (port, na który przekierowane są kontrolery GGS)",
+          "upstream_host": "Host chmury Spider Farmer (nadrzędny serwer MQTT)",
+          "upstream_port": "Port chmury Spider Farmer",
+          "allow_control": "Włącz sterowanie urządzeniami (wysyłanie poleceń do urządzeń; wyłączone = tylko monitorowanie)",
+          "block_cloud": "Blokuj chmurę (tylko lokalnie — urządzenia nigdy nie łączą się z serwerami Spider Farmer; HA nadal steruje, ale aplikacja mobilna i aktualizacje oprogramowania z chmury przestają działać)",
+          "diagnostic_log_path": "Ścieżka pliku dziennika diagnostycznego",
+          "diagnostic_log_days": "Przechowywanie dziennika diagnostycznego (dni)",
+          "ai_learn": "Włącz klimat adaptacyjny (AI) — ucz się, jak urządzenia wpływają na klimat",
+          "ai_store": "Prowadź osobny magazyn trwały danych treningowych AI (niezależny od rejestratora)",
+          "ai_retention_days": "Przechowywanie danych w magazynie AI (dni) — 0 = zachowaj wszystko",
+          "offline_timeout": "Limit czasu offline (sekundy) — oznacz kontroler jako niedostępny po tak długim czasie bez danych; 0 = wyłączone"
+        },
+        "data_description": {
+          "ai_learn": "⚠ Funkcja eksperymentalna. AI uczy się na bieżących pomiarach, jak urządzenia w każdym namiocie wpływają na temperaturę, wilgotność i VPD, i pokazuje to na karcie „Statystyki klimatu Spider AI”. Tylko obserwuje — nigdy nie steruje urządzeniem, więc nie wymaga sterowania urządzeniami.",
+          "ai_store": "Rejestrator Home Assistant usuwa stare dane (domyślnie po ok. 10 dniach), co ogranicza, jak daleko wstecz AI może się uczyć. Po włączeniu integracja prowadzi własną, zwartą kopię danych klimatycznych SF (w /config/sf/), dzięki czemu nauka może sięgać dalej niż okno rejestratora. Pozostaw wyłączone, jeśli dane SF i tak są długo przechowywane w rejestratorze lub SF jest wyłączone z czyszczenia. Działa tylko przy włączonym klimacie adaptacyjnym.",
+          "ai_retention_days": "Jak długo osobny magazyn AI przechowuje dane. 0 zachowuje wszystko (nic nie usuwa) — ok. 2–16 MB miesięcznie na namiot (ok. 0,2–0,4 KB na zapisany pomiar; spokojny namiot zapisuje jeden co 5 minut, aktywny nawet co kilka sekund). Dane wczytane z zapisanego profilu uczenia pozostają do czasu wyczyszczenia danych uczenia. Podaj liczbę dni, aby przycinać starsze dane."
+        }
+      },
+      "components": {
+        "title": "Akcesoria urządzeń",
+        "description": "Każdy kontroler ma pole wyboru dla każdego zgłaszanego akcesorium — Lampa 1, Lampa 2 i Wentylator (akcesoria, których urządzenie nie zgłasza, są pominięte). Są tworzone automatycznie; odznacz akcesorium, aby je ukryć i usunąć (przydatne przy fantomowej lampie lub wentylatorze albo gdy podłączony jest tylko wentylator, a kanał lampy ma pozostać wyłączony). Wszystko inne (wyciąg, nawilżacz, czujniki, gniazda) jest wykrywane automatycznie."
+      },
+      "ai_zones": {
+        "title": "Strefy klimatu adaptacyjnego",
+        "description": "Strefa łączy JEDEN kontroler z czujnikiem z urządzeniami innych kontrolerów (oraz zewnętrznymi urządzeniami HA), aby uprawa obejmująca kilka urządzeń SF była uczona wspólnie — np. DP mierzy klimat w namiocie, a AC5/AC10 bez DP steruje gniazdami. Wynik strefy widać na czujniku Pewność AI jej kontrolera z czujnikiem; kontrolery dodane do strefy przestają uczyć się samodzielnie. Wybierz strefę do edycji lub dodaj nową.\n\n{zones}",
+        "data": {
+          "zone": "Strefa"
+        }
+      },
+      "ai_zone_edit": {
+        "title": "Edytuj strefę klimatu adaptacyjnego",
+        "description": "Wybierz kontroler, którego czujnik temperatury i wilgotności mierzy tę uprawę, a następnie dodaj pozostałe kontrolery, których urządzenia wpływają na tę samą przestrzeń, oraz zewnętrzne przełączniki Home Assistant (np. nawilżacz spoza SF). Wszystko jest uczone wspólnie względem odczytów kontrolera z czujnikiem.",
+        "data": {
+          "name": "Nazwa strefy",
+          "sensor_panel": "Kontroler z czujnikiem (jego temperatura i wilgotność są źródłem pomiarów)",
+          "device_panels": "Dodatkowe kontrolery (ich urządzenia wpływają na tę uprawę)",
+          "external": "Zewnętrzne urządzenia HA (przełączniki, które grzeją / nawilżają / chłodzą itp., lub ich czujniki mocy w W)",
+          "delete": "Usuń tę strefę"
+        }
+      },
+      "ai_zone_roles": {
+        "title": "Role urządzeń zewnętrznych",
+        "description": "Określ, co robi każde zewnętrzne (nie-SF) urządzenie w strefie \"{zone}\" — wybierz rolę dla każdego. Rola pozwala modelowi cieplnemu poprawnie traktować wtyczkę innej firmy: grzałka dodaje ciepło, nawilżacz/osuszacz przenosi wilgoć, chłodziarka/klimatyzacja odbiera ciepło, wentylator wentyluje."
+      },
+      "ai_panels": {
+        "title": "Panele klimatu adaptacyjnego",
+        "description": "Wybierz, które kontrolery przechwytuje i których uczy się AI klimatu adaptacyjnego. Pozostaw puste, aby uczyć się na wszystkich kontrolerach (domyślnie). Wybierz jeden lub więcej, aby ograniczyć uczenie tylko do nich – przydatne, gdy kontroler ma tylko światło i czujnik (bez grzałki, nawilżacza czy wentylatora) i nie jest strefą klimatyczną, którą chcesz modelować lub zapisywać.",
+        "data": {
+          "panels": "Kontrolery, których uczy się AI (puste = wszystkie)"
+        }
+      },
+      "migrate": {
+        "title": "Migracja urządzenia",
+        "description": "Wymień sprzęt, zachowując identyfikatory encji, historię i automatyzacje. Wybierz STARE urządzenie, które jest wycofywane, i NOWE, które je zastępuje. Nowe urządzenie musi połączyć się co najmniej raz. Po udanej migracji stare urządzenie zostanie usunięte.",
+        "data": {
+          "old_device": "Stare urządzenie (zastępowane)",
+          "new_device": "Nowe urządzenie (zamiennik)"
+        }
+      },
+      "mappings": {
+        "title": "Przypisania slotów urządzeń",
+        "description": "Każde urządzenie i każda sonda glebowa ma slot logiczny, od którego zależą identyfikatory encji (sf_dp1_temperature, sf_dp1_soil1_moisture). Sondy glebowe należą do urządzenia, do którego są podłączone — dp1_soil1 i dp2_soil1 to różne sondy. Bieżące przypisania:\n\n{mappings}\n\nPoniżej możesz edytować dowolny slot. Pola sond przyjmują wartości z prefiksem urządzenia (dp1_soil2) lub bez niego (soil2); prefiks urządzenia wynika z tego, gdzie sonda jest fizycznie podłączona. Aby WYMIENIĆ sondę, nadaj nowemu numerowi seryjnemu stary slot i WYCZYŚĆ pole starego numeru seryjnego (puste = wycofanie). Identyfikatory encji dopasują się po ponownym wczytaniu integracji."
+      },
+      "replace_soil": {
+        "title": "Wymiana sondy glebowej",
+        "description": "NOWA sonda przejmuje slot STAREJ, więc jej identyfikatory encji i historia są kontynuowane; stara sonda zostaje następnie usunięta. Obie sondy muszą być podłączone do tego samego urządzenia i co najmniej raz przesłać dane.",
+        "data": {
+          "old_probe": "Stara sonda (zastępowana)",
+          "new_probe": "Nowa sonda (zamiennik)"
+        }
+      },
+      "timelapse": {
+        "title": "Timelapse",
+        "description": "Rejestruje obraz z kamery w stałych odstępach do zabezpieczonego folderu; na karcie możesz potem przeglądać klatki i eksportować film. Wybierz prywatną lokalizację — nigdy folder /www (jest udostępniany bez logowania). Domyślnie: {default_dir}. Przy ścieżce w /media wyeksportowany film pojawi się też w przeglądarce multimediów Home Assistant.",
+        "data": {
+          "timelapse_camera": "Kamera do rejestrowania",
+          "timelapse_dir": "Folder zapisu (zabezpieczony — nie /www)",
+          "timelapse_interval": "Odstęp między klatkami (sekundy)",
+          "timelapse_retention": "Przechowuj klatki przez (dni)",
+          "timelapse_enabled": "Włącz rejestrowanie timelapse"
+        }
+      }
+    },
+    "error": {
+      "same_device": "Źródło i cel muszą być różnymi urządzeniami.",
+      "migration_failed": "Migracja nie powiodła się — szczegóły w dzienniku. Żadne urządzenie nie zostało usunięte.",
+      "nothing_to_migrate": "Nie znaleziono encji do migracji z wybranego starego urządzenia.",
+      "type_mismatch": "Typy urządzeń nie pasują — migracja jest możliwa tylko na urządzenie tego samego rodzaju (Display Panel na Display Panel, Power Strip AC10 na Power Strip AC10 itd.).",
+      "bad_slot": "Slot może zawierać tylko małe litery, cyfry i podkreślenia.",
+      "duplicate_slot": "Każdy slot musi być unikalny.",
+      "wrong_cb_prefix": "Prefiks urządzenia sondy glebowej wynika z tego, do którego urządzenia jest podłączona — nie można przenieść sondy, edytując jej slot. Użyj prefiksu tej sondy lub samej nazwy bez prefiksu (np. soil2).",
+      "same_probe": "Stara i nowa sonda muszą być różne.",
+      "different_cb": "Obie sondy muszą być podłączone do tego samego urządzenia.",
+      "tl_dir_required": "Podaj ścieżkę folderu zapisu.",
+      "tl_dir_insecure": "Ten folder jest udostępniany w sieci bez logowania (ścieżka /www). Wybierz prywatną ścieżkę, np. /media/sf_timelapse.",
+      "tl_dir_unwritable": "Home Assistant nie może utworzyć tego folderu ani w nim zapisywać. Sprawdź ścieżkę i uprawnienia.",
+      "ai_needs_control": "Najpierw włącz opcję „Włącz sterowanie urządzeniami” — klimat adaptacyjny (AI) od niej zależy i bez niej nie działa.",
+      "zone_no_name": "Nadaj strefie nazwę.",
+      "zone_no_sensor": "Wybierz kontroler, którego czujnik mierzy tę uprawę."
+    },
+    "abort": {
+      "no_devices": "Żadne urządzenie nie ma jeszcze przypisanego slotu — najpierw podłącz urządzenie.",
+      "need_two_probes": "Do wymiany potrzebne są co najmniej dwie sondy glebowe.",
+      "no_components": "Nie znaleziono jeszcze urządzeń z wyłączalną Lampą 2 lub Wentylatorem — najpierw podłącz urządzenie."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "active": {
+        "name": "Aktywny"
+      },
+      "daytime_light_sensor": {
+        "name": "Dzień (czujnik światła)"
+      },
+      "daytime_schedule": {
+        "name": "Dzień (harmonogram)"
+      },
+      "dehumidifier_active": {
+        "name": "Osuszacz aktywny"
+      },
+      "ethernet_connected": {
+        "name": "Ethernet połączony"
+      },
+      "fan_natural_wind": {
+        "name": "Naturalny wiatr wentylatora"
+      },
+      "heater_active": {
+        "name": "Grzałka aktywna"
+      },
+      "humidifier_active": {
+        "name": "Nawilżacz aktywny"
+      },
+      "sensor_cleaning": {
+        "name": "Czyszczenie czujnika"
+      },
+      "wifi_connected": {
+        "name": "Wi-Fi połączone"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "Uruchom ponownie"
+      }
+    },
+    "fan": {
+      "blower": {
+        "name": "Wyciąg"
+      },
+      "fan": {
+        "name": "Wentylator"
+      }
+    },
+    "light": {
+      "light": {
+        "name": "Lampa"
+      },
+      "light_n": {
+        "name": "Lampa {n}"
+      }
+    },
+    "number": {
+      "air_humidity_calibration": {
+        "name": "Kalibracja wilgotności powietrza"
+      },
+      "air_temp_calibration": {
+        "name": "Kalibracja temperatury powietrza"
+      },
+      "blower_cycle_times": {
+        "name": "Liczba cykli wyciągu"
+      },
+      "blower_running_speed": {
+        "name": "Prędkość pracy wyciągu"
+      },
+      "blower_speed_set": {
+        "name": "Prędkość wyciągu (zadana)"
+      },
+      "blower_standby_speed": {
+        "name": "Prędkość czuwania wyciągu"
+      },
+      "co2_calibration": {
+        "name": "Kalibracja CO2"
+      },
+      "co2_dead_zone": {
+        "name": "Histereza CO2"
+      },
+      "co2_target_day": {
+        "name": "CO2 docelowe (dzień)"
+      },
+      "co2_target_night": {
+        "name": "CO2 docelowe (noc)"
+      },
+      "dehumidifier_cycle_times": {
+        "name": "Liczba cykli osuszacza"
+      },
+      "display_off": {
+        "name": "Wygaszanie wyświetlacza po"
+      },
+      "fan_cycle_times": {
+        "name": "Liczba cykli wentylatora"
+      },
+      "fan_oscillation_set": {
+        "name": "Oscylacja wentylatora (zadana)"
+      },
+      "fan_schedule_gear": {
+        "name": "Stopień wentylatora w harmonogramie"
+      },
+      "fan_speed_set": {
+        "name": "Prędkość wentylatora (zadana)"
+      },
+      "fan_standby_speed": {
+        "name": "Prędkość czuwania wentylatora"
+      },
+      "heater_cycle_times": {
+        "name": "Liczba cykli grzałki"
+      },
+      "heater_level_set": {
+        "name": "Poziom grzałki (zadany)"
+      },
+      "humidifier_cycle_times": {
+        "name": "Liczba cykli nawilżacza"
+      },
+      "humidifier_level_set": {
+        "name": "Poziom nawilżacza (zadany)"
+      },
+      "humidity_dead_zone": {
+        "name": "Histereza wilgotności"
+      },
+      "humidity_target_day": {
+        "name": "Wilgotność docelowa (dzień)"
+      },
+      "humidity_target_night": {
+        "name": "Wilgotność docelowa (noc)"
+      },
+      "leaf_offset_day": {
+        "name": "Offset liścia (dzień)"
+      },
+      "leaf_offset_night": {
+        "name": "Offset liścia (noc)"
+      },
+      "leaf_vpd_max": {
+        "name": "VPD liścia maks."
+      },
+      "leaf_vpd_min": {
+        "name": "VPD liścia min."
+      },
+      "light_n_dimming_range_max": {
+        "name": "Zakres ściemniania lampy {n} maks."
+      },
+      "light_n_dimming_range_min": {
+        "name": "Zakres ściemniania lampy {n} min."
+      },
+      "light_n_fade": {
+        "name": "Czas przejścia lampy {n}"
+      },
+      "light_n_go_dark": {
+        "name": "Próg przyciemnienia lampy {n}"
+      },
+      "light_n_ppfd_fade": {
+        "name": "Czas przejścia PPFD lampy {n}"
+      },
+      "light_n_ppfd_target": {
+        "name": "Docelowe PPFD lampy {n}"
+      },
+      "light_n_schedule_brightness": {
+        "name": "Jasność lampy {n} w harmonogramie"
+      },
+      "light_n_turn_off": {
+        "name": "Próg wyłączenia lampy {n}"
+      },
+      "outlet_n_average_target": {
+        "name": "Cel gniazda {n} (średnia)"
+      },
+      "outlet_n_execution_times": {
+        "name": "Liczba wykonań gniazda {n}"
+      },
+      "outlet_n_off_duration_min": {
+        "name": "Czas przerwy gniazda {n} (min)"
+      },
+      "outlet_n_run_duration_min": {
+        "name": "Czas pracy gniazda {n} (min)"
+      },
+      "ppfd_calibration": {
+        "name": "Kalibracja PPFD"
+      },
+      "schedule_brightness": {
+        "name": "Jasność w harmonogramie"
+      },
+      "soil_probe_cal_ec": {
+        "name": "Kalibracja EC (sonda {probe})"
+      },
+      "soil_probe_cal_moisture": {
+        "name": "Kalibracja wilgotności (sonda {probe})"
+      },
+      "soil_probe_cal_temp": {
+        "name": "Kalibracja temperatury (sonda {probe})"
+      },
+      "sunrise_sunset_fade": {
+        "name": "Czas wschodu/zachodu słońca"
+      },
+      "temp_dead_zone": {
+        "name": "Histereza temperatury"
+      },
+      "temp_target_day": {
+        "name": "Temperatura docelowa (dzień)"
+      },
+      "temp_target_night": {
+        "name": "Temperatura docelowa (noc)"
+      }
+    },
+    "select": {
+      "blower_mode_set": {
+        "name": "Tryb wyciągu (zadany)"
+      },
+      "blower_run_mode": {
+        "name": "Tryb pracy wyciągu"
+      },
+      "dehumidifier_level_set": {
+        "name": "Poziom osuszacza (zadany)"
+      },
+      "dehumidifier_mode_set": {
+        "name": "Tryb osuszacza (zadany)"
+      },
+      "fan_mode_set": {
+        "name": "Tryb wentylatora (zadany)"
+      },
+      "fan_run_mode": {
+        "name": "Tryb pracy wentylatora"
+      },
+      "heater_gear": {
+        "name": "Stopień grzałki"
+      },
+      "heater_mode_set": {
+        "name": "Tryb grzałki (zadany)"
+      },
+      "humidifier_gear": {
+        "name": "Stopień nawilżacza"
+      },
+      "humidifier_mode_set": {
+        "name": "Tryb nawilżacza (zadany)"
+      },
+      "light_n_mode": {
+        "name": "Tryb lampy {n}"
+      },
+      "mode_set": {
+        "name": "Tryb (zadany)"
+      },
+      "operating_mode": {
+        "name": "Tryb pracy"
+      },
+      "outlet_n_device_type": {
+        "name": "Typ urządzenia gniazda {n}"
+      },
+      "outlet_n_mode": {
+        "name": "Tryb gniazda {n}"
+      },
+      "outlet_n_sensor": {
+        "name": "Czujnik gniazda {n}"
+      },
+      "outlet_n_week": {
+        "name": "Dni tygodnia gniazda {n}"
+      },
+      "soil_probe_substrate": {
+        "name": "Podłoże (sonda {probe})"
+      }
+    },
+    "sensor": {
+      "ai_confidence": {
+        "name": "Pewność AI"
+      },
+      "alarm_settings": {
+        "name": "Ustawienia alarmów"
+      },
+      "alarms": {
+        "name": "Alarmy"
+      },
+      "blower_mode": {
+        "name": "Tryb wyciągu"
+      },
+      "blower_speed": {
+        "name": "Prędkość wyciągu"
+      },
+      "brightness": {
+        "name": "Jasność"
+      },
+      "co2": {
+        "name": "CO2"
+      },
+      "current": {
+        "name": "Natężenie prądu"
+      },
+      "dehumidifier_level": {
+        "name": "Poziom osuszacza"
+      },
+      "dehumidifier_mode": {
+        "name": "Tryb osuszacza"
+      },
+      "dehumidifier_tank": {
+        "name": "Zbiornik osuszacza"
+      },
+      "energy": {
+        "name": "Energia"
+      },
+      "fan_mode": {
+        "name": "Tryb wentylatora"
+      },
+      "fan_oscillation": {
+        "name": "Oscylacja wentylatora"
+      },
+      "fan_speed": {
+        "name": "Prędkość wentylatora"
+      },
+      "firmware_version": {
+        "name": "Wersja oprogramowania"
+      },
+      "hardware_version": {
+        "name": "Wersja sprzętu"
+      },
+      "heater_level": {
+        "name": "Poziom grzałki"
+      },
+      "heater_mode": {
+        "name": "Tryb grzałki"
+      },
+      "heater_status": {
+        "name": "Stan grzałki"
+      },
+      "humidifier_level": {
+        "name": "Poziom nawilżacza"
+      },
+      "humidifier_mode": {
+        "name": "Tryb nawilżacza"
+      },
+      "humidifier_tank": {
+        "name": "Zbiornik nawilżacza"
+      },
+      "humidity": {
+        "name": "Wilgotność"
+      },
+      "light_n_brightness": {
+        "name": "Jasność lampy {n}"
+      },
+      "mode": {
+        "name": "Tryb"
+      },
+      "operations": {
+        "name": "Dziennik operacji"
+      },
+      "outlet_n_schedule": {
+        "name": "Harmonogram gniazda {n}"
+      },
+      "planting_plan": {
+        "name": "Plan uprawy"
+      },
+      "power": {
+        "name": "Moc"
+      },
+      "ppfd": {
+        "name": "PPFD"
+      },
+      "schedule": {
+        "name": "Harmonogram"
+      },
+      "sensor_cleaning_phase": {
+        "name": "Faza czyszczenia czujnika"
+      },
+      "sensor_cleaning_time": {
+        "name": "Czas czyszczenia czujnika"
+      },
+      "soil_avg_ec": {
+        "name": "Średnie EC gleby"
+      },
+      "soil_avg_moisture": {
+        "name": "Średnia wilgotność gleby"
+      },
+      "soil_avg_temperature": {
+        "name": "Średnia temperatura gleby"
+      },
+      "soil_named_ec": {
+        "name": "EC gleby ({label})"
+      },
+      "soil_named_moisture": {
+        "name": "Wilgotność gleby ({label})"
+      },
+      "soil_named_temperature": {
+        "name": "Temperatura gleby ({label})"
+      },
+      "soil_probe_ec": {
+        "name": "EC gleby (sonda {probe})"
+      },
+      "soil_probe_moisture": {
+        "name": "Wilgotność gleby (sonda {probe})"
+      },
+      "soil_probe_temperature": {
+        "name": "Temperatura gleby (sonda {probe})"
+      },
+      "temperature": {
+        "name": "Temperatura"
+      },
+      "timelapse": {
+        "name": "SF Timelapse {name}",
+        "state": {
+          "capturing": "Rejestrowanie",
+          "idle": "Bezczynny"
+        }
+      },
+      "uptime": {
+        "name": "Czas działania"
+      },
+      "voltage": {
+        "name": "Napięcie"
+      },
+      "vpd_air": {
+        "name": "VPD powietrza"
+      },
+      "vpd_leaf": {
+        "name": "VPD liścia"
+      },
+      "wifi_signal": {
+        "name": "Sygnał Wi-Fi"
+      }
+    },
+    "switch": {
+      "blower_close_co2": {
+        "name": "Wyłączanie wyciągu przy dozowaniu CO2"
+      },
+      "dehumidifier": {
+        "name": "Osuszacz"
+      },
+      "fan_natural_wind_set": {
+        "name": "Naturalny wiatr wentylatora (zadany)"
+      },
+      "heater": {
+        "name": "Grzałka"
+      },
+      "humidifier": {
+        "name": "Nawilżacz"
+      },
+      "indicator_light": {
+        "name": "Lampka kontrolna"
+      },
+      "outlet_n": {
+        "name": "Gniazdo {n}"
+      },
+      "planting_plan_enabled": {
+        "name": "Plan uprawy aktywny"
+      }
+    },
+    "text": {
+      "blower_cycle_off": {
+        "name": "Przerwa w cyklu wyciągu"
+      },
+      "blower_cycle_run": {
+        "name": "Praca w cyklu wyciągu"
+      },
+      "blower_cycle_start": {
+        "name": "Początek cyklu wyciągu"
+      },
+      "blower_schedule_start": {
+        "name": "Początek harmonogramu wyciągu"
+      },
+      "blower_schedule_stop": {
+        "name": "Koniec harmonogramu wyciągu"
+      },
+      "day_cycle_start": {
+        "name": "Początek fazy dziennej"
+      },
+      "day_cycle_stop": {
+        "name": "Koniec fazy dziennej"
+      },
+      "dehumidifier_cycle_off": {
+        "name": "Przerwa w cyklu osuszacza"
+      },
+      "dehumidifier_cycle_run": {
+        "name": "Praca w cyklu osuszacza"
+      },
+      "dehumidifier_cycle_start": {
+        "name": "Początek cyklu osuszacza"
+      },
+      "dehumidifier_schedule_start": {
+        "name": "Początek harmonogramu osuszacza"
+      },
+      "dehumidifier_schedule_stop": {
+        "name": "Koniec harmonogramu osuszacza"
+      },
+      "fan_cycle_off": {
+        "name": "Przerwa w cyklu wentylatora"
+      },
+      "fan_cycle_run": {
+        "name": "Praca w cyklu wentylatora"
+      },
+      "fan_cycle_start": {
+        "name": "Początek cyklu wentylatora"
+      },
+      "fan_schedule_start": {
+        "name": "Początek harmonogramu wentylatora"
+      },
+      "fan_schedule_stop": {
+        "name": "Koniec harmonogramu wentylatora"
+      },
+      "heater_cycle_off": {
+        "name": "Przerwa w cyklu grzałki"
+      },
+      "heater_cycle_run": {
+        "name": "Praca w cyklu grzałki"
+      },
+      "heater_cycle_start": {
+        "name": "Początek cyklu grzałki"
+      },
+      "heater_schedule_start": {
+        "name": "Początek harmonogramu grzałki"
+      },
+      "heater_schedule_stop": {
+        "name": "Koniec harmonogramu grzałki"
+      },
+      "humidifier_cycle_off": {
+        "name": "Przerwa w cyklu nawilżacza"
+      },
+      "humidifier_cycle_run": {
+        "name": "Praca w cyklu nawilżacza"
+      },
+      "humidifier_cycle_start": {
+        "name": "Początek cyklu nawilżacza"
+      },
+      "humidifier_schedule_start": {
+        "name": "Początek harmonogramu nawilżacza"
+      },
+      "humidifier_schedule_stop": {
+        "name": "Koniec harmonogramu nawilżacza"
+      },
+      "light_n_ppfd_start": {
+        "name": "Początek PPFD lampy {n}"
+      },
+      "light_n_ppfd_stop": {
+        "name": "Koniec PPFD lampy {n}"
+      },
+      "light_n_schedule_start": {
+        "name": "Początek harmonogramu lampy {n}"
+      },
+      "light_n_schedule_stop": {
+        "name": "Koniec harmonogramu lampy {n}"
+      },
+      "outlet_n_start": {
+        "name": "Początek pracy gniazda {n}"
+      },
+      "outlet_n_stop": {
+        "name": "Koniec pracy gniazda {n}"
+      },
+      "schedule_start": {
+        "name": "Początek harmonogramu"
+      },
+      "schedule_stop": {
+        "name": "Koniec harmonogramu"
+      }
+    }
+  },
+  "device": {
+    "environment": {
+      "name": "{device} – środowisko"
+    }
+  },
+  "selector": {
+    "accessory": {
+      "options": {
+        "light": "Lampa 1",
+        "light2": "Lampa 2",
+        "fan": "Wentylator"
+      }
+    },
+    "strip_sensor_source": {
+      "options": {
+        "sf": "Czujnik Spider Farmer",
+        "external": "Czujnik zewnętrzny"
+      }
+    },
+    "ai_zone": {
+      "options": {
+        "new": "➕ Dodaj nową strefę",
+        "sensor": "czujnik",
+        "devices": "urządzenia",
+        "external": "zewn.",
+        "none": "Brak stref — każdy kontroler uczy się samodzielnie."
+      }
+    }
+  },
+  "exceptions": {
+    "proxy_not_running": {
+      "message": "Proxy Spider Farmer Bridge nie działa"
+    },
+    "control_disabled": {
+      "message": "Sterowanie urządzeniami jest wyłączone — włącz je w opcjach integracji Spider Farmer Bridge"
+    },
+    "control_disabled_reboot": {
+      "message": "Sterowanie urządzeniami jest wyłączone — włącz je w opcjach integracji Spider Farmer Bridge, aby ponownie uruchomić urządzenie"
+    },
+    "control_disabled_cleaning": {
+      "message": "Sterowanie urządzeniami jest wyłączone — włącz je w opcjach integracji Spider Farmer Bridge, aby uruchomić lub zatrzymać czyszczenie czujnika"
+    },
+    "device_offline_reboot": {
+      "message": "Urządzenie jest offline — aby je ponownie uruchomić, musi być połączone z mostkiem"
+    },
+    "device_offline": {
+      "message": "Urządzenie {device} nie jest połączone z mostkiem"
+    },
+    "block_not_loaded": {
+      "message": "Urządzenie nie przesłało swoich bieżących ustawień ({detail}); nic nie zostało wysłane"
+    },
+    "command_refused": {
+      "message": "Polecenie nie zostało wysłane ({reason}): {detail}"
+    },
+    "feature_unavailable": {
+      "message": "Funkcja {feature} nie jest dostępna w tej instalacji"
+    }
+  },
+  "services": {
+    "set_se_schedule": {
+      "name": "Ustaw harmonogram lampy SE",
+      "description": "Zapisuje pełny harmonogram z wieloma okresami i dniami tygodnia w lampie Spider Farmer z serii SE. Używane przez kartę Spider Light; można też wywoływać z automatyzacji.",
+      "fields": {
+        "entity_id": {
+          "name": "Lampa",
+          "description": "Lampa SE (lub dowolna z jej encji), do której zostanie zapisany harmonogram."
+        },
+        "periods": {
+          "name": "Okresy",
+          "description": "Lista okresów harmonogramu. Każdy okres to mapowanie z kluczami: days (lista 0-6, 0=niedziela), start (\"HH:MM\"), end (\"HH:MM\"), brightness (11-100), fade (wschód/zachód słońca w minutach, 0-30), enabled (0 lub 1)."
+        }
+      }
+    },
+    "set_outlet_schedule": {
+      "name": "Ustaw okna czasowe gniazda",
+      "description": "Zapisuje harmonogram okien czasowych gniazda (do 12 okien wł./wył. z dniami tygodnia) w listwie zasilającej lub panelu Spider Farmer. Używane przez zakładkę Gniazda karty namiotu; można też wywoływać z automatyzacji.",
+      "fields": {
+        "entity_id": {
+          "name": "Gniazdo",
+          "description": "Dowolna encja gniazda (np. jego przełącznik lub tryb)."
+        },
+        "periods": {
+          "name": "Okna",
+          "description": "Lista do 12 okien czasowych. Każde to mapowanie z kluczami: days (lista 0-6, 0=niedziela), start (\"HH:MM\"), end (\"HH:MM\")."
+        }
+      }
+    },
+    "set_outlet_config": {
+      "name": "Ustaw tryb i konfigurację gniazda",
+      "description": "Ustawia tryb gniazda i jego pola konfiguracji (czasy cyklu, wybór urządzenia) w jednym niepodzielnym zapisie, aby wybór trybu i jego konfiguracja zostały zatwierdzone razem. Używane przez zakładkę Gniazda karty namiotu.",
+      "fields": {
+        "entity_id": {
+          "name": "Gniazdo",
+          "description": "Dowolna encja gniazda (np. jego przełącznik lub wybór trybu)."
+        },
+        "mode": {
+          "name": "Tryb",
+          "description": "Tryb gniazda: Manual, Time Slot, Cycle, Temperature, Humidity, CO2."
+        },
+        "config": {
+          "name": "Konfiguracja",
+          "description": "Mapowanie pól konfiguracji trybu na wartości, np. dla Cycle: cycle_start \"12:00\", cycle_run 5, cycle_off 7, cycle_times 3."
+        }
+      }
+    },
+    "set_alarm_settings": {
+      "name": "Ustaw progi alarmów",
+      "description": "Zapisuje progi alarmów kontrolera (alarmy klimatu, podłoża i innych urządzeń). Używane przez zakładkę Alarmy karty namiotu; można też wywoływać z automatyzacji.",
+      "fields": {
+        "entity_id": {
+          "name": "Kontroler",
+          "description": "Dowolna encja kontrolera, którego alarmy mają zostać ustawione (np. jego czujnik Ustawienia alarmów)."
+        },
+        "settings": {
+          "name": "Ustawienia",
+          "description": "Zdekodowane grupy progów (climate, substrate, other). Każda wielkość to mapowanie z kluczami key, enabled (0/1) i max/min (temperatury w °F)."
+        }
+      }
+    },
+    "apply_bundle": {
+      "name": "Zastosuj pakiet ustawień",
+      "description": "Zatwierdza kilka przygotowanych ustawień jednego modułu urządzenia (fan, blower, heater, humidifier, dehumidifier, light, light2) jednym zapisem, który zachowuje resztę bloku. Używane przez przyciski Zapisz karty namiotu; można też wywoływać z automatyzacji.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja urządzenia",
+          "description": "Dowolna encja urządzenia, do którego nastąpi zapis (np. jego wybór trybu)."
+        },
+        "module": {
+          "name": "Moduł",
+          "description": "Moduł urządzenia do zapisu: fan, blower, heater, humidifier, dehumidifier, light, light2 (akceptowane też light_1/light_2)."
+        },
+        "settings": {
+          "name": "Ustawienia",
+          "description": "Mapowanie kluczy ustawień na wartości, np. mode \"Cycle\", cycle_start \"08:00\", cycle_times 4."
+        }
+      }
+    },
+    "set_card_option": {
+      "name": "Ustaw opcję karty",
+      "description": "Zapisuje opcję wyświetlania karty dla danego panelu (np. tryb kolorowania wartości poza zakresem) we wpisie konfiguracji, aby przetrwała aktualizacje i była taka sama na wszystkich urządzeniach. Używane przez zakładkę Ustawienia karty namiotu; zwykle nie wywołuje się jej ręcznie.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja panelu",
+          "description": "Czujnik Ustawienia alarmów panelu (identyfikuje kontroler)."
+        },
+        "key": {
+          "name": "Klucz",
+          "description": "Nazwa opcji, np. \"colors\"."
+        },
+        "value": {
+          "name": "Wartość",
+          "description": "Wartość opcji, np. \"tile\", \"text\" lub \"off\"."
+        }
+      }
+    },
+    "set_sensor_heating": {
+      "name": "Czyszczenie czujnika (start/stop)",
+      "description": "Uruchamia lub zatrzymuje cykl samoczyszczenia przez podgrzewanie czujnika temperatury i wilgotności powietrza (w aplikacji SF „Sensor cleaning”). Wymaga opcji „Zezwalaj na sterowanie urządzeniami”. Używane przez zakładkę Kalibracja karty namiotu.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja kontrolera",
+          "description": "Dowolna encja Spider Farmer na docelowym kontrolerze."
+        },
+        "on": {
+          "name": "Uruchom",
+          "description": "Wł. = rozpocznij czyszczenie, Wył. = zatrzymaj."
+        }
+      }
+    },
+    "set_strip_sensor": {
+      "name": "Źródło temperatury listwy",
+      "description": "Wybiera źródło temperatury i wilgotności dla listwy zasilającej z samymi gniazdami (AC5/AC10/S-Station): jej własny czujnik SF lub zewnętrzną encję temperatury/wilgotności z HA, odzwierciedlaną na listwie na potrzeby automatyki gniazd. Używane przez zakładkę Ustawienia karty namiotu.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja listwy",
+          "description": "Dowolna encja Spider Farmer na docelowej listwie."
+        },
+        "source": {
+          "name": "Źródło",
+          "description": "sf = własny czujnik listwy; external = zewnętrzny czujnik z HA."
+        },
+        "temp_entity": {
+          "name": "Zewnętrzna encja temperatury",
+          "description": "Encja temperatury z HA do odzwierciedlenia (gdy source = external)."
+        },
+        "humi_entity": {
+          "name": "Zewnętrzna encja wilgotności",
+          "description": "Encja wilgotności z HA do odzwierciedlenia (gdy source = external)."
+        }
+      }
+    },
+    "set_smart_control": {
+      "name": "Inteligentne sterowanie (osuszacz)",
+      "description": "Włącza lub wyłącza i dostraja regulację wilgotności w pętli zamkniętej, prowadzoną przez integrację dla danego urządzenia. UWAGA: po włączeniu integracja sama steruje stopniem osuszacza (w pełni ręcznie) i pomija własną automatykę SF. Używane przez zakładkę Ustawienia karty namiotu.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja urządzenia",
+          "description": "Dowolna encja Spider Farmer na docelowym urządzeniu."
+        },
+        "enabled": {
+          "name": "Włączone",
+          "description": "Wł. = integracja steruje osuszaczem; Wył. = sterowanie wraca do urządzenia."
+        },
+        "settings": {
+          "name": "Ustawienia",
+          "description": "Słownik strojenia: humidity (entity_id), target, deadband, escalate_after_s, escalate_drop, ease_band, min_on_s, min_off_s."
+        }
+      }
+    },
+    "set_outlet_env": {
+      "name": "Sterowanie klimatem gniazda (listwa bez czujnika)",
+      "description": "Włącza lub wyłącza sterowanie temperaturą (chłodzenie/grzanie) przez integrację dla pojedynczego gniazda na listwie bez czujnika powietrza SF (AC5/AC10 z zewnętrznym źródłem temperatury). Gniazdo nie potrafi tego samo na urządzeniu, więc integracja steruje nim na podstawie odzwierciedlonej temperatury i celu środowiska listwy. UWAGA: po włączeniu gniazdo należy do integracji (na urządzeniu pozostaje w trybie Manual); karta nadal pokazuje wybrany tryb Temperatura/Chłodzenie. Używane przez okno gniazda w karcie namiotu przy listwach zewnętrznych.",
+      "fields": {
+        "entity_id": {
+          "name": "Encja gniazda",
+          "description": "Dowolna encja docelowego gniazda (jego przełącznik lub wybór trybu)."
+        },
+        "enabled": {
+          "name": "Włączone",
+          "description": "Wł. = integracja steruje gniazdem; Wył. = sterowanie wraca do urządzenia."
+        },
+        "mode": {
+          "name": "Tryb",
+          "description": "Tryb środowiska do utrzymania — Temperature lub Humidity."
+        },
+        "direction": {
+          "name": "Kierunek",
+          "description": "Temperature: Cooling (włączone, gdy ciepło) lub Heating (włączone, gdy zimno). Humidity: Dehumidifying (włączone, gdy wilgotno) lub Humidifying (włączone, gdy sucho)."
+        },
+        "settings": {
+          "name": "Ustawienia",
+          "description": "Opcjonalny słownik strojenia: deadband, min_on_s, min_off_s."
+        }
+      }
+    },
+    "reboot_device": {
+      "name": "Uruchom ponownie urządzenie",
+      "description": "Uruchamia ponownie kontroler Spider Farmer przez mostek (setDevRestart w firmware). Kontroler sam połączy się ponownie po uruchomieniu. Wymaga włączenia opcji „Zezwalaj na sterowanie urządzeniami” w opcjach integracji; kontroler offline jest pomijany.",
+      "fields": {
+        "entity_id": {
+          "name": "Urządzenie",
+          "description": "Dowolna encja kontrolera, który ma zostać ponownie uruchomiony."
+        }
+      }
+    },
+    "timelapse_configure": {
+      "name": "Konfiguruj timelapse",
+      "description": "Tworzy lub aktualizuje jedną instancję timelapse. Podaj tl_id (slug) albo pozwól wyprowadzić go z nazwy/kamery; nowy tl_id tworzy nowy timelapse. Folder zapisu musi być zabezpieczony i nieudostępniany w sieci (nigdy w /www ani /config/www).",
+      "fields": {
+        "tl_id": {
+          "name": "Identyfikator instancji",
+          "description": "Stały slug tego timelapse. Nowy identyfikator = nowa instancja."
+        },
+        "name": {
+          "name": "Nazwa",
+          "description": "Nazwa instancji (z niej powstaje slug tl_id). Gdy puste, przyjmowana jest nazwa kamery."
+        },
+        "label": {
+          "name": "Nazwa wyświetlana",
+          "description": "Opcjonalny tytuł w nagłówku karty. Pozostaw puste, aby użyć przyjaznej nazwy kamery. Nie zmienia tl_id."
+        },
+        "camera": {
+          "name": "Kamera"
+        },
+        "storage_dir": {
+          "name": "Folder zapisu",
+          "description": "Zabezpieczona ścieżka bezwzględna (nigdy /www ani /config/www)."
+        },
+        "interval": {
+          "name": "Odstęp (s)"
+        },
+        "retention": {
+          "name": "Przechowuj (dni)"
+        },
+        "enabled": {
+          "name": "Włącz rejestrowanie"
+        },
+        "overlay": {
+          "name": "Nakładka klimatu"
+        },
+        "overlay_burn": {
+          "name": "Wypal nakładkę w filmie"
+        },
+        "overlay_panel": {
+          "name": "Odczyt klimatu z panelu"
+        },
+        "overlay_fields": {
+          "name": "Pola nakładki",
+          "description": "Dowolne z: temp, humidity, vpd, co2, ppfd, timestamp, day."
+        },
+        "overlay_color": {
+          "name": "Kolor tekstu nakładki",
+          "description": "Kolor szesnastkowy, np. \"#ffffff\"."
+        },
+        "overlay_grouped": {
+          "name": "Nakładka zgrupowana",
+          "description": "Wszystkie odczyty w jednym polu (w kolejności wyboru) zamiast rozmieszczania każdego osobno."
+        },
+        "overlay_orient": {
+          "name": "Układ nakładki",
+          "description": "\"v\" (jeden pod drugim) lub \"h\" (w jednym wierszu) dla zgrupowanego pola."
+        },
+        "overlay_labels": {
+          "name": "Etykiety nakładki",
+          "description": "Wyłączone pokazuje tylko wartości (np. 72°F) bez etykiet Temp/RH."
+        },
+        "overlay_font": {
+          "name": "Rozmiar tekstu nakładki",
+          "description": "Rozmiar tekstu nakładki w px, tak jak na karcie (domyślnie 12)."
+        },
+        "overlay_pos": {
+          "name": "Pozycje nakładki",
+          "description": "Pozycje zakotwiczenia: pole lub \"group\" przypisane do [xPct, yPct]."
+        },
+        "align": {
+          "name": "Wyrównaj do zegara",
+          "description": "Wł. = pierwsza klatka przy najbliższym pełnym znaczniku zegara; wył. = start od razu."
+        },
+        "daily_at": {
+          "name": "Rejestruj codziennie o",
+          "description": "Godzina \"HH:MM\" przy odstępie 1 dnia."
+        }
+      }
+    },
+    "timelapse_start": {
+      "name": "Uruchom timelapse",
+      "description": "Rozpoczyna lub wznawia rejestrowanie dla jednej instancji.",
+      "fields": {
+        "tl_id": {
+          "name": "Identyfikator instancji"
+        },
+        "interval": {
+          "name": "Odstęp (s)"
+        }
+      }
+    },
+    "timelapse_stop": {
+      "name": "Zatrzymaj timelapse",
+      "description": "Zatrzymuje rejestrowanie dla jednej instancji (nie wznawia się po restarcie).",
+      "fields": {
+        "tl_id": {
+          "name": "Identyfikator instancji"
+        }
+      }
+    },
+    "timelapse_set_interval": {
+      "name": "Zmień odstęp timelapse",
+      "description": "Zmienia odstęp rejestrowania dla jednej instancji (w trakcie rejestrowania).",
+      "fields": {
+        "tl_id": {
+          "name": "Identyfikator instancji"
+        },
+        "interval": {
+          "name": "Odstęp (s)"
+        }
+      }
+    },
+    "timelapse_export": {
+      "name": "Eksportuj timelapse do MP4",
+      "description": "Renderuje klatki sesji do pliku .mp4 w tym samym zabezpieczonym folderze.",
+      "fields": {
+        "tl_id": {
+          "name": "Identyfikator instancji"
+        },
+        "session": {
+          "name": "Sesja"
+        },
+        "fps": {
+          "name": "Klatki na sekundę"
+        },
+        "name": {
+          "name": "Nazwa pliku wyjściowego"
+        }
+      }
+    },
+    "timelapse_remove": {
+      "name": "Usuń timelapse",
+      "description": "Usuwa jedną instancję timelapse (zatrzymuje rejestrowanie, usuwa jej czujnik stanu). Przy włączonym delete_images usuwany jest też jej folder z klatkami, sesjami i eksportami.",
+      "fields": {
+        "tl_id": {
+          "name": "Identyfikator instancji"
+        },
+        "delete_images": {
+          "name": "Usuń obrazy",
+          "description": "Usuń także zarejestrowane klatki, sesje i eksporty z dysku."
+        }
+      }
+    },
+    "timelapse_clear": {
+      "name": "Wyczyść obrazy timelapse",
+      "description": "Usuwa WSZYSTKIE zarejestrowane obrazy, sesje i wyeksportowane filmy jednej instancji timelapse (sama instancja zostaje). Jeśli rejestrowanie trwało, jest kontynuowane w nowej, pustej sesji. Tej operacji nie można cofnąć.",
+      "fields": {
+        "tl_id": {
+          "name": "Identyfikator instancji"
+        }
+      }
+    },
+    "ai_learn": {
+      "name": "Nauka AI (klimat adaptacyjny)",
+      "description": "Uruchamia teraz przebieg nauki klimatu adaptacyjnego (tylko obserwacja) — dopasowuje dla każdego panelu modele reakcji wielkości na urządzenia na podstawie historii rejestratora Home Assistant i aktualizuje czujnik Pewność AI. Przydatne do jednorazowego uzupełnienia danych historycznych. NIE steruje żadnym urządzeniem.",
+      "fields": {
+        "days": {
+          "name": "Okno historii (dni)",
+          "description": "Jak daleko wstecz czytać historię rejestratora (domyślnie 10)."
+        }
+      }
+    },
+    "ai_reseed": {
+      "name": "AI: wyczyść dane uczenia (zacznij od nowa)",
+      "description": "Usuwa WSZYSTKIE zebrane dane uczenia i zaczyna od nowa — nauka startuje od zera na bieżących pomiarach. Zapisane profile uczenia są ZACHOWANE (przechowywane osobno) i można je później ponownie wczytać. Następnie modele są ponownie dopasowywane na pustym już magazynie. Historia nie jest importowana. Działa tylko przy włączonym magazynie trwałym. Nie można tego cofnąć. NIE steruje żadnym urządzeniem."
+    },
+    "ai_save_profile": {
+      "name": "AI: zapisz profil uczenia",
+      "description": "Zapisuje zebrane dane treningowe bieżącej uprawy jako nazwany profil uczenia, aby przyszła uprawa z tym samym fizycznym układem mogła wystartować z tą wiedzą. Działa tylko przy włączonym magazynie trwałym. NIE steruje żadnym urządzeniem.",
+      "fields": {
+        "name": {
+          "name": "Nazwa profilu",
+          "description": "Nazwa zapisywanego profilu (użycie istniejącej nazwy nadpisuje profil)."
+        },
+        "panel": {
+          "name": "Panel/strefa",
+          "description": "Który panel uczenia zapisać (domyślnie główny)."
+        }
+      }
+    },
+    "ai_load_profile": {
+      "name": "AI: wczytaj profil uczenia",
+      "description": "Wczytuje dane zapisanego profilu uczenia, aby nauka wystartowała z tą wiedzą. Najlepiej używać na początku nowej uprawy z takim samym układem jak w profilu. NIE steruje żadnym urządzeniem.",
+      "fields": {
+        "name": {
+          "name": "Nazwa profilu",
+          "description": "Profil do wczytania (lub podaj id)."
+        },
+        "id": {
+          "name": "Identyfikator profilu",
+          "description": "Identyfikator profilu do wczytania (zamiast nazwy)."
+        },
+        "replace": {
+          "name": "Zastąp bieżące dane",
+          "description": "Wł. = zacznij od nowa z profilem; Wył. (domyślnie) = scal z bieżącymi danymi."
+        },
+        "panel": {
+          "name": "Panel/strefa",
+          "description": "Do którego panelu uczenia wczytać (domyślnie główny)."
+        }
+      }
+    },
+    "ai_delete_profile": {
+      "name": "AI: usuń profil uczenia",
+      "description": "Usuwa zapisany profil uczenia wraz z jego danymi.",
+      "fields": {
+        "name": {
+          "name": "Nazwa profilu",
+          "description": "Profil do usunięcia (lub podaj id)."
+        },
+        "id": {
+          "name": "Identyfikator profilu",
+          "description": "Identyfikator profilu do usunięcia (zamiast nazwy)."
+        }
+      }
+    }
+  }
+}

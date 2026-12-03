@@ -1,0 +1,59 @@
+{
+ "calls": [],
+ "settings": {
+  "tabs": [
+   "Overview",
+   "Settings"
+  ],
+  "secs": [
+   "Learning data",
+   "Device roles",
+   "Intake air (recommended)",
+   "Learning profiles",
+   "Display"
+  ],
+  "rows": [
+   "Learning speed — how quickly the model adapts to changes Slow (default)MediumFastI Want It Now",
+   "Hide the tab bar — tap the card title to show it again",
+   "12-hour time (AM/PM)"
+  ],
+  "notes": [
+   "Learns only from live capture once adaptive climate is on — stored the moment a device switches or the air moves, no HA history imported. Read-only.",
+   "Window the model fits on: Slow = all data (most stable), Medium ≈ 7 days, Fast ≈ 3 days, I Want It Now ≈ 1 day. After a tent change (adding/removing a device) pick a faster level so it re-learns from recent data, then dial back to Slow once it settles. Keep the tent closed and unchanged while it learns.",
+   "Capture is automatic: a snapshot is stored the moment a device switches or the air actually moves (at your controller's ~6 s frame rate), and it idles when the tent is steady — so fast swings are caught without storing redundant rows. No setting.",
+   "Adaptive climate must be enabled in the integration options (Settings → Devices & services → Spider Farmer Bridge → Configure). It's read-only — it never actuates a device — so it does not need device control.",
+   "Point these at a lung-room or outside temp/humidity sensor to see a live tent-vs-intake comparison on the Overview. A live intake reference is recommended for AI learning — the blower pulls this air, so it's a big driver of tent swings. Leave blank to hide.",
+   "Save this grow's learned data as a named profile; load it into a new grow with the same setup to warm-start instead of learning from scratch."
+  ],
+  "empty": [],
+  "store": [
+   "Durable store18,234 samples",
+   "Capture rate444/hr",
+   "Coverage12.4 days · Nov 8 – Nov 20",
+   "Database size7.0 MB"
+  ],
+  "msg": [],
+  "profiles": [
+   "Autumn grow 9120 pts · 10/2/2026 Load ✕",
+   "Old tent 2400 pts · 6/15/2026 Load ✕"
+  ],
+  "profileTitles": [
+   "light_1, heater, fan, ext_1, dehumidifier, blower, ac5:outlet_1",
+   "light_1, blower, fan"
+  ],
+  "selected": [
+   "slow"
+  ],
+  "badges": [],
+  "count": [],
+  "days": [],
+  "profName": [
+   ""
+  ],
+  "saveDisabled": [
+   true
+  ],
+  "applyEnabled": false,
+  "hideToggleOn": 1
+ }
+}

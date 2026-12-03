@@ -1,0 +1,57 @@
+{
+ "snaps": [
+  {
+   "title": [
+    "PPFD visualizer"
+   ],
+   "model": "G3000",
+   "tabs": [
+    "View"
+   ],
+   "stats": [
+    "Center PPFD647μmol/m²/s",
+    "Avg canopy647μmol/m²/s",
+    "Edge PPFD310μmol/m²/s",
+    "DLI @ 18h41.9mol/m²/d"
+   ],
+   "pnote": [
+    "1 plant at canopy"
+   ],
+   "zone": [
+    "Transition / early flower 36 cm light-to-canopy · 60% brightness · 18h light"
+   ],
+   "fields": [
+    [
+     "Light height 66 cm",
+     [
+      "66",
+      false
+     ]
+    ],
+    [
+     "Plant height 30 cm",
+     [
+      "30",
+      false
+     ]
+    ],
+    [
+     "Brightness 60%",
+     [
+      "60",
+      false
+     ]
+    ]
+   ]
+  }
+ ],
+ "labels": [
+  "764",
+  "25 cm"
+ ],
+ "calls": [],
+ "storage": {
+  "ppfd3d:dp1:ppfd:g1": "{\"model\":\"G3000\",\"hin\":26,\"plantIn\":16,\"numPlants\":1,\"photo\":18,\"dim\":60,\"placement\":\"row\",\"rows\":1,\"cols\":2,\"margin\":0.14,\"cal\":1,\"calRef\":\"\",\"custom\":[],\"tW\":0.9144,\"tL\":0.9144,\"tH\":1.8288,\"auto\":false,\"src\":\"\"}",
+  "sf-colors-dp1": "{}"
+ }
+}

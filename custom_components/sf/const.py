@@ -1,168 +1,156 @@
-"""Constants for Spider Farmer Bridge."""
-DOMAIN             = "sf"
-CONF_LISTEN_PORT   = "listen_port"
-CONF_UPSTREAM_HOST = "upstream_host"
-CONF_UPSTREAM_PORT = "upstream_port"
-# Local listen port for the MITM proxy. NOT 8883: the Mosquitto/MQTT broker
-# add-on binds 8883 on the HA host, so the proxy listens elsewhere and the
-# redirect/hotspot forwards the devices' 8883 traffic here.
-DEFAULT_LISTEN_PORT   = 8000
-DEFAULT_UPSTREAM_HOST = "sf.mqtt.spider-farmer.com"
-DEFAULT_UPSTREAM_PORT = 8883   # real Spider Farmer cloud port (unchanged)
-CONF_ALLOW_CONTROL = "allow_control"
-# Adaptive climate (AI) learning (v3.20.1): opt-in. Requires CONF_ALLOW_CONTROL —
-# the AI feature is gated on device control being on (its purpose is control; it
-# also needs HA up + reachable). When enabled, the integration learns each panel's
-# device→metric response from recorder history and creates the AI Confidence
-# sensor; when off, none of that runs or exists. Default off.
-CONF_AI_LEARN = "ai_learn"
-DEFAULT_AI_LEARN = False
-# Durable AI training store (v3.20.5): OPT-IN, user choice. HA's recorder purges
-# globally (purge_keep_days, default ~10 days) and an integration can't change
-# that or request per-entity retention. When this is ON, the AI layer keeps its
-# OWN compact SQLite time-series of SF climate metrics + device efforts (under
-# /config/sf/), independent of the recorder, so learning isn't capped at the
-# recorder's window — the learner reads from this store instead of the recorder.
-# When OFF (default), nothing extra is stored and the learner reads the recorder
-# as before — the right choice for users who already keep SF in the recorder
-# long-term or have excluded SF from purge. Only meaningful when CONF_AI_LEARN is
-# on. Retention is in DAYS; 0 = keep everything (never purge).
-CONF_AI_STORE = "ai_store"
-DEFAULT_AI_STORE = False
-CONF_AI_RETENTION_DAYS = "ai_retention_days"
-DEFAULT_AI_RETENTION_DAYS = 0        # 0 = keep all SF data forever
-# Adaptive-climate ZONES (v3.20.11). One grow can span several SF controllers (e.g. a
-# DP holds the tent sensor while a non-DP AC5/AC10 runs outlets for devices in that
-# same tent), plus non-SF HA devices (an external humidifier toggled by automations).
-# A zone groups ONE sensor controller with devices gathered from additional
-# controllers + external HA entities, learned JOINTLY. A zone's learned result is
-# published onto its sensor controller's existing ai_confidence sensor (no new
-# entity). Controllers listed as a zone's device_panels are absorbed — not learned on
-# their own. Controllers in no zone keep per-panel learning. options[CONF_AI_ZONES] =
-#   [{ "id": slug, "name": str, "sensor_panel": slot,
-#      "device_panels": [slot, ...],
-#      "external": [{"entity_id": "switch.x", "role": "humidifier"}] }]
-CONF_AI_ZONES = "ai_zones"
-# Roles for an external (non-SF) HA entity, so the learner can label its effect. All
-# are treated as on/off actuators for now (dimmable %/numeric is a later enhancement).
-AI_EXTERNAL_ROLES = ("heater", "humidifier", "dehumidifier", "cooler", "fan", "light", "other")
-CONF_BLOCK_CLOUD = "block_cloud"
-CONF_KEEP_OFFLINE = "keep_offline_entities"
-# Device offline (data-staleness) timeout in seconds (v3.19.320): a controller
-# self-reports every ~6-10s, so if none of its frames arrive for this many
-# seconds it's flipped to unavailable (fast "there's a problem" signalling that
-# doesn't wait for the TCP/MQTT keepalive to drop on a hard power loss). 0 (or
-# unset) disables the heartbeat check — availability then follows the connection
-# only, as before. Default 30.
-CONF_OFFLINE_TIMEOUT = "offline_timeout"
-DEFAULT_OFFLINE_TIMEOUT = 30
-# Per-strip external sensor config (v3.19.253): {mac_lc: {source, temp, humi}}.
-# source "sf" (default, use the strip's own sensor) or "external" (mirror a
-# 3rd-party HA temp/humidity entity onto the strip for outlet automations).
-CONF_STRIP_SENSORS = "strip_sensors"
-# Per-device smart-control config (v3.19.256): {mac_lc: {enabled, humidity,
-# target, deadband, escalate_after_s, escalate_drop, ease_band, min_on_s,
-# min_off_s}}. The integration closed-loop-drives the dehumidifier to hold the
-# humidity target (full Manual). WARNING to surface in the card: when enabled the
-# integration controls the gear, overriding SF's own automation.
-CONF_SMART_CONTROL = "smart_control"
-# Per-outlet integration-driven env control on a sensorless strip (v3.19.268):
-# {mac_lc: {"<n>": {enabled, mode, dir, deadband?, min_on_s?, min_off_s?}}}.
-# On an AC5/AC10 using an external temp source, an outlet set to Temperature
-# (Cooling/Heating) can't run on the device (no sensor) — the integration drives
-# it from the mirrored reading + the strip's env target, holding the chosen mode
-# virtually so the card still shows Temperature/Cooling.
-CONF_OUTLET_ENV = "outlet_env"
-CONF_ENV_ENTITIES = "environment_entities"
-CONF_PRESERVE_ON_REMOVE = "preserve_on_remove"
-CONF_DIAG_LOG      = "diagnostic_log"
-CONF_DIAG_PATH     = "diagnostic_log_path"
-# Kept OUTSIDE custom_components/ — that folder is replaced on every integration
-# update (HACS/manual), which was wiping the log history. /config/sf/logs also
-# lets a user point the log there without the migration clobbering it back.
-DEFAULT_DIAG_PATH  = "sf/logs/diagnostic.log"      # relative to /config → /config/sf/logs
-CONF_DIAG_DAYS     = "diagnostic_log_days"
-CONF_DIAG_PER_BOOT = "diagnostic_log_per_boot"
-DEFAULT_DIAG_DAYS  = 7                             # daily files kept, 1-30
-CONF_INSTALL_CARD  = "install_lovelace_card"       # opt-in bundled Lovelace card
+"""Constants of the Spider Farmer Bridge integration.
 
-# Time-lapse (v3.19.358+). Capture a camera.* entity on an interval into a SECURE,
-# user-chosen folder; scrub/export from the card. NEVER under /config/www (served
-# unauthenticated). See _backlog_private/TIMELAPSE_DESIGN.md.
-CONF_TIMELAPSE_CAMERA    = "timelapse_camera"       # camera.* entity to snapshot
-CONF_TIMELAPSE_DIR       = "timelapse_dir"          # storage root (absolute path)
-CONF_TIMELAPSE_INTERVAL  = "timelapse_interval"     # seconds between frames
-CONF_TIMELAPSE_RETENTION = "timelapse_retention"    # days of frames to keep
-CONF_TIMELAPSE_ENABLED   = "timelapse_enabled"      # capture on/off
-DEFAULT_TIMELAPSE_DIR      = "/media/sf_timelapse"
-DEFAULT_TIMELAPSE_INTERVAL = 300                    # 5 min
-DEFAULT_TIMELAPSE_RETENTION = 7                     # days
-# Phase 3 overlay — burn selected SF env readings onto each frame at capture (so the
-# exported video carries them; each frame shows the data from when it was taken).
-CONF_TIMELAPSE_OVERLAY        = "timelapse_overlay"          # on/off
-CONF_TIMELAPSE_OVERLAY_BURN   = "timelapse_overlay_burn"     # burn into frames/video vs card-only
-CONF_TIMELAPSE_OVERLAY_PANEL  = "timelapse_overlay_panel"    # dp1/dp2/... to read env from
-CONF_TIMELAPSE_OVERLAY_FIELDS = "timelapse_overlay_fields"   # list: temp,humidity,vpd,co2,ppfd,timestamp
-DEFAULT_TIMELAPSE_OVERLAY_FIELDS = ["temp", "humidity", "vpd", "timestamp"]
-DEFAULT_TIMELAPSE_OVERLAY_COLOR = "#ffffff"
-# Paths we refuse as a time-lapse root (served unauthenticated at /local/...).
-TIMELAPSE_BLOCKED_ROOTS = ("/config/www", "/www", "config/www", "www")
+Keys and defaults are the original, because they are stored in existing config
+entries. Only runtime plumbing (signals, ``hass.data`` keys of the old bus) is gone. Names a second
+copy of the integration must not share (domain, events, paths,...) come from :mod:`.variant`.
+"""
+from __future__ import annotations
 
-# Multi-instance (v3.19.362+): each camera/time-lapse is an independent instance
-# keyed by a stable slug (tl_id). One card = one instance (named in the card, with a
-# camera-derived default when left blank). The options dict:
-#   options[CONF_TIMELAPSE_INSTANCES] = {
-#       tl_id: {name, camera, dir, interval, retention, enabled,
-#               overlay, overlay_burn, overlay_panel, overlay_fields}
-#   }
-# The legacy single-time-lapse top-level keys above are migrated into one instance on
-# first setup of this version (see _migrate_timelapse_options in __init__.py).
-CONF_TIMELAPSE_INSTANCES = "timelapse_instances"
-# Per-instance config dict keys (kept short; distinct from the legacy CONF_* keys).
-TL_NAME = "name"                          # instance name (drives tl_id slug — DON'T change for display)
-TL_LABEL = "label"                        # optional display name for the card header; blank ⇒ card falls back to the camera's friendly name
-TL_CAMERA = "camera"
-TL_DIR = "dir"
-TL_INTERVAL = "interval"
-TL_RETENTION = "retention"
-TL_ENABLED = "enabled"
-TL_OVERLAY = "overlay"
-TL_OVERLAY_BURN = "overlay_burn"
-TL_OVERLAY_PANEL = "overlay_panel"
-TL_OVERLAY_FIELDS = "overlay_fields"
-TL_OVERLAY_COLOR = "overlay_color"        # hex text colour, e.g. "#ffffff"
-TL_OVERLAY_GROUPED = "overlay_grouped"    # True = one box; False = place each field
-TL_OVERLAY_POS = "overlay_pos"            # {field|"group": [xPct, yPct]} anchor positions
-TL_OVERLAY_ORIENT = "overlay_orient"      # grouped layout: "v" (stacked) or "h" (one row)
-TL_ALIGN = "align"                        # True: first frame on the next clock mark;
-                                          # False: capture immediately, then every interval
-TL_OVERLAY_LABELS = "overlay_labels"      # True: "Temp 72°F"; False: just "72°F" (less on screen)
-TL_OVERLAY_FONT = "overlay_font"          # overlay text size multiplier (1.0 = default)
-TL_DAILY_AT = "daily_at"                  # "HH:MM" time-of-day for a 1-day interval capture
+import re
+from typing import Final
+
+from . import variant
+
+DOMAIN: Final = variant.DOMAIN
+TITLE: Final = variant.TITLE
+MANUFACTURER: Final = "Spider Farmer"
+
+# ── entry.data ─────────────────────────────────────
+CONF_LISTEN_PORT: Final = "listen_port"
+CONF_UPSTREAM_HOST: Final = "upstream_host"
+CONF_UPSTREAM_PORT: Final = "upstream_port"
+CONF_ALLOW_CONTROL: Final = "allow_control"
+CONF_KEEP_OFFLINE: Final = "keep_offline_entities"
+# Optional (not in the original code): the name the upstream's certificate is checked against when it
+# is not the upstream host, for a variant chained to the original on 127.0.0.1 (empty = the host).
+CONF_UPSTREAM_TLS_NAME: Final = "upstream_tls_name"
+# Not 8883: the Mosquitto add-on binds that port on the HA host (invariant 2).
+DEFAULT_LISTEN_PORT: Final = 8000
+DEFAULT_UPSTREAM_HOST: Final = variant.DEFAULT_UPSTREAM_HOST
+DEFAULT_UPSTREAM_PORT: Final = variant.DEFAULT_UPSTREAM_PORT
+DEFAULT_UPSTREAM_TLS_NAME: Final = variant.DEFAULT_UPSTREAM_TLS_NAME
+
+# ── Settings step ─────────────────────────
+CONF_AI_LEARN: Final = "ai_learn"
+DEFAULT_AI_LEARN: Final = False
+CONF_AI_STORE: Final = "ai_store"
+DEFAULT_AI_STORE: Final = False
+CONF_AI_RETENTION_DAYS: Final = "ai_retention_days"
+DEFAULT_AI_RETENTION_DAYS: Final = 0
+CONF_BLOCK_CLOUD: Final = "block_cloud"
+CONF_PRESERVE_ON_REMOVE: Final = "preserve_on_remove"
+CONF_DIAG_PER_BOOT: Final = "diagnostic_log_per_boot"
+CONF_DIAG_PATH: Final = "diagnostic_log_path"
+DEFAULT_DIAG_PATH: Final = variant.DIAG_PATH   # relative to /config
+CONF_DIAG_DAYS: Final = "diagnostic_log_days"
+DEFAULT_DIAG_DAYS: Final = 7
+CONF_OFFLINE_TIMEOUT: Final = "offline_timeout"
+DEFAULT_OFFLINE_TIMEOUT: Final = 30
+
+# ── Runtime maps kept in entry.options ─────────────────────
+CONF_DEVICE_SLOTS: Final = "device_slots"
+CONF_SOIL_SLOTS: Final = "soil_slots"
+CONF_SOIL_TYPES: Final = "soil_types"
+CONF_COMPONENTS: Final = "components"
+CONF_CARD_OPTIONS: Final = "card_options"
+CONF_STRIP_SENSORS: Final = "strip_sensors"
+CONF_SMART_CONTROL: Final = "smart_control"
+CONF_OUTLET_ENV: Final = "outlet_env"
+CONF_AI_ZONES: Final = "ai_zones"
+# Per-panel adaptive-climate opt-in (this build addition, contract:config:ai_panels). An allow-list of
+# controller slots the AI captures and learns. EMPTY/UNSET = every qualifying controller, exactly
+# the original code (so an install that never set it is unchanged). A non-empty list restricts capture
+# and learning to those slots (a zone is named by its sensor_panel slot). Only meaningful while
+# CONF_AI_LEARN is on.
+CONF_AI_PANELS: Final = "ai_panels"
+CONF_TIMELAPSE_INSTANCES: Final = "timelapse_instances"
+# Card options the adaptive-climate feature reads, "ai_<name>" with "dev_ai_<name>" fallback
+# (original card_opt).
+AI_CARD_OPTION_PREFIXES: Final = ("ai_", "dev_ai_")
+AI_CARD_OPTIONS: Final = ("learn_level", "outlet_roles", "ambient_temp", "ambient_humidity")
+AI_EXTERNAL_ROLES: Final = ("heater", "humidifier", "dehumidifier", "cooler", "fan", "light", "other")
+
+# One-time migration flags.
+FLAG_NAMING_SCHEME: Final = "naming_scheme_dp_ac"
+FLAG_SOIL_CAL_SLOTS: Final = "soil_cal_slot_reconcile_v1"
+
+# Legacy keys that are read once and migrated or left alone.
+CONF_DIAG_LOG: Final = "diagnostic_log"
+CONF_ENV_ENTITIES: Final = "environment_entities"          # never read; left in stored options
+CONF_INSTALL_CARD: Final = "install_lovelace_card"         # never read; left in stored options
+LEGACY_DIAG_PATHS: Final = ("sf_bridge/diagnostic.log", "custom_components/sf/logs/diagnostic.log")
+CONF_TIMELAPSE_CAMERA: Final = "timelapse_camera"
+CONF_TIMELAPSE_DIR: Final = "timelapse_dir"
+CONF_TIMELAPSE_INTERVAL: Final = "timelapse_interval"
+CONF_TIMELAPSE_RETENTION: Final = "timelapse_retention"
+CONF_TIMELAPSE_ENABLED: Final = "timelapse_enabled"
+CONF_TIMELAPSE_OVERLAY: Final = "timelapse_overlay"
+CONF_TIMELAPSE_OVERLAY_BURN: Final = "timelapse_overlay_burn"
+CONF_TIMELAPSE_OVERLAY_PANEL: Final = "timelapse_overlay_panel"
+CONF_TIMELAPSE_OVERLAY_FIELDS: Final = "timelapse_overlay_fields"
+DEFAULT_TIMELAPSE_DIR: Final = variant.TIMELAPSE_DIR
+DEFAULT_TIMELAPSE_INTERVAL: Final = 300
+DEFAULT_TIMELAPSE_RETENTION: Final = 7
+DEFAULT_TIMELAPSE_OVERLAY_FIELDS: Final = ("temp", "humidity", "vpd", "timestamp")
+DEFAULT_TIMELAPSE_OVERLAY_COLOR: Final = "#ffffff"
+TIMELAPSE_ENV_SIDECAR: Final = "_env.jsonl"
+TIMELAPSE_EXPORT_EXT: Final = ".mp4"
+TIMELAPSE_BLOCKED_ROOTS: Final = ("/config/www", "/www", "config/www", "www")
+
+# Keys of one timelapse_instances entry.
+TL_NAME: Final = "name"
+TL_LABEL: Final = "label"
+TL_CAMERA: Final = "camera"
+TL_DIR: Final = "dir"
+TL_INTERVAL: Final = "interval"
+TL_RETENTION: Final = "retention"
+TL_ENABLED: Final = "enabled"
+TL_OVERLAY: Final = "overlay"
+TL_OVERLAY_BURN: Final = "overlay_burn"
+TL_OVERLAY_PANEL: Final = "overlay_panel"
+TL_OVERLAY_FIELDS: Final = "overlay_fields"
+TL_OVERLAY_COLOR: Final = "overlay_color"
+TL_OVERLAY_GROUPED: Final = "overlay_grouped"
+TL_OVERLAY_POS: Final = "overlay_pos"
+TL_OVERLAY_ORIENT: Final = "overlay_orient"
+TL_ALIGN: Final = "align"
+TL_OVERLAY_LABELS: Final = "overlay_labels"
+TL_OVERLAY_FONT: Final = "overlay_font"
+TL_DAILY_AT: Final = "daily_at"
+
+# Settings that change what setup builds; a change reloads the entry instead of being
+# live-applied (original, plus listen_port).
+RELOAD_KEYS: Final = (CONF_LISTEN_PORT, CONF_UPSTREAM_HOST, CONF_UPSTREAM_PORT,
+                      CONF_UPSTREAM_TLS_NAME)
+
+PLATFORMS: Final = ("binary_sensor", "button", "fan", "light", "number", "select", "sensor",
+                    "switch", "text")
+
+# Startup grace before devices that have not reported show unavailable (original
+#) and the soil-probe staleness window.
+STARTUP_GRACE_SEC: Final = 120.0
+SOIL_STALE_SEC: Final = 90.0
+SOIL_SWEEP_SEC: Final = 30.0
+
+# Events.
+EVENT_ALARM: Final = variant.EVENT_ALARM
+EVENT_OPLOG: Final = variant.EVENT_OPLOG
+
+# Entity object ids start with this (sf_dp1_temperature); a variant has its own.
+OBJECT_PREFIX: Final = variant.OBJECT_PREFIX
+
+# Files under /config.
+SF_DIR: Final = variant.DATA_DIR
+PRESERVE_FILE: Final = "preserved_registry.json"
+HOTSPOT_MAP_PATH: Final = variant.HOTSPOT_MAP_PATH
+AI_STORE_FILE: Final = "ai_store.db"
+TIMELAPSE_STORE_PREFIX: Final = variant.TIMELAPSE_STORE_PREFIX
 
 
 def slug_timelapse_id(value: str) -> str:
-    """Stable, filesystem/URL-safe id for a time-lapse instance, derived from the
-    user's name (or a camera entity id when the name is blank). Lowercase, with
-    non-alphanumeric runs collapsed to a single underscore. MUST stay in lockstep
-    with the card's _slugId() so the card and backend agree on the key."""
-    import re
+    """Stable id of a time-lapse instance. Must match the card's _slugId."""
     s = (value or "").strip().lower()
     if s.startswith("camera."):
         s = s[len("camera."):]
     s = re.sub(r"[^a-z0-9]+", "_", s).strip("_")
     return s or "timelapse"
-
-DATA_PROXY_TASK = "proxy_task"
-DATA_PROXY      = "proxy"
-DATA_BUS        = "bus"
-
-PLATFORMS = ["binary_sensor", "button", "fan", "light", "number", "select", "sensor", "switch", "text"]
-
-# Dispatcher signals
-SIGNAL_AVAILABILITY = "sf_availability"
-SIGNAL_DEVICE_AVAIL_FMT = "sf_avail_{}"   # .format(mac)
-SIGNAL_STATE_FMT    = "sf_state_{}"     # .format(state_topic)
-SIGNAL_NEW_FMT      = "sf_new_{}"       # .format(platform)
-SIGNAL_REMOVE_FMT   = "sf_remove_{}"    # .format(unique_id) — dynamic hide
-SIGNAL_SOIL_LABEL_FMT = "sf_soil_label_{}"  # .format(soil serial) — app rename

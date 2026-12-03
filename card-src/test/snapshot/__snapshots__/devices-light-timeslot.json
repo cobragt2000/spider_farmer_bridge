@@ -1,0 +1,16 @@
+[
+ [
+  "sf",
+  "apply_bundle",
+  {
+   "entity_id": "select.sf_dp1_light_1_mode",
+   "module": "light",
+   "settings": {
+    "mode": "Time Slot",
+    "schedule_start": "07:00",
+    "schedule_brightness": 80,
+    "fade_minutes": 15
+   }
+  }
+ ]
+]

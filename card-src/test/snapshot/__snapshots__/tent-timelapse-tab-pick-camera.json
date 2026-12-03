@@ -1,0 +1,20 @@
+[
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "tl_cam",
+   "value": "camera.tent_cam"
+  }
+ ],
+ [
+  "sf",
+  "set_card_option",
+  {
+   "entity_id": "sensor.sf_dp1_alarm_settings",
+   "key": "tl_interval",
+   "value": "600"
+  }
+ ]
+]

@@ -1,0 +1,37 @@
+{
+ "calls": [
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_plan_src",
+    "value": "1"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_plan_src",
+    "value": "0"
+   }
+  ],
+  [
+   "sf",
+   "set_card_option",
+   {
+    "entity_id": "sensor.sf_dp1_alarm_settings",
+    "key": "vpd_stage",
+    "value": "custom"
+   }
+  ]
+ ],
+ "text": [
+  "VAPOR PRESSURE DEFICIT Grid Trend Highlight 🌱 Propagation 🌿 Vegetative 🌸 Flowering ⚙ Custom Target source: Growth-stage buttons use planting plan instead → 1.29 kPa air VPD Above target · 0.8–1.2 kPa Air 24.6°C · RH 58% <0.4 0.4–0.8 0.8–1.2 1.2–1.6 1.6–2.0 ≥2.0 air",
+  "VAPOR PRESSURE DEFICIT Grid Trend Highlight 🌱 Propagation 🌿 Vegetative 🌸 Flowering ⚙ Custom Target source: Planting plan · Flower use stage buttons instead → 1.29 kPa air VPD In range · 1.2–1.6 kPa Air 24.6°C · RH 58% <0.4 0.4–0.8 0.8–1.2 1.2–1.6 1.6–2.0 ≥2.0 air",
+  "VAPOR PRESSURE DEFICIT Grid Trend Highlight 🌱 Propagation 🌿 Vegetative 🌸 Flowering ⚙ Custom Target source: Growth-stage buttons use planting plan instead → 1.29 kPa air VPD Above target · 0.8–1.2 kPa Air 24.6°C · RH 58% <0.4 0.4–0.8 0.8–1.2 1.2–1.6 1.6–2.0 ≥2.0 air",
+  "VAPOR PRESSURE DEFICIT Grid Trend Highlight 🌱 Propagation 🌿 Vegetative 🌸 Flowering ⚙ Custom Target source: Growth-stage buttons use planting plan instead → Custom band (kPa): min −1.00+ max −1.40+ 1.29 kPa air VPD In range · 1.0–1.4 kPa Air 24.6°C · RH 58% <0.4 0.4–0.8 0.8–1.2 1.2–1.6 1.6–2.0 ≥2.0 air"
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "pop": [
+  "Front Left 40%",
+  "Soil 2 42%"
+ ],
+ "popStyles": [
+  "color:#45b6ff",
+  null
+ ],
+ "table": [
+  "Probe Temp WC EC",
+  "Front Left 21.2 °C 40 % 1.5 mS/cm",
+  "Soil 2 21.6 °C 42 % 1.7 mS/cm"
+ ],
+ "tableStyles": [
+  null,
+  null,
+  null,
+  null,
+  "color:#45b6ff",
+  null,
+  null,
+  null,
+  null
+ ],
+ "active": [
+  "Moisture",
+  "All Soil Stats"
+ ]
+}

@@ -16,7 +16,10 @@ blueprint:
     a few seconds before the watering pump draws. Safety first: a pulse cap, a
     "no response" stop (tank empty, ring or drip line blocked, probe outside the
     wet zone), a cool-down after a stop, no watering on an unavailable / stale /
-    out-of-range probe, and every pump forced OFF when Home Assistant starts.
+    out-of-range probe (checked again right before the first pulse), a guard
+    that switches the pump off if it is ever left running (e.g. the automation
+    was reloaded mid-pulse), and every pump forced OFF when Home Assistant
+    starts.
     One automation per pot; pick your pot's probe (e.g.
     sensor.sf_<panel>_soil1_moisture) and its pump (e.g. an outlet of the
     Spider Farmer power strip, switch.sf_<strip>_outlet_2).
@@ -127,7 +130,9 @@ blueprint:
           name: Lights — schedule start entity
           description: >
             e.g. text.sf_<panel>_light_1_schedule_start (or light_1_ppfd_start if
-            the light runs in PPFD mode).
+            the light runs in PPFD mode). The same start and stop time (e.g.
+            06:00 → 06:00) is read as lights on all day (24/0): the window is
+            always open.
           default: ""
           selector:
             entity:
@@ -136,6 +141,36 @@ blueprint:
         light_stop_text:
           name: Lights — schedule stop entity
           description: e.g. text.sf_<panel>_light_1_schedule_stop (or light_1_ppfd_stop).
+          default: ""
+          selector:
+            entity:
+              filter:
+                domain: text
+        light_mode_entity:
+          name: Lights — mode entity (optional)
+          description: >
+            Optional, e.g. select.sf_<panel>_light_1_mode. When it reads "PPFD" and
+            the two PPFD entities below are set, the window follows the PPFD
+            schedule instead of the entities above, so it keeps working if the
+            light is switched between Time Slot and PPFD (or the controller
+            changes mode by itself, e.g. after a power cut). Any other mode uses
+            the entities above.
+          default: ""
+          selector:
+            entity:
+              filter:
+                domain: select
+        light_ppfd_start_text:
+          name: Lights — PPFD start entity (optional)
+          description: e.g. text.sf_<panel>_light_1_ppfd_start. Used only with the mode entity above.
+          default: ""
+          selector:
+            entity:
+              filter:
+                domain: text
+        light_ppfd_stop_text:
+          name: Lights — PPFD stop entity (optional)
+          description: e.g. text.sf_<panel>_light_1_ppfd_stop. Used only with the mode entity above.
           default: ""
           selector:
             entity:
@@ -288,6 +323,17 @@ blueprint:
           default: { hours: 2, minutes: 0, seconds: 0 }
           selector:
             duration: {}
+        stuck_pump_margin:
+          name: Stuck-pump guard — margin
+          description: >
+            If the pump is found ON for longer than the longest pulse (or the fixed
+            run time) plus this margin while no watering is running — e.g. the
+            automation was reloaded or edited mid-pulse, or the pump was switched on
+            by hand and forgotten — it is switched off and a problem is notified.
+            Checked every minute. 0 = guard off.
+          default: { hours: 0, minutes: 1, seconds: 0 }
+          selector:
+            duration: {}
         probe_stale_after:
           name: Probe is stale after
           description: Don't water if the probe hasn't reported for this long.
@@ -349,6 +395,12 @@ triggers:
   - trigger: homeassistant
     id: ha_start
     event: start
+  # Stuck-pump guard: a pump left ON outside a watering (a run cancelled mid-pulse by a
+  # reload / edit of the automation, or switched on by hand). While a watering runs,
+  # `mode: single` drops this trigger, so it never cuts a pulse of its own.
+  - trigger: time_pattern
+    id: guard
+    minutes: /1
 
 variables:
   pot_name: !input pot_name
@@ -371,6 +423,9 @@ variables:
   water_mode: !input water_mode
   run_time_in: !input run_time
   settle_in: !input settle_time
+  light_mode_entity: !input light_mode_entity
+  light_ppfd_start_text: !input light_ppfd_start_text
+  light_ppfd_stop_text: !input light_ppfd_stop_text
   recirc: !input recirc_pump
   has_recirc: "{{ (recirc | default('') | string | trim) | length > 0 }}"
   recirc_pause: !input recirc_pause
@@ -388,11 +443,12 @@ variables:
   recirc_each_in: !input recirc_before_each
   cooldown_in: !input cooldown
   stale_in: !input probe_stale_after
+  guard_in: !input stuck_pump_margin
   # Duration inputs → seconds. The duration selector may omit `days`, and an
   # older saved value may be a "HH:MM:SS" string; both are handled.
   duration_secs: >-
     {%- set ns = namespace(out=[]) -%}
-    {%- for d in [confirm_for_in, spike_in, soak_in, recirc_first_in, recirc_each_in, cooldown_in, stale_in, run_time_in, settle_in] -%}
+    {%- for d in [confirm_for_in, spike_in, soak_in, recirc_first_in, recirc_each_in, cooldown_in, stale_in, run_time_in, settle_in, guard_in] -%}
     {%- if d is mapping -%}
     {%- set s = (d.get('days', 0) | float(0)) * 86400 + (d.get('hours', 0) | float(0)) * 3600 + (d.get('minutes', 0) | float(0)) * 60 + (d.get('seconds', 0) | float(0)) -%}
     {%- elif d is number -%}
@@ -413,21 +469,32 @@ variables:
   stale_secs: "{{ duration_secs[6] }}"
   run_secs: "{{ duration_secs[7] }}"
   settle_secs: "{{ duration_secs[8] }}"
+  guard_margin_secs: "{{ duration_secs[9] }}"
   # The longest pulse (used by the stuck-pump guard).
   longest_pulse: "{{ (pulse_seconds | float(15)) * ([long_factor | float(1), 1] | max if (long_first_pulses | int(0)) > 0 else 1) }}"
+  # Longest time this automation itself keeps the pump ON in one go.
+  pump_max_on: "{{ (run_secs | float(0)) if water_mode == 'fixed' else (longest_pulse | float(15)) }}"
+  pump_stuck: >-
+    {%- set s = states[pump] if pump else none -%}
+    {{ (guard_margin_secs | int(0)) > 0 and s is not none and s.state == 'on'
+       and (as_timestamp(now()) - as_timestamp(s.last_changed)) > (pump_max_on | float(0)) + (guard_margin_secs | int(0)) }}
 
 # The watering window, as a template that reads `lead_min` (open that many
 # minutes early — used to start the recirculation before the window opens).
-# Relative to the lights: d = minutes from lights-on, wrapped into [-6 h, +18 h),
-# so a schedule across midnight (e.g. 15:30 → 04:30) and a negative offset both
-# work, and between two light periods the window always refers to the NEXT one.
-# (Spider Farmer controllers run Time Slot schedules across midnight.)
+# Relative to the lights: d = minutes since the last lights-on (0..1439). The window
+# runs from `a` to `b` minutes after lights-on; a negative `a` (water before the lights
+# come on) is matched at the end of the previous dark period (d - 1440). So any
+# photoperiod works — 12/12, 20/4, 23/1 — and so does a schedule across midnight
+# (e.g. 15:30 → 04:30). The same start and stop time means lights on all day (24/0):
+# the window is always open. (Spider Farmer controllers run Time Slot schedules across
+# midnight.)
 conditions:
-  - alias: Probe dry right now (or HA is starting)
+  - alias: Probe dry right now (or HA is starting, or the stuck-pump guard has work)
     condition: template
     value_template: >-
       {%- set v = states(probe) | float(none) -%}
-      {{ trigger.id == 'ha_start' or (v is not none and v < (start_below | float(0))) }}
+      {%- if trigger.id == 'guard' -%}{{ pump_stuck }}
+      {%- else -%}{{ trigger.id == 'ha_start' or (v is not none and v < (start_below | float(0))) }}{%- endif -%}
 
 actions:
   - alias: Home Assistant start — every pump OFF (a pump can't be left running by a restart)
@@ -439,22 +506,21 @@ actions:
           entity_id: "{{ [pump] + ([recirc] if has_recirc else []) }}"
       - stop: Pumps off after start
 
-  - alias: Probe sane? (reports, in range, not stale)
-    variables:
-      probe_ok: &probe_ok >-
-        {%- set s = states[probe] -%}
-        {%- set v = s.state | float(none) if s is not none else none -%}
-        {%- set seen = (s.last_reported if (s is not none and s.last_reported is defined) else (s.last_updated if s is not none else none)) -%}
-        {{ v is not none and 2 < v < 98 and seen is not none
-           and (as_timestamp(now()) - as_timestamp(seen)) < (stale_secs | float(3600)) }}
-  - if: "{{ not probe_ok }}"
+  - alias: Stuck-pump guard — the pump was left ON outside a watering
+    if: "{{ trigger.id == 'guard' }}"
     then:
       - variables:
           irr_event: problem
-          irr_title: "{{ pot_name }} — not watering"
+          irr_title: "{{ pot_name }} — pump switched off"
           irr_message: >-
-            {{ pot_name }}: the probe {{ state_attr(probe, 'friendly_name') or probe }} reads
-            "{{ states(probe) }}" (unavailable, out of range or not reporting). Not watering.
+            {{ pot_name }}: the pump {{ state_attr(pump, 'friendly_name') or pump }} was ON for
+            {{ ((as_timestamp(now()) - as_timestamp(states[pump].last_changed)) / 60) | round(1) }} min
+            with no watering running (automation reloaded mid-pulse, or switched on by hand?).
+            It has been switched off.
+      - action: homeassistant.turn_off
+        continue_on_error: true
+        target:
+          entity_id: "{{ pump }}"
       - &notify
         alias: Notify
         if: "{{ irr_event in notify_on }}"
@@ -478,6 +544,25 @@ actions:
             continue_on_error: true
             choose: []
             default: !input extra_actions
+      - stop: Stuck pump switched off
+
+  - alias: Probe sane? (reports, in range, not stale)
+    variables:
+      probe_ok: &probe_ok >-
+        {%- set s = states[probe] -%}
+        {%- set v = s.state | float(none) if s is not none else none -%}
+        {%- set seen = (s.last_reported if (s is not none and s.last_reported is defined) else (s.last_updated if s is not none else none)) -%}
+        {{ v is not none and 2 < v < 98 and seen is not none
+           and (as_timestamp(now()) - as_timestamp(seen)) < (stale_secs | float(3600)) }}
+  - if: "{{ not probe_ok }}"
+    then:
+      - variables:
+          irr_event: problem
+          irr_title: "{{ pot_name }} — not watering"
+          irr_message: >-
+            {{ pot_name }}: the probe {{ state_attr(probe, 'friendly_name') or probe }} reads
+            "{{ states(probe) }}" (unavailable, out of range or not reporting). Not watering.
+      - *notify
       - delay: "{{ [stale_secs | int(3600), 600] | max }}"
       - stop: Probe not usable
 
@@ -506,15 +591,28 @@ actions:
           {%- set n = now() -%}
           {{ (a <= n < b) if (today_at(fixed_start) < b) else (n >= a or n < b) }}
         {%- elif window_mode == 'light_schedule' -%}
-          {%- set s = states(light_start_text) if light_start_text else '' -%}
-          {%- set e = states(light_stop_text) if light_stop_text else '' -%}
+          {%- set use_ppfd = light_mode_entity and light_ppfd_start_text and light_ppfd_stop_text
+                and (states(light_mode_entity) | lower) == 'ppfd' -%}
+          {%- set st = light_ppfd_start_text if use_ppfd else light_start_text -%}
+          {%- set et = light_ppfd_stop_text if use_ppfd else light_stop_text -%}
+          {%- set s = states(st) if st else '' -%}
+          {%- set e = states(et) if et else '' -%}
           {%- if s is match('^[0-9]{1,2}:[0-9][0-9]') and e is match('^[0-9]{1,2}:[0-9][0-9]') -%}
             {%- set sm = (s.split(':')[0] | int) * 60 + (s.split(':')[1][:2] | int) -%}
             {%- set em = (e.split(':')[0] | int) * 60 + (e.split(':')[1][:2] | int) -%}
             {%- set nm = now().hour * 60 + now().minute -%}
-            {%- set d = ((nm - sm + 360) % 1440) - 360 -%}
             {%- set dur = (em - sm) % 1440 -%}
-            {{ dur > 0 and d >= (light_start_offset | float(0)) * 60 - lead and d < dur - (light_stop_before | float(0)) * 60 }}
+            {%- if dur == 0 -%}true
+            {%- else -%}
+              {#- d = minutes since the last lights-on, 0..1439. The window opens at `a`
+                  (negative = before lights-on, i.e. at the end of the previous dark period)
+                  and closes at `b`; both relative to lights-on, so any photoperiod works
+                  (20/4, 23/1…) and a schedule across midnight too. -#}
+              {%- set d = (nm - sm) % 1440 -%}
+              {%- set a = (light_start_offset | float(0)) * 60 - lead -%}
+              {%- set b = dur - (light_stop_before | float(0)) * 60 -%}
+              {{ (a <= d < b) or (a < 0 and a <= d - 1440 < b) }}
+            {%- endif -%}
           {%- else -%}false{%- endif -%}
         {%- elif window_mode == 'light_on' -%}
           {{ light_entity != '' and states(light_entity) in ['on', 'home', 'open'] }}
@@ -583,6 +681,49 @@ actions:
                 target:
                   entity_id: "{{ recirc }}"
           - stop: Watered by other means while waiting
+
+  # ---- 2b. Last check right before the first pulse ------------------------------
+  # The confirmation (and maybe a wait for the window) took a while: the probe must
+  # still be usable, and dry NOW. A spike above the start level at this moment is
+  # waited out for up to the spike tolerance (min. 1 min) instead of watering on it.
+  - variables:
+      probe_ok_now: *probe_ok
+  - if: "{{ not probe_ok_now }}"
+    then:
+      - if: "{{ has_recirc }}"
+        then:
+          - action: homeassistant.turn_off
+            continue_on_error: true
+            target:
+              entity_id: "{{ recirc }}"
+      - variables:
+          irr_event: problem
+          irr_title: "{{ pot_name }} — not watering"
+          irr_message: >-
+            {{ pot_name }}: the probe {{ state_attr(probe, 'friendly_name') or probe }} reads
+            "{{ states(probe) }}" right before watering (unavailable, out of range or not
+            reporting). Not watering.
+      - *notify
+      - stop: Probe not usable before the first pulse
+  - alias: Dry right now?
+    if: >-
+      {%- set v = states(probe) | float(none) -%}
+      {{ v is none or v >= (start_below | float(0)) }}
+    then:
+      - wait_template: >-
+          {%- set v = states(probe) | float(none) -%}
+          {{ v is not none and v < (start_below | float(0)) }}
+        timeout: "{{ [spike_secs | int(0), 60] | max }}"
+        continue_on_timeout: true
+      - if: "{{ not wait.completed }}"
+        then:
+          - if: "{{ has_recirc }}"
+            then:
+              - action: homeassistant.turn_off
+                continue_on_error: true
+                target:
+                  entity_id: "{{ recirc }}"
+          - stop: Back above the start level right before the first pulse — not dry
 
   # ---- 3. Pulses until the target (or a safety stop) --------------------------
   - variables:

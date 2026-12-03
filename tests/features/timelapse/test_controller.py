@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import asyncio
-import json
 import os
 import re
 from pathlib import Path
@@ -14,7 +13,7 @@ from custom_components.sf.const import TL_ALIGN, TL_OVERLAY, TL_OVERLAY_BURN, TL
 from custom_components.sf.features.timelapse import controller as ctl
 from custom_components.sf.features.timelapse import export, files
 
-from ._support import MockConfigEntry, frames_in, instance, jpeg
+from ._support import frames_in, instance, jpeg
 
 S = "20260101-000000"
 

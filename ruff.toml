@@ -14,6 +14,7 @@ ignore = [
   "S110",  # try-except-pass: deliberate defensive guards (never block HA setup/teardown)
   "S112",  # try-except-continue: same defensive pattern inside loops
   "S104",  # bind 0.0.0.0: the MITM proxy must listen on all interfaces to see the controller
+  "S101",  # assert: internal invariant / type-narrowing guards (HA never runs with -O)
 ]
 
 [lint.per-file-ignores]
@@ -24,6 +25,7 @@ ignore = [
   "S101", "S105", "S106", "S108", "S311", "B011",  # pytest asserts + test-only patterns
   "F841", "B007",                                   # unused locals / loop vars kept for clarity
   "ASYNC109", "ASYNC230", "ASYNC240",               # blocking I/O is fine off the HA loop
+  "S603",                                           # subprocess(git) in a differential test, trusted args
 ]
 # The Wi-Fi/AP add-on shells out to system tools (ip, systemctl, …) by design.
 "spider_farmer_hotspot/**" = ["S603", "S607"]

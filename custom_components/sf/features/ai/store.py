@@ -88,7 +88,7 @@ class AiStore:
             cols = {r[1] for r in db.execute("PRAGMA table_info(samples)")}
             loaded = "loaded" if "loaded" in cols else "0"
             db.execute(_CREATE_SAMPLES.format(name="samples_v2"))
-            db.execute("INSERT OR IGNORE INTO samples_v2 (panel, ts, k, v, loaded) "
+            db.execute("INSERT OR IGNORE INTO samples_v2 (panel, ts, k, v, loaded) "  # noqa: S608 - {loaded} is a trusted column name / literal 0, not user input
                        f"SELECT panel, ts, k, v, {loaded} FROM samples ORDER BY rowid")
             db.execute("DROP TABLE samples")
             db.execute("ALTER TABLE samples_v2 RENAME TO samples")
@@ -96,7 +96,7 @@ class AiStore:
         if str(legacy_temp_unit or "").strip().upper().endswith("F"):
             keys = ",".join("?" * len(TEMP_KEYS))
             for table in ("samples", "profile_samples"):
-                db.execute(f"UPDATE {table} SET v = (v - 32.0) * 5.0 / 9.0 "
+                db.execute(f"UPDATE {table} SET v = (v - 32.0) * 5.0 / 9.0 "  # noqa: S608 - {table} is from a hardcoded tuple, {keys} is '?' placeholders
                            f"WHERE k IN ({keys})", TEMP_KEYS)
         db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
         return rebuilt

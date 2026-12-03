@@ -9,7 +9,13 @@ from pathlib import Path
 import pytest
 from homeassistant.util import dt as dt_util
 
-from custom_components.sf.const import TL_ALIGN, TL_OVERLAY, TL_OVERLAY_BURN, TL_OVERLAY_PANEL
+from custom_components.sf.const import (
+    TL_ALIGN,
+    TL_CAPTURE_WINDOW,
+    TL_OVERLAY,
+    TL_OVERLAY_BURN,
+    TL_OVERLAY_PANEL,
+)
 from custom_components.sf.features.timelapse import controller as ctl
 from custom_components.sf.features.timelapse import export, files
 
@@ -86,6 +92,57 @@ async def test_overlay_burn_changes_pixels(make_ctrl, camera, tmp_path):
     assert data != camera.content                       # the timestamp is burned in
     env = files.read_env(str(tmp_path), S)                # no panel: only the grow day
     assert [set(v) for v in env.values()] == [{"day"}]
+
+
+async def test_capture_window_gates_on_day_night(make_ctrl, tmp_path):
+    """A day-only lapse captures while the panel reads daytime and skips at night."""
+    state = {"day": True}
+
+    def day(slot):
+        assert slot == "dp1"
+        return state["day"]
+
+    ctrl = make_ctrl(instance(tmp_path, **{TL_CAPTURE_WINDOW: "day", TL_OVERLAY_PANEL: "dp1"}),
+                     day=day)
+    ctrl._session, ctrl._capturing = S, True
+    await ctrl._tick()                                  # daytime -> captures
+    assert len(frames_in(tmp_path / S)) == 1
+    assert ctrl.status()["capture_window"] == "day" and ctrl.status()["window_open"] is True
+    state["day"] = False
+    await ctrl._tick()                                  # night -> skipped, no frame, no error
+    assert len(frames_in(tmp_path / S)) == 1
+    s = ctrl.status()
+    assert s["last_error"] is None and s["window_open"] is False and s["frame_count"] == 1
+
+
+async def test_capture_window_night_only(make_ctrl, tmp_path):
+    def day(_slot):
+        return False                                    # lights off -> night
+
+    ctrl = make_ctrl(instance(tmp_path, **{TL_CAPTURE_WINDOW: "night", TL_OVERLAY_PANEL: "dp1"}),
+                     day=day)
+    ctrl._session, ctrl._capturing = S, True
+    await ctrl._tick()
+    assert len(frames_in(tmp_path / S)) == 1 and ctrl.status()["window_open"] is True
+
+
+async def test_capture_window_fails_open_when_day_unknown(make_ctrl, tmp_path):
+    """No panel (and an unknown day/night state) must never silently stop a lapse."""
+    ctrl = make_ctrl(instance(tmp_path, **{TL_CAPTURE_WINDOW: "night"}),
+                     day=lambda _slot: None)
+    ctrl._session, ctrl._capturing = S, True
+    await ctrl._tick()
+    assert len(frames_in(tmp_path / S)) == 1 and ctrl.status()["window_open"] is True
+
+
+async def test_capture_window_all_ignores_day_reader(make_ctrl, tmp_path):
+    calls = []
+    ctrl = make_ctrl(instance(tmp_path, **{TL_OVERLAY_PANEL: "dp1"}),
+                     day=lambda slot: calls.append(slot) or False)
+    ctrl._session, ctrl._capturing = S, True
+    await ctrl._tick()
+    assert len(frames_in(tmp_path / S)) == 1            # default "all" always captures
+    assert calls == [] and ctrl.status()["window_open"] is None
 
 
 async def test_same_camera_captures_are_serialized():

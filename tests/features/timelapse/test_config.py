@@ -5,6 +5,7 @@ import os
 
 from custom_components.sf.const import (
     TL_CAMERA,
+    TL_CAPTURE_WINDOW,
     TL_DIR,
     TL_INTERVAL,
     TL_LABEL,
@@ -14,7 +15,11 @@ from custom_components.sf.const import (
     TL_OVERLAY_POS,
     slug_timelapse_id,
 )
-from custom_components.sf.features.timelapse.config import InstanceConfig, merge_configure
+from custom_components.sf.features.timelapse.config import (
+    InstanceConfig,
+    capture_allowed,
+    merge_configure,
+)
 
 from ._support import instance
 
@@ -61,14 +66,32 @@ def test_slug_timelapse_id():
     assert slug_timelapse_id("") == "timelapse"
 
 
+def test_capture_window_default_and_normalize():
+    assert InstanceConfig("x", {}).capture_window == "all"
+    assert InstanceConfig("x", {TL_CAPTURE_WINDOW: "DAY"}).capture_window == "day"
+    assert InstanceConfig("x", {TL_CAPTURE_WINDOW: "Night"}).capture_window == "night"
+    assert InstanceConfig("x", {TL_CAPTURE_WINDOW: "weird"}).capture_window == "all"
+
+
+def test_capture_allowed_fails_open():
+    # all: always capture, whatever the day/night state.
+    assert all(capture_allowed("all", s) for s in (True, False, None))
+    # day: only in the light; night: only in the dark; unknown state always captures (fail-open).
+    assert capture_allowed("day", True) and not capture_allowed("day", False)
+    assert capture_allowed("night", False) and not capture_allowed("night", True)
+    assert capture_allowed("day", None) and capture_allowed("night", None)
+
+
 def test_merge_configure_fields():
     out = merge_configure({}, "tent", {"camera": "camera.t", "interval": "60", "enabled": 1,
                                        "overlay_fields": ("temp",), "overlay_pos": None,
-                                       "label": None, "overlay_font": "14"}, "/media/x")
+                                       "label": None, "overlay_font": "14",
+                                       "capture_window": "night"}, "/media/x")
     assert out[TL_NAME] == "tent" and out[TL_CAMERA] == "camera.t" and out[TL_DIR] == "/media/x"
     assert out[TL_INTERVAL] == 60 and out["enabled"] is True
     assert out[TL_OVERLAY_FIELDS] == ["temp"] and out[TL_OVERLAY_POS] == {}
     assert out[TL_LABEL] == "" and out[TL_OVERLAY_FONT] == 14.0
+    assert out[TL_CAPTURE_WINDOW] == "night"
 
 
 def test_merge_configure_keeps_unmentioned_keys():

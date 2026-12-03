@@ -1016,6 +1016,10 @@
         "daily_at": {
           "name": "Capture quotidienne à",
           "description": "Heure \"HH:MM\" pour un intervalle d'un jour."
+        },
+        "capture_window": {
+          "name": "Fenêtre de capture",
+          "description": "Quand capturer : all (24 h/24), day (lumière allumée uniquement) ou night (lumière éteinte uniquement). Jour/nuit suit le programme diurne du panneau sélectionné."
         }
       }
     },

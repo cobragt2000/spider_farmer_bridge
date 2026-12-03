@@ -29,6 +29,7 @@ from ..const import (
     CONF_SMART_CONTROL,
     CONF_STRIP_SENSORS,
     DOMAIN,
+    TIMELAPSE_CAPTURE_WINDOWS,
 )
 from ..core.api import (
     Command,
@@ -133,6 +134,7 @@ TL_CONFIGURE_SCHEMA = vol.Schema({
     vol.Optional("overlay_pos"): dict, vol.Optional("overlay_orient"): cv.string,
     vol.Optional("overlay_labels"): cv.boolean, vol.Optional("overlay_font"): vol.Coerce(float),
     vol.Optional("align"): cv.boolean, vol.Optional("daily_at"): cv.string,
+    vol.Optional("capture_window"): vol.In(TIMELAPSE_CAPTURE_WINDOWS),
 })
 
 

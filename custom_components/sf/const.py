@@ -93,6 +93,8 @@ DEFAULT_TIMELAPSE_INTERVAL: Final = 300
 DEFAULT_TIMELAPSE_RETENTION: Final = 7
 DEFAULT_TIMELAPSE_OVERLAY_FIELDS: Final = ("temp", "humidity", "vpd", "timestamp")
 DEFAULT_TIMELAPSE_OVERLAY_COLOR: Final = "#ffffff"
+DEFAULT_TIMELAPSE_CAPTURE_WINDOW: Final = "all"
+TIMELAPSE_CAPTURE_WINDOWS: Final = ("all", "day", "night")
 TIMELAPSE_ENV_SIDECAR: Final = "_env.jsonl"
 TIMELAPSE_EXPORT_EXT: Final = ".mp4"
 TIMELAPSE_BLOCKED_ROOTS: Final = ("/config/www", "/www", "config/www", "www")
@@ -117,6 +119,7 @@ TL_ALIGN: Final = "align"
 TL_OVERLAY_LABELS: Final = "overlay_labels"
 TL_OVERLAY_FONT: Final = "overlay_font"
 TL_DAILY_AT: Final = "daily_at"
+TL_CAPTURE_WINDOW: Final = "capture_window"
 
 # Settings that change what setup builds; a change reloads the entry instead of being
 # live-applied (original, plus listen_port).

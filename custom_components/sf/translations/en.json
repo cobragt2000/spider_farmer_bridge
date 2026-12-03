@@ -1016,6 +1016,10 @@
         "daily_at": {
           "name": "Capture daily at",
           "description": "\"HH:MM\" time-of-day for a 1-day interval."
+        },
+        "capture_window": {
+          "name": "Capture window",
+          "description": "When to capture: all (around the clock), day (lights-on only) or night (lights-off only). Day/night follows the panel set in \"Read env from panel\"."
         }
       }
     },

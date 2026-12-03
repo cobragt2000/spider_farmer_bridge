@@ -33,7 +33,7 @@ from homeassistant.util import dt as dt_util
 
 from ...const import TIMELAPSE_STORE_PREFIX
 from . import export, files
-from .config import MIN_INTERVAL_S, InstanceConfig
+from .config import MIN_INTERVAL_S, InstanceConfig, capture_allowed
 from .overlay import READING_FIELDS, burn_items, day_number, format_reading, overlay_items
 from .schedule import next_capture
 
@@ -44,6 +44,8 @@ _LOGGER = logging.getLogger(__name__)
 
 # (panel slot, hub field) -> (state, unit) as the panel's sensor shows it, or None.
 ClimateReader = Callable[[str, str], tuple[str, str] | None]
+# panel slot -> True (lights on / day), False (lights off / night) or None (can't tell).
+DayReader = Callable[[str], bool | None]
 # (hass, camera entity_id) -> JPEG bytes.
 Snapshot = Callable[[HomeAssistant, str], Awaitable[bytes]]
 # (coroutine, name) -> task; owned by the config entry in production.
@@ -85,13 +87,15 @@ class TimelapseController:
     def __init__(self, hass: HomeAssistant, entry_id: str, tl_id: str, *,
                  config: Callable[[], Mapping[str, Any] | None], locks: CameraLocks,
                  climate: ClimateReader | None = None, snapshot: Snapshot = camera_snapshot,
-                 notify: Callable[[], None] | None = None, spawn: Spawn | None = None) -> None:
+                 notify: Callable[[], None] | None = None, spawn: Spawn | None = None,
+                 day: DayReader | None = None) -> None:
         self.hass = hass
         self.entry_id = entry_id
         self.tl_id = tl_id
         self._config = config
         self._locks = locks
         self._climate = climate
+        self._day = day
         self._snapshot = snapshot
         self._notify_cb = notify
         self._spawn_cb = spawn
@@ -359,12 +363,24 @@ class TimelapseController:
             out[key] = format_reading(*reading)
         return out
 
+    def _window_open(self, cfg: InstanceConfig) -> bool:
+        """Whether the day/night capture window is open right now (fail-open)."""
+        window = cfg.capture_window
+        if window == "all":
+            return True
+        is_day = self._day(cfg.overlay_panel) if (self._day and cfg.overlay_panel) else None
+        return capture_allowed(window, is_day)
+
     async def _tick(self, _now: datetime | None = None) -> None:
         """One capture."""
         if self._busy or not self._capturing:
             return
-        self._busy = True
         cfg = self.cfg
+        if not self._window_open(cfg):
+            # Outside the day/night window: skip quietly (no frame, no error); the timer re-arms.
+            self._notify()
+            return
+        self._busy = True
         try:
             async with self._locks.get(cfg.camera):
                 content = await asyncio.wait_for(self._snapshot(self.hass, cfg.camera),
@@ -500,5 +516,7 @@ class TimelapseController:
             "overlay_font": cfg.overlay_font,
             "align": cfg.align,
             "daily_at": cfg.daily_at,
+            "capture_window": cfg.capture_window,
+            "window_open": None if cfg.capture_window == "all" else self._window_open(cfg),
             "next_capture": self._next_when.isoformat() if self._next_when else None,
         }

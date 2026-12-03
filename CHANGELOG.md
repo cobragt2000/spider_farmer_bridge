@@ -3,6 +3,17 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## 4.0.1 — Time-lapse day/night capture window
+
+### Added
+- **Time-lapse day/night capture window.** Each time-lapse can now capture **all** the time
+  (around the clock, the default and unchanged behaviour), **daytime only** (while the lights are
+  on), or **night only** (while the lights are off). Day vs. night follows the daytime schedule of
+  the panel chosen for the env overlay (*Read env from panel*); with no panel set it keeps
+  capturing around the clock, so an existing time-lapse is never affected. Set it with the
+  `capture_window` field of the `sf.timelapse_configure` action, and the time-lapse status sensor
+  reports the current `capture_window` and whether the `window_open`.
+
 ## 4.0.0 — Modular rewrite: new architecture, multilingual cards, and fixes
 
 The integration has been rebuilt from the ground up on a modular architecture. It is a

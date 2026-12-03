@@ -5,6 +5,13 @@ import { mount, unmountAll, type Driver } from "../../harness/driver";
 import { st } from "../../harness/fake-hass";
 import { THERMAL_OK, aiAttributes, aiHass, aiSensor, dp2States } from "../../harness/fixtures-ai";
 
+function commentNodes(root: Node): Comment[] {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_COMMENT);
+  const out: Comment[] = [];
+  while (walker.nextNode()) out.push(walker.currentNode as Comment);
+  return out;
+}
+
 beforeAll(async () => {
   await import("../../../src/index");
 });
@@ -273,7 +280,11 @@ describe("spider-ai-card: heat model and uncertainty (backend additions)", () =>
     expect(d.texts(".fc-note")[0]).toBe("Forecast test passed — predicts 15 min ahead better than assuming no change (skill 31%).");
     expect(d.texts(".fc-note")[1]).toBe("Forecast test failed — can't yet beat assuming no change 15 min ahead (skill -5%). Learning % is halved until it passes.");
     // the conditional parts leave no trace: a non-object `thermal` renders the same markup as none
-    const markup = () => d.root.querySelector(".ov")!.innerHTML.replace(/<!--[\s\S]*?-->/g, "");
+    const markup = () => {
+      const ov = d.root.querySelector(".ov")!.cloneNode(true) as Element;
+      for (const c of commentNodes(ov)) c.remove();
+      return ov.innerHTML;
+    };
     const before = markup();
     await d.setHass(d.hass.with(sensorWith({ thermal: null, confidence_parts: null })));
     expect(markup()).toBe(before);

@@ -7,11 +7,20 @@ import { bandInfo, sampleAt, withLive } from "../../../src/cards/tent/tabs/overv
 import { renderBand, targetSubline } from "../../../src/cards/tent/tabs/overview/params";
 
 
+/** Lit's comment-marker nodes under `root`, collected so they can be removed. */
+function commentNodes(root: Node): Comment[] {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_COMMENT);
+  const out: Comment[] = [];
+  while (walker.nextNode()) out.push(walker.currentNode as Comment);
+  return out;
+}
+
 /** Rendered markup without lit's comment markers. */
 function html(tpl: unknown): string {
   const div = document.createElement("div");
   render(tpl, div);
-  return div.innerHTML.replace(/<!--[^>]*-->/g, "").replace(/\s+/g, " ").trim();
+  for (const c of commentNodes(div)) c.remove();
+  return div.innerHTML.replace(/\s+/g, " ").trim();
 }
 
 const BANDS = [

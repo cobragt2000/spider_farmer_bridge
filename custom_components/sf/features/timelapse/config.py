@@ -11,13 +11,16 @@ from collections.abc import Mapping
 from typing import Any
 
 from ...const import (
+    DEFAULT_TIMELAPSE_CAPTURE_WINDOW,
     DEFAULT_TIMELAPSE_DIR,
     DEFAULT_TIMELAPSE_INTERVAL,
     DEFAULT_TIMELAPSE_OVERLAY_COLOR,
     DEFAULT_TIMELAPSE_OVERLAY_FIELDS,
     DEFAULT_TIMELAPSE_RETENTION,
+    TIMELAPSE_CAPTURE_WINDOWS,
     TL_ALIGN,
     TL_CAMERA,
+    TL_CAPTURE_WINDOW,
     TL_DAILY_AT,
     TL_DIR,
     TL_ENABLED,
@@ -143,6 +146,12 @@ class InstanceConfig:
     def daily_at(self) -> str:
         return str(self._opt(TL_DAILY_AT, "00:00") or "00:00")
 
+    @property
+    def capture_window(self) -> str:
+        """``all`` (around the clock), ``day`` (lights on) or ``night`` (lights off)."""
+        v = str(self._opt(TL_CAPTURE_WINDOW, DEFAULT_TIMELAPSE_CAPTURE_WINDOW)).lower()
+        return v if v in TIMELAPSE_CAPTURE_WINDOWS else DEFAULT_TIMELAPSE_CAPTURE_WINDOW
+
     def align_offset(self, interval: int) -> int:
         """A day-or-longer interval anchors to ``daily_at``; shorter ones to midnight."""
         return daily_at_seconds(self.daily_at) if interval >= 86400 else 0
@@ -158,8 +167,22 @@ _FIELDS: tuple[tuple[str, str, Any], ...] = (
     ("overlay_pos", TL_OVERLAY_POS, lambda v: dict(v or {})),
     ("overlay_orient", TL_OVERLAY_ORIENT, str), ("overlay_labels", TL_OVERLAY_LABELS, bool),
     ("overlay_font", TL_OVERLAY_FONT, float), ("align", TL_ALIGN, bool),
-    ("daily_at", TL_DAILY_AT, str),
+    ("daily_at", TL_DAILY_AT, str), ("capture_window", TL_CAPTURE_WINDOW, str),
 )
+
+
+def capture_allowed(window: str, is_day: bool | None) -> bool:
+    """Whether a frame is due now given the day/night capture window.
+
+    ``all`` always captures. ``day`` / ``night`` capture only when the panel's
+    daytime flag matches. An unknown flag (no panel set, the device offline, or no
+    schedule) captures (fail-open), so a mis-configured window never silently stops a lapse.
+    """
+    if window == "day":
+        return is_day is not False
+    if window == "night":
+        return is_day is not True
+    return True
 
 
 def merge_configure(inst: Mapping[str, Any], tl_id: str, data: Mapping[str, Any],

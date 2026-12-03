@@ -1016,6 +1016,10 @@
         "daily_at": {
           "name": "Rejestruj codziennie o",
           "description": "Godzina \"HH:MM\" przy odstępie 1 dnia."
+        },
+        "capture_window": {
+          "name": "Okno przechwytywania",
+          "description": "Kiedy przechwytywać: all (całą dobę), day (tylko przy włączonym świetle) lub night (tylko przy wyłączonym świetle). Dzień/noc zależy od dziennego harmonogramu wybranego panelu."
         }
       }
     },

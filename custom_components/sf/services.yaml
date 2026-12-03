@@ -455,6 +455,20 @@ timelapse_configure:
       required: false
       selector:
         text:
+    capture_window:
+      name: Capture window
+      description: >-
+        When to capture: all (around the clock), day (lights-on only) or night
+        (lights-off only). Day/night follows the daytime schedule of the panel set
+        in "Read env from panel"; with no panel it captures around the clock.
+      required: false
+      selector:
+        select:
+          mode: dropdown
+          options:
+            - { value: all, label: All (around the clock) }
+            - { value: day, label: Daytime only (lights on) }
+            - { value: night, label: Night only (lights off) }
 
 timelapse_start:
   name: Time-lapse start

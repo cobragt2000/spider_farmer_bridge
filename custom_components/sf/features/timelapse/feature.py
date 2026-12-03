@@ -23,7 +23,14 @@ from ...const import CONF_TIMELAPSE_INSTANCES, TIMELAPSE_BLOCKED_ROOTS, slug_tim
 from ...variant import TIMELAPSE_VIEW_URL
 from . import files
 from .config import merge_configure
-from .controller import CameraLocks, ClimateReader, Snapshot, TimelapseController, camera_snapshot
+from .controller import (
+    CameraLocks,
+    ClimateReader,
+    DayReader,
+    Snapshot,
+    TimelapseController,
+    camera_snapshot,
+)
 from .sensor import SfTimelapseSensor
 
 if TYPE_CHECKING:
@@ -52,12 +59,13 @@ class Timelapse:
                  write_instances: Callable[[dict[str, Any]], None],
                  climate: ClimateReader | None = None, snapshot: Snapshot = camera_snapshot,
                  spawn: Callable[[Coroutine[Any, Any, Any], str], Task[Any]] | None = None,
-                 sign_path: SignPath = _default_sign) -> None:
+                 sign_path: SignPath = _default_sign, day: DayReader | None = None) -> None:
         self.hass = hass
         self.entry_id = entry_id
         self._options = options
         self._write_instances = write_instances
         self._climate = climate
+        self._day = day
         self._snapshot = snapshot
         self._spawn_cb = spawn
         self._sign = sign_path
@@ -96,7 +104,7 @@ class Timelapse:
             self.hass, self.entry_id, tl_id,
             config=lambda: self.instances().get(tl_id), locks=self.locks,
             climate=self._climate, snapshot=self._snapshot,
-            notify=lambda: self._notify(tl_id), spawn=self._spawn_cb)
+            notify=lambda: self._notify(tl_id), spawn=self._spawn_cb, day=self._day)
 
     @callback
     def sync(self) -> bool:

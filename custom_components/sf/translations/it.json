@@ -1016,6 +1016,10 @@
         "daily_at": {
           "name": "Acquisisci ogni giorno alle",
           "description": "Ora del giorno \"HH:MM\" per un intervallo di 1 giorno."
+        },
+        "capture_window": {
+          "name": "Finestra di cattura",
+          "description": "Quando catturare: all (24 ore su 24), day (solo con le luci accese) o night (solo con le luci spente). Giorno/notte segue la pianificazione diurna del pannello selezionato."
         }
       }
     },

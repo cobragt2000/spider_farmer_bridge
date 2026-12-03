@@ -1016,6 +1016,10 @@
         "daily_at": {
           "name": "Captura diaria a las",
           "description": "Hora \"HH:MM\" para un intervalo de 1 día."
+        },
+        "capture_window": {
+          "name": "Ventana de captura",
+          "description": "Cuándo capturar: all (a todas horas), day (solo con la luz encendida) o night (solo con la luz apagada). Día/noche sigue el horario diurno del panel seleccionado."
         }
       }
     },

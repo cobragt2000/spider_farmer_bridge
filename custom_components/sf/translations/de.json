@@ -1016,6 +1016,10 @@
         "daily_at": {
           "name": "Täglich aufnehmen um",
           "description": "Uhrzeit \"HH:MM\" bei einem Abstand von 1 Tag."
+        },
+        "capture_window": {
+          "name": "Aufnahmefenster",
+          "description": "Wann aufgenommen wird: all (rund um die Uhr), day (nur bei eingeschaltetem Licht) oder night (nur bei ausgeschaltetem Licht). Tag/Nacht folgt dem Tageszeitplan des gewählten Panels."
         }
       }
     },

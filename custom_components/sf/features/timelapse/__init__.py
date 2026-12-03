@@ -29,13 +29,17 @@ from homeassistant.core import HomeAssistant
 
 from ...const import CONF_DEVICE_SLOTS, CONF_TIMELAPSE_INSTANCES
 from ...core.api import TempUnit
-from .controller import ClimateReader
+from .controller import ClimateReader, DayReader
 from .feature import Timelapse
 
 if TYPE_CHECKING:
     from ...runtime import SfRuntime
 
-__all__ = ["ClimateReader", "Timelapse", "async_setup_feature", "climate_reader"]
+__all__ = ["ClimateReader", "DayReader", "Timelapse", "async_setup_feature", "climate_reader",
+           "day_reader"]
+
+# Device fields that report the lights-on (daytime) state, best source first.
+_DAY_FIELDS = ("is_day_env_target", "is_day_sensor")
 
 # Units the panel sensors show; temperature follows HA.
 _UNITS = {"humidity": "%", "vpd": "kPa", "co2": "ppm", "ppfd": "µmol/m²/s"}
@@ -77,6 +81,32 @@ def climate_reader(rt: SfRuntime) -> ClimateReader:
     return read
 
 
+def day_reader(rt: SfRuntime) -> DayReader:
+    """The panel's daytime (lights-on) state from the hub, for the capture window.
+
+    True = day/lights on, False = night/lights off, None = can't tell (no panel,
+    offline, or the device reports no daytime flag) — the controller then fails open.
+    """
+
+    def read(slot: str) -> bool | None:
+        if not slot:
+            return None
+        slots = {**(rt.options.current().get(CONF_DEVICE_SLOTS) or {}), **rt.slots.cache}
+        mac = next((m for m, s in slots.items() if s == slot), None)
+        if mac is None:
+            return None
+        adapter = rt.adapter
+        if not (adapter.available and adapter.device_online(mac)):
+            return None
+        for fld in _DAY_FIELDS:
+            flag = (adapter.cached(mac, fld) or "").upper()
+            if flag in ("ON", "OFF"):
+                return flag == "ON"
+        return None
+
+    return read
+
+
 async def async_setup_feature(hass: HomeAssistant, rt: SfRuntime) -> Timelapse:
     entry = rt.entry
 
@@ -90,6 +120,6 @@ async def async_setup_feature(hass: HomeAssistant, rt: SfRuntime) -> Timelapse:
         return entry.async_create_background_task(hass, coro, name)
 
     feature = Timelapse(hass, entry.entry_id, options=options, write_instances=write_instances,
-                        climate=climate_reader(rt), spawn=spawn)
+                        climate=climate_reader(rt), spawn=spawn, day=day_reader(rt))
     feature.sync()
     return feature

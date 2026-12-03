@@ -1,7 +1,5 @@
 """Audit (core): the ConfigStore can be put back to an older state than the device has.
 
-Regression tests: each pinned an AUDIT-C finding as a strict xfail until it was fixed.
-See audit/1-core.md and audit/OPEN-LIVE.md.
 """
 from __future__ import annotations
 
@@ -105,7 +103,7 @@ async def test_refused_write_leaves_the_store_unchanged(quiet_hub: tuple[Hub, Li
 
 async def test_concurrent_read_and_wait_answer_after_both_writes_does_not_undo_them(
         quiet_hub: tuple[Hub, Listener]) -> None:
-    """AUDIT-C1, concurrent path: two commands read the unloaded block at the same time; the
+    """Concurrent path: two commands read the unloaded block at the same time; the
     second read's answer arrives after both writes were folded and must not replace them."""
     hub, _ = quiet_hub
     link = connect(hub, fx.MAC_RAW)

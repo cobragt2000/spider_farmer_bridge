@@ -1,7 +1,6 @@
 """Per-panel adaptive-climate opt-in (contract:config:ai_panels).
 
-An empty / unset allow-list captures and learns every qualifying controller, exactly like the
-baseline; a non-empty list restricts capture, learning and the learnable-panel default to those
+An empty / unset allow-list captures and learns every qualifying controller, exactly; a non-empty list restricts capture, learning and the learnable-panel default to those
 slots. The gate is ``Learner._selected`` applied in capture(), learn_all() and learnable_panels().
 """
 from __future__ import annotations
@@ -34,7 +33,7 @@ async def test_learn_all_empty_list_learns_every_controller(monkeypatch):
     learner = Learner(None, _two_panel_view(), None, [], lambda *_: None)
     monkeypatch.setattr(learner, "learn_panel", fake_panel)
     await learner.learn_all()
-    assert learned == ["dp1", "dp2"]                      # baseline: all
+    assert learned == ["dp1", "dp2"]                      # original: all
 
 
 async def test_learn_all_allow_list_restricts_to_chosen_slots(monkeypatch):

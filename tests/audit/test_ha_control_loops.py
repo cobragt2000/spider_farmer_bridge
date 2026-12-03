@@ -1,6 +1,5 @@
 """AUDIT (HA layer): smart control and env outlets actuating real devices.
 
-Each test pinned a finding of audit/2-ha.md as an expected failure; the findings are fixed and
 the tests are regression tests now.
 """
 from __future__ import annotations
@@ -44,7 +43,7 @@ def _outlet_writes(link: Any, n: int) -> list[dict[str, Any]]:
 
 async def test_smart_control_holds_while_its_humidity_device_is_offline(
         hass: HomeAssistant) -> None:
-    """AUDIT-H1: an offline humidity device is no reading; the loop holds its last command."""
+    """An offline humidity device is no reading; the loop holds its last command."""
     entry = make_entry(options={"smart_control": {CB_LC: {
         "enabled": True, "target": 50, "deadband": 5, "min_off_s": 0, "min_on_s": 0,
         "humidity": "sensor.sf_dp2_humidity"}}})
@@ -73,7 +72,7 @@ async def test_smart_control_holds_while_its_humidity_device_is_offline(
 
 async def test_light_env_syncs_the_outlet_once_the_strip_is_back(hass: HomeAssistant,
                                                                  freezer: Any) -> None:
-    """AUDIT-H2: the first sync after a restart happens once the strip is back."""
+    """The first sync after a restart happens once the strip is back."""
     freezer.move_to("2026-11-20T11:00:00+00:00")           # 12:00 Berlin: day window
     await hass.config.async_set_time_zone("Europe/Berlin")
     entry = make_entry(options=LIGHT_ENV)
@@ -92,7 +91,7 @@ async def test_light_env_syncs_the_outlet_once_the_strip_is_back(hass: HomeAssis
 
 async def test_light_env_switch_lost_during_a_wifi_drop_is_resent(hass: HomeAssistant,
                                                                   freezer: Any) -> None:
-    """AUDIT-H2: a day->night switch that could not be sent is sent when the strip is back."""
+    """A day->night switch that could not be sent is sent when the strip is back."""
     freezer.move_to("2026-11-20T18:55:00+00:00")           # 19:55 Berlin, day window ends 20:00
     await hass.config.async_set_time_zone("Europe/Berlin")
     entry = make_entry(options=LIGHT_ENV)
@@ -120,7 +119,7 @@ async def test_light_env_switch_lost_during_a_wifi_drop_is_resent(hass: HomeAssi
 
 
 async def test_smart_control_prime_is_retried_after_a_failed_send(hass: HomeAssistant) -> None:
-    """AUDIT-H2: a prime that could not be sent (panel not back yet) is sent once it is back."""
+    """A prime that could not be sent (panel not back yet) is sent once it is back."""
     entry = make_entry(options={"smart_control": {CB_LC: {
         "enabled": True, "target": 55, "deadband": 5, "min_off_s": 0, "min_on_s": 0}}})
     await setup_entry(hass, entry)
@@ -141,7 +140,7 @@ async def test_smart_control_prime_is_retried_after_a_failed_send(hass: HomeAssi
 
 async def test_bad_smart_control_setting_does_not_stop_the_env_outlets(
         hass: HomeAssistant, freezer: Any) -> None:
-    """AUDIT-H3: one smart-control entry with a bad setting does not stop the env outlets."""
+    """One smart-control entry with a bad setting does not stop the env outlets."""
     freezer.move_to("2026-11-20T11:00:00+00:00")
     await hass.config.async_set_time_zone("Europe/Berlin")
     # sf.set_smart_control stores ``settings`` unvalidated (e.g. a template that rendered

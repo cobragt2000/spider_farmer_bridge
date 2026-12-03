@@ -1,6 +1,6 @@
 """Shared test setup.
 
-baseline/ is a read-only reference copy; importing it must not leave __pycache__ folders there.
+original/ is a read-only reference copy; importing it must not leave __pycache__ folders there.
 """
 import sys
 

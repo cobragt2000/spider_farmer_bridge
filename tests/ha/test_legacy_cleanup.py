@@ -1,4 +1,4 @@
-"""The one-time removal of pre-4.x monolith files left behind by an in-place HACS update."""
+"""The one-time removal of pre-4.x releases files left behind by an in-place HACS update."""
 from __future__ import annotations
 
 from pathlib import Path

@@ -4,8 +4,8 @@
 (heater automation, mister + fan together, lamp 3 W/% + 4.72 W, 0.1 °C report-on-change sensor,
 ±3 W disturbance). Truth: loss 14.4 W/K, heater +3.22 K at 46.5 W, lamp +5.52 K at 25 %. The
 pinned values are what the code gave when the heat model was added (closed loop biases the loss
-~5 % high, audit/4-ki.md F3); the tolerances only absorb numerical noise across numpy versions.
-The private real-tent extracts are never used in tests (analyse/ki/evaluate_feature.py).
+~5 % high, F3); the tolerances only absorb numerical noise across numpy versions.
+The private real-tent extracts are never used in tests.
 """
 from __future__ import annotations
 

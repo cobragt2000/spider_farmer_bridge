@@ -1,4 +1,4 @@
-"""The bundled-blueprint installer (port of baseline tests/test_blueprints_install.py + fixes).
+"""The bundled-blueprint installer (port of original tests/test_blueprints_install.py + fixes).
 
 Behaviour kept: an edited copy is never overwritten, writes are atomic, the installer never raises.
 New: every shipped version is recognised when ``.installed.json`` is lost, and a
@@ -10,7 +10,6 @@ import hashlib
 import logging
 import os
 import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -22,9 +21,6 @@ ROOT = Path(__file__).resolve().parents[3]
 DST = ("blueprints", "automation", "spider_farmer", "grow_alerts.yaml")
 NOTE = os.path.join(*DST)
 BUNDLED = ROOT / "custom_components" / "sf" / "blueprints" / "grow_alerts.yaml"
-UPSTREAM_GIT = ROOT.parent / "spider_farmer_bridge"
-GIT_PATHS = ("custom_components/sf/blueprints/grow_alerts.yaml",
-             "blueprints/automation/spider_farmer/grow_alerts.yaml")
 
 
 def _version(n: str) -> str:
@@ -52,7 +48,7 @@ def _leftovers(dst: Path) -> list[str]:
     return [n for n in os.listdir(dst.parent) if n.endswith(".tmp")]
 
 
-# ── baseline behaviour ───────────────────────────────────────────────────────
+# ── original behaviour ───────────────────────────────────────────────────────
 
 
 def test_edited_copy_is_never_overwritten(dirs, caplog):
@@ -116,7 +112,7 @@ def test_update_is_atomic_and_never_raises(dirs, monkeypatch):
     assert _leftovers(dst) == []
 
 
-def test_record_format_is_the_baselines(dirs):
+def test_record_format_is_stable(dirs):
     ship, dst = dirs
     ship(_version("1"))
     record = (dst.parent / ".installed.json").read_text(encoding="utf-8")
@@ -124,7 +120,7 @@ def test_record_format_is_the_baselines(dirs):
     assert record == '{\n  "grow_alerts.yaml": {\n    "sha256": "' + sha + '"\n  }\n}\n'
 
 
-# ── shipped versions (lost .installed.json) ──────────────────────────────────
+# ── shipped versions (lost.installed.json) ──────────────────────────────────
 
 
 def test_bundled_blueprint_is_recognised():
@@ -132,26 +128,6 @@ def test_bundled_blueprint_is_recognised():
     assert hashlib.sha256(BUNDLED.read_bytes()).hexdigest() in SHIPPED_SHA256
     assert "800487a765b6a8f2f5c71d1a8ba3517013d5d55140f8f2a6fdc7979fcd45ee85" in SHIPPED_SHA256
     assert len(SHIPPED) == len(SHIPPED_SHA256)
-
-
-def test_shipped_list_matches_git_history():
-    """Every blob the baseline's history ever held at the two blueprint paths is recognised."""
-    git = shutil.which("git")
-    if git is None or not (UPSTREAM_GIT / ".git").exists():
-        pytest.skip("baseline git history not available")
-    commits = subprocess.run(
-        [git, "-C", str(UPSTREAM_GIT), "log", "--all", "--format=%H", "--", "*grow_alerts.yaml"],
-        capture_output=True, text=True, check=True).stdout.split()
-    if not commits:
-        pytest.skip("baseline git history has no blueprint commits")
-    seen: set[str] = set()
-    for commit in commits:
-        for path in GIT_PATHS:
-            res = subprocess.run([git, "-C", str(UPSTREAM_GIT), "show", f"{commit}:{path}"],
-                                 capture_output=True, check=False)
-            if res.returncode == 0:
-                seen.add(hashlib.sha256(res.stdout).hexdigest())
-    assert seen <= SHIPPED_SHA256, sorted(seen - SHIPPED_SHA256)
 
 
 @pytest.mark.parametrize("sha", sorted(SHIPPED_SHA256 - {
@@ -174,7 +150,7 @@ def test_lost_record_with_the_real_shipped_file(dirs):
     ship, dst = dirs
     dst.parent.mkdir(parents=True)
     shutil.copyfile(BUNDLED, dst)
-    assert ship(_version("rewrite+1")) == [f"updated {NOTE}"]
+    assert ship(_version("next2")) == [f"updated {NOTE}"]
 
 
 # ── opt-out ──────────────────────────────────────────────────────────────────

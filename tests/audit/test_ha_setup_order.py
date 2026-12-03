@@ -1,7 +1,7 @@
 """AUDIT (HA layer): device frames processed before the env-outlet/mirror configuration is applied.
 
-The baseline applied ``strip_sensors``, ``smart_control`` and ``outlet_env`` (__init__.py:369-373)
-before it started the device server (:421). The rewrite starts the listener and the hub first
+The original code applied ``strip_sensors``, ``smart_control`` and ``outlet_env``
+before it started the device server. This build starts the listener and the hub first
 (``__init__.py`` transport.start / hub.start) and applies them only after the features are loaded
 and the platforms are forwarded, so a frame that arrives in between is decoded without them.
 """
@@ -19,7 +19,7 @@ ADOPTED = {"enabled": True, "mode": "Temperature", "_auto": True, "dir": "Heatin
 
 async def test_frames_during_setup_see_the_env_outlet_configuration(
         hass: HomeAssistant, monkeypatch: Any) -> None:
-    """AUDIT-H9: mirror/env-outlet settings are applied before the listener starts."""
+    """Mirror/env-outlet settings are applied before the listener starts."""
     hass.states.async_set("sensor.ext_t", "20.0", {"unit_of_measurement": "°C"})
     isolate(hass)
     entry = make_entry(options={

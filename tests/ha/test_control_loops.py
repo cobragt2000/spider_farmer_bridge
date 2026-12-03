@@ -1,4 +1,4 @@
-"""Control loops on their real paths (AUDIT-H13): the 15 s timer, the debounced input watch,
+"""Control loops on their real paths: the 15 s timer, the debounced input watch,
 refused sends while the device is online, bad settings, and °F.
 
 ``tests/ha/test_features.py`` calls ``tick()`` directly with every device online, and

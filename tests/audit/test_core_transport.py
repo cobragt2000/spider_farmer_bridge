@@ -1,8 +1,6 @@
 """Audit (core): transport resource limits and the upstream loop.
 
 Real loopback sockets like tests/core/test_transport.py.
-Regression tests: each pinned an AUDIT-C finding as a strict xfail until it was fixed.
-See audit/1-core.md and audit/OPEN-LIVE.md.
 """
 from __future__ import annotations
 
@@ -58,7 +56,7 @@ async def test_upstream_pointing_back_at_the_bridge_serves_the_device_locally() 
     # e.g. a DNS override for sf.mqtt.spider-farmer.com that HA itself also uses, plus a
     # 8883 -> 8000 redirect with masquerade (README "Same subnet? Enable Masquerade/SNAT"):
     # the bridge's cloud leg lands on its own listener and passes the certificate check,
-    # because the bundled server.pem validates against upstream_ca.pem (analyse/1 §4 item 3).
+    # because the bundled server.pem validates against upstream_ca.pem.
     cfg = TransportConfig(listen_host="127.0.0.1", listen_port=port, upstream_host="127.0.0.1",
                           upstream_port=port, limits=limits)
     srv = TransportServer(handler, cfg, _server_ctx(), upstream_ctx())

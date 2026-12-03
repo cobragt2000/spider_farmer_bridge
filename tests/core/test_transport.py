@@ -1,7 +1,7 @@
 """Transport: CONNECT-first state machine, relay, local broker, probe, takeover, limits.
 
 Real asyncio sockets on 127.0.0.1. The cloud is a local TLS server presenting the bundled
-``server.pem`` (it validates against ``upstream_ca.pem``, analyse/1 §4 item 3), so the cloud leg
+``server.pem`` (it validates against ``upstream_ca.pem``), so the cloud leg
 runs the real certificate check; only the hostname check is off because the test cloud listens on
 127.0.0.1.
 """

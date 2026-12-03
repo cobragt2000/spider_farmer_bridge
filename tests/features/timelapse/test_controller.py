@@ -1,4 +1,4 @@
-"""One instance's capture loop, resume, clear and export (baseline tests/test_timelapse.py)."""
+"""One instance's capture loop, resume, clear and export (original tests/test_timelapse.py)."""
 from __future__ import annotations
 
 import asyncio
@@ -29,7 +29,7 @@ async def test_capture_writes_frame(make_ctrl, camera, tmp_path):
     assert status["frame_count"] == 1 and status["last_error"] is None
     assert status["camera"] == "camera.grow"
     assert re.match(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d", status["last_capture"])
-    assert "+" not in status["last_capture"]            # naive local time, as the baseline
+    assert "+" not in status["last_capture"]            # naive local time
 
 
 async def test_frame_names_use_the_ha_time_zone(make_ctrl, tmp_path, hass):
@@ -228,7 +228,7 @@ async def test_tick_crash_still_rearms(make_ctrl, hass, tmp_path, monkeypatch):
 
 
 async def test_interval_override_is_persisted_and_reported(make_ctrl, hass, tmp_path):
-    """Fix: the baseline forgot ``timelapse_start(interval)`` on restart and showed the option."""
+    """Fix: the original code forgot ``timelapse_start(interval)`` on restart and showed the option."""
     inst = instance(tmp_path, interval=300)
     ctrl = make_ctrl(inst)
     await ctrl.async_start(interval=60)
@@ -266,7 +266,7 @@ async def test_override_is_clamped(make_ctrl, tmp_path):
 
 
 async def test_apply_config_does_not_restart_a_stopped_capture(make_ctrl, tmp_path):
-    """Fix: the baseline restarted whenever the stored ``enabled`` flag was on."""
+    """Fix: the original code restarted whenever the stored ``enabled`` flag was on."""
     ctrl = make_ctrl(instance(tmp_path, enabled=True))
     await ctrl.async_start()
     await ctrl.async_stop()
@@ -418,7 +418,7 @@ async def test_export_needs_one_of_our_sessions(make_ctrl, tmp_path):
 
 
 async def test_export_timeout_kills_ffmpeg(make_ctrl, hass, tmp_path, monkeypatch):
-    """Fix: the baseline waited on ffmpeg forever."""
+    """Fix: the original code waited on ffmpeg forever."""
     _session_with_frames(tmp_path)
     procs = []
 
@@ -464,7 +464,7 @@ def test_export_timeout_scales_with_frames():
 
 
 @pytest.mark.parametrize("fps", [0, 1, 30, 99])
-def test_ffmpeg_args_match_baseline(fps):
+def test_ffmpeg_args_are_exact(fps):
     args = export.ffmpeg_args("/media/x/20260101-000000", fps, "/media/x/out.mp4")
     assert args[1:] == ["-y", "-framerate", str(max(1, min(60, fps))), "-pattern_type", "glob",
                         "-i", "/media/x/20260101-000000/*.jpg", "-c:v", "libx264",

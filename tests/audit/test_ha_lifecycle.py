@@ -25,7 +25,7 @@ def _port_free(port: int) -> bool:
 
 
 async def test_failed_setup_releases_the_listener(hass: HomeAssistant, monkeypatch: Any) -> None:
-    """AUDIT-H7: an exception after the bind stops the runtime and releases the port."""
+    """An exception after the bind stops the runtime and releases the port."""
     isolate(hass)
     entry = make_entry()
     entry.add_to_hass(hass)
@@ -47,7 +47,7 @@ async def test_failed_setup_releases_the_listener(hass: HomeAssistant, monkeypat
 
 
 def test_diag_sweep_only_deletes_diagnostic_logs(tmp_path: Path) -> None:
-    """AUDIT-H8 (inherited): only files of the log's own naming scheme are swept."""
+    """(inherited) Only files of the log's own naming scheme are swept."""
     old = time.time() - 40 * 86400
     keep = ["configuration.yaml", "configuration.log", "configuration-notes.txt",
             "configuration-3.20.0-20260101-000000.log.bak"]

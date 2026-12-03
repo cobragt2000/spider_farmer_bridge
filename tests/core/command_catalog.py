@@ -2,7 +2,7 @@
 
 Captured once from the full entity model as ``(unique_field, field, subfield, value)`` rows with
 representative values, and stored next to this file in ``command_catalog.json``, so the command
-contract test (``test_command_contract.py``) can run every entity command through the rewrite's
+contract test (``test_command_contract.py``) can run every entity command through this build's
 builders. Regenerate the JSON only when an entity gains or renames a command field.
 """
 from __future__ import annotations

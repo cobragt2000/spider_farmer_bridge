@@ -1,4 +1,4 @@
-"""Helpers for the HA-level tests: set up the rewrite and drive devices through the hub."""
+"""Helpers for the HA-level tests: set up this build and drive devices through the hub."""
 from __future__ import annotations
 
 import json

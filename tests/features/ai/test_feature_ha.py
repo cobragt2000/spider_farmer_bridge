@@ -1,4 +1,4 @@
-"""Adaptive climate in a test Home Assistant (ports of baseline tests/test_ai_ha.py + the HA glue).
+"""Adaptive climate in a test Home Assistant (ports of original tests/test_ai_ha.py + the HA glue).
 
 The feature runs against a small stand-in runtime: the real entity registry and state machine,
 a fake hub adapter (cached values, online flags, published payloads). One test sets up the whole
@@ -145,7 +145,7 @@ async def test_store_path_end_to_end(hass, config_dir, caplog):
         assert body["store_enabled"] is True and body["store_rows"] == 2
         assert set(body) >= {"confidence", "models", "samples", "steps", "last_fit", "days",
                              "store_recent", "store_recent_s", "store_bytes", "profiles"}
-        # rewrite: the heat model (2 captures: not enough data yet), refit period, parts
+        # this build: the heat model (2 captures: not enough data yet), refit period, parts
         assert body["thermal"] == {"status": "pending", "reason": "no_data", "unit": "°C",
                                    "confidence": 0.0}
         assert body["refit_s"] == 3600.0 and set(body["confidence_parts"]) == {
@@ -210,7 +210,7 @@ async def test_old_model_files_removed_at_setup(hass, config_dir):
 
 
 async def test_fahrenheit_display_on_the_store_path(hass, config_dir):
-    """Learned in °C, shown in the unit the tent sensor is displayed in (ai_learn.py:598)."""
+    """Learned in °C, shown in the unit the tent sensor is displayed in."""
     rt = _runtime(hass, {"ai_learn": True, "ai_store": True})
     store = AiStore(":memory:")
     fill(store, tent(1500, 31))
@@ -339,7 +339,7 @@ async def test_capture_stores_celsius_for_a_fahrenheit_intake(hass, config_dir):
 
 
 async def test_day_night_split_with_a_grow_light_on_a_role_tagged_outlet(hass, config_dir):
-    """Port of the baseline test: a role "light" outlet drives the day/night split."""
+    """Port of the original code test: a role "light" outlet drives the day/night split."""
     fields = {**FIELDS, ("switch", "outlet_3"): "on", ("select", "outlet_3_mode"): "Manual"}
     rt = _runtime(hass, {"ai_learn": True, "ai_store": True, "card_options": {
         MAC: {"ai_outlet_roles": json.dumps({"dp1:outlet_3": "light"})}}}, fields=fields)
@@ -358,7 +358,7 @@ async def test_day_night_split_with_a_grow_light_on_a_role_tagged_outlet(hass, c
     store.close()
 
 
-# ── heat model, honest confidence, cadence (DEVIATIONS.md "Adaptive climate: ...") ──
+# ── heat model, honest confidence, cadence ("Adaptive climate: ...") ──
 
 
 async def test_ai_sensor_carries_the_new_attributes_and_keeps_the_old_ones(
@@ -414,7 +414,7 @@ async def test_learning_pass_runs_hourly_and_capture_keeps_its_cadence(hass, con
             if step == 25:
                 assert len(passes) == 1                     # first pass 20 s after setup
             if step == 300:
-                assert len(passes) == 1                     # rewrite: no 15-s refits any more
+                assert len(passes) == 1                     # this build: no 15-s refits any more
         assert len(passes) == 2                             # hourly
         assert len(captures) == 5                           # the 5-s capture timer fired each time
         assert P.REFIT_S == F.LIVE_S == 3600.0

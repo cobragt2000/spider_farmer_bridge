@@ -1,7 +1,7 @@
 """Behaviour of the bundled "Spider Farmer - Grow Alerts" automation blueprint.
 
-Ported unchanged from baseline tests/test_blueprint_grow_alerts.py: the blueprint file is kept
-byte-identical to the baseline, so the same behaviour spec runs against the rewrite's copy.
+Ported unchanged from original tests/test_blueprint_grow_alerts.py: the blueprint file is kept
+byte-identical to the original code, so the same behaviour spec runs against this build's copy.
 
 Each test builds an automation from the blueprint file in this repo and drives it
 with plain states / events and a frozen clock. Alerts are observed through the

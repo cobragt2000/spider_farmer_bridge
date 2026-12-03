@@ -1,7 +1,5 @@
 """Audit (core): lifecycle of the transport and the hub's per-session work.
 
-Regression tests: each pinned an AUDIT-C finding as a strict xfail until it was fixed.
-See audit/1-core.md and audit/OPEN-LIVE.md.
 """
 from __future__ import annotations
 

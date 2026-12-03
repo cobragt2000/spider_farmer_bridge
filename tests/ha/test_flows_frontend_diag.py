@@ -179,8 +179,7 @@ async def test_diag_log_lines_feed_the_corpus_importer(hass: HomeAssistant) -> N
 
 
 async def test_ai_zone_accepts_a_power_sensor_as_external_input(hass: HomeAssistant) -> None:
-    """rewrite: the heat model learns a metered heater from its power (DEVIATIONS.md "Adaptive
-    climate: power sensors as inputs"); the stored zone keeps the baseline's shape."""
+    """this build: the heat model learns a metered heater from its power ("Adaptive climate: power sensors as inputs"); the stored zone keeps the original shape."""
     entry = await setup_entry(hass)
     await device(hass, entry, CB)
     hass.states.async_set("sensor.heater_power", "93", {"device_class": "power",

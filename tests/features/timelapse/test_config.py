@@ -1,4 +1,4 @@
-"""Instance settings and the configure merge (baseline timelapse.py:124-237, __init__.py:1534)."""
+"""Instance settings and the configure merge."""
 from __future__ import annotations
 
 import os

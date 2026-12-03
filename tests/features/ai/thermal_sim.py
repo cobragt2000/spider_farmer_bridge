@@ -1,6 +1,6 @@
 """A tent with a known two-store heat model: ground truth for the heat-model tests.
 
-Truth (calibrated on a real 1 x 1 x 1.8 m tent in a cellar, audit/4-ki.md F3 / analyse/ki/sim_tent.py)::
+Truth (calibrated on a real 1 x 1 x 1.8 m tent in a cellar, F3 /)::
 
     C_a dT_a/dt = K (T_m - T_a) + U_a (T_c - T_a) + P_heat + P_lamp - P_mist + q
     C_m dT_m/dt = K (T_a - T_m) + U_m (T_c - T_m)

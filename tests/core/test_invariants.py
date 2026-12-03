@@ -1,4 +1,4 @@
-"""One test per invariant of analyse/1-proxy-protokoll.md §3, named after it.
+"""One test per invariant of §3, named after it.
 
 Invariants that live in other tests are referenced from here by a test with the same name that
 runs the essential check again, so ``pytest -k invariant_`` lists all 36.

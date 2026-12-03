@@ -25,7 +25,7 @@ def test_profile_save_list_load_delete_roundtrip():
     # Load into a FRESH panel (merge) — the dataset copies over.
     added = s.load_profile(pid, "dp2", now=10_000.0)
     assert added == 6                                  # 3 ts × 2 keys
-    # rewrite: re-timed to end PROFILE_GAP_S before "now" (empty panel), spacing kept (M4).
+    # this build: re-timed to end PROFILE_GAP_S before "now" (empty panel), spacing kept (M4).
     end = 10_000.0 - PROFILE_GAP_S
     assert [x.t for x in s.samples("dp2", ["temperature"])] == [end - 240.0, end - 120.0, end]
     # Replace: loading again with replace clears dp2 first (no duplication).
@@ -294,7 +294,7 @@ def test_retention_purge_keeps_rows_loaded_from_a_profile():
         s.append("dp1", old + i * 60, {"temperature": 24.0, "blower": 50.0})
     pid = s.save_profile("last grow", "dp1", {})
     s.reset(None)
-    s.load_profile(pid, "dp1", now=50_000.0)          # rewrite: re-timed before "now" (M4)
+    s.load_profile(pid, "dp1", now=50_000.0)          # this build: re-timed before "now" (M4)
     shift = 50_000.0 - PROFILE_GAP_S - (old + 9 * 60)
     for i in range(5):                                    # old live rows: purgeable
         s.append("dp1", 500.0 + i, {"temperature": 22.0})
@@ -440,7 +440,7 @@ def test_legacy_fahrenheit_store_is_converted_to_celsius_once(tmp_path):
     assert abs(got.outputs["ambient_temperature"] - 10.0) < 1e-9    # 50 °F
     assert got.metrics["humidity"] == 60.0 and got.outputs["blower"] == 40.0
     s.load_profile(1, "dp1")
-    # rewrite: the profile row is re-timed before the panel's data (M4), so it comes first
+    # this build: the profile row is re-timed before the panel's data (M4), so it comes first
     # (at a negative time in this synthetic store, hence the explicit since_ts).
     assert abs(s.samples("dp1", ["temperature"], -1e9)[0].metrics["temperature"] - 20.0) < 1e-9
     s.close()

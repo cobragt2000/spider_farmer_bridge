@@ -55,7 +55,7 @@ async def test_services_route_to_the_instance(make_feature, hass, tmp_path):
     assert ctrl.status()["interval_s"] == 120
     await feat.async_stop("grow")
     assert not ctrl.capturing
-    await feat.async_start("missing", None)             # unknown ids are ignored (baseline)
+    await feat.async_start("missing", None)             # unknown ids are ignored
     await feat.async_clear("grow")
     await feat.async_unload()
 

@@ -18,7 +18,7 @@ BERLIN = ZoneInfo("Europe/Berlin")
 
 
 def test_next_aligned_boundaries():
-    """Baseline tests/test_timelapse.py:526 (naive wall-clock input)."""
+    """Baseline tests/ (naive wall-clock input)."""
     d = datetime
     assert next_aligned(d(2026, 1, 1, 13, 52, 10), 300) == d(2026, 1, 1, 13, 55, 0)
     assert next_aligned(d(2026, 1, 1, 14, 12, 0), 900) == d(2026, 1, 1, 14, 15, 0)
@@ -53,10 +53,9 @@ def _walk(start_utc: datetime, interval: int, offset: int = 0, until_h: float = 
 
 
 def test_start_inside_the_fall_back_hour_is_not_in_the_past():
-    """Reproduced baseline bug: 02:10 CET (second pass) gave 02:15 CEST, an hour ago.
+    """Reproduced original bug: 02:10 CET (second pass) gave 02:15 CEST, an hour ago.
 
-    The wall times of the second pass were used by the first pass (frame names are wall-clock,
-    AUDIT-H6), so the next capture is the first boundary after the repeated hour.
+    The wall times of the second pass were used by the first pass (frame names are wall-clock), so the next capture is the first boundary after the repeated hour.
     """
     now = datetime(2026, 10, 25, 1, 10, tzinfo=UTC).astimezone(BERLIN)
     assert now.fold == 1
@@ -95,7 +94,7 @@ def test_retry_backoff():
 
 
 def test_relative_delays_are_added_in_utc():
-    """Retry and align-off add real seconds (baseline added wall-clock time across DST)."""
+    """Retry and align-off add real seconds (original added wall-clock time across DST)."""
     now = datetime(2026, 10, 25, 1, 10, tzinfo=UTC)          # 02:10 CET, second pass
     nxt = next_capture(now, BERLIN, 300, align=False)
     assert nxt.astimezone(UTC) - now == timedelta(seconds=300)

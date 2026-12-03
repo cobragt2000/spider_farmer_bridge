@@ -1,4 +1,4 @@
-"""Naming: one computation for creation and slot reconcile (analyse/2 §5 item 2)."""
+"""Naming: one computation for creation and slot reconcile."""
 from __future__ import annotations
 
 import pytest
@@ -40,7 +40,7 @@ def test_reconcile_index_matches_creation_for_every_entity(dtype: str) -> None:
 
 @pytest.mark.parametrize("lang", ["en", "de"])
 async def test_reconcile_keeps_ids_in_any_language(hass: HomeAssistant, lang: str) -> None:
-    """Reproduction from analyse/test_de_reconcile.py: German renamed 40 entities."""
+    """Reproduction from German renamed 40 entities."""
     hass.config.language = lang
     entry = await setup_entry(hass)
     await device(hass, entry, CB, FRAME)

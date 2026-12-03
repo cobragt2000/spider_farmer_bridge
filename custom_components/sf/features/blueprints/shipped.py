@@ -8,9 +8,6 @@ ref, up to and including c85ef64 (v3.20.53, the vendored ``original/``). Command
     git log --all --format=%h -- '*grow_alerts.yaml'
     git show <commit>:<path> | shasum -a 256
 
-``tests/features/blueprints/test_install.py::test_shipped_list_matches_git_history`` re-derives the
-set from git when the history is available and always checks the vendored original file.
-
 The original code hard-coded only the first two, so a copy from
 3.20.52 or later counted as "edited" forever once ``.installed.json`` was lost (Low).
 Releases are named; the two unreleased commits on ``main`` between 3.20.51 and 3.20.52 are listed

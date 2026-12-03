@@ -27,7 +27,7 @@ async def test_light_brightness_command_uses_the_read_block(hass: HomeAssistant)
 
 
 async def test_outlet_mode_select_rolls_back_on_failure(hass: HomeAssistant) -> None:
-    """The baseline left the swapped entities in place when the write failed (§5 item 8)."""
+    """The original code left the swapped entities in place when the write failed."""
     entry = await setup_entry(hass, allow_control=False)
     await device(hass, entry, STRIP, STRIP_FRAME)
     with pytest.raises(HomeAssistantError):
@@ -53,7 +53,7 @@ async def test_leaf_vpd_follows_hub_values_and_offset(hass: HomeAssistant) -> No
     await hass.async_block_till_done()
     frame(entry, link, "getDevSta", {**CB_FRAME, "sensor": {"temp": 30.0, "humi": 61.0}})
     await hass.async_block_till_done()
-    assert hass.states.get("sensor.sf_dp1_leaf_vpd").state != second  # still follows (§5 item 7)
+    assert hass.states.get("sensor.sf_dp1_leaf_vpd").state != second  # still follows
     await unload(hass, entry)
 
 

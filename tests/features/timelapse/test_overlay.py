@@ -1,4 +1,4 @@
-"""Overlay text layout and the Pillow burn (baseline tests/test_timelapse.py, Phase 3)."""
+"""Overlay text layout and the Pillow burn (original tests/test_timelapse.py, Phase 3)."""
 from __future__ import annotations
 
 import os

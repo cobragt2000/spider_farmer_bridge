@@ -22,8 +22,8 @@ def _touch(path: Path, data: bytes = b"x", age_days: float = 0) -> None:
 
 
 def test_retention_keeps_exported_videos(tmp_path: Path) -> None:
-    """AUDIT-H5: retention ('Keep frames for (days)') never deletes exported videos."""
-    # What a baseline install looks like after a few months: the frames were swept, the export
+    """Retention ('Keep frames for (days)') never deletes exported videos."""
+    # What an original install looks like after a few months: the frames were swept, the export
     # the user made to keep the grow (and the sidecar) kept the session folder alive.
     _touch(tmp_path / SESSION / "grow_1.mp4", age_days=60)
     _touch(tmp_path / SESSION / files.ENV_FILE, b'{"stamp": "20260301-080000"}\n', age_days=60)
@@ -33,7 +33,7 @@ def test_retention_keeps_exported_videos(tmp_path: Path) -> None:
 
 
 def test_fall_back_hour_frames_get_distinct_names() -> None:
-    """AUDIT-H6: frames are named by local wall time, so the repeated hour is captured once."""
+    """Frames are named by local wall time, so the repeated hour is captured once."""
     tz = ZoneInfo("Europe/Berlin")
     now = datetime(2026, 10, 24, 23, 55, tzinfo=UTC)        # 01:55 CEST, before the change
     stamps: list[str] = []

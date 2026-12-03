@@ -18,7 +18,7 @@ def _sf_tasks() -> set[str]:
 
 
 async def test_reload_three_times_leaks_nothing(hass: HomeAssistant) -> None:
-    """analyse/2 §5 items 3 and 4: listeners and tasks of a reloaded entry are gone."""
+    """ items 3 and 4: listeners and tasks of a reloaded entry are gone."""
     entry = make_entry(options={CONF_STRIP_SENSORS: {STRIP_LC: {
         "source": "external", "temp": "sensor.ext_t", "humi": "sensor.ext_h"}}})
     hass.states.async_set("sensor.ext_t", "21.0", {"unit_of_measurement": "°C"})
@@ -55,7 +55,7 @@ async def test_reload_three_times_leaks_nothing(hass: HomeAssistant) -> None:
 
 
 async def test_bind_failure_is_retried(hass: HomeAssistant) -> None:
-    """A taken port raises ConfigEntryNotReady (the baseline returned False, §5 item 4)."""
+    """A taken port raises ConfigEntryNotReady (the original code returned False)."""
     with socket.socket() as blocker:
         blocker.bind(("0.0.0.0", 0))
         blocker.listen()
@@ -73,7 +73,7 @@ async def test_bind_failure_is_retried(hass: HomeAssistant) -> None:
 
 
 async def test_listen_port_change_reloads(hass: HomeAssistant) -> None:
-    """Changing the port in the options rebinds (the baseline ignored it, §5 item 4)."""
+    """Changing the port in the options rebinds (the original code ignored it)."""
     entry = await setup_entry(hass)
     first = entry.runtime_data
     with socket.socket() as s:
@@ -87,7 +87,7 @@ async def test_listen_port_change_reloads(hass: HomeAssistant) -> None:
 
 
 async def test_runtime_option_writes_do_not_reapply(hass: HomeAssistant) -> None:
-    """Slot assignment etc. write the options without re-running the live appliers (§5 item 5)."""
+    """Slot assignment etc. write the options without re-running the live appliers."""
     entry = await setup_entry(hass)
     rt = entry.runtime_data
     applied: list[str] = []

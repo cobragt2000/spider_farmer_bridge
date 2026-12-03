@@ -119,7 +119,7 @@ def test_predict_rate_matches_model():
     m = fit_metric_model(_synth(), "temperature", DEVICES)
     outs = {"blower": 50.0, "heater": 0.0}
     expected = m.drift + m.gains["blower"] * 50.0
-    # rewrite: predict_rate was unused (analyse/3 §3 Low); the helper keeps the formula checked.
+    # this build: predict_rate was unused (Low); the helper keeps the formula checked.
     assert abs(predict_rate(m, outs) - expected) < 1e-9
 
 

@@ -1,9 +1,9 @@
 """The two-store heat model (features/ai/thermal.py) on a synthetic tent with known truth.
 
-DEVIATIONS.md "Adaptive climate: heat model". Ground truth: tests/features/ai/thermal_sim.py
+ "Adaptive climate: heat model". Ground truth: tests/features/ai/thermal_sim.py
 (steady loss 14.4 W/K, fast time constant ~25 min, heater 93 W cycling, lamp 3 W/%, mister -20 W).
 Tolerances are what the fit achieves on 5 days of 0.1 °C report-on-change readings with a ±3 W
-disturbance (open loop); closed loop is biased (audit/4-ki.md F3) and only checked loosely.
+disturbance (open loop); closed loop is biased (F3) and only checked loosely.
 """
 from __future__ import annotations
 

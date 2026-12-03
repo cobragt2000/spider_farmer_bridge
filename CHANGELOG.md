@@ -24,6 +24,13 @@ plan-light, card and time-display work that followed the rewrite.
 - **Manual control can opt a light out of a running plan.** Switching a plan-controlled light to
   Manual — or changing its brightness from an automation or a card tile — releases it from the
   plan (its PPFD settings are kept), so manual control sticks until you put it back on the plan.
+- **Smart Irrigation blueprint.** A second self-installing automation blueprint, **Spider
+  Farmer - Smart Irrigation**, waters one pot from its soil-moisture probe when it is confirmed
+  dry and inside a watering window (any time, fixed hours, while a light is on, or relative to
+  the Spider Farmer light schedule). Two modes — **pulse to a target %** or a **fixed run time,
+  then settle** (for probes that lag the actual watering) — with optional tank recirculation and
+  safety guards (pulse cap, no-response stop, cool-down, stale-probe guard, pumps off on
+  restart). Based on peterwiki13's PR #35, with the fixed-run-time mode added.
 
 ### Changed
 - **Re-architected into a modular layout** (`core/`, `features/` and `ha/` packages, and a

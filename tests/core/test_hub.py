@@ -97,7 +97,7 @@ async def test_confirm_read_after_write_and_after_app_write() -> None:
     link.responder = None
     await asyncio.sleep(0.05)
     assert link.reads()[-1] == ["device", "fan"]
-    # an app write seen on the cloud leg is confirmed the same way (MP:1435)
+    # an app write seen on the cloud leg is confirmed the same way
     payload = b'{"method":"setConfigField","params":{"keyPath":["device","blower"],"blower":{}}}'
     hub.cloud_publish(link, mqtt.Publish("SF/GGS/CB/API/DOWN/X", payload, 0, False, False, None))
     await asyncio.sleep(0.05)
@@ -176,7 +176,7 @@ async def test_connect_sequence_and_time_zone_sync() -> None:
     assert reads[1:9] == [["device", m] for m in ("light", "light2", "fan", "blower", "heater",
                                                   "humidifier", "dehumidifier")] + [["target"]]
     assert reads[9:12] == ["getConfigFile", "getAlarmLog", "getDevOpLog"]
-    # a panel whose target/calibration/alarm never arrive is retried 3x (MP:1991)
+    # a panel whose target/calibration/alarm never arrive is retried 3x
     assert reads[12:] == [["target"], "getConfigFile"] * 3
     await hub.stop()
 

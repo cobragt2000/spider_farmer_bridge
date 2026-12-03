@@ -1,7 +1,5 @@
 """Audit (core): command builders that can put an invalid or incomplete block on the wire.
 
-Regression tests: each pinned an AUDIT-C finding as a strict xfail until it was fixed.
-See audit/1-core.md and audit/OPEN-LIVE.md.
 """
 from __future__ import annotations
 
@@ -12,12 +10,12 @@ from custom_components.sf.core.protocol import envelope
 from tests.core import fixtures as fx
 from tests.core.hubkit import config_responder, connect, detect, make_hub
 
-# ── AUDIT-C3: set_outlet_schedule sends an incomplete outlet object ─────────────────────────
+# ──: set_outlet_schedule sends an incomplete outlet object ─────────────────────────
 
 
 def test_outlet_schedule_write_is_a_complete_object() -> None:
     cs = fx.loaded_store()
-    # A Manual outlet reports a minimal object (baseline CH:778 comment, v3.19.131).
+    # A Manual outlet reports a minimal object (original comment, v3.19.131).
     cs.load(st.OUTLET, {"O1": {"modeType": 0, "mOnOff": 1}}, "getConfigField")
     ctx = fx.context(cs)
     mode_write = cm.build_command("outlet_1_mode", None, "Time Slot", ctx)
@@ -29,7 +27,7 @@ def test_outlet_schedule_write_is_a_complete_object() -> None:
     assert "cycleTime" in obj, "Time Slot write without cycleTime (firmware reverts to Manual)"
 
 
-# ── AUDIT-C4: non-finite numbers ────────────────────────────────────────────────────────────
+# ──: non-finite numbers ────────────────────────────────────────────────────────────
 
 
 def test_nan_target_is_refused_not_sent() -> None:
@@ -72,7 +70,7 @@ async def test_hub_execute_never_raises_for_a_bad_value() -> None:
         await hub.stop()
 
 
-# ── AUDIT-C15: outlet on/off writes values that were never read ────────────────────────────
+# ──: outlet on/off writes values that were never read ────────────────────────────
 
 
 def test_outlet_power_writes_only_what_was_read() -> None:

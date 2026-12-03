@@ -84,7 +84,7 @@ def test_result_keeps_devices_separate_attaches_forecast_and_caches_slow():
         samples.append(Sample(i * 60.0, {"temperature": temp}, {"a": a, "b": b}))
     res = learn_samples(samples, ["temperature"], ["a", "b"])
     assert "groups" not in res
-    assert res["models"]["temperature"]["groups"] == []      # rewrite: per model, none here
+    assert res["models"]["temperature"]["groups"] == []      # this build: per model, none here
     assert list(res["models"]["temperature"]["gains"]) == ["a", "b"]   # kept separate
     assert res["models"]["temperature"]["forecast"]["status"] == "passed"
     assert "a" in res["steps"]["temperature"] and "b" in res["steps"]["temperature"]
@@ -92,8 +92,8 @@ def test_result_keeps_devices_separate_attaches_forecast_and_caches_slow():
     # Re-using cached slow results: no "_slow" returned, forecast still attached.
     again = learn_samples(samples, ["temperature"], ["a", "b"], slow=slow)
     assert "_slow" not in again and again["models"]["temperature"]["forecast"]["status"] == "passed"
-    # rewrite: the published confidence is the forecast skill (DEVIATIONS.md "Adaptive climate:
-    # confidence from forecast skill"); the baseline halved its volume x R² score on a failed
+    # this build: the published confidence is the forecast skill ("Adaptive climate:
+    # confidence from forecast skill"); the original code halved its volume x R² score on a failed
     # test. A failed test without horizon skills scores 0.
     failed = {"steps": {}, "selftest": {"all": {"temperature": {"status": "failed", "skill": -0.3,
                                                                 "windows": 20, "horizon_min": 15}}}}

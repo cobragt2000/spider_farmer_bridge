@@ -1,4 +1,4 @@
-"""The feature inside the real integration (baseline test_timelapse.py:1020)."""
+"""The feature inside the real integration."""
 from __future__ import annotations
 
 import socket

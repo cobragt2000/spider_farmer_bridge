@@ -368,6 +368,52 @@ Then **Create automation → Use blueprint → Spider Farmer - Grow Alerts**, pi
 for the checks you want (all optional), set the thresholds, and choose how to be notified.
 Create one automation per tent if you run several.
 
+## Irrigation blueprint
+
+A second ready-made blueprint, **Spider Farmer - Smart Irrigation**, waters one pot from its
+own soil-moisture probe — the way a grower waters by hand, and only when the pot is really
+dry. A pot is watered once its probe has stayed **below the start level for a confirmation
+time** (a short spike — the plant drinking, or a noisy reading — doesn't reset the count), and
+only inside the **watering window** you choose:
+
+- **Any time**, **between fixed hours**, **only while a light / switch is on**, or **relative
+  to the lights** — e.g. from 1 h before lights-on until 30 min before lights-off, read from
+  the Spider Farmer light schedule so it follows any photoperiod (12/12, 20/4, or a 13/13
+  "super cycle" whose times move every day).
+
+It waters in one of two modes:
+
+- **Pulse to target (smart)** — short pulses with a soak time between them until the probe
+  reaches a target moisture %, optionally making the first pulses longer (they wet the dry
+  substrate on the way to the probe).
+- **Fixed run time, then settle** — run the pump once for a set time, then hold for a settle
+  delay so it doesn't re-water while a slow probe catches up. Use this when the probe **lags
+  the watering** (in organic soil the reading can take an hour or more to move), where
+  pulse-to-target would overshoot or stall.
+
+Optional **tank recirculation** runs a stirring / recirc pump before each pulse (stopping a
+few seconds before the watering pump draws). **Safety first:** a pulse cap, a "no response"
+stop (empty tank, a blocked line, or a probe outside the wet zone), a cool-down after a stop,
+no watering on an unavailable / stale / out-of-range probe, and every pump forced **off** when
+Home Assistant starts. Notify on **start**, **finished** and **problems** by the same channels
+as the Alerts blueprint.
+
+**It installs itself**, the same way — the integration copies it into
+`config/blueprints/automation/spider_farmer/` on startup (never clobbering your edits). Or
+import it by hand with **Blueprints → Import blueprint** and:
+
+```
+https://github.com/cobragt2000/spider_farmer_bridge/blob/main/custom_components/sf/blueprints/smart_irrigation.yaml
+```
+
+Then **Create automation → Use blueprint → Spider Farmer - Smart Irrigation**, pick the pot's
+probe (e.g. `sensor.sf_<panel>_soil1_moisture`) and its pump (an outlet of the Spider Farmer
+strip, e.g. `switch.sf_<strip>_outlet_2`), and set the window, mode and safety limits. One
+automation per pot.
+
+*Based on [peterwiki13](https://github.com/peterwiki13)'s Smart Irrigation contribution (PR
+#35), with a "fixed run time, then settle" mode added for probes that lag the watering.*
+
 ## Screenshots
 
 **Devices & entities** — everything modeled from live device evidence:

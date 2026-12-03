@@ -1,0 +1,687 @@
+blueprint:
+  name: Spider Farmer - Smart Irrigation
+  description: >
+    Waters one pot from its soil-moisture probe, the way a grower does it by
+    hand — and only when it is really dry. A pot is watered when its probe has
+    stayed BELOW the start level for a confirmation time (short spikes, e.g. the
+    plant drinking or a noisy reading, don't reset the count), and only inside
+    the watering window: always, fixed hours, or **relative to the lights**
+    (e.g. from 1 h before lights-on until 30 min before lights-off, read from the
+    Spider Farmer light schedule so it follows any photoperiod — 12/12, 20/4 or
+    a 13/13 "super cycle" whose times move every day). It then waters in short
+    pulses with a soak time between them until the probe reaches the target,
+    optionally making the first pulses longer (they only wet the dry substrate
+    on the way to the probe). Optional: run a recirculation / stirring pump in
+    the nutrient tank before the first pulse and before each pulse, stopping it
+    a few seconds before the watering pump draws. Safety first: a pulse cap, a
+    "no response" stop (tank empty, ring or drip line blocked, probe outside the
+    wet zone), a cool-down after a stop, no watering on an unavailable / stale /
+    out-of-range probe, and every pump forced OFF when Home Assistant starts.
+    One automation per pot; pick your pot's probe (e.g.
+    sensor.sf_<panel>_soil1_moisture) and its pump (e.g. an outlet of the
+    Spider Farmer power strip, switch.sf_<strip>_outlet_2).
+  domain: automation
+  homeassistant:
+    min_version: 2024.10.0
+  source_url: https://github.com/cobragt2000/spider_farmer_bridge/blob/main/custom_components/sf/blueprints/smart_irrigation.yaml
+  input:
+    pot:
+      name: Pot
+      icon: mdi:sprout
+      input:
+        pot_name:
+          name: Pot / plant name
+          description: Shown in the notifications.
+          default: Pot 1
+          selector:
+            text: {}
+        moisture_sensor:
+          name: Soil-moisture probe
+          description: The pot's moisture probe (e.g. sensor.sf_<panel>_soil1_moisture).
+          selector:
+            entity:
+              filter:
+                domain: sensor
+        pump:
+          name: Watering pump
+          description: >
+            The switch that runs this pot's pump (e.g. an outlet of the Spider
+            Farmer power strip). Set that outlet to Manual in the Spider Farmer
+            app so only this automation drives it.
+          selector:
+            entity:
+              filter:
+                domain: [switch, input_boolean]
+
+    when:
+      name: When to water
+      icon: mdi:water-percent
+      input:
+        start_below:
+          name: Start watering below
+          description: >
+            Moisture (%) the probe must stay below. Tip: watch how the probe dries
+            down — most pots dry fast through a middle band and then almost
+            stall; starting a little above that stall avoids hours of a "parked"
+            plant.
+          default: 35
+          selector:
+            number: { min: 1, max: 95, step: 0.5, mode: box, unit_of_measurement: "%" }
+        confirm_for:
+          name: Must stay below for
+          description: >
+            How long the probe must stay below the start level before watering.
+            Stops a single low reading from starting the pump.
+          default: { hours: 0, minutes: 15, seconds: 0 }
+          selector:
+            duration: {}
+        spike_tolerance:
+          name: Ignore spikes shorter than
+          description: >
+            While confirming, a reading back above the start level only resets
+            the count if it stays above for this long. 0 = any reading above
+            resets it.
+          default: { hours: 0, minutes: 2, seconds: 0 }
+          selector:
+            duration: {}
+        target:
+          name: Stop at
+          description: Moisture (%) to reach. Pulses stop once the probe reads this or more.
+          default: 52
+          selector:
+            number: { min: 2, max: 99, step: 0.5, mode: box, unit_of_measurement: "%" }
+
+    window:
+      name: Watering window
+      icon: mdi:clock-outline
+      collapsed: true
+      input:
+        window_mode:
+          name: Water
+          description: >
+            "Relative to the lights" reads the light's Time Slot schedule from
+            the two Spider Farmer text entities below (light_1_schedule_start /
+            _stop), so it moves with any photoperiod. A pot that dries outside the
+            window is watered as soon as the window opens.
+          default: always
+          selector:
+            select:
+              mode: list
+              options:
+                - { value: always, label: "Any time" }
+                - { value: fixed, label: "Between fixed times" }
+                - { value: light_schedule, label: "Relative to the lights (Spider Farmer light schedule)" }
+                - { value: light_on, label: "Only while a light / switch is ON" }
+        fixed_start:
+          name: Fixed — from
+          default: "06:00:00"
+          selector:
+            time: {}
+        fixed_end:
+          name: Fixed — until
+          description: May be earlier than "from" (window across midnight).
+          default: "22:00:00"
+          selector:
+            time: {}
+        light_start_text:
+          name: Lights — schedule start entity
+          description: >
+            e.g. text.sf_<panel>_light_1_schedule_start (or light_1_ppfd_start if
+            the light runs in PPFD mode).
+          default: ""
+          selector:
+            entity:
+              filter:
+                domain: text
+        light_stop_text:
+          name: Lights — schedule stop entity
+          description: e.g. text.sf_<panel>_light_1_schedule_stop (or light_1_ppfd_stop).
+          default: ""
+          selector:
+            entity:
+              filter:
+                domain: text
+        light_start_offset:
+          name: Lights — start, hours from lights-on
+          description: -1 = one hour BEFORE the lights come on (the plant starts the day with water); +1 = one hour after.
+          default: -1
+          selector:
+            number: { min: -6, max: 6, step: 0.25, mode: box, unit_of_measurement: h }
+        light_stop_before:
+          name: Lights — last watering, hours before lights-off
+          default: 0.5
+          selector:
+            number: { min: 0, max: 12, step: 0.25, mode: box, unit_of_measurement: h }
+        light_entity:
+          name: Light / switch for "only while ON"
+          default: ""
+          selector:
+            entity:
+              filter:
+                domain: [light, switch, binary_sensor, input_boolean]
+
+    pulses:
+      name: Pulses
+      icon: mdi:water-pump
+      input:
+        pulse_seconds:
+          name: Pulse length
+          default: 15
+          selector:
+            number: { min: 2, max: 600, step: 1, mode: box, unit_of_measurement: s }
+        soak_time:
+          name: Soak time between pulses
+          description: >
+            Time for the water to spread and reach the probe before deciding on
+            the next pulse. In organic soil the probe often needs 10-15 min to
+            react to a pulse.
+          default: { hours: 0, minutes: 15, seconds: 0 }
+          selector:
+            duration: {}
+        max_pulses:
+          name: Pulse cap (safety)
+          description: Never more pulses than this in one watering.
+          default: 9
+          selector:
+            number: { min: 1, max: 50, step: 1, mode: box }
+        long_first_pulses:
+          name: Longer first pulses
+          description: >
+            How many of the first pulses of each watering are longer. In a dry pot
+            the first water only wets the substrate on its way to the probe (the
+            probe doesn't move for the first 2-6 pulses); longer first pulses get
+            there sooner, the rest stay short so the target isn't overshot.
+            0 = all pulses the same.
+          default: 0
+          selector:
+            number: { min: 0, max: 5, step: 1, mode: box }
+        long_factor:
+          name: How much longer
+          default: 2
+          selector:
+            number: { min: 1, max: 4, step: 0.25, mode: box, unit_of_measurement: "×" }
+        water_mode:
+          name: Watering mode
+          description: >
+            "Pulse to target" waters in short pulses and stops when the probe reaches the
+            target — best when the probe reacts within a soak time. "Fixed run time" instead
+            runs the pump once for a set time and then waits (settle), for grows where the
+            probe only catches up an hour or more later, so pulsing to a target would stall or
+            overshoot. In fixed mode the Pulse / soak / target / first-pulse settings above are
+            ignored; it uses the two below.
+          default: pulse
+          selector:
+            select:
+              mode: list
+              options:
+                - { value: pulse, label: "Pulse to target (smart)" }
+                - { value: fixed, label: "Fixed run time, then settle" }
+        run_time:
+          name: Fixed mode — run the pump for
+          description: Fixed mode only. How long to run the pump each watering.
+          default: { hours: 0, minutes: 3, seconds: 0 }
+          selector:
+            duration: {}
+        settle_time:
+          name: Fixed mode — settle (wait before watering again)
+          description: >
+            Fixed mode only. After a run, don't water again for this long — time for the water
+            to work down and the probe to catch up, so the pot isn't re-watered while the
+            reading lags. If it's still below the start level after the settle, it waters again.
+          default: { hours: 2, minutes: 0, seconds: 0 }
+          selector:
+            duration: {}
+
+    recirculation:
+      name: Tank recirculation (optional)
+      icon: mdi:sync
+      collapsed: true
+      input:
+        recirc_pump:
+          name: Recirculation / stirring pump
+          description: >
+            Optional. Keeps organic nutrients mixed: runs before the first pulse
+            and in the last minutes of each soak, and stops a few seconds before
+            every pulse so the tank is mixed but still when the pump draws. Leave
+            empty to skip.
+          default: ""
+          selector:
+            entity:
+              filter:
+                domain: [switch, input_boolean]
+        recirc_before_first:
+          name: Run before the first pulse
+          default: { hours: 0, minutes: 6, seconds: 0 }
+          selector:
+            duration: {}
+        recirc_before_each:
+          name: Run in the last part of each soak
+          default: { hours: 0, minutes: 2, seconds: 0 }
+          selector:
+            duration: {}
+        recirc_pause:
+          name: Stop it this long before each pulse
+          default: 10
+          selector:
+            number: { min: 0, max: 120, step: 1, mode: box, unit_of_measurement: s }
+
+    safety:
+      name: Safety
+      icon: mdi:shield-check
+      collapsed: true
+      input:
+        no_response_pulses:
+          name: Stop if the probe hasn't moved after
+          description: >
+            If the probe has risen less than 2 % after this many pulses, stop and
+            notify (tank empty, ring / drip line blocked, probe outside the wet
+            zone…). 0 = off. Set it above the number of pulses your pot needs
+            before the probe reacts.
+          default: 0
+          selector:
+            number: { min: 0, max: 50, step: 1, mode: box }
+        cooldown:
+          name: Cool-down after a stop
+          description: >
+            After the pulse cap or a "no response" stop, don't try again for this
+            long (never loops pulses forever).
+          default: { hours: 2, minutes: 0, seconds: 0 }
+          selector:
+            duration: {}
+        probe_stale_after:
+          name: Probe is stale after
+          description: Don't water if the probe hasn't reported for this long.
+          default: { hours: 1, minutes: 0, seconds: 0 }
+          selector:
+            duration: {}
+
+    notifications:
+      name: Notifications
+      icon: mdi:bell-ring
+      collapsed: true
+      input:
+        notify_on:
+          name: Notify on
+          default: [problem]
+          selector:
+            select:
+              multiple: true
+              options:
+                - { value: start, label: "Watering started" }
+                - { value: done, label: "Watering finished" }
+                - { value: problem, label: "Problems (cap reached, no response, bad probe)" }
+        enable_persistent:
+          name: Persistent notification (in Home Assistant)
+          default: true
+          selector:
+            boolean: {}
+        mobile_notify_device:
+          name: Device to notify
+          description: The device running the Home Assistant Companion app. Leave empty to skip.
+          default: ""
+          selector:
+            device:
+              integration: mobile_app
+        extra_actions:
+          name: Extra actions (optional)
+          description: >
+            Anything else to run on every notification (Telegram, a light, a
+            webhook…). Available: {{ irr_event }} (start / done / problem),
+            {{ irr_title }} and {{ irr_message }}.
+          default: []
+          selector:
+            action: {}
+
+# One run = one watering (confirmation → wait for the window → pulses → stop).
+# Triggers while a run is busy are ignored: the run already handles it.
+mode: single
+max_exceeded: silent
+
+triggers:
+  - trigger: numeric_state
+    id: dry
+    entity_id: !input moisture_sensor
+    below: !input start_below
+  # Catches a pot that is already dry (after a restart, or when the window opens).
+  - trigger: time_pattern
+    id: check
+    minutes: /5
+  - trigger: homeassistant
+    id: ha_start
+    event: start
+
+variables:
+  pot_name: !input pot_name
+  probe: !input moisture_sensor
+  pump: !input pump
+  start_below: !input start_below
+  target: !input target
+  window_mode: !input window_mode
+  fixed_start: !input fixed_start
+  fixed_end: !input fixed_end
+  light_start_text: !input light_start_text
+  light_stop_text: !input light_stop_text
+  light_start_offset: !input light_start_offset
+  light_stop_before: !input light_stop_before
+  light_entity: !input light_entity
+  pulse_seconds: !input pulse_seconds
+  max_pulses: !input max_pulses
+  long_first_pulses: !input long_first_pulses
+  long_factor: !input long_factor
+  water_mode: !input water_mode
+  run_time_in: !input run_time
+  settle_in: !input settle_time
+  recirc: !input recirc_pump
+  has_recirc: "{{ (recirc | default('') | string | trim) | length > 0 }}"
+  recirc_pause: !input recirc_pause
+  no_response_pulses: !input no_response_pulses
+  notify_on: !input notify_on
+  enable_persistent: !input enable_persistent
+  mobile_notify_device: !input mobile_notify_device
+  mobile_service: >-
+    {%- set n = device_attr(mobile_notify_device, 'name') if mobile_notify_device else none -%}
+    {%- if n -%}notify.{{ ('mobile_app_' ~ n) | slugify }}{%- endif -%}
+  confirm_for_in: !input confirm_for
+  spike_in: !input spike_tolerance
+  soak_in: !input soak_time
+  recirc_first_in: !input recirc_before_first
+  recirc_each_in: !input recirc_before_each
+  cooldown_in: !input cooldown
+  stale_in: !input probe_stale_after
+  # Duration inputs → seconds. The duration selector may omit `days`, and an
+  # older saved value may be a "HH:MM:SS" string; both are handled.
+  duration_secs: >-
+    {%- set ns = namespace(out=[]) -%}
+    {%- for d in [confirm_for_in, spike_in, soak_in, recirc_first_in, recirc_each_in, cooldown_in, stale_in, run_time_in, settle_in] -%}
+    {%- if d is mapping -%}
+    {%- set s = (d.get('days', 0) | float(0)) * 86400 + (d.get('hours', 0) | float(0)) * 3600 + (d.get('minutes', 0) | float(0)) * 60 + (d.get('seconds', 0) | float(0)) -%}
+    {%- elif d is number -%}
+    {%- set s = d -%}
+    {%- else -%}
+    {%- set t = as_timedelta(d | string) -%}
+    {%- set s = t.total_seconds() if t is not none else 0 -%}
+    {%- endif -%}
+    {%- set ns.out = ns.out + [[s | round(0, 'ceil') | int, 0] | max] -%}
+    {%- endfor -%}
+    {{ ns.out }}
+  confirm_secs: "{{ duration_secs[0] }}"
+  spike_secs: "{{ duration_secs[1] }}"
+  soak_secs: "{{ duration_secs[2] }}"
+  recirc_first_secs: "{{ duration_secs[3] if has_recirc else 0 }}"
+  recirc_each_secs: "{{ [duration_secs[4], duration_secs[2]] | min if has_recirc else 0 }}"
+  cooldown_secs: "{{ duration_secs[5] }}"
+  stale_secs: "{{ duration_secs[6] }}"
+  run_secs: "{{ duration_secs[7] }}"
+  settle_secs: "{{ duration_secs[8] }}"
+  # The longest pulse (used by the stuck-pump guard).
+  longest_pulse: "{{ (pulse_seconds | float(15)) * ([long_factor | float(1), 1] | max if (long_first_pulses | int(0)) > 0 else 1) }}"
+
+# The watering window, as a template that reads `lead_min` (open that many
+# minutes early — used to start the recirculation before the window opens).
+# Relative to the lights: d = minutes from lights-on, wrapped into [-6 h, +18 h),
+# so a schedule across midnight (e.g. 15:30 → 04:30) and a negative offset both
+# work, and between two light periods the window always refers to the NEXT one.
+# (Spider Farmer controllers run Time Slot schedules across midnight.)
+conditions:
+  - alias: Probe dry right now (or HA is starting)
+    condition: template
+    value_template: >-
+      {%- set v = states(probe) | float(none) -%}
+      {{ trigger.id == 'ha_start' or (v is not none and v < (start_below | float(0))) }}
+
+actions:
+  - alias: Home Assistant start — every pump OFF (a pump can't be left running by a restart)
+    if: "{{ trigger.id == 'ha_start' }}"
+    then:
+      - action: homeassistant.turn_off
+        continue_on_error: true
+        target:
+          entity_id: "{{ [pump] + ([recirc] if has_recirc else []) }}"
+      - stop: Pumps off after start
+
+  - alias: Probe sane? (reports, in range, not stale)
+    variables:
+      probe_ok: &probe_ok >-
+        {%- set s = states[probe] -%}
+        {%- set v = s.state | float(none) if s is not none else none -%}
+        {%- set seen = (s.last_reported if (s is not none and s.last_reported is defined) else (s.last_updated if s is not none else none)) -%}
+        {{ v is not none and 2 < v < 98 and seen is not none
+           and (as_timestamp(now()) - as_timestamp(seen)) < (stale_secs | float(3600)) }}
+  - if: "{{ not probe_ok }}"
+    then:
+      - variables:
+          irr_event: problem
+          irr_title: "{{ pot_name }} — not watering"
+          irr_message: >-
+            {{ pot_name }}: the probe {{ state_attr(probe, 'friendly_name') or probe }} reads
+            "{{ states(probe) }}" (unavailable, out of range or not reporting). Not watering.
+      - &notify
+        alias: Notify
+        if: "{{ irr_event in notify_on }}"
+        then:
+          - if: "{{ enable_persistent }}"
+            then:
+              - action: persistent_notification.create
+                continue_on_error: true
+                data:
+                  notification_id: "sf_irrigation_{{ this.entity_id | replace('.', '_') }}"
+                  title: "{{ irr_title }}"
+                  message: "{{ irr_message }}"
+          - if: "{{ mobile_service != '' }}"
+            then:
+              - action: "{{ mobile_service }}"
+                continue_on_error: true
+                data:
+                  title: "{{ irr_title }}"
+                  message: "{{ irr_message }}"
+          - alias: Extra user actions
+            continue_on_error: true
+            choose: []
+            default: !input extra_actions
+      - delay: "{{ [stale_secs | int(3600), 600] | max }}"
+      - stop: Probe not usable
+
+  # ---- 1. Confirmation: the probe must STAY below the start level -------------
+  # A reading above only counts if it stays above for `spike_secs`. The last
+  # `recirc_first_secs` of the confirmation already run the recirculation (if the
+  # window is open then), so the tank is mixed when the first pulse comes.
+  - alias: Confirm — first part
+    wait_for_trigger:
+      - trigger: numeric_state
+        entity_id: !input moisture_sensor
+        above: !input start_below
+        for: !input spike_tolerance
+    timeout: "{{ [confirm_secs | int(0) - recirc_first_secs | int(0), 0] | max }}"
+    continue_on_timeout: true
+  - if: "{{ wait.trigger is not none }}"
+    then:
+      - stop: Back above the start level — not dry
+  - variables:
+      lead_min: "{{ recirc_first_secs | int(0) / 60 }}"
+      window_soon: &window >-
+        {%- set lead = lead_min | float(0) -%}
+        {%- if window_mode == 'fixed' -%}
+          {%- set a = today_at(fixed_start) - timedelta(minutes=lead) -%}
+          {%- set b = today_at(fixed_end) -%}
+          {%- set n = now() -%}
+          {{ (a <= n < b) if (today_at(fixed_start) < b) else (n >= a or n < b) }}
+        {%- elif window_mode == 'light_schedule' -%}
+          {%- set s = states(light_start_text) if light_start_text else '' -%}
+          {%- set e = states(light_stop_text) if light_stop_text else '' -%}
+          {%- if s is match('^[0-9]{1,2}:[0-9][0-9]') and e is match('^[0-9]{1,2}:[0-9][0-9]') -%}
+            {%- set sm = (s.split(':')[0] | int) * 60 + (s.split(':')[1][:2] | int) -%}
+            {%- set em = (e.split(':')[0] | int) * 60 + (e.split(':')[1][:2] | int) -%}
+            {%- set nm = now().hour * 60 + now().minute -%}
+            {%- set d = ((nm - sm + 360) % 1440) - 360 -%}
+            {%- set dur = (em - sm) % 1440 -%}
+            {{ dur > 0 and d >= (light_start_offset | float(0)) * 60 - lead and d < dur - (light_stop_before | float(0)) * 60 }}
+          {%- else -%}false{%- endif -%}
+        {%- elif window_mode == 'light_on' -%}
+          {{ light_entity != '' and states(light_entity) in ['on', 'home', 'open'] }}
+        {%- else -%}true{%- endif -%}
+  - if: "{{ has_recirc and window_soon and recirc_first_secs | int(0) > 0 }}"
+    then:
+      - action: homeassistant.turn_on
+        continue_on_error: true
+        target:
+          entity_id: "{{ recirc }}"
+  - alias: Confirm — last part
+    wait_for_trigger:
+      - trigger: numeric_state
+        entity_id: !input moisture_sensor
+        above: !input start_below
+        for: !input spike_tolerance
+    timeout: "{{ [confirm_secs | int(0), recirc_first_secs | int(0)] | min }}"
+    continue_on_timeout: true
+  - if: "{{ wait.trigger is not none }}"
+    then:
+      - if: "{{ has_recirc }}"
+        then:
+          - action: homeassistant.turn_off
+            continue_on_error: true
+            target:
+              entity_id: "{{ recirc }}"
+      - stop: Back above the start level — not dry
+
+  # ---- 2. Wait for the watering window (recirculation starts early) -----------
+  - variables:
+      lead_min: 0
+      window_open: *window
+  - if: "{{ not window_open }}"
+    then:
+      - if: "{{ has_recirc }}"
+        then:
+          - action: homeassistant.turn_off
+            continue_on_error: true
+            target:
+              entity_id: "{{ recirc }}"
+      - if: "{{ has_recirc and recirc_first_secs | int(0) > 0 }}"
+        then:
+          - variables:
+              lead_min: "{{ recirc_first_secs | int(0) / 60 }}"
+          - wait_template: *window
+            timeout: { hours: 24 }
+            continue_on_timeout: false
+          - action: homeassistant.turn_on
+            continue_on_error: true
+            target:
+              entity_id: "{{ recirc }}"
+      - variables:
+          lead_min: 0
+      - wait_template: *window
+        timeout: { hours: 24 }
+        continue_on_timeout: false
+      - alias: Still dry now that the window is open?
+        if: >-
+          {%- set v = states(probe) | float(none) -%}
+          {{ v is none or v >= (start_below | float(0)) }}
+        then:
+          - if: "{{ has_recirc }}"
+            then:
+              - action: homeassistant.turn_off
+                continue_on_error: true
+                target:
+                  entity_id: "{{ recirc }}"
+          - stop: Watered by other means while waiting
+
+  # ---- 3. Pulses until the target (or a safety stop) --------------------------
+  - variables:
+      start_level: "{{ states(probe) | float(0) }}"
+      started_at: "{{ now().isoformat() }}"
+      irr_event: start
+      irr_title: "{{ pot_name }} — watering"
+      irr_message: >-
+        {{ pot_name }}: {{ states(probe) }} % (below {{ start_below }} % for
+        {{ (confirm_secs | int(0) / 60) | round(0) | int }} min).
+        {%- if water_mode == 'fixed' %} Running the pump {{ (run_secs | int(0) / 60) | round(1) }} min.
+        {%- else %} Watering to {{ target }} %.{%- endif %}
+  - *notify
+  - repeat:
+      sequence:
+        - alias: Recirculation off and still before the pulse
+          if: "{{ has_recirc and is_state(recirc, 'on') }}"
+          then:
+            - action: homeassistant.turn_off
+              continue_on_error: true
+              target:
+                entity_id: "{{ recirc }}"
+            - delay: { seconds: "{{ recirc_pause | int(10) }}" }
+        - variables:
+            this_pulse: >-
+              {%- if water_mode == 'fixed' -%}{{ run_secs | int(180) }}
+              {%- else -%}{{ ((pulse_seconds | float(15)) * (([long_factor | float(1), 1] | max)
+                 if repeat.index <= (long_first_pulses | int(0)) else 1)) | round(1) }}{%- endif -%}
+        - action: homeassistant.turn_on
+          target:
+            entity_id: "{{ pump }}"
+        - delay: { seconds: "{{ this_pulse }}" }
+        - action: homeassistant.turn_off
+          target:
+            entity_id: "{{ pump }}"
+        - alias: Make sure the pump is really off
+          if: "{{ not is_state(pump, 'off') }}"
+          then:
+            - delay: { seconds: 2 }
+            - action: homeassistant.turn_off
+              continue_on_error: true
+              target:
+                entity_id: "{{ pump }}"
+        - alias: Soak (the recirculation runs in its last part) — skipped in fixed mode
+          if: "{{ water_mode != 'fixed' and has_recirc and recirc_each_secs | int(0) > 0 }}"
+          then:
+            - delay: { seconds: "{{ [soak_secs | int(0) - recirc_each_secs | int(0), 0] | max }}" }
+            - if: "{{ repeat.index < (max_pulses | int(9)) and states(probe) | float(0) < (target | float(100)) }}"
+              then:
+                - action: homeassistant.turn_on
+                  continue_on_error: true
+                  target:
+                    entity_id: "{{ recirc }}"
+            - delay: { seconds: "{{ recirc_each_secs | int(0) }}" }
+          else:
+            - delay: { seconds: "{{ soak_secs | int(0) if water_mode != 'fixed' else 0 }}" }
+      until:
+        - condition: template
+          value_template: >-
+            {%- set level = states(probe) | float(none) -%}
+            {%- set no_response = (no_response_pulses | int(0)) > 0 and repeat.index >= (no_response_pulses | int(0))
+                 and (level is none or level < (start_level | float(0)) + 2) -%}
+            {{ water_mode == 'fixed' or level is none or level >= (target | float(100)) or no_response or repeat.index >= (max_pulses | int(9)) }}
+
+  - alias: Everything off
+    action: homeassistant.turn_off
+    continue_on_error: true
+    target:
+      entity_id: "{{ [pump] + ([recirc] if has_recirc else []) }}"
+  - variables:
+      end_level: "{{ states(probe) | float(none) }}"
+      reached: "{{ water_mode == 'fixed' or (end_level is not none and end_level >= (target | float(100))) }}"
+      no_response: >-
+        {{ water_mode != 'fixed' and not reached and (no_response_pulses | int(0)) > 0
+           and (end_level is none or end_level < (start_level | float(0)) + 2) }}
+      minutes: "{{ ((as_timestamp(now()) - as_timestamp(started_at)) / 60) | round(0) | int }}"
+      irr_event: "{{ 'done' if reached else 'problem' }}"
+      irr_title: "{{ pot_name }} — {{ 'watered' if reached else 'stopped before the target' }}"
+      irr_message: >-
+        {%- if water_mode == 'fixed' -%}
+        {{ pot_name }}: ran the pump {{ (run_secs | int(0) / 60) | round(1) }} min
+        ({{ start_level }} → {{ end_level }} %). Next watering no sooner than
+        {{ (settle_secs | int(0) / 60) | round(0) | int }} min (the probe catches up slowly).
+        {%- elif reached -%}
+        {{ pot_name }}: {{ start_level }} → {{ end_level }} % in {{ minutes }} min.
+        {%- elif no_response -%}
+        {{ pot_name }}: the probe barely moved ({{ start_level }} → {{ end_level }} %) after
+        {{ no_response_pulses }} pulses. Tank empty, ring / drip line blocked or probe outside
+        the wet zone? Next try in {{ (cooldown_secs | int(0) / 60) | round(0) | int }} min.
+        {%- else -%}
+        {{ pot_name }}: pulse cap reached at {{ end_level }} % (target {{ target }} %,
+        started at {{ start_level }} %). Next try in {{ (cooldown_secs | int(0) / 60) | round(0) | int }} min.
+        {%- endif -%}
+  - *notify
+  - alias: Settle (fixed mode) or cool-down after a stop (never re-waters too soon)
+    choose:
+      - conditions: "{{ water_mode == 'fixed' }}"
+        sequence:
+          - delay: { seconds: "{{ settle_secs | int(0) }}" }
+      - conditions: "{{ not reached }}"
+        sequence:
+          - delay: { seconds: "{{ cooldown_secs | int(0) }}" }

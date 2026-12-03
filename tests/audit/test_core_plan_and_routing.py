@@ -1,7 +1,5 @@
 """Audit (core): plan cache replaced by a partial config file; outlet routing trusts any "panel".
 
-Regression tests: each pinned an AUDIT-C finding as a strict xfail until it was fixed.
-See audit/1-core.md and audit/OPEN-LIVE.md.
 """
 from __future__ import annotations
 
@@ -20,7 +18,7 @@ async def test_partial_config_file_does_not_forget_the_plan() -> None:
         device_frame(hub, link, {"method": "getConfigFile",
                                  "data": {"configFile": {"plan": copy.deepcopy(fx.PLAN),
                                                          "target": fx.TARGET}}})
-        # A config file without "plan" (shape used by the baseline's own tests, e.g.
+        # A config file without "plan" (shape used by the original's own tests, e.g.
         # cb/calibration__calibration_and_substrate_read; or the answer to an app request).
         device_frame(hub, link, {"method": "getConfigFile",
                                  "data": {"configFile": {"device": {"fan": fx.MODULES["fan"]}}}})

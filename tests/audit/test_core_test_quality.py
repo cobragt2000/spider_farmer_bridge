@@ -1,6 +1,6 @@
 """Audit (core tests): checks that existing tests can actually fail.
 
-Regression test for AUDIT-C13 (audit/1-core.md): the invariant-04 behaviour test
+Regression test for: the invariant-04 behaviour test
 (``tests/core/test_transport.py::test_local_mode_stops_on_a_socket_that_died_with_etimedout``)
 used ``contextlib.suppress(OSError)`` around ``asyncio.wait_for``, which also swallowed the
 deadline's ``TimeoutError`` (an OSError), so a local loop that never ends passed. It now uses

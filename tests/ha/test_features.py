@@ -33,7 +33,7 @@ DEHUM = {"modeType": 0, "mOnOff": 0, "mLevel": 0, "level": 0, "timePeriod": [], 
 OUTLETS = {f"O{n}": {"modeType": 0, "mOnOff": 0} for n in range(1, 6)}
 
 
-def test_dehumidifier_decisions_match_the_baseline_rules() -> None:
+def test_dehumidifier_decision_rules() -> None:
     cfg = DehumConfig(target=55, deadband=5, escalate_after_s=300, escalate_drop=1,
                       ease_band=3, min_on_s=120, min_off_s=120)
     s = DehumState(cmd=OFF, since=-1000)
@@ -48,7 +48,7 @@ def test_dehumidifier_decisions_match_the_baseline_rules() -> None:
 
 
 async def test_smart_control_drives_the_dehumidifier_from_hub_state(hass: HomeAssistant) -> None:
-    """Reads the humidity from the hub (not sensor.sf_dp1_humidity by id, §5 item 7)."""
+    """Reads the humidity from the hub (not sensor.sf_dp1_humidity by id)."""
     entry = make_entry(options={"smart_control": {CB_LC: {"enabled": True, "target": 50,
                                                           "deadband": 5, "min_off_s": 0}}})
     await setup_entry(hass, entry)

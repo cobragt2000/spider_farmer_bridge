@@ -1,4 +1,4 @@
-"""Services and the command gate (analyse/2 §5 items 1 and 8)."""
+"""Services and the command gate (items 1 and 8)."""
 from __future__ import annotations
 
 import json
@@ -36,7 +36,7 @@ async def _two_devices(hass: HomeAssistant, **kw: Any) -> Any:
 @pytest.mark.parametrize(("service", "data"), WRITE_CALLS)
 async def test_device_writes_respect_allow_control(hass: HomeAssistant, service: str,
                                                    data: dict[str, Any]) -> None:
-    """The five services that bypassed the switch in the baseline (§5 item 1) and the rest."""
+    """The five services that bypassed the switch in the original code and the rest."""
     entry, cb, strip = await _two_devices(hass, allow_control=False)
     with pytest.raises(HomeAssistantError) as err:
         await hass.services.async_call(DOMAIN, service, data, blocking=True)
@@ -59,7 +59,7 @@ async def test_reboot_and_cleaning_keys(hass: HomeAssistant) -> None:
 
 
 async def test_reboot_of_an_offline_device_raises(hass: HomeAssistant) -> None:
-    """The baseline service ignored an offline device silently (§5 item 8)."""
+    """The original code service ignored an offline device silently."""
     entry, cb, _ = await _two_devices(hass)
     entry.runtime_data.hub.link_closed(cb)
     await hass.async_block_till_done()

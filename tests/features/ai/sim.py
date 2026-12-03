@@ -57,7 +57,7 @@ def tent(n: int = 2500, seed: int = 1, *, intake: bool = True, gap: tuple[int, i
 
 
 def samples(mod: Any, rows: list[Row]) -> list[Any]:
-    """``rows`` as ``mod.Sample`` objects (baseline ai_climate or the rewrite's model)."""
+    """``rows`` as ``mod.Sample`` objects (original ai_climate or this build's model)."""
     return [mod.Sample(r.t, dict(r.metrics), dict(r.outputs)) for r in rows]
 
 

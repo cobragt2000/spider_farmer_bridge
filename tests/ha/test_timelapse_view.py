@@ -1,4 +1,4 @@
-"""The time-lapse frame view keeps the baseline's response headers (timelapse_http.py:75)."""
+"""The time-lapse frame view keeps the original response headers."""
 from __future__ import annotations
 
 from types import SimpleNamespace

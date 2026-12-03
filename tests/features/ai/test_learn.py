@@ -290,7 +290,7 @@ def test_classify_zone_merges_panels_and_external():
     assert pc["dp1"] == 2 and pc["ac5"] == 1 and ext == 1
     # The merged device set encodes + fits like any other (switch + gear + speed).
     vals = encode_snapshot(c, state.get)
-    # rewrite: a switch without a state is unknown (None), not off; the capture pauses on it.
+    # this build: a switch without a state is unknown (None), not off; the capture pauses on it.
     assert vals["ext_1"] == 100.0 and vals["ac5:outlet_1"] is None
 
 
@@ -504,7 +504,7 @@ async def test_forced_pass_waits_and_never_overlaps(monkeypatch):
     # v3.20.52 fix: force=True bypassed the running-pass guard and the first pass to
     # finish cleared it, so a forced pass (profile save/load, clean) ran alongside a
     # scheduled one and the next tick started a third.
-    # rewrite: the guard and caches live on the Learner instead of the bus.
+    # this build: the guard and caches live on the Learner instead of the bus.
     import asyncio
     import types
 

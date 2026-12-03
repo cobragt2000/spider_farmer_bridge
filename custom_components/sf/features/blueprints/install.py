@@ -1,4 +1,4 @@
-"""Copy the bundled Grow Alerts blueprint into ``config/blueprints`` (original blueprints_install.py).
+"""Copy the bundled blueprints into ``config/blueprints`` so Home Assistant can load them.
 
 Home Assistant only loads blueprints from ``config/blueprints/<domain>/``, not from a custom
 integration's folder, so setup copies ours there. Kept from
@@ -39,7 +39,10 @@ from .shipped import SHIPPED_SHA256
 _LOGGER = logging.getLogger(__name__)
 
 # Bundled source (inside the integration) -> destination under config/blueprints.
-BLUEPRINTS: Final = (("grow_alerts.yaml", ("automation", "spider_farmer", "grow_alerts.yaml")),)
+BLUEPRINTS: Final = (
+    ("grow_alerts.yaml", ("automation", "spider_farmer", "grow_alerts.yaml")),
+    ("smart_irrigation.yaml", ("automation", "spider_farmer", "smart_irrigation.yaml")),
+)
 RECORD_NAME: Final = ".installed.json"
 OPT_OUT_SUFFIX: Final = ".disabled"
 

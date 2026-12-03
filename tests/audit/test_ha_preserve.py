@@ -3,7 +3,7 @@
 ``async_setup_entry`` starts a ``Preserver`` whenever ``/config/sf/preserved_registry.json``
 exists, and ``async_unload_entry`` rewrites that file on every unload (preserve_on_remove defaults
 to on). Home Assistant does not unload config entries when it stops, so after a restart the file
-is as old as the last reload/unload. The rewrite added ``disabled_by``/``hidden_by`` to what is
+is as old as the last reload/unload. This build added ``disabled_by``/``hidden_by`` to what is
 applied, so a customisation the user undid since then comes back.
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ async def _restart_without_unload(hass: HomeAssistant, entry, stale: str, path: 
 
 
 async def test_unhidden_entity_stays_visible_after_a_restart(hass: HomeAssistant) -> None:
-    """AUDIT-H4: a stale snapshot does not re-hide an entity the user un-hid since."""
+    """A stale snapshot does not re-hide an entity the user un-hid since."""
     entry = await setup_entry(hass)
     await device(hass, entry, CB)
     reg = er.async_get(hass)
@@ -46,7 +46,7 @@ async def test_unhidden_entity_stays_visible_after_a_restart(hass: HomeAssistant
 
 
 async def test_cleared_name_is_not_refilled_on_restart(hass: HomeAssistant) -> None:
-    """AUDIT-H4: the snapshot is applied once, when an entity is created."""
+    """The snapshot is applied once, when an entity is created."""
     entry = await setup_entry(hass)
     await device(hass, entry, CB)
     reg = er.async_get(hass)

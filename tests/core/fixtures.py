@@ -1,8 +1,7 @@
 """Shared test data: a fully read device configuration and helpers to load it into a store.
 
-The blocks follow the wire layouts documented in baseline/docs/OUTLET_MODES_WIRE.md and the
-baseline tests; every block is "complete" so builder output can be compared with the baseline's
-read-modify-write output when the baseline's caches hold the same blocks.
+The blocks follow the wire layouts documented in original/docs/OUTLET_MODES_WIRE.md and the original code tests; every block is "complete" so builder output can be compared with the original
+read-modify-write output when the original caches hold the same blocks.
 """
 from __future__ import annotations
 

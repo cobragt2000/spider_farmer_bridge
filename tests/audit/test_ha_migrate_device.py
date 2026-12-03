@@ -14,7 +14,7 @@ NEW_LC = NEW.lower()
 
 
 async def test_migration_moves_the_environment_targets_too(hass: HomeAssistant) -> None:
-    """AUDIT-H10 (inherited): the Environment sub-device's entities are migrated as well."""
+    """(inherited) The Environment sub-device's entities are migrated as well."""
     entry = await setup_entry(hass)
     await device(hass, entry, CB)
     await device(hass, entry, NEW)

@@ -1,4 +1,4 @@
-"""HA-level tests of the rewrite (pytest-homeassistant)."""
+"""HA-level tests of this build (pytest-homeassistant)."""
 from __future__ import annotations
 
 import pytest

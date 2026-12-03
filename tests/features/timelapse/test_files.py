@@ -1,4 +1,4 @@
-"""Session folders, frames, sidecar, retention and path guards (baseline tests/test_timelapse.py)."""
+"""Session folders, frames, sidecar, retention and path guards (original tests/test_timelapse.py)."""
 from __future__ import annotations
 
 import json
@@ -187,7 +187,7 @@ def test_retention_only_touches_sf_session_folders(tmp_path):
 
 
 def test_retention_removes_sidecar_and_empty_folders(tmp_path):
-    """Fix M7: an expired session without exports disappears (baseline kept _env.jsonl)."""
+    """Fix M7: an expired session without exports disappears (original kept _env.jsonl)."""
     _touch(tmp_path / S1 / "20260101-090000.jpg", age_days=30)
     _touch(tmp_path / S1 / ENV_LINE, b'{"stamp": "20260101-090000", "temp": "70"}\n', age_days=30)
     files.sweep_retention(str(tmp_path), 7, time.time())
@@ -195,7 +195,7 @@ def test_retention_removes_sidecar_and_empty_folders(tmp_path):
 
 
 def test_retention_never_deletes_exports(tmp_path):
-    """AUDIT-H5: exports are kept like in the baseline; the sidecar of the swept frames goes."""
+    """Exports are kept like in the original code; the sidecar of the swept frames goes."""
     _touch(tmp_path / S1 / "20260101-090000.jpg", age_days=30)
     _touch(tmp_path / S1 / ENV_LINE, b'{"stamp": "20260101-090000", "temp": "70"}\n', age_days=30)
     _touch(tmp_path / S1 / "timelapse_20260101-090000.mp4", age_days=30)

@@ -51,7 +51,7 @@ async def test_keep_offline_off_prunes_unseen_devices_only(hass: HomeAssistant) 
     await hass.async_block_till_done()
     devs = {i for d in dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
             for _, i in d.identifiers}
-    # The connected panel keeps its Environment sub-device (the baseline removed it).
+    # The connected panel keeps its Environment sub-device (the original code removed it).
     assert devs == {f"ggs_{CB_LC}", f"ggs_{CB_LC}_env"}
     await unload(hass, entry)
 

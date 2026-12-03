@@ -1,8 +1,8 @@
-"""Contract: every command an entity of the baseline can send yields a payload or a documented refusal.
+"""Contract: every command an entity of the original code can send yields a payload or a documented refusal.
 
-The catalog is generated from baseline entity_defs.py (tests/core/command_catalog.py), so a new or
-renamed entity command field shows up here automatically. The baseline silently returned None for
-the Heater/Humidifier Gear selects (analyse/1 §4 item 6); with this test that class of bug fails.
+The catalog is generated from original entity_defs.py (tests/core/command_catalog.py), so a new or
+renamed entity command field shows up here automatically. The original code silently returned None for
+the Heater/Humidifier Gear selects; with this test that class of bug fails.
 """
 from __future__ import annotations
 
@@ -16,10 +16,10 @@ from .command_catalog import BUNDLES, EntityCommand, entity_commands
 
 # The only commands allowed to produce no payload with a fully read device, and why.
 DOCUMENTED_REFUSALS: dict[tuple[str, str], RefusalReason] = {
-    # "Linked" follows the RJ12 cable; it is shown, not set (invariant 10, CH:703).
+    # "Linked" follows the RJ12 cable; it is shown, not set (invariant 10).
     ("se_mode", "Linked"): RefusalReason.NOT_SETTABLE,
 }
-# Outlet sub-entities the baseline kept in HA only (CH:787 "stored in HA only (not yet modeled)").
+# Outlet sub-entities the original code kept in HA only ("stored in HA only (not yet modeled)").
 HA_ONLY_OUTLET_SUFFIXES = ("_drip_soil", "_drip_avg")
 
 COMMANDS = entity_commands() + BUNDLES

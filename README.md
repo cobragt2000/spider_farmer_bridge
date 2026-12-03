@@ -378,8 +378,9 @@ only inside the **watering window** you choose:
 
 - **Any time**, **between fixed hours**, **only while a light / switch is on**, or **relative
   to the lights** — e.g. from 1 h before lights-on until 30 min before lights-off, read from
-  the Spider Farmer light schedule so it follows any photoperiod (12/12, 20/4, or a 13/13
-  "super cycle" whose times move every day).
+  the Spider Farmer light schedule so it follows any photoperiod (12/12, 20/4, 24/0, or a 13/13
+  "super cycle" whose times move every day). Optionally give it the light's mode entity and its
+  PPFD start / stop too, and it follows whichever schedule (Time Slot or PPFD) the light runs.
 
 It waters in one of two modes:
 
@@ -394,8 +395,10 @@ It waters in one of two modes:
 Optional **tank recirculation** runs a stirring / recirc pump before each pulse (stopping a
 few seconds before the watering pump draws). **Safety first:** a pulse cap, a "no response"
 stop (empty tank, a blocked line, or a probe outside the wet zone), a cool-down after a stop,
-no watering on an unavailable / stale / out-of-range probe, and every pump forced **off** when
-Home Assistant starts. Notify on **start**, **finished** and **problems** by the same channels
+no watering on an unavailable / stale / out-of-range probe (checked again right before the
+first pulse), a **stuck-pump guard** that switches the pump off if it is ever left running
+outside a watering (e.g. the automation was reloaded or edited mid-pulse), and every pump forced
+**off** when Home Assistant starts. Notify on **start**, **finished** and **problems** by the same channels
 as the Alerts blueprint.
 
 **It installs itself**, the same way — the integration copies it into

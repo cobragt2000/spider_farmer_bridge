@@ -29,3 +29,13 @@ SHIPPED: Final[Mapping[str, str]] = MappingProxyType({
 })
 
 SHIPPED_SHA256: Final[frozenset[str]] = frozenset(SHIPPED)
+
+
+# Smart Irrigation blueprint (``smart_irrigation.yaml``): every version the integration shipped.
+# Kept apart from the Grow Alerts list so one blueprint's old hash can never make the
+# installer overwrite the other file.
+SHIPPED_IRRIGATION: Final[Mapping[str, str]] = MappingProxyType({
+    "bf106f68da850b8e19f874e9e19aa926b2a90ab88dc55cfdb0891b92166cd767": "4.0.0",
+})
+
+SHIPPED_IRRIGATION_SHA256: Final[frozenset[str]] = frozenset(SHIPPED_IRRIGATION)

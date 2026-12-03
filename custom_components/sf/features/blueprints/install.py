@@ -34,7 +34,7 @@ import stat
 import tempfile
 from typing import Any, Final
 
-from .shipped import SHIPPED_SHA256
+from .shipped import SHIPPED_IRRIGATION_SHA256, SHIPPED_SHA256
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -43,6 +43,11 @@ BLUEPRINTS: Final = (
     ("grow_alerts.yaml", ("automation", "spider_farmer", "grow_alerts.yaml")),
     ("smart_irrigation.yaml", ("automation", "spider_farmer", "smart_irrigation.yaml")),
 )
+# Hashes of the earlier shipped versions of each blueprint other than Grow Alerts (whose
+# list is the ``known`` argument). Each file is checked only against its own list.
+KNOWN_BY_SOURCE: Final = {
+    "smart_irrigation.yaml": SHIPPED_IRRIGATION_SHA256,
+}
 RECORD_NAME: Final = ".installed.json"
 OPT_OUT_SUFFIX: Final = ".disabled"
 
@@ -51,13 +56,15 @@ def install_bundled_blueprints(integration_dir: str, config_dir: str,
                                known: frozenset[str] = SHIPPED_SHA256) -> list[str]:
     """Install or update each bundled blueprint. Executor only; never raises.
 
-    ``known`` holds the hashes of every version the integration ever wrote; an unedited copy of
-    one of them is still ours to update when the record is missing.
+    ``known`` holds the hashes of every Grow Alerts version the integration ever wrote; an
+    unedited copy of one of them is still ours to update when the record is missing. The other
+    blueprints use their own lists (``KNOWN_BY_SOURCE``).
     """
     notes: list[str] = []
     for src_name, dst_parts in BLUEPRINTS:
         try:
-            note = _install_one(integration_dir, config_dir, src_name, dst_parts, known)
+            note = _install_one(integration_dir, config_dir, src_name, dst_parts,
+                                KNOWN_BY_SOURCE.get(src_name, known))
         except Exception:  # best effort, never break setup
             _LOGGER.debug("blueprint install failed for %s", src_name, exc_info=True)
             continue

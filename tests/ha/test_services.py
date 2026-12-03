@@ -99,6 +99,21 @@ async def test_outlet_switch_command_reaches_the_strip(hass: HomeAssistant) -> N
     await unload(hass, entry)
 
 
+async def test_set_outlet_schedule_accepts_the_bare_switch_entity(hass: HomeAssistant) -> None:
+    """The outlet switch's own uid is bare (``ggs_{mac}_outlet_{n}``, no trailing field);
+    set_outlet_schedule used to reject it because the resolver required a trailing ``_``."""
+    entry, _, strip = await _two_devices(hass)
+    frame(entry, strip, "getConfigField", {"outlet": {"O1": {"modeType": 0, "mOnOff": 0}}},
+          msgId="x")
+    await hass.async_block_till_done()
+    await hass.services.async_call(DOMAIN, "set_outlet_schedule", {
+        "entity_id": "switch.sf_ac5_outlet_1",
+        "periods": [{"start": "06:00", "end": "18:00"}]}, blocking=True)
+    sets = [r for r in strip.sent if r["method"] == "setConfigField"]
+    assert sets and sets[-1]["params"]["keyPath"] == ["outlet", "O1"]
+    await unload(hass, entry)
+
+
 async def test_card_option_lands_in_options_and_attribute(hass: HomeAssistant) -> None:
     entry, cb, _ = await _two_devices(hass)
     frame(entry, cb, "getConfigFile", {"configFile": {"alarm": {"temp": {"enabled": 1}}}})

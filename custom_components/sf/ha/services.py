@@ -46,7 +46,7 @@ if TYPE_CHECKING:
     from ..runtime import SfRuntime
 
 _LOGGER = logging.getLogger(__name__)
-_OUTLET_UID = re.compile(r"^ggs_([0-9a-f]+)_outlet_(\d+)_")
+_OUTLET_UID = re.compile(r"^ggs_([0-9a-f]+)_outlet_(\d+)(?:_|$)")
 APPLY_MODULES = frozenset({"fan", "blower", "heater", "humidifier", "dehumidifier", "light",
                            "light2"})
 
@@ -153,8 +153,9 @@ def loaded_runtime(hass: HomeAssistant, entry_id: str | None = None) -> SfRuntim
 
 def resolve(hass: HomeAssistant, call: ServiceCall, *, outlet: bool = False
             ) -> list[tuple[SfRuntime, str, int | None]]:
-    """``entity_id`` -> (runtime, mac, outlet number). Outlet services need an outlet
-    sub-entity (``ggs_{mac}_outlet_{n}_*``)."""
+    """``entity_id`` -> (runtime, mac, outlet number). Outlet services accept the outlet
+    switch itself (``ggs_{mac}_outlet_{n}``) or any of its sub-entities
+    (``ggs_{mac}_outlet_{n}_*``)."""
     reg = er.async_get(hass)
     out: list[tuple[SfRuntime, str, int | None]] = []
     for eid in call.data.get("entity_id", []):

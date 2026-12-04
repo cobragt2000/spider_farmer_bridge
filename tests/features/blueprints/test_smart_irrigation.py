@@ -23,6 +23,7 @@ from homeassistant.components import automation
 from homeassistant.components.automation.helpers import async_get_blueprints
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
+from homeassistant.util.yaml import load_yaml
 
 try:  # Home Assistant 2026.11+
     from pytest_homeassistant.common import async_fire_time_changed
@@ -400,3 +401,9 @@ def test_shipped_lists_are_separate():
     assert "bf106f68da850b8e19f874e9e19aa926b2a90ab88dc55cfdb0891b92166cd767" in SHIPPED_IRRIGATION_SHA256
     assert not SHIPPED_IRRIGATION_SHA256 & SHIPPED_SHA256
     assert len(SHIPPED_IRRIGATION) == len(SHIPPED_IRRIGATION_SHA256)
+
+
+def test_blueprint_has_no_source_url():
+    # Local-only: the integration installs and updates this blueprint, so it carries no
+    # source_url (which would make Home Assistant / Spook offer GitHub re-imports). See 4.0.3.
+    assert "source_url" not in load_yaml(str(BLUEPRINT))["blueprint"]

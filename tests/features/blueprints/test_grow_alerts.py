@@ -675,11 +675,10 @@ def test_soil_ec_thresholds_accept_ms_per_cm():
         assert soil[key]["selector"]["number"]["step"] <= 0.1
 
 
-def test_source_url_points_at_the_blueprint_file():
-    assert _bp_data()["blueprint"]["source_url"] == (
-        "https://github.com/cobragt2000/spider_farmer_bridge/blob/main/"
-        "custom_components/sf/blueprints/grow_alerts.yaml"
-    )
+def test_blueprint_has_no_source_url():
+    # Local-only: the integration installs and updates this blueprint, so it carries no
+    # source_url (which would make Home Assistant / Spook offer GitHub re-imports). See 4.0.3.
+    assert "source_url" not in _bp_data()["blueprint"]
 
 
 # ---------------------------------------------------------------------------

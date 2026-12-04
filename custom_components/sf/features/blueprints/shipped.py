@@ -26,6 +26,7 @@ SHIPPED: Final[Mapping[str, str]] = MappingProxyType({
     "82565fd13cc4cf422a6410475cc739b27884d8b73ed4e381c1e2a6f02b6234fb": "main 4541115 (unreleased)",
     "bc8e4023f582a954796c95656d07d631739ffbc3b4d7ffce3f1d7e156c180012": "3.20.52",
     "470c53c8542957adaa6df7020f623be10bfdfd6a810686e1b1c46078cba023b7": "3.20.53 (c85ef64)",
+    "d95c90ccd3490306a6cd5febd78cd18d9954655d219b8dbc6fc1239f1704f100": "4.0.3 (source_url removed)",
 })
 
 SHIPPED_SHA256: Final[frozenset[str]] = frozenset(SHIPPED)
@@ -36,6 +37,8 @@ SHIPPED_SHA256: Final[frozenset[str]] = frozenset(SHIPPED)
 # installer overwrite the other file.
 SHIPPED_IRRIGATION: Final[Mapping[str, str]] = MappingProxyType({
     "bf106f68da850b8e19f874e9e19aa926b2a90ab88dc55cfdb0891b92166cd767": "4.0.0",
+    "bc6d0e7c3be01c127f21bd63c6bca88554b0efe52ea7f5cbc39faf4c49074ef6": "4.0.1 / 4.0.2",
+    "d3567420e8581cd780f3d0c5274619c01e011bb3a5f2dd24f283f9b1b46a896f": "4.0.3 (source_url removed)",
 })
 
 SHIPPED_IRRIGATION_SHA256: Final[frozenset[str]] = frozenset(SHIPPED_IRRIGATION)

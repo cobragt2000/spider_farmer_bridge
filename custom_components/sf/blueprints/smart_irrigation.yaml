@@ -26,7 +26,6 @@ blueprint:
   domain: automation
   homeassistant:
     min_version: 2024.10.0
-  source_url: https://github.com/cobragt2000/spider_farmer_bridge/blob/main/custom_components/sf/blueprints/smart_irrigation.yaml
   input:
     pot:
       name: Pot

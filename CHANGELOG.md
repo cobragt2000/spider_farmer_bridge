@@ -3,6 +3,17 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## 4.0.3 — Blueprints install from the integration only (no GitHub re-import)
+
+### Fixed
+- **Bundled blueprints no longer advertise a GitHub `source_url`.** Both *Smart Irrigation*
+  and *Grow Alerts* carried a `source_url` pointing at the file on GitHub `main`, so Home
+  Assistant (and Spook's "blueprint update available") offered to re-import them from
+  GitHub — even reporting an "update" when the copy you had installed was actually *newer*
+  than `main`. The integration is the only source: it installs and updates these blueprints
+  itself (an edited copy is still left untouched), so the `source_url` is dropped and the
+  GitHub update prompt goes away.
+
 ## 4.0.2 — Time-lapse capture-window card control & Smart Irrigation safety fixes
 
 ### Added

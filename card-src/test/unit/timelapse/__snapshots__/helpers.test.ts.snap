@@ -3,6 +3,7 @@
 exports[`colour wheel and settings draft > draftFromStatus 1`] = `
 {
   "align": true,
+  "capture_window": "all",
   "daily_at": "00:00",
   "enabled": false,
   "interval": 300,
@@ -28,6 +29,7 @@ exports[`colour wheel and settings draft > draftFromStatus 1`] = `
 exports[`colour wheel and settings draft > draftFromStatus 2`] = `
 {
   "align": true,
+  "capture_window": "all",
   "daily_at": "00:00",
   "enabled": false,
   "interval": 300,
@@ -53,6 +55,7 @@ exports[`colour wheel and settings draft > draftFromStatus 2`] = `
 exports[`colour wheel and settings draft > draftFromStatus 3`] = `
 {
   "align": false,
+  "capture_window": "all",
   "daily_at": "06:30",
   "enabled": true,
   "interval": 600,
@@ -80,6 +83,7 @@ exports[`colour wheel and settings draft > draftFromStatus 3`] = `
 exports[`colour wheel and settings draft > draftFromStatus 4`] = `
 {
   "align": false,
+  "capture_window": "all",
   "daily_at": "06:30",
   "enabled": true,
   "interval": 600,
@@ -107,6 +111,7 @@ exports[`colour wheel and settings draft > draftFromStatus 4`] = `
 exports[`colour wheel and settings draft > draftFromStatus 5`] = `
 {
   "align": true,
+  "capture_window": "all",
   "daily_at": "00:00",
   "enabled": false,
   "interval": 300,
@@ -132,6 +137,7 @@ exports[`colour wheel and settings draft > draftFromStatus 5`] = `
 exports[`colour wheel and settings draft > draftFromStatus 6`] = `
 {
   "align": true,
+  "capture_window": "all",
   "daily_at": "00:00",
   "enabled": false,
   "interval": 300,

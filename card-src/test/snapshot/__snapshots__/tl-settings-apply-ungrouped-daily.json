@@ -29,7 +29,8 @@
     "overlay_orient": "v",
     "overlay_labels": true,
     "align": true,
-    "daily_at": "06:30"
+    "daily_at": "06:30",
+    "capture_window": "all"
    }
   ]
  ],

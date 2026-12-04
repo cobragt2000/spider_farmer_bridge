@@ -3,6 +3,40 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## 4.0.2 — Time-lapse capture-window card control & Smart Irrigation safety fixes
+
+### Added
+- **Capture window control on the time-lapse card.** The **All / Daytime only / Night only**
+  choice (added in 4.0.1 as the `capture_window` field of `sf.timelapse_configure`) is now in the
+  card's ⚙ settings, translated in all six languages, so it can be set from the dashboard without
+  calling the action.
+
+### Fixed
+- **A pump could be left running.** If the irrigation automation was reloaded, edited or
+  switched off while a pulse was running, the run was cancelled with the pump ON, and nothing
+  switched it off until Home Assistant restarted. A stuck-pump guard (checked every minute,
+  new *Safety → Stuck-pump guard — margin*, default 1 min, 0 = off) now switches it off and
+  notifies a problem when the pump has been ON longer than the longest pulse / fixed run time
+  plus the margin while no watering is running. It never cuts a pulse of its own (`mode: single`
+  drops the check while a watering runs).
+- **"Relative to the lights" with long photoperiods.** The window was computed in a fixed
+  \[-6 h, +18 h) range around lights-on, so with lights on more than 18 h (20/4, 23/1) the
+  window closed early, and with the same start and stop time (24/0) it never opened. It now
+  works for any photoperiod; the same start and stop time is read as lights on all day.
+
+### Changed
+- **Last check right before the first pulse.** After the confirmation (and any wait for the
+  window) the probe is checked again: unavailable / out of range / stale → no watering and a
+  problem notification; above the start level right then (a spike) → it waits up to the spike
+  tolerance (min. 1 min) and only waters if it drops back below.
+- **Light mode aware window (optional).** New inputs *Lights — mode entity* and *PPFD start /
+  stop entity*: when the light's mode reads "PPFD" the window follows the PPFD schedule,
+  otherwise the Time Slot one — so it keeps working if the mode changes (e.g. by itself after a
+  power cut).
+- **Blueprint installer:** each bundled blueprint is now checked only against its own list of
+  shipped versions (`SHIPPED_IRRIGATION` for Smart Irrigation, starting with 4.0.0), so an
+  unedited 4.0.0 copy is still updated when `.installed.json` is lost.
+
 ## 4.0.1 — Time-lapse day/night capture window
 
 ### Added

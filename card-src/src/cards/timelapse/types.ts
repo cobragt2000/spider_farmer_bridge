@@ -50,6 +50,8 @@ export interface TlStatusAttrs {
   overlay_labels?: unknown;
   align?: unknown;
   daily_at?: string;
+  capture_window?: string;
+  window_open?: unknown;
 }
 
 export interface TlFrame {
@@ -93,6 +95,7 @@ export interface TlDraft {
   overlay_labels: boolean;
   align: boolean;
   daily_at: string;
+  capture_window: "all" | "day" | "night";
 }
 
 /** What the overlay reads (the draft while editing, else the status attributes). */

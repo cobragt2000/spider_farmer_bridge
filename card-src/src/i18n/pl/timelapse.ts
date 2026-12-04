@@ -55,6 +55,10 @@ export default {
   "On: first frame lands on the next 5/10/15… clock mark. Off: start right away.":
     "Wł.: pierwsza klatka przypada na najbliższą pełną 5./10./15.… minutę. Wył.: start od razu.",
   "Start on the mark": "Wyrównaj do zegara",
+  "Capture window": "Okno przechwytywania",
+  "All (24 h)": "Całość (24 h)",
+  "Daytime only": "Tylko dzień",
+  "Night only": "Tylko noc",
   "Apply": "Zastosuj",
   "Read env from": "Odczyt klimatu z",
   "Text size": "Rozmiar tekstu",

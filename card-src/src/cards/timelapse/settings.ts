@@ -57,6 +57,8 @@ export function draftFromStatus(a: TlStatusAttrs, panels: string[]): TlDraft {
     overlay_labels: a.overlay_labels !== false,
     align: a.align !== false,
     daily_at: a.daily_at || "00:00",
+    capture_window:
+      a.capture_window === "day" || a.capture_window === "night" ? a.capture_window : "all",
   };
 }
 
@@ -188,6 +190,18 @@ export class TlSettings {
         <label class="tl-check"><input type="checkbox" .checked=${!!c.overlay_burn} @change=${(e: Event) => set({ overlay_burn: checked(e) })} />${loc("Burn into video")}</label>
         <label class="tl-check" title=${loc("On: first frame lands on the next 5/10/15… clock mark. Off: start right away.")}>
           <input type="checkbox" .checked=${c.align !== false} @change=${(e: Event) => set({ align: checked(e) })} />${loc("Start on the mark")}</label>
+        <span class="tl-inline">
+          <span>${loc("Capture window")}</span>
+          <select
+            class="tl-narrow"
+            aria-label=${loc("Capture window")}
+            .value=${live(c.capture_window || "all")}
+            @change=${(e: Event) => set({ capture_window: val(e) === "day" ? "day" : val(e) === "night" ? "night" : "all" })}
+          >
+            <option value="all" ?selected=${(c.capture_window || "all") === "all"}>${loc("All (24 h)")}</option>
+            <option value="day" ?selected=${c.capture_window === "day"}>${loc("Daytime only")}</option>
+            <option value="night" ?selected=${c.capture_window === "night"}>${loc("Night only")}</option>
+          </select></span>
       </div>
       ${c.overlay ? this.renderOverlayOptions(c, font) : nothing}
       ${this.instances.length ? this.renderInstances() : nothing}

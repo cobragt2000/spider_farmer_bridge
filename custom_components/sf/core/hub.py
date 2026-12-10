@@ -440,6 +440,8 @@ class Hub:
             return CommandResult.refused(RefusalReason.NOT_LOADED, ", ".join(result.keys))
         if isinstance(result, cm.Refuse):
             return CommandResult.refused(result.reason, result.detail)
+        if isinstance(result, cm.Unchanged):              # already so on the device: nothing to send
+            return CommandResult(ResultStatus.SENT, None, result.detail)
         return self._send(s, target, result)
 
     @staticmethod

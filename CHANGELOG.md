@@ -3,6 +3,22 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## 4.0.4 — Hotspot add-on: DOCKER-USER watchdog storm fixed
+
+### Fixed
+- **Bundled Spider Farmer Hotspot add-on updated to 0.8.12.** The add-on's nftables watchdog
+  tested whether its rules were still present with `nft list chain ... | grep -q`. Under
+  `set -o pipefail`, `grep -q` exiting on its first match closes the pipe, `nft` takes SIGPIPE,
+  and the pipeline returns 141 — which the add-on read as "rule missing". Because the
+  forward-ACCEPT rules are inserted at the **head** of `DOCKER-USER`, the match was always the
+  first line, so the check misfired on nearly every ~20 s pass: the rules were re-inserted
+  continuously and the `DOCKER-USER` chain grew without bound (one report reached 2044 rules in
+  ~10 h). The checks now capture the chain listing and substring-match it (a `chain_has` helper),
+  so they are reliable at any chain length — the rules are inserted once and the watchdog stays
+  quiet while they are present. The spurious `/proc/sys/net/ipv4/ip_forward: Read-only file
+  system` log line is gone too. Update the add-on from the Supervisor (Add-on → Changelog).
+  Thanks to @Le-NooNz (#41).
+
 ## 4.0.3 — Blueprints install from the integration only (no GitHub re-import)
 
 ### Fixed

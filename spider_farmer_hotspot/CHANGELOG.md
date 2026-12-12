@@ -4,6 +4,27 @@ All notable changes to the **Spider Farmer Hotspot** add-on. The Supervisor
 offers an update whenever the `version` in `config.yaml` increases; the notes
 below are shown on the add-on's Changelog tab.
 
+## 0.8.12
+
+- **Fixed the DOCKER-USER watchdog storm (false "rules missing" every ~20 s).**
+  The checks that test whether the hotspot's nftables rules are present piped
+  `nft list chain ... | grep -q`. `grep -q` closes the pipe the moment it finds a
+  match, so `nft` is killed by SIGPIPE and, under `set -o pipefail`, the pipeline
+  returns 141 instead of 0 -- which the add-on read as "rule absent". Since the
+  rules are inserted at the **head** of `DOCKER-USER`, the match was always the
+  first line, so the test failed on almost every watchdog pass: the two forward
+  ACCEPT rules were re-inserted every 20-25 s and the `DOCKER-USER` chain grew
+  without bound (one report reached 2044 rules in ~10 h). The checks now capture
+  the chain listing into a variable and substring-match it (new `chain_has`
+  helper), so they are reliable regardless of chain length -- the rules are
+  inserted once and the watchdog stays quiet while they are present. Thanks to
+  **@Le-NooNz** for the detailed diagnosis (#41).
+- **Silenced the `/proc/sys/net/ipv4/ip_forward: Read-only file system` log
+  line.** `/proc/sys` is read-only inside the add-on container and IP forwarding
+  is already enabled at the host level, so the add-on now reads the value first
+  and only attempts the write when it is actually off, with the shell's redirect
+  error routed to `/dev/null`.
+
 ## 0.8.11
 
 - **`wifi_interface` is now a free-text field — any Wi-Fi card works, including

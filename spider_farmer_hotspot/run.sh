@@ -13,7 +13,7 @@
 #   auto    - nmcli if a running NetworkManager is reachable, else hostapd.
 set -uo pipefail
 
-ADDON_VERSION="0.8.11"
+ADDON_VERSION="0.8.12"
 OPTIONS=/data/options.json
 NM_CON="SF-Bridge-Hotspot"
 DNSMASQ_PID=""
@@ -82,8 +82,16 @@ apply_nft_rules() {
   nft flush chain ip sfhs fwdc 2>/dev/null || true
   nft flush chain ip sfhs pre  2>/dev/null || true
   if [ "${INTERNET_ACCESS}" = "true" ]; then
-    echo 1 > /proc/sys/net/ipv4/ip_forward 2>/dev/null \
-      || sysctl -w net.ipv4.ip_forward=1 >/dev/null 2>&1 || true
+    # ip_forward lives in /proc/sys, which is read-only inside the add-on
+    # container; it is already enabled at the host level. Read it first and only
+    # attempt the write when it is genuinely off, and wrap that write in a group
+    # so the shell's "Read-only file system" redirect error is sent to /dev/null
+    # instead of the add-on log (it leaked past `2>/dev/null` before, because the
+    # `>` target is opened before stderr is redirected). (v0.8.12)
+    if [ "$(cat /proc/sys/net/ipv4/ip_forward 2>/dev/null || echo 0)" != "1" ]; then
+      { echo 1 > /proc/sys/net/ipv4/ip_forward ; } 2>/dev/null \
+        || sysctl -w net.ipv4.ip_forward=1 >/dev/null 2>&1 || true
+    fi
     nft add chain ip sfhs post '{ type nat hook postrouting priority 100 ; }' 2>/dev/null
     nft add rule ip sfhs post ip saddr "${PREFIX}.0/24" oifname != "${IFACE}" counter masquerade 2>/dev/null
     nft add chain ip sfhs fwdc '{ type filter hook forward priority 0 ; }' 2>/dev/null
@@ -101,6 +109,24 @@ apply_nft_rules() {
   apply_docker_user_accept
 }
 
+# True if the nft chain named by <chain-spec> (unquoted and word-split into
+# nft's arguments, e.g. "ip filter DOCKER-USER") currently contains <needle> as
+# a literal substring. The listing is captured into a variable first, on purpose:
+# the old checks piped `nft list ... | grep -q`, and grep closes the pipe the
+# instant it matches, so nft takes SIGPIPE and -- under `set -o pipefail`
+# (line 14) -- the pipeline returns 141. The callers read that 141 as "rule
+# absent". Because our rules are inserted at the HEAD of DOCKER-USER, the match
+# is always the first line, so the early close (and the false "missing") fired on
+# nearly every watchdog pass: the pair was re-inserted every ~20 s and the chain
+# grew without bound (one report reached 2044 rules). Capturing the output first
+# removes the early pipe close, so the test is reliable at any chain length. (v0.8.12)
+chain_has() {  # usage: chain_has "ip filter DOCKER-USER" "<fixed string>"
+  local listing
+  # shellcheck disable=SC2086  # $1 is intentionally split into nft's chain args
+  listing=$(nft list chain $1 2>/dev/null) || return 1
+  [[ "${listing}" == *"$2"* ]]
+}
+
 # Docker/HAOS run their own `ip filter FORWARD` chain with a DROP policy, letting
 # only their bridge networks through (via DOCKER-USER). Our hotspot subnet isn't a
 # Docker network, so client->internet forwarding falls through to that DROP: DNS,
@@ -115,19 +141,16 @@ apply_docker_user_accept() {
   [ "${INTERNET_ACCESS}" = "true" ] || return 0
   command -v nft >/dev/null 2>&1 || return 1
   nft list chain ip filter DOCKER-USER >/dev/null 2>&1 || return 1   # Docker not up yet
-  nft list chain ip filter DOCKER-USER 2>/dev/null \
-    | grep -q "iifname \"${IFACE}\" ip saddr ${PREFIX}.0/24" \
+  chain_has "ip filter DOCKER-USER" "iifname \"${IFACE}\" ip saddr ${PREFIX}.0/24" \
     || nft insert rule ip filter DOCKER-USER iifname "${IFACE}" ip saddr "${PREFIX}.0/24" counter accept 2>/dev/null
-  nft list chain ip filter DOCKER-USER 2>/dev/null \
-    | grep -q "oifname \"${IFACE}\" ct state established,related" \
+  chain_has "ip filter DOCKER-USER" "oifname \"${IFACE}\" ct state established,related" \
     || nft insert rule ip filter DOCKER-USER oifname "${IFACE}" ct state established,related counter accept 2>/dev/null
 }
 
 # True when our DOCKER-USER whitelist is present (both directions).
 docker_user_ok() {
   [ "${INTERNET_ACCESS}" = "true" ] || return 0
-  nft list chain ip filter DOCKER-USER 2>/dev/null \
-    | grep -q "iifname \"${IFACE}\" ip saddr ${PREFIX}.0/24"
+  chain_has "ip filter DOCKER-USER" "iifname \"${IFACE}\" ip saddr ${PREFIX}.0/24"
 }
 
 # Watchdog check: are our key rules still present? The host periodically rebuilds
@@ -138,9 +161,9 @@ docker_user_ok() {
 reassert_nft_if_missing() {
   command -v nft >/dev/null 2>&1 || return 0
   local ok=1
-  nft list chain ip sfhs pre 2>/dev/null | grep -q 'redirect to' || ok=0
+  chain_has "ip sfhs pre" 'redirect to' || ok=0
   if [ "${INTERNET_ACCESS}" = "true" ]; then
-    nft list chain ip sfhs post 2>/dev/null | grep -q 'masquerade' || ok=0
+    chain_has "ip sfhs post" 'masquerade' || ok=0
     docker_user_ok || ok=0
   fi
   if [ "${ok}" != "1" ]; then

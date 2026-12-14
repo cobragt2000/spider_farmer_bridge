@@ -47,6 +47,9 @@ def test_every_entity_command_produces_a_payload(cmd: EntityCommand, plan_active
     if isinstance(res, cm.Write):
         assert res.method and res.params
         return
+    if isinstance(res, cm.Unchanged):               # a plan edit the running stage already holds
+        assert plan_active, res
+        return
     assert isinstance(res, cm.Refuse), res          # never Needs: everything is loaded
     if cmd.field.endswith(HA_ONLY_OUTLET_SUFFIXES):
         assert res.reason is RefusalReason.UNSUPPORTED

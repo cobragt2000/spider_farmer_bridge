@@ -76,7 +76,21 @@ class Refuse:
     detail: str = ""
 
 
-BuildResult = Write | Needs | Refuse
+@dataclass(frozen=True, slots=True)
+class Unchanged:
+    """Nothing to send: the device already holds exactly what was asked for.
+
+    Used for grow-plan light edits. While a plan runs, every light config edit is written as the WHOLE
+    plan (``["plan"]``), and the controller re-applies the plan on each such write -- the lights restart
+    from their dimming minimum (11 %) for ~40 s, and a light that should be dark flashes on. The mode
+    select reads "PPFD - Plan" during a plan, so an automation that "makes sure the light is in Time
+    Slot" never sees its value stick and re-sends it every minute. Answering an edit that changes
+    nothing with ``Unchanged`` instead of a plan write breaks that loop."""
+
+    detail: str = ""
+
+
+BuildResult = Write | Needs | Refuse | Unchanged
 
 
 @dataclass(frozen=True, slots=True)
@@ -217,6 +231,8 @@ def _release_light(module: str, ctx: BuildContext, *, level: int | None = None,
                                           level=level, on=on)
     if new_plan is None:
         return None
+    if new_plan == stored:
+        return Unchanged("running stage already has this light released")
     return _set_field(["plan"], "plan", new_plan, folds=((PLAN, new_plan),),
                       plan_active=bool(new_plan.get("enabled")))
 
@@ -243,6 +259,8 @@ def _light(module: str, subfield: str | None, value: str, ctx: BuildContext) -> 
             except (ValueError, TypeError) as err:
                 return _invalid(str(err))
             if new_plan is not None:
+                if new_plan == stored:
+                    return Unchanged("running stage already has this light setting")
                 return _set_field(["plan"], "plan", new_plan, folds=((PLAN, new_plan),),
                                   plan_active=bool(new_plan.get("enabled")))
     # A manual brightness change (an HA automation or a card tile) on a plan-controlled light also

@@ -803,6 +803,50 @@ upstream — this sidesteps the same-subnet hairpin problem above).
 > - **Nothing reaches HA** = DNS still points at HA on a flat LAN (device talks to
 >   HA directly, router never sees it) or the firewall rule/interface is wrong.
 
+### Option D — AdGuard Home DNS rewrite (HA add-on, no extra hardware)
+
+If your router can't do NAT redirects or per-host DNS overrides (many ISP-supplied
+routers) but *can* hand out a custom DNS server over DHCP, you can let the
+**AdGuard Home** add-on running on HA do the hostname rewrite and point your LAN's
+DNS at HA. No dongle, no travel router, no config-file editing — all in the AdGuard
+GUI. This is the software equivalent of Option C's dnsmasq rewrite, using an
+HA-native add-on many people already run.
+
+> **Precondition — the proxy must listen on `8883`.** This method rewrites DNS
+> *only*; it does not redirect ports. The controllers dial
+> `sf.mqtt.spider-farmer.com:8883`, so they must land on the integration's proxy
+> directly. Set the integration's **listen port to `8883`** (gear → Configure →
+> Settings). That only works if nothing else on the HA host owns `8883` — in
+> particular you **cannot also run the Mosquitto / MQTT broker add-on**, which
+> binds `8883`. If you need Mosquitto on `8883`, use Option A/B/C instead (they
+> redirect `8883 → 8000`).
+
+1. **Install the AdGuard Home add-on** (Settings → Add-ons → Add-on Store →
+   AdGuard Home) and start it.
+2. **Add a DNS rewrite.** AdGuard → *Filters → DNS rewrites → Add*: domain
+   `sf.mqtt.spider-farmer.com`, answer = **your HA host's IP**. (A single-host
+   rewrite is enough; no wildcard needed.)
+3. **Set the integration's listen port to `8883`** (gear → Configure → Settings),
+   per the precondition above.
+4. **Point your LAN's DNS at HA.** In your router's DHCP settings, set the DNS
+   server it hands out to **your HA host's IP**. Give HA a static IP / DHCP
+   reservation first so the address can't change. If the router allows a secondary
+   DNS, add a public resolver (e.g. `1.1.1.1`) as a fallback — otherwise *all* LAN
+   DNS stops if HA is ever down.
+5. **Reboot / power-cycle a controller** so it drops its old lease, picks up HA as
+   its DNS, and re-resolves `sf.mqtt.spider-farmer.com`.
+6. **Verify:** from any LAN client, `nslookup sf.mqtt.spider-farmer.com` should
+   return the **HA** IP; the integration's log / proxy should then show the
+   controller connecting on `:8883`.
+
+> **Trade-offs.** This routes *all* LAN DNS through HA/AdGuard, so (a) DNS depends
+> on HA being up — set that secondary resolver; (b) AdGuard's filtering now applies
+> to every device on the LAN; and (c) a device that hardcodes its own DNS (some IoT
+> gear dials `8.8.8.8` directly and ignores DHCP) won't be caught — the GGS
+> controllers honor DHCP DNS, so they're fine. Because it needs the proxy on
+> `8883`, it suits setups **without** the Mosquitto broker add-on; if you run
+> Mosquitto, prefer Option A (hotspot) or a port-redirect option.
+
 ## Configuration (gear icon → Configure)
 
 - **Settings** — listen port, upstream host/port, **Allow device control**

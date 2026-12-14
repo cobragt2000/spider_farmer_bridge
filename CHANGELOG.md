@@ -3,6 +3,25 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## 4.0.5 — Grow-plan night-flash fix
+
+### Fixed
+- **Grow plans no longer flash the lights at night.** While a plan was running, every light
+  config edit (mode, schedule, brightness) was written as the *whole* plan, and the controller
+  re-applied the plan on each write — both lights restarted from their 11% dimming minimum for
+  ~40 s and a light that should have been dark switched on for a moment. Because the mode reads
+  "PPFD - Plan" while a plan runs, an automation that keeps a light in "Time Slot" never saw its
+  value stick and re-sent it every minute, firing this repeatedly (one real DP1-in-flower setup
+  logged ~12 night-time flashes over ten days). A plan light edit whose result equals the running
+  plan is now a no-op instead of a plan write, so real changes still apply but redundant resends
+  stop. Thanks to @peterwiki13 (#40).
+
+### Documentation
+- **New connection method — Option D: AdGuard Home DNS rewrite.** Documents using the AdGuard
+  Home add-on's DNS rewrite plus the router's DHCP DNS to point controllers at the local proxy —
+  for ISP routers that can't do NAT or per-host DNS overrides. Requires the proxy on `8883` (no
+  Mosquitto broker add-on). Thanks to @zdaddy612 (#42).
+
 ## 4.0.4 — Hotspot add-on: DOCKER-USER watchdog storm fixed
 
 ### Fixed

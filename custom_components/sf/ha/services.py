@@ -21,7 +21,7 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
-from homeassistant.exceptions import HomeAssistantError
+from homeassistant.exceptions import HomeAssistantError, Unauthorized
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.service import async_register_admin_service
 
@@ -502,9 +502,20 @@ def async_register_services(hass: HomeAssistant) -> None:
             return await _handler(hass, call)
 
         typed: Any = schema    # HA 2026.11 types schemas as probatio; voluptuous still works
-        if admin:
-            async_register_admin_service(hass, DOMAIN, name, _call, schema=typed,
-                                         supports_response=response or SupportsResponse.NONE)
+        if admin and response is not None:
+            # async_register_admin_service only gained supports_response in recent
+            # cores, so for an admin service that also returns a response we register
+            # directly and enforce admin ourselves -- keeps old Home Assistant working.
+            async def _admin_call(call: ServiceCall, _handler: Handler = handler) -> Any:
+                if call.context.user_id is not None:
+                    user = await hass.auth.async_get_user(call.context.user_id)
+                    if user is None or not user.is_admin:
+                        raise Unauthorized(context=call.context)
+                return await _handler(hass, call)
+            hass.services.async_register(DOMAIN, name, _admin_call, schema=typed,
+                                         supports_response=response)
+        elif admin:
+            async_register_admin_service(hass, DOMAIN, name, _call, schema=typed)
         elif response is not None:
             hass.services.async_register(DOMAIN, name, _call, schema=typed,
                                          supports_response=response)

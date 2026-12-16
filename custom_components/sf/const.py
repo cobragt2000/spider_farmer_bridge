@@ -59,10 +59,10 @@ CONF_OUTLET_ENV: Final = "outlet_env"
 # ── Spider Farmer cloud account (Half 1: REST login + outlet-name pull) ──────
 # Kept in entry.options. MQTT creds are stored for a future cloud transport
 # (Half 2, backlogged) but are not used yet.
-CONF_CLOUD_TOKEN: Final = "cloud_token"
+CONF_CLOUD_TOKEN: Final = "cloud_token"  # noqa: S105  # option-key name, not a secret
 CONF_CLOUD_USER_ID: Final = "cloud_user_id"
 CONF_CLOUD_MQTT_USER: Final = "cloud_mqtt_username"
-CONF_CLOUD_MQTT_PWD: Final = "cloud_mqtt_password"
+CONF_CLOUD_MQTT_PWD: Final = "cloud_mqtt_password"  # noqa: S105  # option-key name, not a secret
 CONF_CLOUD_NICK: Final = "cloud_nick_name"
 CONF_CLOUD_DEVICES: Final = "cloud_devices"
 CONF_CLOUD_OUTLET_NAMES: Final = "cloud_outlet_names"

@@ -18,8 +18,10 @@
 Local control and monitoring for **Spider Farmer GGS (Genius Grow System)**
 devices — Display Panels, AC5/AC10 power strips, the S-Station single-outlet
 metered plug, light controllers, grow lights, climate gear, and 3-in-1 soil
-probes — as **native Home Assistant entities**. No cloud API, no MQTT broker,
-no polling the app.
+probes — as **native Home Assistant entities**. Core control and monitoring
+are fully local — no account, no MQTT broker, no polling the app. An optional
+Spider Farmer account adds cloud extras (app outlet names, firmware-update
+checks, and planting-profile import) if you want them.
 
 It works by transparently proxying each device's own TLS connection to the
 Spider Farmer cloud: devices keep working in the SF app exactly as before,

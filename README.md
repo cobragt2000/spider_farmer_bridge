@@ -1,6 +1,6 @@
 # Spider Farmer Bridge for Home Assistant
 
-[![Wiki](https://img.shields.io/badge/Wiki-*Building*-blue.svg)](https://github.com/cobragt2000/spider_farmer_bridge/wiki)
+[![Wiki](https://img.shields.io/badge/Wiki-Read%20the%20Docs-2ea44f.svg)](https://github.com/cobragt2000/spider_farmer_bridge/wiki)
 [![Validate](https://github.com/cobragt2000/spider_farmer_bridge/actions/workflows/validate.yml/badge.svg)](https://github.com/cobragt2000/spider_farmer_bridge/actions/workflows/validate.yml)
 [![Marketplace](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://github.com/hacs/default)
 [![Discord](https://img.shields.io/badge/Discord-Join%20our%20chat-5865F2.svg?logo=discord&logoColor=white)](https://discord.gg/YZCcdwXTCp)
@@ -28,6 +28,12 @@ HA can inject commands back.
 
 The integration and every dashboard card are available in **English, German,
 Spanish, French, Italian, and Polish**, following your Home Assistant language.
+
+> [!TIP]
+> **📖 New here? The [Wiki](https://github.com/cobragt2000/spider_farmer_bridge/wiki) is the best place to start.**
+> It is an illustrated, guided tour of what the integration does — feature overviews, the
+> dashboard cards, the connection options, and step-by-step setup — far easier to skim than
+> this README. Keep this README as the complete technical reference.
 
 > **📶 Connecting via Wi-Fi (no router config)?** This repo also ships a second,
 > optional component — the **Spider Farmer Hotspot** add-on — which turns your HA
@@ -86,7 +92,11 @@ On the device tiles, mode-dependent settings (schedules, cycles, speeds) are
 staged as you edit and committed as one atomic write when you press **Save** —
 under the hood the card calls the `sf.apply_bundle` service.
 
-Add it to a dashboard once installed:
+Add a *Spider Farmer Card* and set it up in its **visual editor** (no YAML): pick the
+**panel** it shows, tick the **outlet strips** to list on the Outlets tab, and optionally
+set a **title** and the **default tab**.
+
+Prefer YAML? Here's the equivalent:
 
 ```yaml
 type: custom:spider-farmer-card
@@ -102,15 +112,15 @@ panel actually has the matching entities. The card element is loaded globally
 by the integration, but has no effect until you add it to a dashboard.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_01.png" width="245" alt="Spider Farmer card — Overview tab" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_02.png" width="245" alt="Spider Farmer card — Environment tab" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_01.png" width="245" alt="Spider Farmer card — Overview tab" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_02.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_02.png" width="245" alt="Spider Farmer card — Environment tab" /></a>
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_05.png" width="245" alt="Spider Farmer card — Outlets tab" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_03.png" width="245" alt="Spider Farmer card — Calibration tab" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_05.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_05.png" width="245" alt="Spider Farmer card — Outlets tab" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_03.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_03.png" width="245" alt="Spider Farmer card — Calibration tab" /></a>
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_04.png" width="245" alt="Spider Farmer card — Alerts tab" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_04.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_04.png" width="245" alt="Spider Farmer card — Alerts tab" /></a>
 </p>
 
 The Overview flags problems at a glance: readings colour against their alarm
@@ -127,37 +137,37 @@ Power strips add outlet-focused perks: a **quick-toggle row** for fast on/off, a
 strip, and an **Outlets Log** tab with a 24h/7d on-off timeline per outlet.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_06.png" width="245" alt="Overview — climate device controls (blower, heater, humidifier, dehumidifier)" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_07.png" width="245" alt="Outlets Log tab — per-outlet on/off timeline" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_06.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_06.png" width="245" alt="Overview — climate device controls (blower, heater, humidifier, dehumidifier)" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_07.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_07.png" width="245" alt="Outlets Log tab — per-outlet on/off timeline" /></a>
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_08.png" width="330" alt="Copy an outlet's mode + config to other outlets across strips" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_08.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_08.png" width="330" alt="Copy an outlet's mode + config to other outlets across strips" /></a>
 </p>
 
 The **Settings** tab groups every option into alphabetized, collapsible sections — all saved to the controller so they follow you across your devices and survive upgrades:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_01.png" width="260" alt="Settings tab — alphabetized, collapsible sections" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_01.png" width="260" alt="Settings tab — alphabetized, collapsible sections" /></a>
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_02.png" width="245" alt="Settings — Colours & Tile Appearance (per-mode outlet/device colours, corner radius, border)" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_03.png" width="245" alt="Settings — Devices (Device Log tab, quick-toggle row, remember on toggle)" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_02.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_02.png" width="245" alt="Settings — Colours & Tile Appearance (per-mode outlet/device colours, corner radius, border)" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_03.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_03.png" width="245" alt="Settings — Devices (Device Log tab, quick-toggle row, remember on toggle)" /></a>
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_04.png" width="245" alt="Settings — Header Connection Info (online + Wi-Fi signal, custom signal source)" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_05.png" width="245" alt="Settings — Layout (resize the card, tiles per row)" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_04.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_04.png" width="245" alt="Settings — Header Connection Info (online + Wi-Fi signal, custom signal source)" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_05.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_05.png" width="245" alt="Settings — Layout (resize the card, tiles per row)" /></a>
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_06.png" width="245" alt="Settings — Layout expanded (scale slider + tiles per row)" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_07.png" width="245" alt="Settings — Outlets (custom names, Outlets Log, quick-toggle row, remember on toggle)" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_06.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_06.png" width="245" alt="Settings — Layout expanded (scale slider + tiles per row)" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_07.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_07.png" width="245" alt="Settings — Outlets (custom names, Outlets Log, quick-toggle row, remember on toggle)" /></a>
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_08.png" width="245" alt="Settings — Overview (outlets on Overview, quick-toggle row, hide Energy tile)" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_09.png" width="245" alt="Settings — Temperature Source (borrow a 3rd-party sensor for a sensorless strip)" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_08.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_08.png" width="245" alt="Settings — Overview (outlets on Overview, quick-toggle row, hide Energy tile)" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_09.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_09.png" width="245" alt="Settings — Temperature Source (borrow a 3rd-party sensor for a sensorless strip)" /></a>
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_10.png" width="245" alt="Settings — Tile Extras (target/range line, trend arrows, dead-zone band, device mode summary, 12h time)" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_11.png" width="245" alt="Settings — VPD Graph (Leaf VPD tile, VPD graph, Leaf VPD overlay)" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_10.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_10.png" width="245" alt="Settings — Tile Extras (target/range line, trend arrows, dead-zone band, device mode summary, 12h time)" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_11.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_Settings_11.png" width="245" alt="Settings — VPD Graph (Leaf VPD tile, VPD graph, Leaf VPD overlay)" /></a>
 </p>
 
 ### PPFD 3D visualizer card
@@ -176,9 +186,19 @@ brightness controls include an **Auto-read brightness** toggle and a **Light sou
 — point it at a Spider Farmer light (live) or a Schedule Brightness (target) and the card's
 brightness tracks it live.
 
+Prefer YAML? Here's the equivalent:
+
+```yaml
+type: custom:ppfd-3d-card
+light_model: SE4500      # fixture model — see Supported lights
+panel: dp1               # panel to read live brightness from (optional)
+unit_system: auto        # auto | metric | imperial
+title: PPFD Visualizer   # optional
+```
+
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/PPFD_02.png" width="330" alt="PPFD 3D visualizer — SE4500" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/PPFD_01.png" width="330" alt="PPFD 3D visualizer — SF2000" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/PPFD_02.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/PPFD_02.png" width="330" alt="PPFD 3D visualizer — SE4500" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/PPFD_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/PPFD_01.png" width="330" alt="PPFD 3D visualizer — SF2000" /></a>
 </p>
 
 ### SE-series light card
@@ -190,10 +210,17 @@ weekday-aware **schedule editor**. Add or remove time periods; each has a per-da
 picker, start/stop times, brightness, and sunrise/sunset fade. Changes are staged
 and written together with **Save** (or **Discard**).
 
+Add the card and set it up in its **visual editor** (no YAML): pick the **SE light** (or
+leave it on **Auto** for the first one found), set an optional **title**, and choose an
+**accent colour**.
+
+Prefer YAML? Here's the equivalent:
+
 ```yaml
 type: custom:spider-light-card
-light: se1          # the SE light's slot (sf_se1_*); defaults to the first found
+light: se1          # SE light slot (sf_se1_*); omit or "" = Auto (first found)
 title: Grow Light   # optional
+accent: "#ff8800"   # optional accent colour
 ```
 
 The schedule is exposed on `sensor.sf_se1_schedule` (period count as state, the
@@ -201,7 +228,7 @@ decoded `periods` list as an attribute) and written back with the
 `sf.set_se_schedule` service, so you can also drive it from automations.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Light_Card_01.png" width="300" alt="Spider Light card — dial, mode, and schedule editor" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Light_Card_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Light_Card_01.png" width="300" alt="Spider Light card — dial, mode, and schedule editor" /></a>
 </p>
 
 ### AI Climate Stats card
@@ -211,16 +238,24 @@ learning**. Learning is opt-in (Settings → *Adaptive climate (AI)*) and **obse
 it never switches anything; it watches your sensors and each device's on/off to learn how
 the room responds. Add the card and pick the panel in its **visual editor** (no YAML).
 
+Prefer YAML? Here's the equivalent:
+
+```yaml
+type: custom:spider-ai-card
+panel: dp1               # which panel's learning to show (optional)
+title: AI Climate Stats  # optional
+```
+
 <table align="center">
   <tr>
-    <td align="center" width="33%"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_01.png" width="250" alt="AI Climate Stats — learning confidence, stats & intake-vs-tent" /></td>
-    <td align="center" width="33%"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_02.png" width="250" alt="AI Climate Stats — per-metric response models & switch-on response" /></td>
-    <td align="center" width="33%"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_03.png" width="250" alt="AI Climate Stats — cross-coupling grid" /></td>
+    <td align="center" width="33%"><a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_01.png" width="250" alt="AI Climate Stats — learning confidence, stats & intake-vs-tent" /></a></td>
+    <td align="center" width="33%"><a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_02.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_02.png" width="250" alt="AI Climate Stats — per-metric response models & switch-on response" /></a></td>
+    <td align="center" width="33%"><a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_03.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_03.png" width="250" alt="AI Climate Stats — cross-coupling grid" /></a></td>
   </tr>
   <tr>
-    <td align="center" width="33%"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_04.png" width="250" alt="AI Climate Stats — Day regime (lights-on learning)" /></td>
-    <td align="center" width="33%"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_05.png" width="250" alt="AI Climate Stats — Night regime (lights-off learning)" /></td>
-    <td align="center" width="33%"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_06.png" width="250" alt="AI Climate Stats — Settings: durable store, capture rate, learning speed" /></td>
+    <td align="center" width="33%"><a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_04.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_04.png" width="250" alt="AI Climate Stats — Day regime (lights-on learning)" /></a></td>
+    <td align="center" width="33%"><a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_05.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_05.png" width="250" alt="AI Climate Stats — Night regime (lights-off learning)" /></a></td>
+    <td align="center" width="33%"><a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_06.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_AI_06.png" width="250" alt="AI Climate Stats — Settings: durable store, capture rate, learning speed" /></a></td>
   </tr>
 </table>
 
@@ -264,14 +299,24 @@ live readings — grouped, placed in a row, or dragged reading-by-reading anywhe
 image:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_01.png" width="260" alt="Time-lapse card — grouped overlay in a single top row" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_02.png" width="260" alt="Time-lapse card — coloured overlay stacked in a corner" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_03.png" width="260" alt="Time-lapse card — readings placed independently in the corners" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_01.png" width="260" alt="Time-lapse card — grouped overlay in a single top row" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_02.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_02.png" width="260" alt="Time-lapse card — coloured overlay stacked in a corner" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_03.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_03.png" width="260" alt="Time-lapse card — readings placed independently in the corners" /></a>
 </p>
 
 > The plant image above is a placeholder — your cards show your own camera's frames.
 
 **Set up and run entirely from the card:**
+
+Prefer YAML? Here's the equivalent:
+
+```yaml
+type: custom:spider-timelapse-card
+camera: camera.grow_tent   # any camera.* entity
+interval: 1800             # seconds between frames (1800 = 30 min)
+title: Grow Diary          # optional (blank = named after the camera)
+storage_dir: /media/sf_timelapse/grow   # optional
+```
 
 - **One card = one time-lapse.** Add a *Spider Time-lapse Card* and open its editor
   (⋮ → Edit): give it a **Title** (optional — blank = named after the camera), pick its
@@ -299,8 +344,8 @@ image:
   identically on every host.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_04.png" width="300" alt="Time-lapse overlay settings — fields, text size, colour, labels, placement" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_05.png" width="300" alt="Daily time-lapse showing the scheduled first-capture time" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_04.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_04.png" width="300" alt="Time-lapse overlay settings — fields, text size, colour, labels, placement" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_05.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_TimeLapse_05.png" width="300" alt="Daily time-lapse showing the scheduled first-capture time" /></a>
 </p>
 
 - **Secure by design:** frames and videos are served only through an authenticated
@@ -368,6 +413,11 @@ Then **Create automation → Use blueprint → Spider Farmer - Grow Alerts**, pi
 for the checks you want (all optional), set the thresholds, and choose how to be notified.
 Create one automation per tent if you run several.
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Grow_Alert_BP_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Grow_Alert_BP_01.png" width="380" alt="Grow Alerts blueprint — General: zone, sustained-for, re-notify, day sensor, settle" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Grow_Alert_BP_02.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Grow_Alert_BP_02.png" width="380" alt="Grow Alerts blueprint — alert groups and How to notify" /></a>
+</p>
+
 ## Irrigation blueprint
 
 A second ready-made blueprint, **Spider Farmer - Smart Irrigation**, waters one pot from its
@@ -417,42 +467,47 @@ automation per pot.
 *Based on [peterwiki13](https://github.com/peterwiki13)'s Smart Irrigation contribution (PR
 #35), with a "fixed run time, then settle" mode added for probes that lag the watering.*
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Irrigation_BP_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Irrigation_BP_01.png" width="380" alt="Smart Irrigation blueprint — Pot: probe, pump, moisture start level" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Irrigation_BP_02.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Irrigation_BP_02.png" width="380" alt="Smart Irrigation blueprint — pulsing, pulse cap, longer first pulses, watering mode" /></a>
+</p>
+
 ## Screenshots
 
 **Devices & entities** — everything modeled from live device evidence:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_01.png" width="660" alt="Integration entries" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_01.png" width="660" alt="Integration entries" /></a>
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_02.png" width="440" alt="Power Strip device page" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_03.png" width="235" alt="Sensor list" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_02.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_02.png" width="440" alt="Power Strip device page" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_03.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_03.png" width="235" alt="Sensor list" /></a>
 </p>
 
 **Controls** — environment targets, climate/fan, and per-outlet modes:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_04.png" width="270" alt="Environment controls" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_05.png" width="250" alt="Climate & fan controls" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_06.png" width="245" alt="Outlet controls" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_04.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_04.png" width="270" alt="Environment controls" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_05.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_05.png" width="250" alt="Climate & fan controls" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_06.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_06.png" width="245" alt="Outlet controls" /></a>
 </p>
 
 **Editable sensor calibration** — air + per-probe soil offsets and substrate type, written straight back to the controller:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_07.png" width="330" alt="Calibration and substrate entities" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_07.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_07.png" width="330" alt="Calibration and substrate entities" /></a>
 </p>
 
 **Configure → Settings, mappings, migration & probe replacement:**
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_08.png" width="330" alt="Configure menu" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_09.png" width="330" alt="Settings options" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_08.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_08.png" width="330" alt="Configure menu" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_09.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_09.png" width="330" alt="Settings options" /></a>
 </p>
 <p align="center">
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_10.png" width="300" alt="Device slot mappings" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_11.png" width="330" alt="Migrate device" />
-  <img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_12.png" width="300" alt="Replace soil probe" />
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_10.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_10.png" width="300" alt="Device slot mappings" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_11.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_11.png" width="330" alt="Migrate device" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_12.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Integration_12.png" width="300" alt="Replace soil probe" /></a>
 </p>
 
 ## What you get
@@ -575,9 +630,17 @@ The bridge only sees what the controllers put on the wire. A few things live in
 the Spider Farmer app's cloud (not on the device) and therefore don't appear in
 Home Assistant:
 
-- **SF app outlet names** don't show in the integration. Name outlets in the
-  dashboard card instead (Outlets tab → custom names), which stores them with the
+- **SF app outlet names** can be pulled in by signing in to your Spider Farmer
+  account (⚙ Configure → *Spider Farmer account*), or named directly in the
+  dashboard card (Outlets tab → custom names), which stores them with the
   integration.
+  > **Cloud sign-in is for Spider Farmer accounts only** (the ones that log in
+  > with an email address + a one-time login code). Accounts that use **"Sign in
+  > with Google"** (or other social logins) are **not supported** — that sign-in
+  > is tied to the Spider Farmer app itself and can't be performed from Home
+  > Assistant. The cloud features (outlet-name pull and firmware-update checks)
+  > need a Spider Farmer account; if you use a Google account, move your devices
+  > to an email/password Spider Farmer account to use them.
 - **SF cloud planting plans / templates** ("My templates" and cloud-saved plans)
   don't show. The controller only holds the single active plan, which the card
   reads and edits.
@@ -601,18 +664,18 @@ Home Assistant:
 ### Firmware compatibility
 
 The bridge speaks the devices' own cloud protocol, so it isn't tied to one firmware
-build — but these are the firmware versions it has been **verified against**: the version
-each device currently runs, with earlier builds it also ran shown in parentheses. Each
+build — but these are the firmware versions it has been **verified against** — the current
+build each device runs, plus any older build it was also verified on (where known). Each
 device reports its firmware in the Spider Farmer app under the device's **Device info /
 About** screen.
 
-| Device | Hardware rev | Verified firmware |
-| --- | --- | --- |
-| Display controller (DP-series, e.g. the panel controllers) | 2.x | **3.20** (also 3.14) |
-| Power Strip **AC5** | S-ZC5 | **3.14** |
-| Power Strip **AC10** | S-ZC10 | **3.14** |
-| **SE-series** light (SE 4500) | S-TG-A | **1.7** |
-| **S-Station** (single outlet) | US-110 | **1.9** |
+| Device | Hardware rev | Current firmware | Older known firmware |
+| --- | :---: | :---: | :---: |
+| Display controller (DP-series, e.g. the panel controllers) | 2.x | **3.20** | 3.14 |
+| Power Strip **AC5** | S-ZC5 | **3.14** | — |
+| Power Strip **AC10** | S-ZC10 | **3.14** | — |
+| **SE-series** light (SE 4500) | S-TG-A | **1.7** | — |
+| **S-Station** (single outlet) | US-110 | **1.12** | 1.9 |
 
 > ⚠️ **Be cautious about updating firmware.** The bridge is validated against the
 > versions in the table above. Device firmware updates can change the protocol in ways
@@ -707,7 +770,7 @@ you'd rather hold your controllers on a known-good firmware, turn on the add-on'
 updates can't start, while MQTT/control and time sync keep working normally. Turn
 it back off to let an update through.
 
-<p align="center"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Hotspot_01.png" width="900" alt="Spider Farmer Hotspot add-on status page — connected controllers with signal, link speed, IP, and lease"></p>
+<p align="center"><a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Hotspot_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Hotspot_01.png" width="900" alt="Spider Farmer Hotspot add-on status page — connected controllers with signal, link speed, IP, and lease"></a></p>
 
 > One repo, two stores: HA installs *integrations* (Marketplace) and *add-ons*
 > (Supervisor) separately, so you add this repository's URL in both places —

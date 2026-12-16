@@ -95,7 +95,8 @@ class Discovery:
                         device.name, device.model, name, model)
         ref = self.ref(mac, dtype)
         wanted = {d.unique_id: d for d in desc.build_device_entities(
-            ref, Evidence(None, self.rt.toggles(mac)), self.rt.unit)}
+            ref, Evidence(None, self.rt.toggles(mac)), self.rt.unit,
+            cloud=self.rt.cloud_fw.configured)}
         ent_reg = er.async_get(self.hass)
         soil_slots = dict(self.rt.options.current().get("soil_slots") or {})
         for entry in list(er.async_entries_for_device(ent_reg, device.id,
@@ -166,7 +167,8 @@ class Discovery:
         if any(toggles.get(b) is False for b in desc.TOGGLEABLE_BLOCKS if b in blocks):
             self.prune_toggled(mac, dtype)
         defs = desc.build_device_entities(self.ref(mac, dtype), Evidence(blocks, toggles),
-                                          self.rt.unit, include_outlets=False)
+                                          self.rt.unit, include_outlets=False,
+                                          cloud=self.rt.cloud_fw.configured)
         self.rt.entities.add_fresh(defs)
 
     def prune_blocks(self, device: HubDevice, evidence: frozenset[str]) -> None:
@@ -190,6 +192,25 @@ class Discovery:
                     ref, Evidence(frozenset({block})), self.rt.unit, include_outlets=False), keep)
         if removed:
             _LOGGER.info("Pruned %d phantom entities from %s", removed, mac)
+
+    def sync_cloud_entities(self) -> None:
+        """Create or remove the account-only firmware ``update`` entity on every known
+        controller when a Spider Farmer account is added or removed."""
+        configured = self.rt.cloud_fw.configured
+        for mac in self.rt.entities.registry_macs():
+            dtype = self.type_for_mac(mac)
+            if dtype not in ("cb", "ps5", "ps10", "st", "se"):
+                continue
+            defs = [d for d in desc.build_device_entities(
+                        self.ref(mac, dtype), Evidence(None, self.rt.toggles(mac)),
+                        self.rt.unit, cloud=True)
+                    if d.platform == "update"]
+            if not defs:
+                continue
+            if configured:
+                self.rt.entities.add_fresh(defs)
+            else:
+                self.rt.entities.prune_defs(defs, set())
 
     def prune_toggled(self, mac: str, dtype: str) -> int:
         """Remove entities of accessories hidden in the options."""

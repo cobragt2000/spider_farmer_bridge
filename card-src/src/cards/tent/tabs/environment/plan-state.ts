@@ -17,6 +17,9 @@ export type TemplateMode = "new" | "append";
 export type PlanBase = "temp" | "humi" | "co2";
 export type PlanLightKey = "light1" | "light2";
 
+/** A cloud planting profile row for the template picker (admin only). */
+export interface CloudProfile { id: number; name: string; source: "preset" | "saved"; }
+
 /** Safety cap for "Starting/Stopping — Please Wait…" when the sensor never flips. */
 const PENDING_MS = 15000;
 /** How long "“name” saved to My templates" stays. */
@@ -43,6 +46,10 @@ export class PlanState {
   pending: "" | "start" | "stop" = "";
   private pendingTimer?: ReturnType<typeof setTimeout>;
   private savedTimer?: ReturnType<typeof setTimeout>;
+  /** Cloud profiles: null until first load; [] = none / no account / not admin. */
+  private cloudProfiles: CloudProfile[] | null = null;
+  private cloudLoading = false;
+  private cloudTried = false;
   private legacy?: PlanTemplate[];
 
   constructor(private readonly ctx: TentContext) {}
@@ -117,6 +124,47 @@ export class PlanState {
   }
   openTemplates(mode: TemplateMode | null): void {
     this.templateMode = mode;
+    if (mode !== null) void this.loadCloudProfiles();
+    this.update();
+  }
+
+  /** Admin-only: the account section is hidden for everyone else. */
+  isAdmin(): boolean {
+    return !!this.ctx.hass?.user?.is_admin;
+  }
+
+  /** Cloud profiles for the picker (rows, and whether a load is in flight). */
+  cloud(): { rows: CloudProfile[]; loading: boolean } {
+    return { rows: this.cloudProfiles ?? [], loading: this.cloudLoading };
+  }
+
+  /** Fetch the account's profiles once (admin only); failure => section stays hidden. */
+  async loadCloudProfiles(): Promise<void> {
+    if (this.cloudLoading || this.cloudTried) return;
+    if (!this.isAdmin()) { this.cloudTried = true; return; }
+    this.cloudLoading = true;
+    this.update();
+    try {
+      const resp = (await this.ctx.services.callWithResponse("sf", "list_cloud_profiles", {})) as
+        { saved?: { id: number; name: string }[]; presets?: { id: number; name: string }[] } | null;
+      const rows: CloudProfile[] = [];
+      for (const p of resp?.presets ?? []) rows.push({ id: p.id, name: p.name, source: "preset" });
+      for (const p of resp?.saved ?? []) rows.push({ id: p.id, name: p.name, source: "saved" });
+      this.cloudProfiles = rows;
+    } catch {
+      this.cloudProfiles = [];
+    } finally {
+      this.cloudLoading = false;
+      this.cloudTried = true;
+      this.update();
+    }
+  }
+
+  /** Import a cloud profile straight to the controller as a disabled plan. */
+  useCloudProfile(id: number): void {
+    void this.ctx.services.call("sf", "import_cloud_profile",
+      { entity_id: ids.plan(this.ctx.panel), template_ids: [id] });
+    this.templateMode = null;
     this.update();
   }
   setDelArm(on: boolean): void {

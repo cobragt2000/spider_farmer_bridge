@@ -121,6 +121,21 @@
           "timelapse_retention": "Keep frames for (days)",
           "timelapse_enabled": "Enable time-lapse capture"
         }
+      },
+      "account": {
+        "title": "Spider Farmer account",
+        "description": "Sign in with your Spider Farmer app account to pull your saved outlet names into Home Assistant. {status}",
+        "data": {
+          "email": "Account email",
+          "logout": "Sign out of this account"
+        }
+      },
+      "account_code": {
+        "title": "Enter login code",
+        "description": "Enter the one-time code that Spider Farmer just emailed you.",
+        "data": {
+          "code": "Login code"
+        }
       }
     },
     "error": {
@@ -138,7 +153,11 @@
       "tl_dir_unwritable": "Home Assistant can't create or write to that folder. Check the path and permissions.",
       "ai_needs_control": "Turn on “Enable device control” first — adaptive climate (AI) depends on it and can’t run without it.",
       "zone_no_name": "Give the zone a name.",
-      "zone_no_sensor": "Pick the controller whose sensor measures this grow."
+      "zone_no_sensor": "Pick the controller whose sensor measures this grow.",
+      "account_email_required": "Enter your account email.",
+      "account_code_required": "Enter the login code from your email.",
+      "account_cannot_connect": "Couldn't reach Spider Farmer. Check your connection and try again.",
+      "account_invalid_auth": "That login code was wrong or expired. Request a new one."
     },
     "abort": {
       "no_devices": "No devices have been assigned slots yet — connect a device first.",
@@ -692,6 +711,11 @@
       },
       "schedule_stop": {
         "name": "Schedule Stop"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
       }
     }
   },

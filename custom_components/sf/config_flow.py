@@ -11,6 +11,7 @@ from homeassistant.core import callback
 from homeassistant.data_entry_flow import section
 from homeassistant.helpers import selector
 from homeassistant.helpers.translation import async_get_translations
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import (
     AI_EXTERNAL_ROLES,
@@ -21,6 +22,13 @@ from .const import (
     CONF_AI_ZONES,
     CONF_ALLOW_CONTROL,
     CONF_BLOCK_CLOUD,
+    CONF_CLOUD_DEVICES,
+    CONF_CLOUD_MQTT_PWD,
+    CONF_CLOUD_MQTT_USER,
+    CONF_CLOUD_NICK,
+    CONF_CLOUD_OUTLET_NAMES,
+    CONF_CLOUD_TOKEN,
+    CONF_CLOUD_USER_ID,
     CONF_DEVICE_SLOTS,
     CONF_DIAG_DAYS,
     CONF_DIAG_PATH,
@@ -51,6 +59,10 @@ from .ha import flow_helpers as fh
 from .ha.descriptions import COMPONENT_LABELS
 from .ha.slots import reconcile_registry
 from .variant import UPSTREAM_EDITABLE
+from .core.api import canonical_mac
+from .sfcloud.exceptions import ApiError, AuthError, CannotConnect
+from .sfcloud.outlet_names import outlet_device_type, parse_outlet_names
+from .sfcloud.rest import SpiderFarmerApi
 
 _NEW_ZONE = "\u2795 Add a new zone"   # option value; the label is translated
 
@@ -125,11 +137,17 @@ class SfBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return SfBridgeOptionsFlow(config_entry)
 
 
+_CLOUD_KEYS = (CONF_CLOUD_TOKEN, CONF_CLOUD_USER_ID, CONF_CLOUD_MQTT_USER,
+               CONF_CLOUD_MQTT_PWD, CONF_CLOUD_NICK, CONF_CLOUD_DEVICES,
+               CONF_CLOUD_OUTLET_NAMES)
+
+
 class SfBridgeOptionsFlow(config_entries.OptionsFlow):
     def __init__(self, config_entry: ConfigEntry) -> None:
         self._entry = config_entry
         self._zone_edit_id: str | None = None
         self._zone_pending: dict[str, Any] | None = None
+        self._account_email: str | None = None
 
     async def _texts(self, category: str, prefix: str, english: dict[str, str]
                      ) -> dict[str, str]:
@@ -155,6 +173,7 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
         return self.async_show_menu(step_id="init", menu_options=await self._texts(
             "options", "options.step.init.menu_options", {
                 "settings": "Settings (ports, control, diagnostic log)",
+                "account": "Spider Farmer account (pull app outlet names)",
                 "mappings": "Device mappings (logical slots for entity IDs)",
                 "components": "Device accessories (Light 2 / Fan per device)",
                 "ai_zones": "Adaptive climate zones (group controllers for one grow)",
@@ -190,6 +209,88 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
         return self.async_show_form(step_id="settings", data_schema=schema, errors={})
 
     # ── adaptive-climate zones ────────────────────
+
+    # ── Spider Farmer cloud account (Half 1: REST login + outlet-name pull) ──
+    async def async_step_account(self, user_input: dict[str, Any] | None = None
+                                 ) -> config_entries.ConfigFlowResult:
+        opts = self._entry.options or {}
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            if user_input.get("logout") and opts.get(CONF_CLOUD_TOKEN):
+                return self.async_create_entry(title="", data={
+                    k: v for k, v in opts.items() if k not in _CLOUD_KEYS})
+            email = str(user_input.get("email", "")).strip()
+            if not email:
+                errors["base"] = "account_email_required"
+            else:
+                api = SpiderFarmerApi(async_get_clientsession(self.hass))
+                try:
+                    await api.request_email_code(email)
+                except (CannotConnect, ApiError):
+                    errors["base"] = "account_cannot_connect"
+                else:
+                    self._account_email = email
+                    return await self.async_step_account_code()
+        nick = opts.get(CONF_CLOUD_NICK)
+        fields: dict[Any, Any] = {
+            vol.Required("email", default=self._account_email or ""): str}
+        if opts.get(CONF_CLOUD_TOKEN):
+            fields[vol.Optional("logout", default=False)] = bool
+        status = (f"Signed in as {nick}." if nick else
+                  "Signed in." if opts.get(CONF_CLOUD_TOKEN) else "Not signed in.")
+        return self.async_show_form(step_id="account", data_schema=vol.Schema(fields),
+                                    errors=errors,
+                                    description_placeholders={"status": status})
+
+    async def async_step_account_code(self, user_input: dict[str, Any] | None = None
+                                      ) -> config_entries.ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            code = str(user_input.get("code", "")).strip()
+            if not code:
+                errors["base"] = "account_code_required"
+            else:
+                api = SpiderFarmerApi(async_get_clientsession(self.hass))
+                try:
+                    login = await api.login(self._account_email or "", code)
+                    devices = await api.get_all_devices(login.user_id)
+                except AuthError:
+                    errors["base"] = "account_invalid_auth"
+                except (CannotConnect, ApiError):
+                    errors["base"] = "account_cannot_connect"
+                else:
+                    names = await self._pull_names(api, devices)
+                    opts = self._entry.options or {}
+                    return self.async_create_entry(title="", data={**opts,
+                        CONF_CLOUD_TOKEN: login.token,
+                        CONF_CLOUD_USER_ID: login.user_id,
+                        CONF_CLOUD_MQTT_USER: login.mqtt_username,
+                        CONF_CLOUD_MQTT_PWD: login.mqtt_password,
+                        CONF_CLOUD_NICK: login.nick_name,
+                        CONF_CLOUD_DEVICES: [{"deviceSerialnum": d.serial,
+                                              "productType": d.product_type}
+                                             for d in devices],
+                        CONF_CLOUD_OUTLET_NAMES: names})
+        return self.async_show_form(
+            step_id="account_code", data_schema=vol.Schema({vol.Required("code"): str}),
+            errors=errors)
+
+    async def _pull_names(self, api: SpiderFarmerApi, devices: list[Any]
+                          ) -> dict[str, dict[str, str]]:
+        """Read cloud outlet aliases for every device that has them."""
+        names: dict[str, dict[str, str]] = {}
+        for dev in devices:
+            device_type = outlet_device_type(dev.product_type)
+            if device_type is None:
+                continue
+            try:
+                raw = await api.get_socket_names(dev.serial, device_type)
+            except (CannotConnect, ApiError):
+                continue
+            parsed = parse_outlet_names(raw)
+            if parsed:
+                names[canonical_mac(dev.serial)] = parsed
+        return names
 
     def _controller_slots(self) -> list[str]:
         slots = (self._entry.options or {}).get(CONF_DEVICE_SLOTS, {}) or {}

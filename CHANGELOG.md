@@ -3,6 +3,64 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## 4.2.0 — Import planting profiles from your Spider Farmer account
+
+### Added
+- **Import your Spider Farmer planting profiles.** While signed in to your Spider Farmer account,
+  you can pull the planting profiles saved in the Spider Farmer app — your own saved profiles and
+  Spider Farmer's built-in presets — and apply one to a controller as a grow plan.
+  - In the dashboard card, open a controller's **Planting Plan → From template**: a new
+    **"From your Spider Farmer account"** section lists your profiles, and **Use** writes the chosen
+    profile to the controller. The section is shown only to Home Assistant administrators with an
+    account signed in.
+  - Two services back it: **`sf.list_cloud_profiles`** (your saved profiles plus the presets) and
+    **`sf.import_cloud_profile`** (writes a chosen profile to a controller). Both are admin-only.
+  - Imported plans are written **stopped**, so nothing starts running unexpectedly — review and
+    start them from the card as usual.
+
+### Changed
+- The firmware **Update** entity is now created only while a Spider Farmer account is signed in (it
+  previously always existed and sat empty). It appears on sign-in and is removed on sign-out, so
+  setups without a cloud account get no unused entity.
+
+### Security
+- Spider Farmer account credentials stay in the integration's protected config entry, are never
+  logged, and are redacted from diagnostics. Both configuring the account and using the cloud
+  services are restricted to Home Assistant administrators.
+
+Requires a Spider Farmer account that signs in with email + one-time code. Accounts that use
+"Sign in with Google" cannot be used (that sign-in is tied to the Spider Farmer app).
+
+## 4.1.1 — Firmware update checks
+
+### Added
+- **Firmware update checks for your controllers.** While signed in to your Spider Farmer account,
+  the integration asks the cloud whether newer firmware is available for each controller and
+  exposes it as a standard Home Assistant **Update** entity (shown under Settings → Updates and on
+  the device page). The installed version is read from the controller itself; the latest version
+  comes from the cloud. It is report-only — it tells you an update exists but never downloads or
+  flashes it; use the Spider Farmer app to install. Without an account signed in, the entity simply
+  stays unknown. Built from the app's own update endpoint (dua/getDeviceUpInfo).
+
+### Security
+- Diagnostics now redact all stored cloud-account credentials (token, MQTT user/password, account
+  id and nickname), so a diagnostics download no longer exposes them.
+
+## 4.1.0 — Spider Farmer account: pull your app outlet names
+
+### Added
+- **Sign in to your Spider Farmer account (Options → Spider Farmer account) to pull your app's
+  outlet names into Home Assistant.** Enter your account email, Spider Farmer emails a one-time
+  code, and once you're signed in the integration reads the custom outlet names you set in the app
+  and applies them to your outlet switches. A name you've set yourself in Home Assistant always
+  wins — the cloud only names an outlet you haven't named, only updates a name it set itself
+  before, and reverts its own names if you sign out. Works across the AC-strip controllers
+  (AC5 / AC10 / single-outlet): the per-model type is taken from the model's outlet count, and
+  names are only applied where your account actually returns them. Adapted from @meltzow's cloud
+  prototype. **Cloud sign-in supports Spider Farmer accounts only (email + one-time login code);
+  accounts that use "Sign in with Google" are not supported** — that sign-in is bound to the
+  Spider Farmer app and can't be done from Home Assistant.
+
 ## 4.0.5 — Grow-plan night-flash fix
 
 ### Fixed

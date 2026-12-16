@@ -10,6 +10,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from .light_fan import make_fan, make_light
 from .number import make_number, make_select
 from .sensor import make_sensor
+from .update import make_update
 from .simple import make_binary_sensor, make_button, make_switch, make_text
 
 if TYPE_CHECKING:
@@ -19,7 +20,7 @@ if TYPE_CHECKING:
 FACTORIES: dict[str, Callable[[Any, Any], Any]] = {
     "sensor": make_sensor, "binary_sensor": make_binary_sensor, "switch": make_switch,
     "number": make_number, "select": make_select, "text": make_text, "light": make_light,
-    "fan": make_fan, "button": make_button,
+    "fan": make_fan, "button": make_button, "update": make_update,
 }
 
 

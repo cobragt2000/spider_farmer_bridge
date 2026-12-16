@@ -36,6 +36,7 @@ from .features.outlet_env import OutletEnv
 from .features.plan import PlanProjection
 from .features.smart_control.loop import ControlLoop
 from .ha.adapter import SfAdapter
+from .ha.cloud import CloudFirmware
 from .ha.descriptions import TOGGLEABLE_BLOCKS
 from .ha.diag import DiagLog
 from .ha.discovery import Discovery
@@ -92,6 +93,7 @@ class SfRuntime:
         self.outlet_env = OutletEnv(hass, self)
         self.control = ControlLoop(hass, self)
         self.gate = CommandGate(self)
+        self.cloud_fw = CloudFirmware(hass, self)
 
     @staticmethod
     def ai_settings(cfg: dict[str, Any]) -> tuple[bool, bool, float, list[Any]]:
@@ -136,6 +138,7 @@ class SfRuntime:
     async def async_stop(self) -> None:
         """Stop everything this entry started (original, without leaks)."""
         self.stopped = True
+        self.cloud_fw.stop()
         self.control.stop()
         self.mirror.stop()
         self.adapter.stop()

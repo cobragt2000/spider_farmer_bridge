@@ -191,6 +191,7 @@ async def _setup_after_bind(hass: HomeAssistant, entry: SfConfigEntry, rt: SfRun
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     rt.entities.restore_registered()
+    rt.cloud_fw.start()
     rt.adapter.start_grace(STARTUP_GRACE_SEC)
 
     async def _recheck_cards() -> None:

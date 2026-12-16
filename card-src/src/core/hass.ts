@@ -55,7 +55,7 @@ export interface HomeAssistant {
   themes?: { darkMode?: boolean };
   callService(
     domain: string, service: string, data?: Record<string, unknown>,
-    target?: Record<string, unknown>, notifyOnError?: boolean,
+    target?: Record<string, unknown>, notifyOnError?: boolean, returnResponse?: boolean,
   ): Promise<unknown> | void;
   callWS?<T = unknown>(msg: Record<string, unknown>): Promise<T>;
   connection?: HassConnection;

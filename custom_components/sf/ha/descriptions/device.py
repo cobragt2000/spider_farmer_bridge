@@ -32,7 +32,8 @@ def delta_bound(f: float, unit: TempUnit) -> float:
 
 
 def build_device_entities(device: DeviceRef, evidence: Evidence, unit: TempUnit,
-                          include_outlets: bool = True) -> list[SfEntityDescription]:
+                          include_outlets: bool = True,
+                          cloud: bool = False) -> list[SfEntityDescription]:
     """original ``build_device_entities``."""
     dtype = device.dtype
     want = evidence.want
@@ -49,6 +50,8 @@ def build_device_entities(device: DeviceRef, evidence: Evidence, unit: TempUnit,
                   entity_category="diagnostic"),
                 d("sensor", "hw_version", "Hardware Version", icon="mdi:memory",
                   entity_category="diagnostic")]
+        if cloud:                 # the firmware update entity needs a Spider Farmer account
+            out.append(d("update", "firmware", "Firmware"))
     if dtype in FULL_TYPES and want("sensor:humi"):
         out.append(d("sensor", "ai_confidence", "AI Confidence", unit="%",
                      entity_category="diagnostic", icon="mdi:brain", kind="ai"))

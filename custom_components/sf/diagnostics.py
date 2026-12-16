@@ -6,10 +6,22 @@ from typing import Any
 from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.core import HomeAssistant
 
-from .const import CONF_CARD_OPTIONS, CONF_STRIP_SENSORS
+from .const import (
+    CONF_CARD_OPTIONS,
+    CONF_CLOUD_MQTT_PWD,
+    CONF_CLOUD_MQTT_USER,
+    CONF_CLOUD_NICK,
+    CONF_CLOUD_TOKEN,
+    CONF_CLOUD_USER_ID,
+    CONF_STRIP_SENSORS,
+)
 from .runtime import SfConfigEntry
 
-_REDACT = {"uid", "ssid", "password", "token"}
+# Credentials + account identifiers never belong in a diagnostics download. async_redact_data
+# matches keys exactly, so each cloud key is listed (the generic words catch nested wifi creds).
+_REDACT = {"uid", "ssid", "password", "token",
+           CONF_CLOUD_TOKEN, CONF_CLOUD_USER_ID, CONF_CLOUD_MQTT_USER, CONF_CLOUD_MQTT_PWD,
+           CONF_CLOUD_NICK}
 
 
 async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: SfConfigEntry

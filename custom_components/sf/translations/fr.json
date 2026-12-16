@@ -121,6 +121,21 @@
           "timelapse_retention": "Conserver les images pendant (jours)",
           "timelapse_enabled": "Activer la capture time-lapse"
         }
+      },
+      "account": {
+        "title": "Compte Spider Farmer",
+        "description": "Connectez-vous avec votre compte de l'application Spider Farmer pour importer les noms de vos prises dans Home Assistant. {status}",
+        "data": {
+          "email": "E-mail du compte",
+          "logout": "Se déconnecter de ce compte"
+        }
+      },
+      "account_code": {
+        "title": "Saisir le code de connexion",
+        "description": "Saisissez le code à usage unique que Spider Farmer vient de vous envoyer par e-mail.",
+        "data": {
+          "code": "Code de connexion"
+        }
       }
     },
     "error": {
@@ -138,7 +153,11 @@
       "tl_dir_unwritable": "Home Assistant ne peut pas créer ce dossier ni y écrire. Vérifiez le chemin et les autorisations.",
       "ai_needs_control": "Activez d'abord « Activer le contrôle des appareils » — le climat adaptatif (IA) en dépend et ne peut pas fonctionner sans.",
       "zone_no_name": "Donnez un nom à la zone.",
-      "zone_no_sensor": "Choisissez le contrôleur dont le capteur mesure cette culture."
+      "zone_no_sensor": "Choisissez le contrôleur dont le capteur mesure cette culture.",
+      "account_email_required": "Saisissez l'e-mail de votre compte.",
+      "account_code_required": "Saisissez le code de connexion reçu par e-mail.",
+      "account_cannot_connect": "Impossible de joindre Spider Farmer. Vérifiez votre connexion et réessayez.",
+      "account_invalid_auth": "Ce code était incorrect ou expiré. Demandez-en un nouveau."
     },
     "abort": {
       "no_devices": "Aucun emplacement n'a encore été attribué à un appareil — connectez d'abord un appareil.",
@@ -692,6 +711,11 @@
       },
       "schedule_stop": {
         "name": "Fin du programme"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Micrologiciel"
       }
     }
   },

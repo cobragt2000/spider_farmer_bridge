@@ -228,7 +228,8 @@ class EntityManager:
         slot = rt.slots.get_slot(mac, dtype)
         ref = DeviceRef.of(mac, dtype, slot)
         defs = [d for d in desc.build_device_entities(
-            ref, Evidence(None, rt.toggles(mac)), rt.unit) if d.unique_id in existing]
+            ref, Evidence(None, rt.toggles(mac)), rt.unit,
+            cloud=rt.cloud_fw.configured) if d.unique_id in existing]
         covered = {d.unique_id for d in defs}
         serials: set[str] = set()
         soil_cal: dict[str, set[str]] = {}

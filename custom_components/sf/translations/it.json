@@ -121,6 +121,21 @@
           "timelapse_retention": "Conserva i fotogrammi per (giorni)",
           "timelapse_enabled": "Attiva l'acquisizione time-lapse"
         }
+      },
+      "account": {
+        "title": "Account Spider Farmer",
+        "description": "Accedi con il tuo account dell'app Spider Farmer per importare i nomi delle prese in Home Assistant. {status}",
+        "data": {
+          "email": "E-mail dell'account",
+          "logout": "Esci da questo account"
+        }
+      },
+      "account_code": {
+        "title": "Inserisci il codice di accesso",
+        "description": "Inserisci il codice monouso che Spider Farmer ti ha appena inviato via e-mail.",
+        "data": {
+          "code": "Codice di accesso"
+        }
       }
     },
     "error": {
@@ -138,7 +153,11 @@
       "tl_dir_unwritable": "Home Assistant non può creare questa cartella o scriverci. Controlla il percorso e i permessi.",
       "ai_needs_control": "Abilita prima l'opzione “Attiva il controllo dei dispositivi”: il clima adattivo (IA) ne ha bisogno e senza non può funzionare.",
       "zone_no_name": "Dai un nome alla zona.",
-      "zone_no_sensor": "Scegli il controller il cui sensore misura questa coltivazione."
+      "zone_no_sensor": "Scegli il controller il cui sensore misura questa coltivazione.",
+      "account_email_required": "Inserisci l'e-mail del tuo account.",
+      "account_code_required": "Inserisci il codice di accesso ricevuto via e-mail.",
+      "account_cannot_connect": "Impossibile raggiungere Spider Farmer. Controlla la connessione e riprova.",
+      "account_invalid_auth": "Codice errato o scaduto. Richiedine uno nuovo."
     },
     "abort": {
       "no_devices": "A nessun dispositivo è stato ancora assegnato uno slot: collega prima un dispositivo.",
@@ -692,6 +711,11 @@
       },
       "schedule_stop": {
         "name": "Fine programma"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
       }
     }
   },

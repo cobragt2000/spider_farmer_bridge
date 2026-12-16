@@ -121,6 +121,21 @@
           "timelapse_retention": "Przechowuj klatki przez (dni)",
           "timelapse_enabled": "Włącz rejestrowanie timelapse"
         }
+      },
+      "account": {
+        "title": "Konto Spider Farmer",
+        "description": "Zaloguj się na konto aplikacji Spider Farmer, aby pobrać nazwy gniazdek do Home Assistant. {status}",
+        "data": {
+          "email": "E-mail konta",
+          "logout": "Wyloguj z tego konta"
+        }
+      },
+      "account_code": {
+        "title": "Wpisz kod logowania",
+        "description": "Wpisz jednorazowy kod, który Spider Farmer właśnie wysłał e-mailem.",
+        "data": {
+          "code": "Kod logowania"
+        }
       }
     },
     "error": {
@@ -138,7 +153,11 @@
       "tl_dir_unwritable": "Home Assistant nie może utworzyć tego folderu ani w nim zapisywać. Sprawdź ścieżkę i uprawnienia.",
       "ai_needs_control": "Najpierw włącz opcję „Włącz sterowanie urządzeniami” — klimat adaptacyjny (AI) od niej zależy i bez niej nie działa.",
       "zone_no_name": "Nadaj strefie nazwę.",
-      "zone_no_sensor": "Wybierz kontroler, którego czujnik mierzy tę uprawę."
+      "zone_no_sensor": "Wybierz kontroler, którego czujnik mierzy tę uprawę.",
+      "account_email_required": "Podaj e-mail konta.",
+      "account_code_required": "Podaj kod logowania z e-maila.",
+      "account_cannot_connect": "Nie można połączyć się ze Spider Farmer. Sprawdź połączenie i spróbuj ponownie.",
+      "account_invalid_auth": "Kod był błędny lub wygasł. Poproś o nowy."
     },
     "abort": {
       "no_devices": "Żadne urządzenie nie ma jeszcze przypisanego slotu — najpierw podłącz urządzenie.",
@@ -692,6 +711,11 @@
       },
       "schedule_stop": {
         "name": "Koniec harmonogramu"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Oprogramowanie układowe"
       }
     }
   },

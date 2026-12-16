@@ -121,6 +121,21 @@
           "timelapse_retention": "Conservar fotogramas durante (días)",
           "timelapse_enabled": "Activar la captura de timelapse"
         }
+      },
+      "account": {
+        "title": "Cuenta de Spider Farmer",
+        "description": "Inicia sesión con tu cuenta de la app Spider Farmer para traer los nombres de tus enchufes a Home Assistant. {status}",
+        "data": {
+          "email": "Correo de la cuenta",
+          "logout": "Cerrar sesión de esta cuenta"
+        }
+      },
+      "account_code": {
+        "title": "Introduce el código de acceso",
+        "description": "Introduce el código de un solo uso que Spider Farmer acaba de enviarte por correo.",
+        "data": {
+          "code": "Código de acceso"
+        }
       }
     },
     "error": {
@@ -138,7 +153,11 @@
       "tl_dir_unwritable": "Home Assistant no puede crear ni escribir en esa carpeta. Revisa la ruta y los permisos.",
       "ai_needs_control": "Activa antes «Permitir el control de dispositivos»: el clima adaptativo (IA) depende de ello y no puede funcionar sin él.",
       "zone_no_name": "Ponle un nombre a la zona.",
-      "zone_no_sensor": "Elige el controlador cuyo sensor mide este cultivo."
+      "zone_no_sensor": "Elige el controlador cuyo sensor mide este cultivo.",
+      "account_email_required": "Introduce el correo de tu cuenta.",
+      "account_code_required": "Introduce el código de acceso de tu correo.",
+      "account_cannot_connect": "No se pudo conectar con Spider Farmer. Revisa tu conexión e inténtalo de nuevo.",
+      "account_invalid_auth": "Ese código era incorrecto o caducó. Solicita uno nuevo."
     },
     "abort": {
       "no_devices": "Todavía no hay dispositivos con hueco asignado: conecta primero un dispositivo.",
@@ -692,6 +711,11 @@
       },
       "schedule_stop": {
         "name": "Fin del horario"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
       }
     }
   },

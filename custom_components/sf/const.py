@@ -56,6 +56,16 @@ CONF_CARD_OPTIONS: Final = "card_options"
 CONF_STRIP_SENSORS: Final = "strip_sensors"
 CONF_SMART_CONTROL: Final = "smart_control"
 CONF_OUTLET_ENV: Final = "outlet_env"
+# ── Spider Farmer cloud account (Half 1: REST login + outlet-name pull) ──────
+# Kept in entry.options. MQTT creds are stored for a future cloud transport
+# (Half 2, backlogged) but are not used yet.
+CONF_CLOUD_TOKEN: Final = "cloud_token"
+CONF_CLOUD_USER_ID: Final = "cloud_user_id"
+CONF_CLOUD_MQTT_USER: Final = "cloud_mqtt_username"
+CONF_CLOUD_MQTT_PWD: Final = "cloud_mqtt_password"
+CONF_CLOUD_NICK: Final = "cloud_nick_name"
+CONF_CLOUD_DEVICES: Final = "cloud_devices"
+CONF_CLOUD_OUTLET_NAMES: Final = "cloud_outlet_names"
 CONF_AI_ZONES: Final = "ai_zones"
 # Per-panel adaptive-climate opt-in (this build addition, contract:config:ai_panels). An allow-list of
 # controller slots the AI captures and learns. EMPTY/UNSET = every qualifying controller, exactly
@@ -127,7 +137,7 @@ RELOAD_KEYS: Final = (CONF_LISTEN_PORT, CONF_UPSTREAM_HOST, CONF_UPSTREAM_PORT,
                       CONF_UPSTREAM_TLS_NAME)
 
 PLATFORMS: Final = ("binary_sensor", "button", "fan", "light", "number", "select", "sensor",
-                    "switch", "text")
+                    "switch", "text", "update")
 
 # Startup grace before devices that have not reported show unavailable (original
 #) and the soil-probe staleness window.

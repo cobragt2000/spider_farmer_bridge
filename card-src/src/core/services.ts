@@ -66,6 +66,18 @@ export class ServiceClient {
     );
   }
 
+  /**
+   * Call a response-returning service (e.g. list_cloud_profiles) and return its
+   * `response` payload. Rejects on failure (caller catches); never toasts.
+   */
+  async callWithResponse(domain: string, service: string, data: ServiceData = {}): Promise<unknown> {
+    if (domain === "sf") domain = DOMAIN;
+    const h = this.hass();
+    if (!h) return null;
+    const res = await h.callService(domain, service, data, undefined, false, true);
+    return (res as { response?: unknown } | undefined)?.response ?? null;
+  }
+
   /** Raise a toast that is not about a failed call (e.g. a refused write). */
   toast(message: string): void {
     this.notify(message);

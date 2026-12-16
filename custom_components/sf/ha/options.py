@@ -18,10 +18,13 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, callback
+from .cloud_names import apply_cloud_outlet_names
 
 from ..const import (
     CONF_ALLOW_CONTROL,
     CONF_BLOCK_CLOUD,
+    CONF_CLOUD_OUTLET_NAMES,
+    CONF_CLOUD_TOKEN,
     CONF_CARD_OPTIONS,
     CONF_DIAG_DAYS,
     CONF_DIAG_PATH,
@@ -133,3 +136,9 @@ async def async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> None
         rt.adapter.notify_all()
     if CONF_TIMELAPSE_INSTANCES in changed and rt.features.timelapse is not None:
         rt.features.timelapse.options_changed()
+    if CONF_CLOUD_OUTLET_NAMES in changed:
+        apply_cloud_outlet_names(hass, entry, new.get(CONF_CLOUD_OUTLET_NAMES) or {},
+                                 previous=seen.get(CONF_CLOUD_OUTLET_NAMES) or {})
+    if CONF_CLOUD_TOKEN in changed:
+        rt.cloud_fw.account_changed()
+        rt.discovery.sync_cloud_entities()

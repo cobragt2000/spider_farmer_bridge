@@ -121,6 +121,21 @@
           "timelapse_retention": "Bilder aufbewahren (Tage)",
           "timelapse_enabled": "Zeitraffer-Aufnahme aktivieren"
         }
+      },
+      "account": {
+        "title": "Spider-Farmer-Konto",
+        "description": "Melde dich mit deinem Spider-Farmer-App-Konto an, um deine gespeicherten Steckdosennamen in Home Assistant zu übernehmen. {status}",
+        "data": {
+          "email": "Konto-E-Mail",
+          "logout": "Von diesem Konto abmelden"
+        }
+      },
+      "account_code": {
+        "title": "Anmeldecode eingeben",
+        "description": "Gib den Einmalcode ein, den Spider Farmer dir gerade per E-Mail geschickt hat.",
+        "data": {
+          "code": "Anmeldecode"
+        }
       }
     },
     "error": {
@@ -138,7 +153,11 @@
       "tl_dir_unwritable": "Home Assistant kann diesen Ordner nicht anlegen oder nicht hineinschreiben. Prüfe Pfad und Berechtigungen.",
       "ai_needs_control": "Schalte zuerst „Gerätesteuerung aktivieren“ ein – das adaptive Klima (KI) braucht sie und läuft ohne sie nicht.",
       "zone_no_name": "Gib der Zone einen Namen.",
-      "zone_no_sensor": "Wähle den Controller, dessen Sensor diesen Grow misst."
+      "zone_no_sensor": "Wähle den Controller, dessen Sensor diesen Grow misst.",
+      "account_email_required": "Gib deine Konto-E-Mail ein.",
+      "account_code_required": "Gib den Anmeldecode aus deiner E-Mail ein.",
+      "account_cannot_connect": "Spider Farmer nicht erreichbar. Prüfe die Verbindung und versuche es erneut.",
+      "account_invalid_auth": "Der Anmeldecode war falsch oder abgelaufen. Fordere einen neuen an."
     },
     "abort": {
       "no_devices": "Noch keinem Gerät ist ein Slot zugeordnet – verbinde zuerst ein Gerät.",
@@ -692,6 +711,11 @@
       },
       "schedule_stop": {
         "name": "Zeitplan Ende"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
       }
     }
   },

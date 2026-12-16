@@ -11,6 +11,11 @@
  "calls": [
   [
    "sf",
+   "list_cloud_profiles",
+   {}
+  ],
+  [
+   "sf",
    "set_plan",
    {
     "entity_id": "sensor.sf_dp1_plan",

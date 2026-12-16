@@ -362,3 +362,69 @@ def release_running_light(stored: JsonDict, module: str, *, stage_id: Any,
         block["mLevel"] = max(0, min(100, int(level)))
     sync_periods(block)        # modeType 0 -> both periods disabled; the PPFD data is preserved
     return plan
+
+
+def template_to_stage(record: Mapping[str, Any]) -> PlanStage | None:
+    """A cloud planting template (userPlanting / psd) -> a flat :class:`PlanStage`.
+
+    A template is one device-shape stage split into three JSON strings
+    (``stageLightJson`` / ``stageLightJson2`` / ``stageEnvironmentJson``). We rebuild the
+    device stage and run it through :func:`parse`, so the result is identical to a stage read
+    from the controller (same units, same light decoding). Returns None without a light block.
+    Dates are left unset; the importer assigns ``start`` / ``end`` on apply.
+    """
+    def _obj(v: object) -> Any:
+        if isinstance(v, str):
+            try:
+                return json.loads(v)
+            except json.JSONDecodeError:
+                return None
+        return v if isinstance(v, dict) else None
+
+    light1 = _obj(record.get("stageLightJson"))
+    if light1 is None:
+        return None
+    light2 = _obj(record.get("stageLightJson2"))
+    device_stage = {
+        "stageId": None, "label": record.get("stageName") or "",
+        "startDate": None, "endDate": None, "alarmDate": None, "color": 1,
+        "light1": light1, "light2": light2 if light2 is not None else light1,
+        "target": _obj(record.get("stageEnvironmentJson")) or {},
+    }
+    _, stages = parse({"enabled": 0, "stage": [device_stage]})
+    return stages[0] if stages else None
+
+
+def template_to_write_stage(record: Mapping[str, Any]) -> JsonDict | None:
+    """A cloud planting template -> a stage in the shape :func:`build` consumes.
+
+    ``build`` expects a nested ``target`` (``temp``/``humi``/``co2`` with ``day``/``night``/``dz``)
+    and card-field ``light1``/``light2``. The template's env JSON is already nested
+    (``targetDay``/``targetNight``/``deadband``); the light JSON is the device block, decoded to
+    card fields via :func:`plan_light`. Returns None without a light block. Dates are left unset;
+    ``build`` assigns a new ``stageId`` and the importer sets ``start``/``end`` later.
+    """
+    def _obj(v: object) -> Any:
+        if isinstance(v, str):
+            try:
+                return json.loads(v)
+            except json.JSONDecodeError:
+                return None
+        return v if isinstance(v, dict) else None
+
+    light1 = _obj(record.get("stageLightJson"))
+    if light1 is None:
+        return None
+    light2 = _obj(record.get("stageLightJson2"))
+    env = as_dict(_obj(record.get("stageEnvironmentJson")))
+
+    def blk(metric: str) -> JsonDict:
+        m = as_dict(env.get(metric))
+        return {"day": m.get("targetDay"), "night": m.get("targetNight"), "dz": m.get("deadband")}
+
+    return {
+        "stageId": None, "label": record.get("stageName") or "",
+        "target": {"temp": blk("temp"), "humi": blk("humi"), "co2": blk("co2")},
+        "light1": plan_light(light1),
+        "light2": plan_light(light2 if light2 is not None else light1),
+    }

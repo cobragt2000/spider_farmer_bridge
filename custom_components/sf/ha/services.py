@@ -18,13 +18,16 @@ from typing import TYPE_CHECKING, Any
 
 import voluptuous as vol
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.core import HomeAssistant, ServiceCall
+from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.service import async_register_admin_service
 
 from ..const import (
     CONF_CARD_OPTIONS,
+    CONF_CLOUD_TOKEN,
     CONF_OUTLET_ENV,
     CONF_SMART_CONTROL,
     CONF_STRIP_SENSORS,
@@ -41,6 +44,9 @@ from ..core.api import (
     WritePlan,
     WriteSeSchedule,
 )
+from ..core.devices.plan import template_to_write_stage
+from ..sfcloud.exceptions import ApiError, AuthError, CannotConnect
+from ..sfcloud.rest import SpiderFarmerApi
 from .gate import gate_error
 
 if TYPE_CHECKING:
@@ -70,6 +76,10 @@ SET_PLAN_SCHEMA = vol.Schema({vol.Required("entity_id"): cv.entity_ids,
 SENSOR_HEATING_SCHEMA = vol.Schema({vol.Required("entity_id"): cv.entity_ids,
                                     vol.Required("on"): vol.Any(bool, int)})
 REBOOT_SCHEMA = vol.Schema({vol.Required("entity_id"): cv.entity_ids})
+LIST_PROFILES_SCHEMA = vol.Schema({vol.Optional("include_presets", default=True): cv.boolean})
+IMPORT_PROFILE_SCHEMA = vol.Schema({vol.Required("entity_id"): cv.entity_ids,
+                                    vol.Required("template_ids"): [vol.Coerce(int)],
+                                    vol.Optional("enabled", default=False): vol.Any(bool, int)})
 STRIP_SENSOR_SCHEMA = vol.Schema({vol.Required("entity_id"): cv.entity_ids,
                                   vol.Required("source"): vol.In(["sf", "external"]),
                                   vol.Optional("temp_entity", default=""): cv.string,
@@ -311,6 +321,76 @@ async def _set_outlet_env(hass: HomeAssistant, call: ServiceCall) -> None:
         rt.options.update({CONF_OUTLET_ENV: oe}, runtime=False, now=True)
 
 
+# ── cloud planting profiles ─────────────────────────────────────────────────
+
+
+def _cloud_api(hass: HomeAssistant, rt: SfRuntime) -> SpiderFarmerApi:
+    """A cloud client for the signed-in account, or a translated/plain error if none."""
+    token = str(rt.options.current().get(CONF_CLOUD_TOKEN) or "")
+    if not token:
+        raise HomeAssistantError(
+            "Sign in to a Spider Farmer account first (integration options -> account).")
+    tz = str(hass.config.time_zone or "UTC")
+    return SpiderFarmerApi(async_get_clientsession(hass), token=token, timezone=tz)
+
+
+async def _list_cloud_profiles(hass: HomeAssistant, call: ServiceCall) -> ServiceResponse:
+    """Return the account's saved planting profiles (and, by default, SF's presets)."""
+    rt = loaded_runtime(hass)
+    if rt is None:
+        raise gate_error("proxy_not_running")
+    api = _cloud_api(hass, rt)
+    try:
+        saved = await api.get_template_list()
+        presets = (await api.get_plant_system_list()
+                   if call.data.get("include_presets", True) else [])
+    except AuthError as err:
+        raise HomeAssistantError("Spider Farmer session expired; sign in again.") from err
+    except (ApiError, CannotConnect) as err:
+        raise HomeAssistantError(f"Spider Farmer cloud request failed: {err}") from err
+
+    def row(t: Any) -> dict[str, Any]:
+        return {"id": t.id, "name": t.name, "is_industry": bool(t.is_industry)}
+
+    return {"saved": [row(t) for t in saved], "presets": [row(t) for t in presets]}
+
+
+async def _import_cloud_profile(hass: HomeAssistant, call: ServiceCall) -> None:
+    """Pull chosen cloud profiles and write them as a (disabled by default) plan."""
+    ids = [int(i) for i in call.data.get("template_ids") or []]
+    targets = resolve(hass, call)
+    if not ids or not targets:
+        return
+    enabled = bool(call.data.get("enabled", False))
+    api = _cloud_api(hass, targets[0][0])
+    try:
+        by_id: dict[int, Any] = {t.id: t for t in await api.get_plant_system_list()}
+        for tid in ids:
+            if tid not in by_id:
+                info = await api.get_template_info(tid)
+                if info is not None:
+                    by_id[tid] = info
+    except AuthError as err:
+        raise HomeAssistantError("Spider Farmer session expired; sign in again.") from err
+    except (ApiError, CannotConnect) as err:
+        raise HomeAssistantError(f"Spider Farmer cloud request failed: {err}") from err
+
+    stages: list[Any] = []
+    for tid in ids:
+        t = by_id.get(tid)
+        if t is None or not t.has_detail:
+            continue
+        stage = template_to_write_stage({
+            "stageName": t.name, "stageEnvironmentJson": t.environment_json,
+            "stageLightJson": t.light_json, "stageLightJson2": t.light2_json})
+        if stage is not None:
+            stages.append(stage)
+    if not stages:
+        raise HomeAssistantError("No matching Spider Farmer profiles to import.")
+    for rt, mac, _ in targets:
+        await rt.gate.execute(WritePlan(mac, stages, enabled))
+
+
 # ── optional features ─────────────────────────────────────────────────────
 
 
@@ -377,7 +457,7 @@ async def _tl_remove(hass: HomeAssistant, call: ServiceCall) -> None:
                                                    bool(call.data.get("delete_images")))
 
 
-Handler = Callable[[HomeAssistant, ServiceCall], Awaitable[None]]
+Handler = Callable[[HomeAssistant, ServiceCall], Awaitable[Any]]
 
 # name: (handler, schema, admin only) — admin flags.
 SERVICES: dict[str, tuple[Handler, vol.Schema, bool]] = {
@@ -405,20 +485,28 @@ SERVICES: dict[str, tuple[Handler, vol.Schema, bool]] = {
     "timelapse_configure": (_tl_configure, TL_CONFIGURE_SCHEMA, True),
     "timelapse_clear": (_tl_clear, TL_ID_SCHEMA, True),
     "timelapse_remove": (_tl_remove, TL_REMOVE_SCHEMA, True),
+    "list_cloud_profiles": (_list_cloud_profiles, LIST_PROFILES_SCHEMA, True,
+                            SupportsResponse.ONLY),
+    "import_cloud_profile": (_import_cloud_profile, IMPORT_PROFILE_SCHEMA, True),
 }
 
 
 def async_register_services(hass: HomeAssistant) -> None:
     """Register every service once per HA process (from ``async_setup``)."""
-    for name, (handler, schema, admin) in SERVICES.items():
+    for name, (handler, schema, admin, *rest) in SERVICES.items():
+        response = rest[0] if rest else None
         if hass.services.has_service(DOMAIN, name):
             continue
 
-        async def _call(call: ServiceCall, _handler: Handler = handler) -> None:
-            await _handler(hass, call)
+        async def _call(call: ServiceCall, _handler: Handler = handler) -> Any:
+            return await _handler(hass, call)
 
         typed: Any = schema    # HA 2026.11 types schemas as probatio; voluptuous still works
         if admin:
-            async_register_admin_service(hass, DOMAIN, name, _call, schema=typed)
+            async_register_admin_service(hass, DOMAIN, name, _call, schema=typed,
+                                         supports_response=response or SupportsResponse.NONE)
+        elif response is not None:
+            hass.services.async_register(DOMAIN, name, _call, schema=typed,
+                                         supports_response=response)
         else:
             hass.services.async_register(DOMAIN, name, _call, schema=typed)

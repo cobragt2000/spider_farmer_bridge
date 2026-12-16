@@ -15,6 +15,8 @@ export function renderTemplatePicker(ctx: TentContext, st: PlanState): unknown {
   const tU = isF ? "°F" : "°C";
   const c = (v: number) => (isF ? Math.round((v * 9) / 5 + 32) : Math.round(v * 10) / 10);
   const my = st.templates();
+  const cloud = st.cloud();
+  const admin = st.isAdmin();
  // `name` is display text already (template names are the user's own words, never translated).
   const row = (name: string, sub: string, use: () => void, del?: () => void) => html`
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--divider-color,#2a2f31)">
@@ -46,5 +48,13 @@ export function renderTemplatePicker(ctx: TentContext, st: PlanState): unknown {
           })
         : html`<div style="font-size:12px;color:var(--secondary-text-color);padding:6px 0">
             ${loc("No saved templates yet — build or edit a plan, then “Save as template”.")}</div>`}
+      ${admin && (cloud.loading || cloud.rows.length > 0) ? html`
+        <div style="font-size:12px;color:var(--secondary-text-color);margin:12px 0 4px">${loc("From your Spider Farmer account")}</div>
+        ${cloud.loading
+          ? html`<div style="font-size:12px;color:var(--secondary-text-color);padding:6px 0">${loc("Loading profiles\u2026")}</div>`
+          : cloud.rows.map((p) => row(
+              `\u2601\uFE0F ${p.name}`,
+              p.source === "preset" ? loc("Spider Farmer preset") : loc("Your saved profile"),
+              () => st.useCloudProfile(p.id)))}` : nothing}
       <button class="plan-btn" style="margin-top:12px" @click=${() => st.openTemplates(null)}>${loc("Cancel")}</button>`;
 }

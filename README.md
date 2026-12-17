@@ -1,5 +1,6 @@
 # Spider Farmer Bridge for Home Assistant
 
+[![Star this repo](https://img.shields.io/github/stars/cobragt2000/spider_farmer_bridge?style=flat&label=Star%20this%20repo&color=FFCA28&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEyIC41ODdsMy42NjggNy40MzEgOC4yIDEuMTkyLTUuOTM0IDUuNzgzIDEuNDAxIDguMTcyTDEyIDE4Ljg5NmwtNy4zMzUgMy44NjggMS40MDEtOC4xNzJMLjEzMiA5LjIxbDguMi0xLjE5MnoiIGZpbGw9IiNGRkQ3MDAiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz48L3N2Zz4=)](https://github.com/cobragt2000/spider_farmer_bridge)
 [![Wiki](https://img.shields.io/badge/Wiki-Read%20the%20Docs-2ea44f.svg)](https://github.com/cobragt2000/spider_farmer_bridge/wiki)
 [![Validate](https://github.com/cobragt2000/spider_farmer_bridge/actions/workflows/validate.yml/badge.svg)](https://github.com/cobragt2000/spider_farmer_bridge/actions/workflows/validate.yml)
 [![Marketplace](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://github.com/hacs/default)

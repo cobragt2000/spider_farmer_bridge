@@ -23,6 +23,7 @@ from .const import (
     CONF_ALLOW_CONTROL,
     CONF_BLOCK_CLOUD,
     CONF_CLOUD_DEVICES,
+    CONF_CLOUD_EMAIL,
     CONF_CLOUD_MQTT_PWD,
     CONF_CLOUD_MQTT_USER,
     CONF_CLOUD_NICK,
@@ -138,7 +139,7 @@ class SfBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
 
 _CLOUD_KEYS = (CONF_CLOUD_TOKEN, CONF_CLOUD_USER_ID, CONF_CLOUD_MQTT_USER,
-               CONF_CLOUD_MQTT_PWD, CONF_CLOUD_NICK, CONF_CLOUD_DEVICES,
+               CONF_CLOUD_MQTT_PWD, CONF_CLOUD_NICK, CONF_CLOUD_EMAIL, CONF_CLOUD_DEVICES,
                CONF_CLOUD_OUTLET_NAMES)
 
 
@@ -148,6 +149,7 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
         self._zone_edit_id: str | None = None
         self._zone_pending: dict[str, Any] | None = None
         self._account_email: str | None = None
+        self._account_password: str | None = None
 
     async def _texts(self, category: str, prefix: str, english: dict[str, str]
                      ) -> dict[str, str]:
@@ -173,7 +175,7 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
         return self.async_show_menu(step_id="init", menu_options=await self._texts(
             "options", "options.step.init.menu_options", {
                 "settings": "Settings (ports, control, diagnostic log)",
-                "account": "Spider Farmer account (pull app outlet names)",
+                "account": "Spider Farmer account (sign in, create, change/reset password)",
                 "mappings": "Device mappings (logical slots for entity IDs)",
                 "components": "Device accessories (Light 2 / Fan per device)",
                 "ai_zones": "Adaptive climate zones (group controllers for one grow)",
@@ -211,8 +213,42 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
     # ── adaptive-climate zones ────────────────────
 
     # ── Spider Farmer cloud account (Half 1: REST login + outlet-name pull) ──
+    async def _finish_login(self, api: SpiderFarmerApi, login: Any, email: str = ""
+                            ) -> config_entries.ConfigFlowResult:
+        """Store the session + pull outlet names (shared by code and password sign-in)."""
+        devices = await api.get_all_devices(login.user_id)
+        names = await self._pull_names(api, devices)
+        opts = self._entry.options or {}
+        return self.async_create_entry(title="", data={**opts,
+            CONF_CLOUD_TOKEN: login.token,
+            CONF_CLOUD_USER_ID: login.user_id,
+            CONF_CLOUD_MQTT_USER: login.mqtt_username,
+            CONF_CLOUD_MQTT_PWD: login.mqtt_password,
+            CONF_CLOUD_NICK: login.nick_name,
+            CONF_CLOUD_EMAIL: email,
+            CONF_CLOUD_DEVICES: [{"deviceSerialnum": d.serial,
+                                  "productType": d.product_type}
+                                 for d in devices],
+            CONF_CLOUD_OUTLET_NAMES: names})
+
     async def async_step_account(self, user_input: dict[str, Any] | None = None
                                  ) -> config_entries.ConfigFlowResult:
+        """Submenu grouping every Spider Farmer account action."""
+        opts = self._entry.options or {}
+        who = opts.get(CONF_CLOUD_EMAIL) or opts.get(CONF_CLOUD_NICK)
+        signin = (f"Sign in / out (signed in as {who})" if opts.get(CONF_CLOUD_TOKEN) and who else
+                  "Sign in / out (signed in)" if opts.get(CONF_CLOUD_TOKEN) else
+                  "Sign in (not signed in)")
+        return self.async_show_menu(step_id="account", menu_options=await self._texts(
+            "options", "options.step.account.menu_options", {
+                "account_signin": signin,
+                "account_create": "Create a new account",
+                "account_password": "Change password",
+                "account_reset": "Reset a forgotten password",
+            }))
+
+    async def async_step_account_signin(self, user_input: dict[str, Any] | None = None
+                                        ) -> config_entries.ConfigFlowResult:
         opts = self._entry.options or {}
         errors: dict[str, str] = {}
         if user_input is not None:
@@ -220,9 +256,21 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
                 return self.async_create_entry(title="", data={
                     k: v for k, v in opts.items() if k not in _CLOUD_KEYS})
             email = str(user_input.get("email", "")).strip()
+            password = str(user_input.get("password", ""))
             if not email:
                 errors["base"] = "account_email_required"
+            elif password:
+                # Password sign-in (loginMethod 1) — no email code needed.
+                api = SpiderFarmerApi(async_get_clientsession(self.hass))
+                try:
+                    login = await api.login_with_password(email, password)
+                    return await self._finish_login(api, login, email)
+                except AuthError:
+                    errors["base"] = "account_invalid_auth"
+                except (CannotConnect, ApiError):
+                    errors["base"] = "account_cannot_connect"
             else:
+                # No password: fall back to an e-mailed one-time code.
                 api = SpiderFarmerApi(async_get_clientsession(self.hass))
                 try:
                     await api.request_email_code(email)
@@ -231,14 +279,16 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
                 else:
                     self._account_email = email
                     return await self.async_step_account_code()
-        nick = opts.get(CONF_CLOUD_NICK)
+        who = opts.get(CONF_CLOUD_EMAIL) or opts.get(CONF_CLOUD_NICK)
         fields: dict[Any, Any] = {
-            vol.Required("email", default=self._account_email or ""): str}
+            vol.Required("email", default=self._account_email
+                         or opts.get(CONF_CLOUD_EMAIL) or ""): str,
+            vol.Optional("password", default=""): str}
         if opts.get(CONF_CLOUD_TOKEN):
             fields[vol.Optional("logout", default=False)] = bool
-        status = (f"Signed in as {nick}." if nick else
+        status = (f"Signed in as {who}." if who and opts.get(CONF_CLOUD_TOKEN) else
                   "Signed in." if opts.get(CONF_CLOUD_TOKEN) else "Not signed in.")
-        return self.async_show_form(step_id="account", data_schema=vol.Schema(fields),
+        return self.async_show_form(step_id="account_signin", data_schema=vol.Schema(fields),
                                     errors=errors,
                                     description_placeholders={"status": status})
 
@@ -253,26 +303,145 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
                 api = SpiderFarmerApi(async_get_clientsession(self.hass))
                 try:
                     login = await api.login(self._account_email or "", code)
-                    devices = await api.get_all_devices(login.user_id)
+                    return await self._finish_login(api, login, self._account_email or "")
                 except AuthError:
                     errors["base"] = "account_invalid_auth"
                 except (CannotConnect, ApiError):
                     errors["base"] = "account_cannot_connect"
-                else:
-                    names = await self._pull_names(api, devices)
-                    opts = self._entry.options or {}
-                    return self.async_create_entry(title="", data={**opts,
-                        CONF_CLOUD_TOKEN: login.token,
-                        CONF_CLOUD_USER_ID: login.user_id,
-                        CONF_CLOUD_MQTT_USER: login.mqtt_username,
-                        CONF_CLOUD_MQTT_PWD: login.mqtt_password,
-                        CONF_CLOUD_NICK: login.nick_name,
-                        CONF_CLOUD_DEVICES: [{"deviceSerialnum": d.serial,
-                                              "productType": d.product_type}
-                                             for d in devices],
-                        CONF_CLOUD_OUTLET_NAMES: names})
         return self.async_show_form(
             step_id="account_code", data_schema=vol.Schema({vol.Required("code"): str}),
+            errors=errors)
+
+    # ── create a new Spider Farmer account (same as the app's sign-up) ──
+    async def async_step_account_create(self, user_input: dict[str, Any] | None = None
+                                        ) -> config_entries.ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            email = str(user_input.get("email", "")).strip()
+            password = str(user_input.get("password", ""))
+            if not email:
+                errors["base"] = "account_email_required"
+            elif not password:
+                errors["base"] = "account_password_required"
+            else:
+                api = SpiderFarmerApi(async_get_clientsession(self.hass))
+                try:
+                    await api.request_email_code(email, is_login=2)
+                except (CannotConnect, ApiError):
+                    errors["base"] = "account_cannot_connect"
+                else:
+                    self._account_email = email
+                    self._account_password = password
+                    return await self.async_step_account_create_code()
+        return self.async_show_form(
+            step_id="account_create",
+            data_schema=vol.Schema({
+                vol.Required("email", default=self._account_email or ""): str,
+                vol.Required("password"): str}),
+            errors=errors)
+
+    async def async_step_account_create_code(self, user_input: dict[str, Any] | None = None
+                                             ) -> config_entries.ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            code = str(user_input.get("code", "")).strip()
+            if not code:
+                errors["base"] = "account_code_required"
+            else:
+                api = SpiderFarmerApi(async_get_clientsession(self.hass))
+                try:
+                    await api.register(self._account_email or "", code,
+                                       self._account_password or "")
+                except AuthError:
+                    errors["base"] = "account_invalid_auth"
+                except (CannotConnect, ApiError):
+                    errors["base"] = "account_create_failed"
+                else:
+                    self._account_password = None
+                    return self.async_abort(reason="account_created")
+        return self.async_show_form(
+            step_id="account_create_code",
+            data_schema=vol.Schema({vol.Required("code"): str}),
+            errors=errors)
+
+    # ── change an account's password (same as the app) ──
+    async def async_step_account_password(self, user_input: dict[str, Any] | None = None
+                                          ) -> config_entries.ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            email = str(user_input.get("email", "")).strip()
+            old = str(user_input.get("old_password", ""))
+            new = str(user_input.get("new_password", ""))
+            if not email:
+                errors["base"] = "account_email_required"
+            elif not old or not new:
+                errors["base"] = "account_password_required"
+            else:
+                api = SpiderFarmerApi(async_get_clientsession(self.hass))
+                try:
+                    await api.change_password(email, old, new)
+                except AuthError:
+                    errors["base"] = "account_invalid_auth"
+                except (CannotConnect, ApiError):
+                    errors["base"] = "account_password_failed"
+                else:
+                    return self.async_abort(reason="account_password_changed")
+        return self.async_show_form(
+            step_id="account_password",
+            data_schema=vol.Schema({
+                vol.Required("email", default=self._account_email or ""): str,
+                vol.Required("old_password"): str,
+                vol.Required("new_password"): str}),
+            errors=errors)
+
+    # ── reset a forgotten password with an e-mailed code (same as the app) ──
+    async def async_step_account_reset(self, user_input: dict[str, Any] | None = None
+                                       ) -> config_entries.ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            email = str(user_input.get("email", "")).strip()
+            if not email:
+                errors["base"] = "account_email_required"
+            else:
+                api = SpiderFarmerApi(async_get_clientsession(self.hass))
+                try:
+                    await api.request_email_code(email, is_login=2)
+                except (CannotConnect, ApiError):
+                    errors["base"] = "account_cannot_connect"
+                else:
+                    self._account_email = email
+                    return await self.async_step_account_reset_code()
+        return self.async_show_form(
+            step_id="account_reset",
+            data_schema=vol.Schema({
+                vol.Required("email", default=self._account_email or ""): str}),
+            errors=errors)
+
+    async def async_step_account_reset_code(self, user_input: dict[str, Any] | None = None
+                                            ) -> config_entries.ConfigFlowResult:
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            code = str(user_input.get("code", "")).strip()
+            new = str(user_input.get("new_password", ""))
+            if not code:
+                errors["base"] = "account_code_required"
+            elif not new:
+                errors["base"] = "account_password_required"
+            else:
+                api = SpiderFarmerApi(async_get_clientsession(self.hass))
+                try:
+                    await api.reset_password(self._account_email or "", code, new)
+                except AuthError:
+                    errors["base"] = "account_invalid_auth"
+                except (CannotConnect, ApiError):
+                    errors["base"] = "account_reset_failed"
+                else:
+                    return self.async_abort(reason="account_password_changed")
+        return self.async_show_form(
+            step_id="account_reset_code",
+            data_schema=vol.Schema({
+                vol.Required("code"): str,
+                vol.Required("new_password"): str}),
             errors=errors)
 
     async def _pull_names(self, api: SpiderFarmerApi, devices: list[Any]

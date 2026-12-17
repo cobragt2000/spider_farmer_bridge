@@ -123,10 +123,14 @@
         }
       },
       "account": {
-        "title": "Konto Spider Farmer",
+        "title": "Konto Spider Farmer"
+      },
+      "account_signin": {
+        "title": "Zaloguj się do Spider Farmer",
         "description": "Zaloguj się na konto aplikacji Spider Farmer, aby pobrać nazwy gniazdek do Home Assistant. {status}",
         "data": {
           "email": "E-mail konta",
+          "password": "Hasło (zostaw puste, aby otrzymać jednorazowy kod e-mailem)",
           "logout": "Wyloguj z tego konta"
         }
       },
@@ -135,6 +139,45 @@
         "description": "Wpisz jednorazowy kod, który Spider Farmer właśnie wysłał e-mailem.",
         "data": {
           "code": "Kod logowania"
+        }
+      },
+      "account_create": {
+        "title": "Utwórz konto Spider Farmer",
+        "description": "Utwórz nowe konto Spider Farmer z adresem e-mail i hasłem — tak samo jak rejestracja w aplikacji. Spider Farmer wyśle następnie kod weryfikacyjny e-mailem. Nowe konto na początku nie ma urządzeń; urządzenia dodaje się w aplikacji Spider Farmer.",
+        "data": {
+          "email": "E-mail konta",
+          "password": "Hasło"
+        }
+      },
+      "account_create_code": {
+        "title": "Wpisz kod weryfikacyjny",
+        "description": "Wpisz kod weryfikacyjny, który Spider Farmer właśnie wysłał e-mailem, aby dokończyć tworzenie konta.",
+        "data": {
+          "code": "Kod weryfikacyjny"
+        }
+      },
+      "account_password": {
+        "title": "Zmień hasło konta",
+        "description": "Zmień hasło konta Spider Farmer. Podaj e-mail konta, obecne hasło i nowe hasło.",
+        "data": {
+          "email": "E-mail konta",
+          "old_password": "Obecne hasło",
+          "new_password": "Nowe hasło"
+        }
+      },
+      "account_reset": {
+        "title": "Zresetuj zapomniane hasło",
+        "description": "Zresetuj hasło konta Spider Farmer, do którego nie masz dostępu. Podaj e-mail konta, a Spider Farmer wyśle kod resetujący.",
+        "data": {
+          "email": "E-mail konta"
+        }
+      },
+      "account_reset_code": {
+        "title": "Wpisz kod resetujący",
+        "description": "Wpisz kod resetujący, który Spider Farmer właśnie wysłał e-mailem, i wybierz nowe hasło.",
+        "data": {
+          "code": "Kod resetujący",
+          "new_password": "Nowe hasło"
         }
       }
     },
@@ -157,12 +200,18 @@
       "account_email_required": "Podaj e-mail konta.",
       "account_code_required": "Podaj kod logowania z e-maila.",
       "account_cannot_connect": "Nie można połączyć się ze Spider Farmer. Sprawdź połączenie i spróbuj ponownie.",
-      "account_invalid_auth": "Kod był błędny lub wygasł. Poproś o nowy."
+      "account_invalid_auth": "Kod był błędny lub wygasł. Poproś o nowy.",
+      "account_password_required": "Podaj hasło.",
+      "account_create_failed": "Nie udało się utworzyć konta. Kod może być błędny lub wygasł, albo e-mail jest już zarejestrowany.",
+      "account_password_failed": "Nie udało się zmienić hasła. Sprawdź e-mail i obecne hasło.",
+      "account_reset_failed": "Nie udało się zresetować hasła. Kod może być błędny lub wygasł."
     },
     "abort": {
       "no_devices": "Żadne urządzenie nie ma jeszcze przypisanego slotu — najpierw podłącz urządzenie.",
       "need_two_probes": "Do wymiany potrzebne są co najmniej dwie sondy glebowe.",
-      "no_components": "Nie znaleziono jeszcze urządzeń z wyłączalną Lampą 2 lub Wentylatorem — najpierw podłącz urządzenie."
+      "no_components": "Nie znaleziono jeszcze urządzeń z wyłączalną Lampą 2 lub Wentylatorem — najpierw podłącz urządzenie.",
+      "account_created": "Konto Spider Farmer utworzone. Zaloguj się nim w „Konto Spider Farmer” i dodaj urządzenia w aplikacji Spider Farmer.",
+      "account_password_changed": "Hasło zmienione. Użyj nowego hasła przy następnym logowaniu."
     }
   },
   "entity": {

@@ -123,10 +123,14 @@
         }
       },
       "account": {
-        "title": "Cuenta de Spider Farmer",
+        "title": "Cuenta de Spider Farmer"
+      },
+      "account_signin": {
+        "title": "Iniciar sesión en Spider Farmer",
         "description": "Inicia sesión con tu cuenta de la app Spider Farmer para traer los nombres de tus enchufes a Home Assistant. {status}",
         "data": {
           "email": "Correo de la cuenta",
+          "password": "Contraseña (déjala en blanco para recibir un código de un solo uso por correo)",
           "logout": "Cerrar sesión de esta cuenta"
         }
       },
@@ -135,6 +139,45 @@
         "description": "Introduce el código de un solo uso que Spider Farmer acaba de enviarte por correo.",
         "data": {
           "code": "Código de acceso"
+        }
+      },
+      "account_create": {
+        "title": "Crear una cuenta de Spider Farmer",
+        "description": "Crea una nueva cuenta de Spider Farmer con correo y contraseña, igual que el registro de la app. Spider Farmer te enviará a continuación un código de verificación por correo. La cuenta nueva empieza sin dispositivos; los dispositivos se añaden en la app de Spider Farmer.",
+        "data": {
+          "email": "Correo de la cuenta",
+          "password": "Contraseña"
+        }
+      },
+      "account_create_code": {
+        "title": "Introduce el código de verificación",
+        "description": "Introduce el código de verificación que Spider Farmer acaba de enviarte por correo para terminar de crear la cuenta.",
+        "data": {
+          "code": "Código de verificación"
+        }
+      },
+      "account_password": {
+        "title": "Cambiar la contraseña de la cuenta",
+        "description": "Cambia la contraseña de una cuenta de Spider Farmer. Introduce el correo de la cuenta, la contraseña actual y la nueva contraseña.",
+        "data": {
+          "email": "Correo de la cuenta",
+          "old_password": "Contraseña actual",
+          "new_password": "Nueva contraseña"
+        }
+      },
+      "account_reset": {
+        "title": "Restablecer una contraseña olvidada",
+        "description": "Restablece la contraseña de una cuenta de Spider Farmer a la que no puedes acceder. Introduce el correo de la cuenta y Spider Farmer enviará un código de restablecimiento.",
+        "data": {
+          "email": "Correo de la cuenta"
+        }
+      },
+      "account_reset_code": {
+        "title": "Introduce el código de restablecimiento",
+        "description": "Introduce el código de restablecimiento que Spider Farmer acaba de enviarte por correo y elige una nueva contraseña.",
+        "data": {
+          "code": "Código de restablecimiento",
+          "new_password": "Nueva contraseña"
         }
       }
     },
@@ -157,12 +200,18 @@
       "account_email_required": "Introduce el correo de tu cuenta.",
       "account_code_required": "Introduce el código de acceso de tu correo.",
       "account_cannot_connect": "No se pudo conectar con Spider Farmer. Revisa tu conexión e inténtalo de nuevo.",
-      "account_invalid_auth": "Ese código era incorrecto o caducó. Solicita uno nuevo."
+      "account_invalid_auth": "Ese código era incorrecto o caducó. Solicita uno nuevo.",
+      "account_password_required": "Introduce una contraseña.",
+      "account_create_failed": "No se pudo crear la cuenta. El código puede ser incorrecto o estar caducado, o el correo ya está registrado.",
+      "account_password_failed": "No se pudo cambiar la contraseña. Revisa el correo y la contraseña actual.",
+      "account_reset_failed": "No se pudo restablecer la contraseña. El código puede ser incorrecto o estar caducado."
     },
     "abort": {
       "no_devices": "Todavía no hay dispositivos con hueco asignado: conecta primero un dispositivo.",
       "need_two_probes": "Hacen falta al menos dos sondas de sustrato para hacer una sustitución.",
-      "no_components": "Todavía no se ha encontrado ningún dispositivo con Luz 2 o Ventilador que se pueda ocultar: conecta primero el dispositivo."
+      "no_components": "Todavía no se ha encontrado ningún dispositivo con Luz 2 o Ventilador que se pueda ocultar: conecta primero el dispositivo.",
+      "account_created": "Cuenta de Spider Farmer creada. Inicia sesión con ella en «Cuenta de Spider Farmer» y añade dispositivos en la app de Spider Farmer.",
+      "account_password_changed": "Contraseña cambiada. Usa la nueva contraseña la próxima vez que inicies sesión."
     }
   },
   "entity": {

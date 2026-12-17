@@ -3,6 +3,27 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## 4.3.0 — Manage your Spider Farmer account from Home Assistant
+
+### Added
+- **Sign in with your account password.** The **Spider Farmer account** sign-in now has an optional
+  **Password** field — enter it to sign in straight away, or leave it blank to get a one-time code by
+  email as before.
+- **Create a Spider Farmer account.** A new option creates an account with an email and password
+  (Spider Farmer emails a verification code), the same sign-up the app does. The new account starts
+  with no devices — you still add devices in the Spider Farmer app.
+- **Change your account password.** Enter the account email, its current password, and a new one.
+- **Reset a forgotten password.** Enter the account email, get a reset code by email, and set a new
+  password.
+
+All four live under **Settings → Devices & services → Spider Farmer Bridge → Configure**, are limited
+to Home Assistant administrators, and your password is only ever used for that single request — it is
+never stored in Home Assistant or written to the log.
+
+### Changed
+- **Minimum Home Assistant is now 2025.1.** That's the oldest version the integration is tested
+  against, so HACS will offer updates only on Home Assistant 2025.1 or newer.
+
 ## 4.2.0 — Import planting profiles from your Spider Farmer account
 
 ### Added

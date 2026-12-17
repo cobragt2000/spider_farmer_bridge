@@ -123,10 +123,14 @@
         }
       },
       "account": {
-        "title": "Spider Farmer account",
+        "title": "Spider Farmer account"
+      },
+      "account_signin": {
+        "title": "Sign in to Spider Farmer",
         "description": "Sign in with your Spider Farmer app account to pull your saved outlet names into Home Assistant. {status}",
         "data": {
           "email": "Account email",
+          "password": "Password (leave blank to get a one-time code by email)",
           "logout": "Sign out of this account"
         }
       },
@@ -135,6 +139,45 @@
         "description": "Enter the one-time code that Spider Farmer just emailed you.",
         "data": {
           "code": "Login code"
+        }
+      },
+      "account_create": {
+        "title": "Create a Spider Farmer account",
+        "description": "Create a new Spider Farmer account with an email and password — the same sign-up the app does. Spider Farmer emails you a verification code next. The new account starts with no devices; you add devices in the Spider Farmer app.",
+        "data": {
+          "email": "Account email",
+          "password": "Password"
+        }
+      },
+      "account_create_code": {
+        "title": "Enter verification code",
+        "description": "Enter the verification code that Spider Farmer just emailed you to finish creating the account.",
+        "data": {
+          "code": "Verification code"
+        }
+      },
+      "account_password": {
+        "title": "Change account password",
+        "description": "Change the password on a Spider Farmer account. Enter the account email, its current password, and the new password.",
+        "data": {
+          "email": "Account email",
+          "old_password": "Current password",
+          "new_password": "New password"
+        }
+      },
+      "account_reset": {
+        "title": "Reset a forgotten password",
+        "description": "Reset the password on a Spider Farmer account you've been locked out of. Enter the account email and Spider Farmer will send a reset code.",
+        "data": {
+          "email": "Account email"
+        }
+      },
+      "account_reset_code": {
+        "title": "Enter reset code",
+        "description": "Enter the reset code that Spider Farmer just emailed you and choose a new password.",
+        "data": {
+          "code": "Reset code",
+          "new_password": "New password"
         }
       }
     },
@@ -157,12 +200,18 @@
       "account_email_required": "Enter your account email.",
       "account_code_required": "Enter the login code from your email.",
       "account_cannot_connect": "Couldn't reach Spider Farmer. Check your connection and try again.",
-      "account_invalid_auth": "That login code was wrong or expired. Request a new one."
+      "account_invalid_auth": "That login code was wrong or expired. Request a new one.",
+      "account_password_required": "Enter a password.",
+      "account_create_failed": "Couldn't create the account. The code may be wrong or expired, or the email is already registered.",
+      "account_password_failed": "Couldn't change the password. Check the email and current password.",
+      "account_reset_failed": "Couldn't reset the password. The code may be wrong or expired."
     },
     "abort": {
       "no_devices": "No devices have been assigned slots yet — connect a device first.",
       "need_two_probes": "At least two soil probes are needed to perform a replacement.",
-      "no_components": "No devices with a toggleable Light 2 or Fan were found yet — connect the device first."
+      "no_components": "No devices with a toggleable Light 2 or Fan were found yet — connect the device first.",
+      "account_created": "Spider Farmer account created. Sign in with it under “Spider Farmer account”, and add devices in the Spider Farmer app.",
+      "account_password_changed": "Password changed. Use the new password next time you sign in."
     }
   },
   "entity": {

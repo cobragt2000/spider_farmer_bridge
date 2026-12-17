@@ -123,10 +123,14 @@
         }
       },
       "account": {
-        "title": "Account Spider Farmer",
+        "title": "Account Spider Farmer"
+      },
+      "account_signin": {
+        "title": "Accedi a Spider Farmer",
         "description": "Accedi con il tuo account dell'app Spider Farmer per importare i nomi delle prese in Home Assistant. {status}",
         "data": {
           "email": "E-mail dell'account",
+          "password": "Password (lascia vuoto per ricevere un codice monouso via e-mail)",
           "logout": "Esci da questo account"
         }
       },
@@ -135,6 +139,45 @@
         "description": "Inserisci il codice monouso che Spider Farmer ti ha appena inviato via e-mail.",
         "data": {
           "code": "Codice di accesso"
+        }
+      },
+      "account_create": {
+        "title": "Crea un account Spider Farmer",
+        "description": "Crea un nuovo account Spider Farmer con e-mail e password, come la registrazione nell'app. Spider Farmer ti invierà poi un codice di verifica via e-mail. Il nuovo account all'inizio non ha dispositivi; i dispositivi si aggiungono nell'app Spider Farmer.",
+        "data": {
+          "email": "E-mail dell'account",
+          "password": "Password"
+        }
+      },
+      "account_create_code": {
+        "title": "Inserisci il codice di verifica",
+        "description": "Inserisci il codice di verifica che Spider Farmer ti ha appena inviato via e-mail per completare la creazione dell'account.",
+        "data": {
+          "code": "Codice di verifica"
+        }
+      },
+      "account_password": {
+        "title": "Cambia la password dell'account",
+        "description": "Cambia la password di un account Spider Farmer. Inserisci l'e-mail dell'account, la password attuale e la nuova password.",
+        "data": {
+          "email": "E-mail dell'account",
+          "old_password": "Password attuale",
+          "new_password": "Nuova password"
+        }
+      },
+      "account_reset": {
+        "title": "Reimposta una password dimenticata",
+        "description": "Reimposta la password di un account Spider Farmer a cui non riesci ad accedere. Inserisci l'e-mail dell'account e Spider Farmer invierà un codice di reimpostazione.",
+        "data": {
+          "email": "E-mail dell'account"
+        }
+      },
+      "account_reset_code": {
+        "title": "Inserisci il codice di reimpostazione",
+        "description": "Inserisci il codice di reimpostazione che Spider Farmer ti ha appena inviato via e-mail e scegli una nuova password.",
+        "data": {
+          "code": "Codice di reimpostazione",
+          "new_password": "Nuova password"
         }
       }
     },
@@ -157,12 +200,18 @@
       "account_email_required": "Inserisci l'e-mail del tuo account.",
       "account_code_required": "Inserisci il codice di accesso ricevuto via e-mail.",
       "account_cannot_connect": "Impossibile raggiungere Spider Farmer. Controlla la connessione e riprova.",
-      "account_invalid_auth": "Codice errato o scaduto. Richiedine uno nuovo."
+      "account_invalid_auth": "Codice errato o scaduto. Richiedine uno nuovo.",
+      "account_password_required": "Inserisci una password.",
+      "account_create_failed": "Impossibile creare l'account. Il codice potrebbe essere errato o scaduto, oppure l'e-mail è già registrata.",
+      "account_password_failed": "Impossibile cambiare la password. Controlla l'e-mail e la password attuale.",
+      "account_reset_failed": "Impossibile reimpostare la password. Il codice potrebbe essere errato o scaduto."
     },
     "abort": {
       "no_devices": "A nessun dispositivo è stato ancora assegnato uno slot: collega prima un dispositivo.",
       "need_two_probes": "Per una sostituzione servono almeno due sonde del terreno.",
-      "no_components": "Non è stato ancora trovato alcun dispositivo con Luce 2 o Ventilatore disattivabile: collega prima il dispositivo."
+      "no_components": "Non è stato ancora trovato alcun dispositivo con Luce 2 o Ventilatore disattivabile: collega prima il dispositivo.",
+      "account_created": "Account Spider Farmer creato. Accedi con esso in «Account Spider Farmer» e aggiungi i dispositivi nell'app Spider Farmer.",
+      "account_password_changed": "Password cambiata. Usa la nuova password al prossimo accesso."
     }
   },
   "entity": {

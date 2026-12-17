@@ -123,10 +123,14 @@
         }
       },
       "account": {
-        "title": "Compte Spider Farmer",
+        "title": "Compte Spider Farmer"
+      },
+      "account_signin": {
+        "title": "Se connecter à Spider Farmer",
         "description": "Connectez-vous avec votre compte de l'application Spider Farmer pour importer les noms de vos prises dans Home Assistant. {status}",
         "data": {
           "email": "E-mail du compte",
+          "password": "Mot de passe (laissez vide pour recevoir un code à usage unique par e-mail)",
           "logout": "Se déconnecter de ce compte"
         }
       },
@@ -135,6 +139,45 @@
         "description": "Saisissez le code à usage unique que Spider Farmer vient de vous envoyer par e-mail.",
         "data": {
           "code": "Code de connexion"
+        }
+      },
+      "account_create": {
+        "title": "Créer un compte Spider Farmer",
+        "description": "Créez un nouveau compte Spider Farmer avec un e-mail et un mot de passe, comme l'inscription dans l'application. Spider Farmer vous enverra ensuite un code de vérification par e-mail. Le nouveau compte ne contient aucun appareil au départ ; les appareils s'ajoutent dans l'application Spider Farmer.",
+        "data": {
+          "email": "E-mail du compte",
+          "password": "Mot de passe"
+        }
+      },
+      "account_create_code": {
+        "title": "Saisir le code de vérification",
+        "description": "Saisissez le code de vérification que Spider Farmer vient de vous envoyer par e-mail pour terminer la création du compte.",
+        "data": {
+          "code": "Code de vérification"
+        }
+      },
+      "account_password": {
+        "title": "Changer le mot de passe du compte",
+        "description": "Changez le mot de passe d'un compte Spider Farmer. Saisissez l'e-mail du compte, le mot de passe actuel et le nouveau mot de passe.",
+        "data": {
+          "email": "E-mail du compte",
+          "old_password": "Mot de passe actuel",
+          "new_password": "Nouveau mot de passe"
+        }
+      },
+      "account_reset": {
+        "title": "Réinitialiser un mot de passe oublié",
+        "description": "Réinitialisez le mot de passe d'un compte Spider Farmer auquel vous n'avez plus accès. Saisissez l'e-mail du compte et Spider Farmer enverra un code de réinitialisation.",
+        "data": {
+          "email": "E-mail du compte"
+        }
+      },
+      "account_reset_code": {
+        "title": "Saisir le code de réinitialisation",
+        "description": "Saisissez le code de réinitialisation que Spider Farmer vient de vous envoyer par e-mail et choisissez un nouveau mot de passe.",
+        "data": {
+          "code": "Code de réinitialisation",
+          "new_password": "Nouveau mot de passe"
         }
       }
     },
@@ -157,12 +200,18 @@
       "account_email_required": "Saisissez l'e-mail de votre compte.",
       "account_code_required": "Saisissez le code de connexion reçu par e-mail.",
       "account_cannot_connect": "Impossible de joindre Spider Farmer. Vérifiez votre connexion et réessayez.",
-      "account_invalid_auth": "Ce code était incorrect ou expiré. Demandez-en un nouveau."
+      "account_invalid_auth": "Ce code était incorrect ou expiré. Demandez-en un nouveau.",
+      "account_password_required": "Saisissez un mot de passe.",
+      "account_create_failed": "Impossible de créer le compte. Le code est peut-être incorrect ou expiré, ou l'e-mail est déjà enregistré.",
+      "account_password_failed": "Impossible de changer le mot de passe. Vérifiez l'e-mail et le mot de passe actuel.",
+      "account_reset_failed": "Impossible de réinitialiser le mot de passe. Le code est peut-être incorrect ou expiré."
     },
     "abort": {
       "no_devices": "Aucun emplacement n'a encore été attribué à un appareil — connectez d'abord un appareil.",
       "need_two_probes": "Au moins deux sondes de sol sont nécessaires pour effectuer un remplacement.",
-      "no_components": "Aucun appareil avec lampe 2 ou ventilateur désactivable n'a encore été trouvé — connectez d'abord l'appareil."
+      "no_components": "Aucun appareil avec lampe 2 ou ventilateur désactivable n'a encore été trouvé — connectez d'abord l'appareil.",
+      "account_created": "Compte Spider Farmer créé. Connectez-vous avec sous « Compte Spider Farmer » et ajoutez des appareils dans l'application Spider Farmer.",
+      "account_password_changed": "Mot de passe changé. Utilisez le nouveau mot de passe lors de votre prochaine connexion."
     }
   },
   "entity": {

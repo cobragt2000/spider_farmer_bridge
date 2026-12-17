@@ -64,6 +64,7 @@ CONF_CLOUD_USER_ID: Final = "cloud_user_id"
 CONF_CLOUD_MQTT_USER: Final = "cloud_mqtt_username"
 CONF_CLOUD_MQTT_PWD: Final = "cloud_mqtt_password"  # noqa: S105  # option-key name, not a secret
 CONF_CLOUD_NICK: Final = "cloud_nick_name"
+CONF_CLOUD_EMAIL: Final = "cloud_email"
 CONF_CLOUD_DEVICES: Final = "cloud_devices"
 CONF_CLOUD_OUTLET_NAMES: Final = "cloud_outlet_names"
 CONF_AI_ZONES: Final = "ai_zones"

@@ -123,10 +123,14 @@
         }
       },
       "account": {
-        "title": "Spider-Farmer-Konto",
+        "title": "Spider-Farmer-Konto"
+      },
+      "account_signin": {
+        "title": "Bei Spider Farmer anmelden",
         "description": "Melde dich mit deinem Spider-Farmer-App-Konto an, um deine gespeicherten Steckdosennamen in Home Assistant zu übernehmen. {status}",
         "data": {
           "email": "Konto-E-Mail",
+          "password": "Passwort (leer lassen, um einen Einmalcode per E-Mail zu erhalten)",
           "logout": "Von diesem Konto abmelden"
         }
       },
@@ -135,6 +139,45 @@
         "description": "Gib den Einmalcode ein, den Spider Farmer dir gerade per E-Mail geschickt hat.",
         "data": {
           "code": "Anmeldecode"
+        }
+      },
+      "account_create": {
+        "title": "Spider-Farmer-Konto erstellen",
+        "description": "Erstelle ein neues Spider-Farmer-Konto mit E-Mail und Passwort – genau wie die Registrierung in der App. Spider Farmer schickt dir anschließend einen Bestätigungscode per E-Mail. Das neue Konto hat zunächst keine Geräte; Geräte fügst du in der Spider-Farmer-App hinzu.",
+        "data": {
+          "email": "Konto-E-Mail",
+          "password": "Passwort"
+        }
+      },
+      "account_create_code": {
+        "title": "Bestätigungscode eingeben",
+        "description": "Gib den Bestätigungscode ein, den Spider Farmer dir gerade per E-Mail geschickt hat, um das Konto fertig zu erstellen.",
+        "data": {
+          "code": "Bestätigungscode"
+        }
+      },
+      "account_password": {
+        "title": "Konto-Passwort ändern",
+        "description": "Ändere das Passwort eines Spider-Farmer-Kontos. Gib die Konto-E-Mail, das aktuelle Passwort und das neue Passwort ein.",
+        "data": {
+          "email": "Konto-E-Mail",
+          "old_password": "Aktuelles Passwort",
+          "new_password": "Neues Passwort"
+        }
+      },
+      "account_reset": {
+        "title": "Vergessenes Passwort zurücksetzen",
+        "description": "Setze das Passwort eines Spider-Farmer-Kontos zurück, bei dem du ausgesperrt bist. Gib die Konto-E-Mail ein und Spider Farmer sendet einen Zurücksetz-Code.",
+        "data": {
+          "email": "Konto-E-Mail"
+        }
+      },
+      "account_reset_code": {
+        "title": "Zurücksetz-Code eingeben",
+        "description": "Gib den Zurücksetz-Code ein, den Spider Farmer dir gerade per E-Mail geschickt hat, und wähle ein neues Passwort.",
+        "data": {
+          "code": "Zurücksetz-Code",
+          "new_password": "Neues Passwort"
         }
       }
     },
@@ -157,12 +200,18 @@
       "account_email_required": "Gib deine Konto-E-Mail ein.",
       "account_code_required": "Gib den Anmeldecode aus deiner E-Mail ein.",
       "account_cannot_connect": "Spider Farmer nicht erreichbar. Prüfe die Verbindung und versuche es erneut.",
-      "account_invalid_auth": "Der Anmeldecode war falsch oder abgelaufen. Fordere einen neuen an."
+      "account_invalid_auth": "Der Anmeldecode war falsch oder abgelaufen. Fordere einen neuen an.",
+      "account_password_required": "Gib ein Passwort ein.",
+      "account_create_failed": "Konto konnte nicht erstellt werden. Der Code ist evtl. falsch oder abgelaufen, oder die E-Mail ist bereits registriert.",
+      "account_password_failed": "Passwort konnte nicht geändert werden. Prüfe E-Mail und aktuelles Passwort.",
+      "account_reset_failed": "Passwort konnte nicht zurückgesetzt werden. Der Code ist evtl. falsch oder abgelaufen."
     },
     "abort": {
       "no_devices": "Noch keinem Gerät ist ein Slot zugeordnet – verbinde zuerst ein Gerät.",
       "need_two_probes": "Für einen Austausch braucht es mindestens zwei Bodensensoren.",
-      "no_components": "Noch kein Gerät mit abschaltbarem Licht 2 oder Umluft gefunden – verbinde zuerst das Gerät."
+      "no_components": "Noch kein Gerät mit abschaltbarem Licht 2 oder Umluft gefunden – verbinde zuerst das Gerät.",
+      "account_created": "Spider-Farmer-Konto erstellt. Melde dich damit unter „Spider-Farmer-Konto“ an und füge Geräte in der Spider-Farmer-App hinzu.",
+      "account_password_changed": "Passwort geändert. Verwende beim nächsten Anmelden das neue Passwort."
     }
   },
   "entity": {

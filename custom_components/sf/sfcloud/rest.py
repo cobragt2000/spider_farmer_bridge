@@ -104,9 +104,14 @@ class SpiderFarmerApi:
 
     # ---- auth --------------------------------------------------------------
 
-    async def request_email_code(self, email: str) -> None:
-        """Ask the backend to e-mail a one-time login code."""
-        await self.call("ulogin/getEmailCode/v2", {"email": email, "isLogin": 1}, auth=False)
+    async def request_email_code(self, email: str, *, is_login: int = 1) -> None:
+        """Ask the backend to e-mail a one-time code.
+
+        is_login: 1 = sign-in code (existing account), 2 = registration code (new account).
+        """
+        await self.call(
+            "ulogin/getEmailCode/v2", {"email": email, "isLogin": is_login}, auth=False
+        )
 
     async def login(self, email: str, otp_code: str) -> LoginResult:
         """Log in with the e-mailed code; stores and returns the session."""
@@ -118,6 +123,50 @@ class SpiderFarmerApi:
         result = LoginResult.from_api(data)
         self.token = result.token
         return result
+
+    async def login_with_password(self, email: str, password: str) -> LoginResult:
+        """Log in with an account password (loginMethod 1); stores and returns the session."""
+        data = await self.call(
+            "ulogin/mailLogin/v2",
+            {"email": email, "loginMethod": 1, "password": password},
+            auth=False,
+        )
+        result = LoginResult.from_api(data)
+        self.token = result.token
+        return result
+
+    async def register(self, email: str, otp_code: str, password: str) -> None:
+        """Create a new Spider Farmer account (email + registration code + password).
+
+        Mirrors the SF app's sign-up. The new account starts with no devices — adding
+        devices still happens in the SF app (BLE / Wi-Fi provisioning), so the user signs
+        in afterwards and (optionally) migrates devices to it.
+        """
+        await self.call(
+            "ulogin/mailRegister/v2",
+            {"email": email, "emailOtpCode": otp_code, "firstPassword": password},
+            auth=False,
+        )
+
+    async def change_password(self, email: str, old_password: str, new_password: str) -> None:
+        """Change an account's password (self-authenticating via the old password)."""
+        await self.call(
+            "ulogin/updatePassword/v2",
+            {"email": email, "oldPassword": old_password, "newPassword": new_password},
+            auth=False,
+        )
+
+    async def reset_password(self, email: str, otp_code: str, new_password: str) -> None:
+        """Reset a forgotten password with an e-mailed code (no current password needed).
+
+        Request the code first via `request_email_code(email, is_login=2)` — the app uses the
+        same code-request for sign-up and reset.
+        """
+        await self.call(
+            "ulogin/forgotPassword/v2",
+            {"email": email, "otpCode": otp_code, "password": new_password},
+            auth=False,
+        )
 
     async def get_region(self) -> dict[str, Any]:
         return await self.call("ulogin/getBelongingUrlInfo/v2", {})

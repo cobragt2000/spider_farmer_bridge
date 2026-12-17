@@ -7,6 +7,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
 from custom_components.sf import config_flow
+from custom_components.sf.ha import cloud as cloud_mod
 from custom_components.sf.sfcloud.models import Device, LoginResult
 
 from .kit import setup_entry, unload
@@ -30,14 +31,22 @@ class _FakeApi:
     async def get_socket_names(self, serial: str, device_type: int) -> dict:
         return {"chap1": "Fan", "chap3": "Light"}
 
+    async def get_device_upgrade_info(self, serial: str) -> None:
+        # the post-login firmware poll runs through the fake, not the network
+        return None
+
 
 async def test_account_login_stores_creds_and_names(hass: HomeAssistant) -> None:
     entry = await setup_entry(hass, allow_control=False)
-    with patch.object(config_flow, "SpiderFarmerApi", _FakeApi):
+    with patch.object(config_flow, "SpiderFarmerApi", _FakeApi), \
+         patch.object(cloud_mod, "SpiderFarmerApi", _FakeApi):
         flow = await hass.config_entries.options.async_init(entry.entry_id)
-        step = await hass.config_entries.options.async_configure(
+        menu = await hass.config_entries.options.async_configure(
             flow["flow_id"], {"next_step_id": "account"})
-        assert step["step_id"] == "account"
+        assert menu["step_id"] == "account"
+        step = await hass.config_entries.options.async_configure(
+            flow["flow_id"], {"next_step_id": "account_signin"})
+        assert step["step_id"] == "account_signin"
         code = await hass.config_entries.options.async_configure(
             step["flow_id"], {"email": "me@example.com"})
         assert code["step_id"] == "account_code"
@@ -48,5 +57,6 @@ async def test_account_login_stores_creds_and_names(hass: HomeAssistant) -> None
     assert entry.options["cloud_token"] == "T"
     assert entry.options["cloud_user_id"] == 42
     assert entry.options["cloud_nick_name"] == "Grower"
+    assert entry.options["cloud_email"] == "me@example.com"
     assert entry.options["cloud_outlet_names"] == {"b8f8626508d1": {"O1": "Fan", "O3": "Light"}}
     await unload(hass, entry)

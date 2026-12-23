@@ -28,8 +28,11 @@ jobs:
         include:
           - python-version: "3.12"
             packages: homeassistant pytest pytest-asyncio pytest-homeassistant-custom-component numpy
+          # [bluetooth] pins habluetooth to the version that HA release uses. HA's
+          # test plugin patches it for every test, and without the pin pip takes
+          # the newest one (10.0.0 broke all of them on 2026-12-20).
           - python-version: "3.14"
-            packages: pytest-homeassistant numpy
+            packages: pytest-homeassistant[bluetooth] numpy
     name: tests (py${{ matrix.python-version }})
     steps:
       - uses: actions/checkout@v7

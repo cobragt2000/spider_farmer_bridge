@@ -6,7 +6,7 @@
 // The element list now includes spider-ppfd-card-editor.
 import { tag } from "./core/variant";
 
-const OUR_TAGS = ["spider-farmer-card", "spider-light-card", "ppfd-3d-card", "spider-timelapse-card", "spider-ai-card"].map(tag);
+const OUR_TAGS = ["spider-farmer-card", "spider-light-card", "ppfd-3d-card", "spider-timelapse-card", "spider-ai-card", "spider-tent-3d-card"].map(tag);
 const OUR_TYPES = new Set([...OUR_TAGS, ...OUR_TAGS.map((t) => `custom:${t}`)]);
 
 function findErrorCards(): Element[] {

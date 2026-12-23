@@ -196,3 +196,11 @@ Unchanged on purpose: the settings blob key `ppfd:<card_id \|\| light_model \|\|
 | Forecast note gives the 15-min skill; a failed test says "Learning % is halved until it passes." | Only when `forecast.horizons` is published: the note adds "Skill 1 h … · 3 h …", and a failed test no longer claims the halving (the confidence is now the forecast skill itself). | Backend confidence = forecast skill at 15 min / 1 h / 3 h (DEVIATIONS.md "Adaptive climate"). |
 | "Updating live" (the models re-fit every ~15 s). | Only when `refit_s` is published: "Refits hourly · last 14:05" (other intervals "Refits every N min"; the full time of the last fit as tooltip). | Backend refits hourly (DEVIATIONS.md "Adaptive climate"). |
 | Gauge without tooltip. | Only when `confidence_parts` is published (combined regime): the per-metric scores the overall confidence is the mean of, as the gauge's tooltip ("Temperature 47% (heat model)"). | Shows where the overall number comes from. |
+
+## 3D tent card (new)
+
+| Baseline | New | Reason |
+|---|---|---|
+| No view of the whole installation. | New card `spider-tent-3d-card` + editor and one `customCards` entry: the tent with every device it finds, live in 3D (`cards/tent3d/`). Settings in `card_options` key `tent3d:<card_id>`; no other service call, no change to the backend. | New feature; tags, keys and payloads of the other cards are unchanged. |
+| Tabs of the tent card: … PPFD, Climate AI … | An optional tab "3D" between them, `card_options` key `tent3d_tab` ("1" = shown, default off), row "Show 3D tab" under Settings → Devices, and `default_tab: 3d` in the editor while it is on. | Same pattern as the PPFD, Time-lapse and Climate AI tabs. |
+| `@types/three` not used; `ppfd/three.ts` types the few classes it needs. | `@types/three` 0.128 as a development dependency (types only, nothing added to the bundle); one cast in `ppfd/three.ts` because the package declares a global `THREE`. | The 3D tent uses many more classes. |

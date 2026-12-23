@@ -17,7 +17,7 @@ npm run build       # -> ../custom_components/sf/cards/spider-farmer-card.js (+ 
 
 ```
 src/
-  index.ts              defines the 10 elements (guarded), customCards entries, self-heal
+  index.ts              defines the 12 elements (guarded), customCards entries, self-heal
   self-heal.ts          cold-load "Configuration error" recovery (baseline behaviour)
   core/                 no UI
     hass.ts             typed hass, HassReader (tracked reads -> render skipping)
@@ -38,7 +38,8 @@ src/
     tent/               <spider-farmer-card>: card.ts (shell), context.ts, model.ts,
                         options.ts (registry), staging.ts, controls.ts, header.ts,
                         devices/, tabs/<tab>/ (one module per tab), styles/, editor.ts
-    light/ ppfd/ timelapse/ ai/   the other four cards + editors
+    light/ ppfd/ timelapse/ ai/   four more cards + editors
+    tent3d/             <spider-tent-3d-card>: the whole tent in 3D (also a tab of the tent card)
 test/
   harness/              fake hass, DOM driver, fixtures, golden helpers
   unit/ component/      vitest
@@ -129,6 +130,45 @@ node test/visual/shoot.mjs one dark 500 top probe   # one screen while iterating
 ```
 
 Screenshots land in `test/visual/screens/` (500 px = desktop column, 374 px = phone).
+
+## 3D tent card (`cards/tent3d/`)
+
+One direction, pure up to the engine; only `engine.ts`, `kit.ts` and `models/` touch three.js:
+
+```
+hass ─ equipment.ts ─┐
+                     ├─ layout.ts ── Spec ── engine.ts ── models/
+settings.ts ─────────┘   (items, places, hoses)
+```
+
+```
+config.ts        YAML; editor.ts the visual editor
+settings.ts      what the user chose. sanitize(): everything read back is clamped or dropped
+persist.ts       card_options "tent3d:<card_id>" + localStorage; first start from the PPFD card's tent
+equipment.ts     which devices exist, their state, alerts and rows (states only, one indexed pass);
+                 `absent`: the controller has the port but nothing hangs on it
+guess.ts         what an outlet feeds, from its name (six languages)
+layout.ts        pure: Spec = every item with its place, size and links; free floor, light and filter size
+orbit.ts         framing; the camera maths, gestures and full screen are the PPFD card's modules
+engine.ts        renderer, frames on demand, live values, picking, dragging, lights and shadows,
+                 detail steps for slow devices, lost contexts, clean-up
+kit.ts           shared materials + textures, primitives merged into one mesh per material
+part.ts          the contract of a model: group, set(devices), tick(frame), busy()
+labels.ts        pure placement (never overlapping) + leader lines + the HTML layer
+settings-tab.ts  the Settings tab;  card.ts the element (tabs, details, arranging, saving)
+models/          tent, plants, light, air (fans, exhaust), devices, control (panel, strips, sensors), water
+```
+
+Rules: the card calls no service except `sf.set_card_option`. A change of values never rebuilds a
+model (`Item.build` decides). Geometry is centimetres (`root` scales to metres), hex colours are sRGB
+and converted once (`srgb()`). Everything built is disposed; each attach gets a new canvas because a
+given-back WebGL context cannot be used again.
+
+Tests: `test/unit/tent3d/` (settings, discovery, layout), `test/component/tent3d/` with the real
+three.min.js and a renderer that draws nothing (`test/harness/real-three.ts` counts what is not
+disposed): `card` (life cycle, saving, arranging), `tab` (inside the tent card), `hostile` (damaged
+states, older Home Assistant) and `drift` (after a random life of changes the picture must equal a
+freshly opened one; `LIVES=400 npx vitest run test/component/tent3d/drift.test.ts` for more).
 
 ## Conventions (all modules)
 

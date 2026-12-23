@@ -93,7 +93,7 @@ type ThreeWindow = Window & { THREE?: ThreeLib };
 
 /** window.THREE when three.js is already loaded. */
 export function presentThree(): ThreeLib | undefined {
-  return (window as ThreeWindow).THREE;
+  return (window as unknown as ThreeWindow).THREE;
 }
 
 /**

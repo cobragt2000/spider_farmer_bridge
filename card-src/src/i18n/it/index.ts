@@ -42,7 +42,10 @@
 // apply / save / discard → applica / salva / scarta
 // Units, VPD, PPFD, DLI, EC, CO₂, Wi-Fi and product names stay as they are.
 
+import tent3d from "./tent3d";
+
 const table: Record<string, string> = {
+  ...tent3d,
  // cards/ai/actions.ts
   "Failed:": "Non riuscito:",
   "Clean learning data — start over?\n\nWipes ALL captured learning data and begins fresh from live capture. Saved learning profiles are kept and can be reloaded. This cannot be undone.": "Cancellare i dati di apprendimento e ricominciare da capo?\n\nCancella TUTTI i dati di apprendimento raccolti e riparte dall'acquisizione in tempo reale. I profili di apprendimento salvati vengono mantenuti e possono essere ricaricati. L'operazione non può essere annullata.",

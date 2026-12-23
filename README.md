@@ -54,7 +54,7 @@ Spanish, French, Italian, and Polish**, following your Home Assistant language.
 The integration ships bundled Lovelace cards and installs them automatically —
 it serves and auto-registers them, so there's no Marketplace install and no manual
 Lovelace resource entry. The served URLs carry the integration version, so
-browsers refetch the cards on each release automatically. Five cards are
+browsers refetch the cards on each release automatically. Six cards are
 bundled:
 
 - **`custom:spider-farmer-card`** — the main tent card (below).
@@ -64,6 +64,9 @@ bundled:
   time-lapse with an optional live/burned env overlay and MP4 export (below).
 - **`custom:ppfd-3d-card`** — a 3D PPFD visualizer for the full Spider Farmer
   grow-light lineup, with plant placement and meter calibration (below).
+- **`custom:spider-tent-3d-card`** — your **whole tent in 3D, live**: lights, fans,
+  climate gear, watering, probes and strips (below). Also available as a tab of the
+  main card. View only; it never switches anything.
 - **`custom:spider-ai-card`** — the **AI Climate Stats** card: the adaptive-climate
   learning view (below). Opt-in; observe-only.
 
@@ -203,6 +206,55 @@ title: PPFD Visualizer   # optional
 <p align="center">
   <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/PPFD_02.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/PPFD_02.png" width="330" alt="PPFD 3D visualizer — SE4500" /></a>
   <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/PPFD_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/PPFD_01.png" width="330" alt="PPFD 3D visualizer — SF2000" /></a>
+</p>
+
+### Tent in 3D
+
+`custom:spider-tent-3d-card` draws your installation as it is and keeps it live. It finds
+everything the integration knows — display panels, light controllers, SE lights, AC5 / AC10
+strips and S-Stations — and shows one model for each thing that is really there:
+
+- **Lights** in their real size (all 22 fixtures) with a light cone that follows the brightness
+- **Fans and exhaust** turning at their speed, moving air you can see, and plants that sway in it
+- **Heater, humidifier, dehumidifier** with their state and alerts (tank empty / full)
+- **Soil probes** in their pots, air and PPFD sensors with their readings, and the panel's own screen
+- **Whatever is plugged into your outlets** — pumps, heaters, AC, CO2, purifiers, air pumps, fans …
+  — recognised by the outlet's name and mode, or chosen by you
+- **Watering**: the tank, each pump and the hoses to the plants it waters; water runs while the pump does
+
+**Two ways to use it.** As a tab of the main card: **Settings → Devices → Show 3D tab**. Or as a
+card of its own: add the *Spider Tent 3D Card* (no YAML needed).
+
+**Make it yours** on its *Settings* tab: tent size (presets from 60 × 60 to 300 × 300 cm, or any
+size), number and kind of plants, pots, tray or table, net, which of the found devices are shown
+(ports with nothing plugged in are left out by themselves), light model and height, what each
+outlet feeds, which plants a pump waters, the water tank, and devices that are not from Spider
+Farmer (link any Home Assistant entity). With **Arrange** you drag every item to where it really
+stands. If you already use the PPFD card, its tent size and light are taken over. Settings are
+saved in the integration, so every phone and computer shows the same tent.
+
+Tap an item for its values and to open it in Home Assistant. The card only looks: it **never
+switches anything**.
+
+It is made to be light on phones and tablets: it draws only while it is on screen and something
+moves, and *Quality: Automatic* lowers the detail by itself on a slow device.
+
+```yaml
+type: custom:spider-tent-3d-card
+panel: dp1               # only this panel and its strips (optional; default: everything)
+title: My tent           # optional
+height: 480              # px (optional)
+unit_system: auto        # auto | metric | imperial (optional)
+```
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_01.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_01.jpg" width="330" alt="Tent in 3D — a panel, an AC5 strip and four watered pots" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_02.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_02.jpg" width="330" alt="Tent in 3D — two lights, climate devices, an AC10 strip and an S-Station" /></a>
+</p>
+<p align="center">
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_03.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_03.jpg" width="245" alt="Tent in 3D — settings" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_04.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_04.jpg" width="245" alt="Tent in 3D — large room" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_05.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_05.jpg" width="245" alt="Tent in 3D — the tab of the main card" /></a>
 </p>
 
 ### SE-series light card

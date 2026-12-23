@@ -36,7 +36,7 @@ export class SpiderFarmerCard extends LitElement {
   private readonly overview: OverviewTab;
   private readonly outletsTab: OutletsTab;
   private readonly embedded: EmbeddedTabs;
-  private readonly tabs: Record<Exclude<TabId, "tlapse" | "ppfd" | "ai">, TabModule>;
+  private readonly tabs: Record<Exclude<TabId, "tlapse" | "ppfd" | "tent3d" | "ai">, TabModule>;
   private readonly modules: TentModule[];
   private configured = false;
 
@@ -114,7 +114,7 @@ export class SpiderFarmerCard extends LitElement {
 
   protected override shouldUpdate(changed: PropertyValues): boolean {
  // A hass change that touched nothing this card rendered: skip the render,
- // but hand the new hass to the embedded PPFD / Climate AI cards.
+ // but hand the new hass to the embedded PPFD / 3D / Climate AI cards.
     if (changed.size === 1 && changed.has("hass")
         && !this.ctx.r.touched(changed.get("hass") as HomeAssistant | undefined, this.hass)) {
       this.embedded.passHass();
@@ -175,6 +175,7 @@ export class SpiderFarmerCard extends LitElement {
     if (tab === "dlog" && !(o.get("showDeviceLog") && hasDevices)) tab = fallback;
     if (tab === "tlapse" && !o.get("showTimelapseTab")) tab = fallback;
     if (tab === "ppfd" && !o.get("showPpfdTab")) tab = fallback;
+    if (tab === "tent3d" && !o.get("showTent3dTab")) tab = fallback;
     if (tab === "ai" && !o.get("showAiTab") && !o.get("showAiTile")) tab = fallback;
     const hasTabs = !o.get("hideTabs");
 
@@ -187,6 +188,7 @@ export class SpiderFarmerCard extends LitElement {
     add(o.get("showDeviceLog") && hasDevices, "dlog", "Device Log");
     add(o.get("showTimelapseTab"), "tlapse", "Time-lapse");
     add(o.get("showPpfdTab"), "ppfd", "PPFD");
+    add(o.get("showTent3dTab"), "tent3d", "3D");
     add(o.get("showAiTab"), "ai", "Climate AI");
     add(showVpdTab, "vpd", "VPD");
     add(showCali, "cali", "Calibration");
@@ -201,6 +203,7 @@ export class SpiderFarmerCard extends LitElement {
     ].filter(Boolean).join(" ");
     const body = tab === "tlapse" ? this.embedded.renderTimelapse()
       : tab === "ppfd" ? this.embedded.renderPpfd()
+      : tab === "tent3d" ? this.embedded.renderTent3d()
       : tab === "ai" ? this.embedded.renderAi()
       : this.tabs[tab].render();
     return html`

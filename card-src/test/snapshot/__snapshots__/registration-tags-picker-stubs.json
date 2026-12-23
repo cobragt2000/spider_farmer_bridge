@@ -9,7 +9,9 @@
   "spider-timelapse-card",
   "spider-timelapse-card-editor",
   "spider-ai-card",
-  "spider-ai-card-editor"
+  "spider-ai-card-editor",
+  "spider-tent-3d-card",
+  "spider-tent-3d-card-editor"
  ],
  "picker": [
   {
@@ -44,6 +46,13 @@
    "type": "spider-ai-card",
    "name": "Spider AI Climate Stats",
    "description": "Adaptive-climate learning: confidence, per-metric response models, cross-coupling",
+   "preview": true,
+   "documentationURL": "https://github.com/cobragt2000/spider_farmer_bridge"
+  },
+  {
+   "type": "spider-tent-3d-card",
+   "name": "Spider Tent 3D Card",
+   "description": "Your whole tent in 3D, live: lights, fans, climate, watering, probes and strips",
    "preview": true,
    "documentationURL": "https://github.com/cobragt2000/spider_farmer_bridge"
   }

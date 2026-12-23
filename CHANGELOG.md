@@ -3,6 +3,27 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## Unreleased — Your whole tent in 3D
+
+### Added
+- **Tent in 3D.** A new card, `custom:spider-tent-3d-card`, draws your own installation live in 3D:
+  the tent, every light, fan, exhaust, heater, humidifier and dehumidifier, the soil probes in their
+  pots, the sensors, the panel, strips and S-Stations, and whatever is plugged into the outlets —
+  with the pumps, hoses and tank of your watering. Fans turn, lights shine at their brightness and
+  water runs while the pump does.
+  - **Also as a tab of the main card:** **Settings → Devices → Show 3D tab** (off by default). It can be
+    the tab the card opens on.
+  - **Finds your devices by itself**, for any mix of display panels, light controllers, SE lights,
+    AC5 / AC10 strips and S-Stations; ports with nothing plugged in are left out, and what an outlet feeds is
+    read from its name and mode. Both can be changed.
+  - **Yours to arrange:** tent size, plants, pots, table or tray, net, light model and height, water tank,
+    devices of other brands, and **Arrange** to drag every item to its real place. Settings are stored per
+    panel and shared by all your screens.
+  - **View only.** The card never switches anything; a tap shows the values and opens the entity in Home
+    Assistant.
+  - Draws only while visible and moving, and lowers its detail on slow devices.
+  - In all six languages; metric and imperial.
+
 ## 4.3.0 — Manage your Spider Farmer account from Home Assistant
 
 ### Added

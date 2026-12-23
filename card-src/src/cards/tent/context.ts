@@ -30,7 +30,7 @@ import { Targets } from "./targets";
 import { STORAGE_PREFIX, tag } from "../../core/variant";
 
 export type TabId =
-  | "overview" | "env" | "outlets" | "olog" | "dlog" | "tlapse" | "ppfd" | "ai"
+  | "overview" | "env" | "outlets" | "olog" | "dlog" | "tlapse" | "ppfd" | "tent3d" | "ai"
   | "vpd" | "cali" | "alerts" | "log" | "settings";
 
 export interface TentConfig {
@@ -40,7 +40,7 @@ export interface TentConfig {
   title?: string;
   /** YAML only. */
   accent?: string;
-  /** overview, environment (legacy: config), outlets, outlets_log, device_log, timelapse, vpd,
+  /** overview, environment (legacy: config), outlets, outlets_log, device_log, timelapse, 3d, vpd,
  * calibration (legacy: cali), alerts, log */
   default_tab?: string;
   /** Undocumented legacy default for the out-of-range colour mode: off | tile | text. */
@@ -58,6 +58,7 @@ export function tabFromConfig(dt: string | undefined): TabId {
     : dt === "outlets_log" ? "olog"
     : dt === "device_log" ? "dlog"
     : dt === "timelapse" ? "tlapse"
+    : dt === "3d" ? "tent3d"
     : dt === "vpd" ? "vpd"
     : dt === "calibration" || dt === "cali" ? "cali"
     : dt === "alerts" ? "alerts"

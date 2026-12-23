@@ -6,6 +6,7 @@ import { Kit, seeded, type Three, type Vec } from "../kit";
 import type { PotSpec } from "../layout";
 import type { Materials } from "../kit";
 import { Eased, type BuildCtx, type Frame, type Part } from "../part";
+import { bucketVessel, cupVessel, valveTray, type Vessel } from "./hydro";
 
 const TAU = Math.PI * 2;
 
@@ -185,7 +186,9 @@ export function buildPot(c: BuildCtx, plants: PlantCache): Part {
   const p = c.item.pot!, k = c.kit(), { r, h } = p, soilY = p.pot === "block" ? h : h * 0.9;
   const soil = SOILS.get(p.soil) ?? "soil";
   const seg = c.low ? 18 : 30;
-  if (p.pot === "square") {
+  if (p.tray) valveTray(k, r, p.tray);
+  const hydro: Vessel | null = p.site === "bucket" ? bucketVessel(c, k, p) : p.site === "cup" ? cupVessel(c, k, p) : null;
+  if (hydro) { /* drawn */ } else if (p.pot === "square") {
     const s = r * 1.62;
     for (const [x, z, sx, sz] of [[0, -s / 2, s, 0.8], [0, s / 2, s, 0.8], [-s / 2, 0, 0.8, s], [s / 2, 0, 0.8, s]]) k.box("plastic", [sx, h, sz], [x, h / 2, z]);
     k.box("plastic", [s, 0.6, s], [0, 0.3, 0]).box(soil, [s - 0.8, 0.6, s - 0.8], [0, soilY - 0.3, 0]);
@@ -201,8 +204,8 @@ export function buildPot(c: BuildCtx, plants: PlantCache): Part {
     if (p.pot === "fabric" && !c.low) for (const s of [-1, 1]) k.ring("fabric", r * 0.22, 0.5, [s * r * 0.99, h - 1, 0], [0, Math.PI / 2, 0], 12, Math.PI);
   }
   // One spike per soil probe in this pot, near the front edge, with its cable.
-  const y0 = p.pot === "bucket" ? h + 1.6 : soilY;
-  for (let i = 0; i < Math.min(4, p.probes); i++) {
+  const y0 = hydro ? hydro.y : p.pot === "bucket" ? h + 1.6 : soilY;
+  for (let i = 0; i < (p.site === "cup" ? 0 : Math.min(4, p.probes)); i++) {
     const a = 1.25 + i * 0.6, x = Math.cos(a) * r * 0.62, z = Math.sin(a) * r * 0.62;
     k.box("white", [3, 5.6, 1.8], [x, y0 + 3.4, z]).box("black", [2, 0.7, 0.2], [x, y0 + 5, z + 1]);
     for (const q of [-0.9, 0, 0.9]) k.rod("alu", [x + q, y0 + 0.6, z], [x + q, y0 - 2, z], 0.15, 0.15, 4);
@@ -211,13 +214,14 @@ export function buildPot(c: BuildCtx, plants: PlantCache): Part {
   const drip = c.M.own({ color: 0x27414f, emissive: 0x30c8ff, emissiveIntensity: 0, roughness: 0.4 });
   const group = k.build();
   const plant = plants.take(p, c.low), sway = new c.T.Group();
-  sway.position.y = p.pot === "bucket" ? h + 1.6 : soilY;
+  sway.position.y = y0;
   if (plant) sway.add(plant.group);
   group.add(sway);
   // Drip ring: lit while its pump runs (set by the engine through userData.wet).
   const ring = new c.T.Mesh(new c.T.TorusGeometry(r * 0.55, 0.45, 6, 24), drip);
   ring.rotation.x = Math.PI / 2; ring.position.y = y0 + 0.9; ring.visible = false;
   group.add(ring);
+  hydro?.add?.(group);
   const wet = new Eased();
   let blow = 0, ax = 0, az = 0;
   const phase = p.n * 1.37;
@@ -228,15 +232,18 @@ export function buildPot(c: BuildCtx, plants: PlantCache): Part {
       wet.to = group.userData.wet === true ? 1 : 0;
       const wind = group.userData.wind as [number, number] | undefined;
       ax = wind?.[1] ?? 0; az = -(wind?.[0] ?? 0); blow = Math.hypot(ax, az);
+      hydro?.set?.(group);
     },
     tick(f: Frame) {
       drip.emissiveIntensity = wet.step(f.dt) * 1.4;
+      hydro?.tick?.(f);
       const g = 0.55 + 0.3 * Math.sin(f.t * 2.1 + phase) + 0.15 * Math.sin(f.t * 5.3 + phase * 2);
       const e = Math.min(1, f.dt * 3);
       sway.rotation.x += (ax * g * 0.09 - sway.rotation.x) * e;
       sway.rotation.z += (az * g * 0.09 - sway.rotation.z) * e;
     },
-    busy: () => blow > 0.01 || wet.moving,
+    busy: () => blow > 0.01 || wet.moving || hydro?.busy?.() === true,
+    level: hydro?.level,
     dispose() { if (plant) { sway.remove(plant.group); plants.drop(plant.key); } },
   };
 }

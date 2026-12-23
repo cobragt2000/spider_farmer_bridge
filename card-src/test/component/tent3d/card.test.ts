@@ -106,10 +106,23 @@ describe("spider-tent-3d-card", () => {
     await d.setHass(d.hass.with({ "fan.sf_dp1_blower": st("fan.sf_dp1_blower", "off", { percentage: 0 }) })); gpu.run(3);
     expect(d.texts(".lb.off.in").join()).toContain("Exhaust fan");
     card(d).engine.resize(340, 320); gpu.run(3);
-    expect(d.all(".lb.sm.in").length).toBeGreaterThan(6);
+    expect(d.all(".lb.sm.in").length).toBeGreaterThan(4);
     expect(d.texts(".lb.sm.in").join()).toContain("Pump 1");
     card(d).engine.resize(1400, 1000); gpu.run(3);
     expect(shown()).toHaveLength(n);
+  });
+
+  it("three pumps or more share one label; one that was moved away gets its own", async () => {
+    const d = await up("watering"), c = card(d); c.engine.resize(1400, 1000); gpu.run(3);
+    const pumps = () => d.texts(".lb").filter((t) => /pump/i.test(t));
+    expect(pumps()).toEqual(["Water pumpsPump 11 of 4 on"]);
+    const on = (n: number, v: boolean) => { const id = `switch.sf_ac5_outlet_${n}`; return { [id]: { ...d.hass.states[id], state: v ? "on" : "off" } }; };
+    await d.setHass(d.hass.with({ ...on(3, true), ...on(4, true), ...on(5, true) })); gpu.run(2);
+    expect(pumps()).toEqual(["Water pumpsPump 1 · Pump 2 +24 of 4 on"]);
+    await d.setHass(d.hass.with({ ...on(2, false), ...on(3, false), ...on(4, false), ...on(5, false) })); gpu.run(2);
+    expect(pumps()).toEqual(["Water pumpsOff"]);
+    c.change((s) => { s.pos["load:ac5:5"] = { x: -150, y: 0, z: 0, ry: 0 }; }); await d.settle(SCENE_MS + 5); gpu.run(2);
+    expect(pumps().sort()).toEqual(["Pump 4Off", "Water pumpsOff"]);
   });
 
   it("live updates keep the models: nothing is rebuilt, nothing leaks", async () => {
@@ -210,6 +223,102 @@ describe("spider-tent-3d-card", () => {
   });
 });
 
+describe("spider-tent-3d-card growing in water", () => {
+  type Part = { group: { traverse(f: (o: { isPoints?: boolean; visible: boolean }) => void): void; userData: Record<string, unknown> } };
+  const part = (d: Driver, id: string): Part => (card(d).engine["built" as never] as Map<string, { part: Part }>).get(id)!.part;
+  const clouds = (d: Driver, id: string): boolean[] => { const o: boolean[] = []; part(d, id).group.traverse((x) => { if (x.isPoints) o.push(x.visible); }); return o; };
+  const outlet = (d: Driver, n: number, on: boolean) => { const id = `switch.sf_ac5_outlet_${n}`; return d.setHass(d.hass.with({ [id]: { ...d.hass.states[id], state: on ? "on" : "off" } })); };
+
+  it("bubbles rise only while the air pump runs", async () => {
+    const d = await up("dwc"); gpu.run(30, 60);
+    expect(clouds(d, "pot:1")).toEqual([true]);
+    await outlet(d, 1, false); gpu.run(60, 100);
+    expect(clouds(d, "pot:1")).toEqual([false]);
+    await d.setHass(d.hass.with({ "switch.sf_ac5_outlet_1": st("switch.sf_ac5_outlet_1", "unavailable", { friendly_name: "Air pump" }) })); gpu.run(30, 100);
+    expect(clouds(d, "pot:1")).toEqual([false]);
+    await outlet(d, 1, true); gpu.run(30, 60);
+    expect(clouds(d, "pot:1")).toEqual([true]);
+    expect(errors).toEqual([]);
+  });
+  it("mist only while its pump runs; the tank bubbles with the air pump", async () => {
+    const d = await up("aero"); gpu.run(30, 60);
+    expect(clouds(d, "bed")).toEqual([true]);
+    await outlet(d, 1, false); gpu.run(60, 100);
+    expect(clouds(d, "bed")).toEqual([false]);
+    const n = await up("nft"); gpu.run(30, 60);
+    expect(clouds(n, "tank")).toEqual([true]);
+    await outlet(n, 3, false); gpu.run(60, 100);
+    expect(clouds(n, "tank")).toEqual([false]);
+  });
+  it("goes quiet when neither water nor air moves", async () => {
+    for (const k of ["dwc", "rdwc", "nft", "flood", "raft", "aero", "valve"]) {
+      const d = await up(k), off = Object.fromEntries(Object.values(d.hass.states).filter((e) => /^(switch|fan)\./.test(e.entity_id)).map((e) => [e.entity_id, { ...e, state: "off", attributes: { ...e.attributes, percentage: 0 } }]));
+      await d.setHass(d.hass.with(off)); gpu.run(90, 100);
+      expect(gpu.frames, k).toHaveLength(0);
+      unmountAll();
+    }
+  });
+  it("shows the readings on the water and opens each one in Home Assistant", async () => {
+    const d = await up("rdwc"), seen: string[] = [];
+    expect(d.texts(".lb").join()).toContain("Water tankpH 5.9 · 1.8 mS/cm19.5 °C · Level 76 %");
+    d.el.addEventListener("hass-more-info", (e) => seen.push((e as CustomEvent).detail.entityId));
+    (card(d) as unknown as { sel: string }).sel = "tank"; card(d).requestUpdate(); await d.settle();
+    expect(d.texts(".rows span")).toEqual(["pH", "5.9", "EC", "1.8 mS/cm", "Water temperature", "19.5 °C", "Level", "76 %"]);
+    for (const b of d.all(".info .act .btn")) await d.click(b);
+    expect(seen).toEqual(["sensor.tank_ph", "sensor.tank_ec", "sensor.tank_temperature", "sensor.tank_level"]);
+    await d.setHass(d.hass.with({ "sensor.tank_ph": st("sensor.tank_ph", "6.4", { device_class: "ph" }) }));
+    expect(d.texts(".lb").join()).toContain("pH 6.4");
+    expect(d.hass.calls).toEqual([]);
+  });
+  it("every system can be chosen one after the other, with what belongs to it on the form, and frees the last one", async () => {
+    const d = await up("rdwc"), c = card(d);
+    await d.tab("Settings");
+    const label = (t: string) => d.all(".set .f").find((f) => f.querySelector("span")?.textContent === t), choose = async (v: string) => { await d.change(label("Growing system")!.querySelector("select")!, v, ["change"]); await d.settle(SCENE_MS + 5); gpu.run(3); };
+    const form = () => ["Pot", "Pot size", "Bucket size", "Channels", "Standing", "Table height", "Stand height", "Waters plant"].filter((t) => label(t));
+    const want: Record<string, string[]> = {
+      pots: ["Pot", "Pot size", "Standing", "Waters plant"], valve: ["Pot", "Pot size", "Standing", "Waters plant"], dwc: ["Bucket size", "Standing", "Waters plant"], rdwc: ["Bucket size", "Standing"],
+      nft: ["Channels", "Stand height"], flood: ["Pot", "Pot size", "Table height"], raft: ["Standing"], aero: ["Standing"],
+    };
+    const round = async (check: boolean) => { for (const k of Object.keys(want)) { await choose(k); expect(c.settings.plants.system).toBe(k); if (check) expect(form(), k).toEqual(want[k]); } };
+    await round(true); await round(false); await choose("rdwc");
+    const n = [gpu.geometries.size, gpu.materials.size, gpu.textures.size];
+    await round(false); await choose("rdwc");
+    expect([gpu.geometries.size, gpu.materials.size, gpu.textures.size]).toEqual(n);
+    expect(errors).toEqual([]);
+  });
+  it("offers the right sensors for each reading", async () => {
+    const d = await up("rdwc"), c = card(d), add = (id: string, a: Record<string, unknown> = {}) => ({ [id]: st(id, "5", a) });
+    await d.setHass(d.hass.with({
+      ...add("sensor.pool_ph"), ...add("number.ph_target"), ...add("input_number.res_ec"), ...add("sensor.photo_count"), ...add("sensor.graph"), ...add("sensor.tds_meter", { unit_of_measurement: "ppm" }),
+      ...add("sensor.room_co2", { unit_of_measurement: "ppm", device_class: "carbon_dioxide" }), ...add("sensor.co2_plain", { unit_of_measurement: "ppm" }), ...add("sensor.phone_battery", { unit_of_measurement: "%", device_class: "battery" }), ...add("switch.ph_pump"), ...add("sensor.tech_status"),
+    }));
+    const ids = (k: "ph" | "ec" | "temp" | "level") => c.entities(k).map((e) => e.id).filter((id) => !id.includes(".sf_")).sort();
+    expect(ids("ph")).toEqual(["number.ph_target", "sensor.pool_ph", "sensor.tank_ph"]);
+    expect(ids("ec")).toEqual(["input_number.res_ec", "sensor.tank_ec", "sensor.tds_meter"]);
+    expect(ids("temp")).toEqual(["sensor.tank_temperature"]);
+    expect(ids("level")).toEqual(["sensor.tank_level"]);
+  });
+  it("arranging: what follows the system says so and cannot be dragged away", async () => {
+    const d = await up("nft"), c = card(d);
+    await d.click(d.find(".vb", "Arrange"));
+    const pick = () => d.all("select.pick")[0] as HTMLSelectElement;
+    for (const id of ["bed", "pot:3"]) {
+      await d.change(pick(), id, ["change"]);
+      expect(d.texts(".info .note").join()).toContain("follows the growing system");
+      expect(d.texts(".info .btn").join()).not.toContain("Hide");
+      await d.click(d.all(".ih button")[0]);
+    }
+    expect(c.settings.pos).toEqual({});
+  });
+  it("dragging a bucket takes its pipes along", async () => {
+    const d = await up("rdwc"), e = card(d).engine, len = () => { const g = (e["links" as never] as { l: { group: { traverse(f: (o: { geometry?: { attributes: { position: { array: ArrayLike<number> } } } }) => void): void } } }).l.group; let t = 0; g.traverse((o) => { const a = o.geometry?.attributes.position.array; if (a) for (let i = 0; i < a.length; i += 3) t += a[i]; }); return Math.round(t); };
+    gpu.run(2); const a = len();
+    e.place("pot:2", { x: 5, y: 0, z: 40, ry: 0 }); gpu.run(3);
+    expect(len()).not.toBe(a);
+    expect(errors).toEqual([]);
+  });
+});
+
 describe("spider-tent-3d-card settings", () => {
   it("saves once after the last change, to the panel, and survives a reload", async () => {
     const d = await up("watering", { defaults: undefined }), c = card(d);
@@ -276,7 +385,7 @@ describe("spider-tent-3d-card settings", () => {
   });
 
   it("every control on the Settings tab can be used without an error", async () => {
-    for (const name of ["full", "tiny", "empty"]) {
+    for (const name of ["full", "tiny", "empty", "rdwc", "nft"]) {
       const d = await up(name);
       card(d).change((s) => { s.plants.base = "table"; s.plants.net = true; s.plants.stage = 40; s.light.height = 120; s.tank.show = "yes"; s.extras = [{ id: "a", kind: "ac", entity: "", name: "" }]; });
       await d.settle(); await d.tab("Settings");

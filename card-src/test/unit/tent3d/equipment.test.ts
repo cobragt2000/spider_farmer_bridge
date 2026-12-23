@@ -122,4 +122,23 @@ describe("tent3d equipment", () => {
     ];
     for (const [n, k] of list) expect(guessLoad(n), n).toBe(k);
   });
+  it("knows the helpers of a hydro grow by name, in every language", () => {
+    const list: [string, string | null][] = [
+      ["Water chiller", "chiller"], ["Chiller", "chiller"], ["Enfriador de agua", "chiller"], ["Refroidisseur", "chiller"], ["Refrigeratore d'acqua", "chiller"], ["Wasserkühler", "chiller"], ["Chłodziarka", "chiller"],
+      ["Doser", "doser"], ["Dosing pump", "doser"], ["Bomba dosificadora", "doser"], ["Pompe doseuse", "doser"], ["Pompa dosatrice", "doser"], ["Dosierpumpe", "doser"], ["Pompa dozująca", "doser"], ["Peristaltic 1", "doser"], ["pH down", "doser"], ["pH+", "doser"],
+      ["RDWC", "pump"], ["DWC top feed", "pump"], ["Flood", "pump"], ["Flood table", "pump"], ["Nutrient pump", "pump"], ["Recirculation", "pump"], ["Aerator", "airpump"], ["Air stone", "airpump"], ["Oxigenador", "airpump"],
+      // Must not be taken for one of them.
+      ["Floodlight", "light"], ["Flood light", "light"], ["Air cooler", "ac"], ["Kühlschrank", null], ["Phone charger", null], ["Graph display", null], ["Photo lamp", "light"],
+    ];
+    for (const [n, k] of list) expect(guessLoad(n), n).toBe(k);
+  });
+  it("reads the water: bare numbers get their name, missing sensors say so", () => {
+    const e = read(SETUPS.rdwc()).devices.filter((d) => d.kind === "water");
+    expect(e.map((d) => d.value)).toEqual(["pH 5.9", "1.8 mS/cm", "19.5 °C", "Level 76 %"]);
+    expect(e.map((d) => d.entity)).toEqual(["sensor.tank_ph", "sensor.tank_ec", "sensor.tank_temperature", "sensor.tank_level"]);
+    const s = SETUPS.rdwc(), h = s.hass.with({ "sensor.tank_ph": st("sensor.tank_ph", "unavailable"), "sensor.tank_ec": st("sensor.tank_ec", "850", { unit_of_measurement: "ppm" }) }); delete (h.states as Record<string, unknown>)["sensor.tank_level"];
+    const w = read({ ...s, hass: h }).devices.filter((d) => d.kind === "water");
+    expect(w.map((d) => [d.value, d.offline])).toEqual([["Offline", true], ["850 ppm", false], ["19.5 °C", false], ["Offline", true]]);
+    expect(read(SETUPS.watering()).devices.some((d) => d.kind === "water")).toBe(false);
+  });
 });

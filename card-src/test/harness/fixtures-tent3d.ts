@@ -80,6 +80,14 @@ export interface Setup { hass: FakeHass; config: Record<string, unknown>; title:
 const card = (title: string, hass: FakeHass, defaults?: unknown, extra: Record<string, unknown> = {}): Setup =>
   ({ title, hass, config: { type: "custom:spider-tent-3d-card", card_id: "t", title, ...(defaults ? { defaults } : {}), ...extra } });
 
+/** Sensors of the water, of another brand. */
+const WATER = { ph: "sensor.tank_ph", ec: "sensor.tank_ec", temp: "sensor.tank_temperature", level: "sensor.tank_level" };
+const hydro = (outlets: SlotOptions["outlets"], l?: string, probes = 0): FakeHass => hassOf([
+  ...slot("dp1", { co2: 780, light1: 75, fan: 60, swing: 4, blower: 55, probes, plan: [40, 70] }), ...slot("ac5", { outlets }),
+  st("sensor.tank_ph", "5.9", { device_class: "ph", friendly_name: "Tank pH" }), st("sensor.tank_ec", "1.8", { device_class: "conductivity", unit_of_measurement: "mS/cm", friendly_name: "Tank EC" }),
+  st("sensor.tank_temperature", "19.5", { device_class: "temperature", unit_of_measurement: "°C", friendly_name: "Tank temperature" }), st("sensor.tank_level", "76", { unit_of_measurement: "%", friendly_name: "Tank level" }),
+], { ac5: "dp1" }, l);
+
 export const SETUPS: Record<string, (lang?: string) => Setup> = {
   // What a real controller reports: every port it has, used or not; the strip on its own, not under the panel.
   ports: (l) => card("One light, one exhaust", hassOf([
@@ -113,6 +121,15 @@ export const SETUPS: Record<string, (lang?: string) => Setup> = {
     ...slot("dp1", { co2: 700, ppfd: 300, light1: 40, light2: 40, fan: 30, blower: 30, heater: "idle", humidifier: "empty", dehumidifier: true, probes: 3 }),
     ...slot("ac5", { outlets: [["Pump", true], ["Fan", true], ["Lamp", true], "", ""] }),
   ], { ac5: "dp1" }, l), { tent: { w: 40, d: 40, h: 60 }, plants: { height: 80, litres: 20 } }),
+  // Growing in water: one installation per system, with the sensors, pumps and helpers it usually has.
+  dwc: (l) => card("Bubble buckets (DWC)", hydro([["Air pump", true], "", "", "", ""], l), { tent: { w: 120, d: 120, h: 200 }, plants: { system: "dwc", litres: 19, height: 65 }, tank: WATER }),
+  rdwc: (l) => card("Connected buckets (RDWC)", hydro([["RDWC pump", true], ["Air pump", true], ["Water chiller", true], "", ""], l), { tent: { w: 150, d: 150, h: 200 }, plants: { system: "rdwc", count: 4, litres: 24, height: 70 }, tank: { ...WATER, litres: 80 } }),
+  nft: (l) => card("Lettuce in channels (NFT)", hydro([["Pump", true], ["Dosing pump", false], ["Air stone", true], "", ""], l), { tent: { w: 150, d: 90, h: 180 }, plants: { system: "nft", kind: "lettuce", height: 20, baseHeight: 45 }, tank: WATER }),
+  flood: (l) => card("Flood table (ebb and flow)", hydro([["Flood pump", true], ["Air pump", true], "", "", ""], l), { tent: { w: 120, d: 120, h: 200 }, plants: { system: "flood", count: 9, pot: "block", litres: 4, height: 45, baseHeight: 45 }, tank: { ...WATER, kind: "drum", litres: 100 } }),
+  raft: (l) => card("Basil on a floating raft", hydro([["Air pump", true], "", "", "", ""], l), { tent: { w: 120, d: 80, h: 160 }, plants: { system: "raft", kind: "lettuce", height: 18 }, tank: WATER }),
+  aero: (l) => card("Mist box (aeroponics)", hydro([["Mist pump", true], ["Chiller", false], "", "", ""], l), { tent: { w: 100, d: 100, h: 180 }, plants: { system: "aero", kind: "veg", height: 40 }, tank: WATER }),
+  valve: (l) => card("Self-filling pots", hydro(["", "", "", "", ""], l, 4), { tent: { w: 120, d: 120, h: 200 }, plants: { system: "valve", pot: "square", litres: 15, height: 70 }, tank: { kind: "drum", litres: 50 } }),
+  drain: (l) => card("Drain back to the tank", hydro([["Pump", true], "", "", "", ""], l, 4), { tent: { w: 120, d: 120, h: 200 }, plants: { base: "table", baseHeight: 35, height: 55 }, tank: { ...WATER, back: true } }),
   offline: (l) => card("Controller offline", hassOf([
     ...slot("dp1", { co2: 700, light1: 80, fan: 50, blower: 50, heater: true, probes: 2 }), ...slot("ac5", { outlets: [["Pump", true], "", "", "", ""] }),
   ].map((e) => ({ ...e, state: "unavailable", attributes: { friendly_name: e.attributes.friendly_name } })), { ac5: "dp1" }, l), { tent: { w: 100, d: 100, h: 200 } }),

@@ -138,7 +138,7 @@ One direction, pure up to the engine; only `engine.ts`, `kit.ts` and `models/` t
 ```
 hass ─ equipment.ts ─┐
                      ├─ layout.ts ── Spec ── engine.ts ── models/
-settings.ts ─────────┘   (items, places, hoses)
+settings.ts ─────────┘   (items, places, links)
 ```
 
 ```
@@ -149,6 +149,7 @@ equipment.ts     which devices exist, their state, alerts and rows (states only,
                  `absent`: the controller has the port but nothing hangs on it
 guess.ts         what an outlet feeds, from its name (six languages)
 layout.ts        pure: Spec = every item with its place, size and links; free floor, light and filter size
+routes.ts        pure: the way of every hose, pipe and cable: right angles, in lanes, along walls and aisles
 orbit.ts         framing; the camera maths, gestures and full screen are the PPFD card's modules
 engine.ts        renderer, frames on demand, live values, picking, dragging, lights and shadows,
                  detail steps for slow devices, lost contexts, clean-up
@@ -156,15 +157,21 @@ kit.ts           shared materials + textures, primitives merged into one mesh pe
 part.ts          the contract of a model: group, set(devices), tick(frame), busy()
 labels.ts        pure placement (never overlapping) + leader lines + the HTML layer
 settings-tab.ts  the Settings tab;  card.ts the element (tabs, details, arranging, saving)
-models/          tent, plants, light, air (fans, exhaust), devices, control (panel, strips, sensors), water
+models/          tent, plants, light, air (fans, exhaust), devices, control (panel, strips, sensors),
+                 water (tank, all lines), hydro (buckets, cups, channels, flood table, raft, mist box),
+                 flow (the shader of running water)
 ```
+
+Growing systems (`plants.system`): `pots` and `valve` stand on their own, `dwc` / `rdwc` are buckets,
+`nft`, `flood`, `raft` and `aero` add one item "bed" that the plants share. `layout.ts` decides the
+plumbing as `Link`s (hose, pipe, air); a link runs with its `device`, or with any pump (`PUMPS`).
 
 Rules: the card calls no service except `sf.set_card_option`. A change of values never rebuilds a
 model (`Item.build` decides). Geometry is centimetres (`root` scales to metres), hex colours are sRGB
 and converted once (`srgb()`). Everything built is disposed; each attach gets a new canvas because a
 given-back WebGL context cannot be used again.
 
-Tests: `test/unit/tent3d/` (settings, discovery, layout), `test/component/tent3d/` with the real
+Tests: `test/unit/tent3d/` (settings, discovery, layout, routes), `test/component/tent3d/` with the real
 three.min.js and a renderer that draws nothing (`test/harness/real-three.ts` counts what is not
 disposed): `card` (life cycle, saving, arranging), `tab` (inside the tent card), `hostile` (damaged
 states, older Home Assistant) and `drift` (after a random life of changes the picture must equal a

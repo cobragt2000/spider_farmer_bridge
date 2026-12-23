@@ -33,7 +33,7 @@ live HA entity and (optionally) HA can send commands back.
   VPD, shown in the **AI Climate Stats** card; plus a **3D PPFD visualizer**
   card with per-plant placement and meter calibration
 - **Your tent in 3D** — a live 3D view of your own installation: lights, fans,
-  climate gear, watering, probes and strips, as a card or as a tab of the main card
+  climate gear, watering, hydroponics, probes and strips, as a card or as a tab of the main card
 
 ## Setup
 

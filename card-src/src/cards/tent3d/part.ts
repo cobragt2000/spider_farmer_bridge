@@ -20,12 +20,16 @@ export interface Part {
   group: THREE.Group;
   /** Where the label points, cm above the origin. */
   top: number;
+  /** The label points here (x, z in cm) instead of at the middle. */
+  side?: [number, number];
   /** New live data. */
   set?(devices: Device[]): void;
   /** One animation step. */
   tick?(f: Frame): void;
   /** True while it needs frames. */
   busy?(): boolean;
+  /** Water level 0…1 (null = not known). */
+  level?(share: number | null): void;
   /** After the item moved (y in cm). */
   moved?(place: Item["place"]): void;
   /** Extra clean-up besides geometries and own materials. */
@@ -75,6 +79,47 @@ export class Puffs {
   }
   dispose(): void {
     (this.lines.material as THREE.Material).dispose();
+  }
+}
+
+/** Bubbles or droplets: one point cloud; the stronger, the more of them. */
+export class Cloud {
+  readonly points: THREE.Points;
+  private readonly pos: Float32Array;
+  /** `at`: where point i is at a phase 0…1 of its way (cm). */
+  constructor(T: Three, M: Materials, mat: "bubble" | "mist", private readonly n: number, private readonly at: (phase: number, i: number, t: number) => Vec, private readonly speed: number) {
+    this.pos = new Float32Array(n * 3);
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.BufferAttribute(this.pos, 3));
+    this.points = new T.Points(g, M.get(mat));
+    this.points.frustumCulled = false; this.points.visible = false;
+    this.points.renderOrder = 3; // after the lamp's beam, which would paint over them
+    this.points.userData.nopick = true; this.points.userData.air = true;
+  }
+  tick(t: number, power: number): void {
+    const on = power > 0.02;
+    if (this.points.visible !== on) this.points.visible = on;
+    if (!on) return;
+    for (let i = 0; i < this.n; i++) {
+      const p = this.at((i * 0.6180339 + t * this.speed * (1 + (i % 5) * 0.14)) % 1, i, t);
+      for (let k = 0; k < 3; k++) this.pos[i * 3 + k] = p[k];
+    }
+    this.points.geometry.setDrawRange(0, Math.ceil(this.n * Math.min(1, power)));
+    this.points.geometry.attributes.position.needsUpdate = true;
+  }
+}
+/** Air bubbles that rise from the stones to the surface; `span` sets both heights. */
+export class Bubbles extends Cloud {
+  private lo = 0;
+  private hi = 10;
+  constructor(T: Three, M: Materials, n: number, from: (i: number, n: number) => readonly [number, number]) {
+    super(T, M, "bubble", n, (ph, i, t) => {
+      const [x, z] = from(i, n), wide = 0.5 + ph;
+      return [x + Math.sin(t * 3 + i * 1.7) * wide, this.lo + (this.hi - this.lo) * ph, z + Math.cos(t * 2.6 + i * 2.3) * wide];
+    }, 0.34);
+  }
+  span(lo: number, hi: number): void {
+    this.lo = lo; this.hi = Math.max(lo + 0.1, hi);
   }
 }
 

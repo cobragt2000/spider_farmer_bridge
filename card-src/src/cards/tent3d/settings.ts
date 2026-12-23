@@ -9,6 +9,12 @@
 import { lightOf } from "../ppfd/lights";
 
 export const TENT_STYLES = ["dark", "light", "room"] as const;
+/**
+ * How the plants are grown: pots; pots in trays that fill by themselves; a bubbling
+ * bucket each; buckets joined by pipes; channels with a film of water; a table that is
+ * flooded and drains; a raft on one tub; a closed box with a mist on the roots.
+ */
+export const SYSTEMS = ["pots", "valve", "dwc", "rdwc", "nft", "flood", "raft", "aero"] as const;
 export const PLANT_KINDS = ["flower", "veg", "tomato", "lettuce", "seedling", "none"] as const;
 export const POT_KINDS = ["fabric", "plastic", "square", "bucket", "block"] as const;
 export const BASES = ["none", "tray", "table"] as const;
@@ -18,10 +24,11 @@ export const QUALITIES = ["auto", "low", "high"] as const;
 /** What can be plugged into an outlet or added by hand. */
 export const LOAD_KINDS = [
   "pump", "heater", "humidifier", "dehumidifier", "ac", "fan", "exhaust", "light",
-  "co2", "purifier", "airpump", "camera", "other",
+  "co2", "purifier", "airpump", "chiller", "doser", "camera", "other",
 ] as const;
 
 export type TentStyle = (typeof TENT_STYLES)[number];
+export type System = (typeof SYSTEMS)[number];
 export type PlantKind = (typeof PLANT_KINDS)[number];
 export type PotKind = (typeof POT_KINDS)[number];
 export type BaseKind = (typeof BASES)[number];
@@ -38,6 +45,9 @@ export interface Settings {
   tent: { w: number; d: number; h: number; style: TentStyle };
   light: { model: string; height: number; models: Record<string, string> };
   plants: {
+    system: System;
+    /** Channels of the "nft" system, 0 = automatic. */
+    channels: number;
     /** 0 = automatic (one per soil probe, else by floor area). */
     count: number;
     kind: PlantKind; flat: boolean; height: number;
@@ -50,7 +60,13 @@ export interface Settings {
   };
   fans: Record<string, FanKind>;
   filter: boolean;
-  tank: { show: "auto" | "yes" | "no"; kind: TankKind; litres: number; level: string };
+  tank: {
+    show: "auto" | "yes" | "no"; kind: TankKind; litres: number;
+    /** What drips from pots on a tray or table runs back into the tank. */
+    back: boolean;
+    /** Entities with the readings of the water. */
+    level: string; ph: string; ec: string; temp: string;
+  };
   outlets: Record<string, OutletSetting>;
   extras: ExtraSetting[];
   hidden: string[];
@@ -62,6 +78,7 @@ export interface Settings {
 
 export const MAX_PLANTS = 36;
 export const MAX_EXTRAS = 16;
+export const MAX_CHANNELS = 12;
 const MAX_KEYS = 160;
 
 /** Common tent footprints, cm (width x depth x height). */
@@ -75,11 +92,11 @@ export function defaultSettings(): Settings {
     tent: { w: 120, d: 120, h: 200, style: "dark" },
     light: { model: "", height: 0, models: {} },
     plants: {
-      count: 0, kind: "flower", flat: false, height: 60, stage: -1, pot: "fabric", litres: 11,
+      system: "pots", channels: 0, count: 0, kind: "flower", flat: false, height: 60, stage: -1, pot: "fabric", litres: 11,
       base: "none", baseHeight: 40, net: false, netHeight: 60, heights: {},
     },
     fans: {}, filter: true,
-    tank: { show: "auto", kind: "box", litres: 50, level: "" },
+    tank: { show: "auto", kind: "box", litres: 50, back: false, level: "", ph: "", ec: "", temp: "" },
     outlets: {}, extras: [], hidden: [], shown: [], pos: {},
     labels: true, air: true, quality: "auto",
   };
@@ -120,6 +137,7 @@ export function sanitize(raw: unknown, base: Settings = defaultSettings()): Sett
       height: num(l.height, base.light.height, 0, 400), models: {},
     },
     plants: {
+      system: pick(p.system, SYSTEMS, base.plants.system), channels: Math.round(num(p.channels, base.plants.channels, 0, MAX_CHANNELS)),
       count: Math.round(num(p.count, base.plants.count, 0, MAX_PLANTS)),
       kind: pick(p.kind, PLANT_KINDS, base.plants.kind), flat: flag(p.flat, base.plants.flat),
       height: num(p.height, base.plants.height, 5, 300), stage: num(p.stage, base.plants.stage, -1, 100),
@@ -130,7 +148,8 @@ export function sanitize(raw: unknown, base: Settings = defaultSettings()): Sett
     fans: {}, filter: flag(r.filter, base.filter),
     tank: {
       show: pick(k.show, ["auto", "yes", "no"] as const, base.tank.show), kind: pick(k.kind, TANK_KINDS, base.tank.kind),
-      litres: num(k.litres, base.tank.litres, 1, 2000), level: entityText(k.level),
+      litres: num(k.litres, base.tank.litres, 1, 2000), back: flag(k.back, base.tank.back),
+      level: entityText(k.level), ph: entityText(k.ph), ec: entityText(k.ec), temp: entityText(k.temp),
     },
     outlets: {}, extras: [], hidden: [], shown: [], pos: {},
     labels: flag(r.labels, base.labels), air: flag(r.air, base.air), quality: pick(r.quality, QUALITIES, base.quality),

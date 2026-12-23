@@ -25,7 +25,7 @@ import type { LabelText } from "./labels";
 import { buildSpec, type Item, type Spec } from "./layout";
 import { Tent3dPersistence } from "./persist";
 import { defaultSettings, fromPpfd, sanitize, type LoadKind, type Place, type Settings } from "./settings";
-import { lengthSlider, renderSettings } from "./settings-tab";
+import { lengthSlider, renderSettings, systemName, type Reading } from "./settings-tab";
 import { tent3dStyles } from "./styles";
 
 export const SAVE_MS = 700;
@@ -44,6 +44,15 @@ const EXTRA_DOMAINS: Record<string, readonly string[]> = {
   humidifier: ["humidifier", "switch", "input_boolean", "binary_sensor"], dehumidifier: ["humidifier", "switch", "climate", "input_boolean", "binary_sensor"],
 };
 const ANY = ["switch", "input_boolean", "binary_sensor", "fan", "light", "valve", "humidifier", "climate"] as const;
+
+/** Which sensors can be a reading of the water: by class or unit, else by name. */
+const SENSORS = /^(sensor|input_number|number)\./;
+const READINGS: Record<Reading, (cls: string, unit: string, text: string) => boolean> = {
+  level: (cls, unit) => unit === "%" && cls !== "battery",
+  ph: (cls, unit, text) => cls === "ph" || /^ph$/i.test(unit) || (!cls && /(^|[^a-z])ph([^a-z]|$)/i.test(text)),
+  ec: (cls, unit, text) => cls === "conductivity" || /s\/(cm|m)$/i.test(unit) || (!cls && !/co2/i.test(text) && (/^(ppm|ppt|mg\/l)$/i.test(unit) || /(^|[^a-z])(ec|tds|conduct\w*|conduc\w*|leitf\w*|salin\w*)([^a-z]|$)/i.test(text))),
+  temp: (cls, unit) => cls === "temperature" || /^°/.test(unit),
+};
 
 export class SpiderTent3dCard extends LitElement {
   static override styles = tent3dStyles;
@@ -268,23 +277,40 @@ export class SpiderTent3dCard extends LitElement {
   get plants(): number {
     return this.spec?.items.filter((i) => i.kind === "pot").length ?? 0;
   }
-  entities(kind: LoadKind | "level"): { id: string; name: string }[] {
+  get channels(): number {
+    return this.spec?.items.find((i) => i.bed)?.bed?.lanes.length ?? 0;
+  }
+  entities(kind: LoadKind | Reading): { id: string; name: string }[] {
     const h = this.hass;
     if (!h) return [];
     const list = EntityIndex.for(h).entityIds;
-    const ok = kind === "level"
-      ? list.filter((id) => (id.startsWith("sensor.") || id.startsWith("input_number.")) && h.states[id].attributes.unit_of_measurement === "%" && h.states[id].attributes.device_class !== "battery")
-      : list.filter((id) => (EXTRA_DOMAINS[kind] ?? ANY).includes(id.split(".")[0]) && !h.entities?.[id]?.hidden);
+    const reading = READINGS[kind as Reading] as (typeof READINGS)[Reading] | undefined;
+    const ok = reading
+      ? list.filter((id) => { const a = h.states[id].attributes; return SENSORS.test(id) && reading(String(a.device_class ?? ""), String(a.unit_of_measurement ?? ""), `${id.split(".")[1].replace(/_/g, " ")} ${String(a.friendly_name ?? "")}`); })
+      : list.filter((id) => (EXTRA_DOMAINS[kind as LoadKind] ?? ANY).includes(id.split(".")[0]) && !h.entities?.[id]?.hidden);
     return ok.map((id) => ({ id, name: String(h.states[id].attributes.friendly_name || id) })).sort((a, b) => a.name.localeCompare(b.name));
   }
 
   // ── labels and info ─────────────────────────────────────────────────────────
   private labelOf(i: Item): LabelText | null {
+    const water = i.devices.filter((x) => x.kind === "water");
+    if (water.length) {
+      const soil = i.devices.filter((x) => x.kind !== "water").map((x) => x.value);
+      return {
+        name: i.kind === "tank" ? loc("Water tank") : loc("Water"), value: water.slice(0, 2).map((x) => x.value).join(" · "), priority: 85, tone: water.every((x) => x.offline) ? "off" : "data",
+        more: [[...water.slice(2).map((x) => x.value), ...soil].join(" · ")].filter(Boolean),
+      };
+    }
     const d = i.devices[0], plain = (priority: number, more: string[] = []): LabelText => ({
       name: d.name, value: d.alert || d.value, more, priority: d.alert ? 100 : priority,
       tone: d.alert ? "alert" : d.offline ? "off" : i.kind === "air" || i.kind === "ppfd" || i.kind === "pot" ? "data" : d.on ? "on" : "off",
     });
     if (!d) return null;
+    if (i.model === "pump") {
+      // Several pumps in their row share one label; their own ones would cover each other.
+      const row = (this.spec?.items ?? []).filter((x) => x.model === "pump" && !this.settings.pos[x.id]).sort((a, b) => a.place.x - b.place.x);
+      if (row.length > 2 && row.includes(i)) return row[row.length >> 1] === i ? this.pumpsLabel(row.map((x) => x.devices[0])) : null;
+    }
     switch (i.kind) {
       case "pot": return plain(60);
       case "air": return plain(80, [d.rows.slice(2).map((q) => q.value).join(" · ")].filter(Boolean));
@@ -296,8 +322,17 @@ export class SpiderTent3dCard extends LitElement {
       default: return plain(d.on ? 55 : 40);
     }
   }
+  private pumpsLabel(all: Device[]): LabelText {
+    const on = all.filter((d) => d.on && !d.offline), dead = all.every((d) => d.offline);
+    return {
+      name: loc("Water pumps"), tone: on.length ? "on" : "off", priority: on.length ? 75 : 45,
+      value: on.length ? on.slice(0, 2).map((d) => d.name).join(" · ") + (on.length > 2 ? ` +${on.length - 2}` : "") : dead ? loc("Offline") : loc("Off"),
+      more: on.length ? [loc("{n} of {total} on", { n: on.length, total: all.length })] : [],
+    };
+  }
   private titleOf(i: Item): string {
     if (i.kind === "tank") return loc("Water tank");
+    if (i.bed) return systemName(i.bed.system);
     if (i.kind === "pot") return loc("Plant {n}", { n: i.pot!.n });
     return i.devices[0]?.name ?? "";
   }
@@ -350,7 +385,7 @@ export class SpiderTent3dCard extends LitElement {
   };
   /** Text alternative of the picture. */
   private summary(): string {
-    return [loc("Tent in 3D"), ...this.eq.devices.filter((d) => d.value).slice(0, 12).map((d) => `${d.name}: ${d.alert || d.value}`)].join(". ");
+    return [loc("Tent in 3D"), ...this.eq.devices.filter((d) => d.value).slice(0, 12).map((d) => (d.kind === "water" ? d.value : `${d.name}: ${d.alert || d.value}`))].join(". ");
   }
   private toolbar(): unknown {
     const e = this.engine, view = (m: ViewMode, t: string) => html`<button class="vb ${e.mode === m && !this.arrange ? "on" : ""}" data-v=${m} aria-pressed=${e.mode === m ? "true" : "false"} @click=${() => e.setView(m)}>${t}</button>`;
@@ -381,7 +416,7 @@ export class SpiderTent3dCard extends LitElement {
     const i = this.spec?.items.find((x) => x.id === this.sel);
     if (!i) return nothing;
     const close = () => { this.sel = null; this.requestUpdate(); };
-    const rows = i.devices.flatMap((d) => (i.devices.length > 1 || i.kind === "pot" ? [{ label: d.name, value: d.rows.length ? "" : d.value }] : []).concat(
+    const rows = i.devices.flatMap((d) => (d.kind !== "water" && (i.devices.length > 1 || i.kind === "pot") ? [{ label: d.name, value: d.rows.length ? "" : d.value }] : []).concat(
       d.rows.length ? d.rows : i.kind === "pot" ? [] : [{ label: loc("State"), value: d.alert ? `${d.value} · ${d.alert}` : d.value }]).filter((q) => q.label || q.value));
     if (i.kind === "light" && i.light) rows.push({ label: loc("Light model"), value: i.light.model });
     const ents = i.devices.filter((d) => d.entity);
@@ -399,13 +434,14 @@ export class SpiderTent3dCard extends LitElement {
     const len = (label: string, v: number, lo: number, hi: number, f: (v: number) => void) => lengthSlider(label, v, Math.min(lo, v), Math.max(hi, v), m, f);
     const deg = Math.round((((p.ry * 180) / Math.PI + 540) % 360) - 180);
     return html`
+      ${i.moves.xz ? nothing : html`<div class="note">${loc("Its place follows the growing system (Settings).")}</div>`}
       ${i.moves.xz ? html`${len(loc("Left / right"), p.x, -far(t.w / 2), far(t.w / 2), (v) => set({ x: v }))}${len(loc("Back / front"), p.z, -far(t.d / 2), far(t.d / 2), (v) => set({ z: v }))}` : nothing}
       ${i.moves.y ? len(loc("Height"), p.y, 0, t.h, (v) => set({ y: v })) : nothing}
       ${i.moves.turn ? html`<label class="f sl"><span>${loc("Turn")}</span><input type="range" min="-180" max="180" step="5" .value=${String(deg)} @input=${(e: Event) => set({ ry: (Number((e.target as HTMLInputElement).value) * Math.PI) / 180 })}><b>${deg}°</b></label>` : nothing}
       ${i.pot && i.pot.plant !== "none" ? len(loc("Plant height"), this.settings.plants.heights[String(i.pot.n)] ?? this.settings.plants.height, 5, 250, (v) => this.change((s) => { s.plants.heights[String(i.pot!.n)] = v; })) : nothing}
       <div class="act">
         ${saved ? html`<button class="btn" @click=${() => this.change((s) => { delete s.pos[i.id]; })}>${loc("Back to its place")}</button>` : nothing}
-        ${i.kind === "pot" ? nothing : html`<button class="btn" @click=${() => { this.sel = null; this.change((s) => { s.hidden.push(i.id); }); }}>${loc("Hide")}</button>`}
+        ${i.kind === "pot" || i.bed ? nothing : html`<button class="btn" @click=${() => { this.sel = null; this.change((s) => { s.hidden.push(i.id); }); }}>${loc("Hide")}</button>`}
       </div>`;
   }
   /** Devices on show (tests). */

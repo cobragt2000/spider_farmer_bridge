@@ -30,6 +30,16 @@ describe("tent3d settings", () => {
     expect(s.pos.a).toEqual({ x: 900, y: 0, z: 0, ry: 1 });
     finite(s);
   });
+  it("keeps the growing system and the readings of the water, and refuses anything else", () => {
+    const s = sanitize({ plants: { system: "rdwc", channels: 99 }, tank: { ph: "sensor.tank_ph", ec: "<b>", temp: 5, level: "sensor.l", back: "yes" } });
+    expect(s.plants).toMatchObject({ system: "rdwc", channels: 12 });
+    expect(s.tank).toMatchObject({ ph: "sensor.tank_ph", ec: "", temp: "", level: "sensor.l", back: false });
+    expect(sanitize({ plants: { system: "magic", channels: -3 } }).plants).toMatchObject({ system: "pots", channels: 0 });
+    // Settings saved before these fields existed.
+    const old = JSON.parse(JSON.stringify(defaultSettings()));
+    delete old.plants.system; delete old.plants.channels; for (const k of ["back", "ph", "ec", "temp"]) delete old.tank[k];
+    expect(sanitize(old)).toEqual(defaultSettings());
+  });
   it("cannot pollute prototypes and caps lists", () => {
     const s = sanitize(JSON.parse('{"pos":{"__proto__":{"x":1}},"outlets":{"constructor":{}},"extras":[{"id":"__proto__","kind":"pump"}]}'));
     expect(Object.keys(s.pos)).toEqual([]);

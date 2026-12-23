@@ -4,6 +4,7 @@
 import type * as THREE from "three";
 import type { Device } from "../equipment";
 import type { BuildCtx, Part } from "../part";
+import { outletSpot } from "../routes";
 
 const HALF = Math.PI / 2;
 
@@ -42,7 +43,7 @@ function screen(c: BuildCtx, w: number, h: number): { mesh: THREE.Mesh; draw: (l
 export function buildPanel(c: BuildCtx, climate: (slot: string) => Device | undefined): Part {
   const k = c.kit();
   k.box("black", [19, 13, 2.2], [0, 0, 0]).box("grey", [2.4, 1, 0.4], [-4, -5.4, 1.2]).box("grey", [2.4, 1, 0.4], [0, -5.4, 1.2]).box("grey", [2.4, 1, 0.4], [4, -5.4, 1.2]);
-  k.tube("cable", [[0, -6, -0.4], [0.5, -20, -0.8], [-0.4, -48, -0.8], [0, -Math.max(52, c.item.place.y - 3), -0.6]], 0.35, 20, 6);
+  k.rod("cable", [0, -6, -0.6], [0, -Math.max(12, c.item.place.y - 0.5), -0.6], 0.35);
   const group = k.build(), s = screen(c, 16, 8.6);
   s.mesh.position.set(0, 0.8, 1.15); group.add(s.mesh);
   return {
@@ -56,19 +57,18 @@ export function buildPanel(c: BuildCtx, climate: (slot: string) => Device | unde
 }
 
 export function buildStrip(c: BuildCtx): Part {
-  const n = Math.max(1, Math.min(10, c.item.outlets ?? 5)), k = c.kit(), rows = n > 5 ? 2 : 1, per = Math.ceil(n / rows);
-  const len = per * 7.4 + 10, wide = rows * 8 + 2.5;
+  const n = Math.max(1, Math.min(10, c.item.outlets ?? 5)), k = c.kit(), { len, wide } = outletSpot(1, n);
   k.box("white", [len, 4.6, wide], [0, 2.3, 0]).box("black", [6.4, 0.5, wide - 2], [-len / 2 + 4.4, 4.7, 0]);
   const lamps: THREE.MeshStandardMaterial[] = [];
   for (let i = 0; i < n; i++) {
-    const row = Math.floor(i / per), x = -len / 2 + 12.5 + (i % per) * 7.4, z = rows === 1 ? 0 : (row - 0.5) * 8;
+    const { x, z } = outletSpot(i + 1, n);
     const m = c.M.own({ color: 0x23282e, emissive: 0x35c8ff, emissiveIntensity: 0, roughness: 0.4 });
     lamps.push(m);
     k.cyl("foil", 2.7, 2.7, 0.5, [x, 4.8, z], [0, 0, 0], 20);
     for (const q of [-0.9, 0.9]) k.cyl("black", 0.4, 0.4, 0.1, [x + q, 5.12, z], [0, 0, 0], 8);
     k.ball(m, 0.6, [x + 3.2, 5, z + 2.8], 1, 8, 6);
   }
-  k.tube("cable", [[-len / 2, 2, 0], [-len / 2 - 7, 1, 1.4], [-len / 2 - 16, 0.6, -2]], 0.5, 12, 6);
+  k.tube("cable", [[-len / 2, 2, 0], [-len / 2 - 2.5, 1.2, 0], [-len / 2 - 5, 0.5, 0], [-len / 2 - 16, 0.5, 0]], 0.5, 14, 6);
   const group = k.build();
   return {
     group, top: 12,
@@ -79,7 +79,7 @@ export function buildStrip(c: BuildCtx): Part {
 export function buildStation(c: BuildCtx): Part {
   const lamp = c.M.own({ color: 0x23282e, emissive: 0x35c8ff, emissiveIntensity: 0, roughness: 0.4 });
   const k = c.kit().box("white", [9, 14, 6], [0, 7, 0]).cyl("foil", 3, 3, 0.4, [0, 4.6, 3.1], [HALF, 0, 0], 20).ring(lamp, 3.2, 0.25, [0, 4.6, 3.2], [0, 0, 0], 24);
-  k.tube("cable", [[0, 3, -3], [0, 1, -9], [3, 0.6, -18]], 0.45, 12, 6);
+  k.tube("cable", [[0, 3, -3], [0, 1.4, -4.6], [0, 0.5, -7], [0, 0.5, -11]], 0.45, 12, 6);
   const group = k.build(), s = screen(c, 6.4, 4);
   s.mesh.position.set(0, 11, 3.06); group.add(s.mesh);
   return {

@@ -9,16 +9,31 @@
 import { lightOf, PPFD_LIGHTS, type PpfdLight } from "../ppfd/lights";
 import { isHidden, type Device, type Equipment } from "./equipment";
 import {
-  clamp, MAX_PLANTS, type FanKind, type LoadKind, type Place, type PlantKind, type PotKind, type Settings, type TankKind,
+  clamp, MAX_PLANTS, type FanKind, type LoadKind, type Place, type PlantKind, type PotKind, type Settings, type System, type TankKind,
 } from "./settings";
 
-export type ItemKind = "pot" | "light" | "fan" | "blower" | "device" | "air" | "ppfd" | "panel" | "strip" | "station" | "tank" | "camera";
+export type ItemKind = "pot" | "light" | "fan" | "blower" | "device" | "air" | "ppfd" | "panel" | "strip" | "station" | "tank" | "camera" | "bed";
 
 export interface LightSpec { model: string; w: number; l: number; bars: number }
 export interface PotSpec {
   n: number; pot: PotKind; r: number; h: number; plant: PlantKind; height: number; flat: boolean; ripe: number;
   spread: number; probes: number; soil: string;
+  /** What holds the plant: a pot, a bucket of water, or a net cup in a channel, raft or lid. */
+  site: "pot" | "bucket" | "cup";
+  /** How far the roots hang down (cm, 0 = not seen). */
+  roots: number;
+  /** Stands in a tray that fills by itself: how far it reaches beyond the pot (cm), 0 = none. */
+  tray: number;
 }
+/** The body many plants share: channels, flood table, tub with a raft, or mist box. */
+export interface BedSpec {
+  system: Extract<System, "nft" | "flood" | "raft" | "aero">;
+  /** Extent along x and z, height of the body and of its underside above the floor. */
+  w: number; d: number; h: number; y: number;
+  /** Channels: which way they run, their offsets across, width, and fall along their length. */
+  along: "x" | "z"; lanes: number[]; wide: number; drop: number;
+}
+export type P3 = [number, number, number];
 /** How a device model looks (several devices share a model). */
 export type LoadModel = Exclude<LoadKind, "camera" | "fan" | "exhaust">;
 
@@ -36,13 +51,27 @@ export interface Item {
   pot?: PotSpec;
   fan?: FanKind;
   model?: LoadModel;
-  tank?: { kind: TankKind; litres: number };
+  tank?: { kind: TankKind; litres: number; air: boolean };
+  bed?: BedSpec;
   outlets?: number;
   /** Exhaust fans: length of the carbon filter in front, 0 = none. */
   filter?: number;
 }
-/** A hose from a pump to a plant, or a cable from a strip to its load. */
-export interface Link { from: string; to: string; kind: "hose" | "cable"; device: string }
+/**
+ * A cable from a strip to its load, or water and air on their way: a hose from a pump,
+ * a rigid pipe (between buckets, or back into the tank), an air line. `from` can be
+ * "tray", the tray or table under the pots.
+ */
+export interface Link {
+  from: string; to: string; kind: "hose" | "cable" | "pipe" | "air";
+  /** What makes it run: a device, PUMPS (any of the water pumps) or "" (not known). */
+  device: string;
+  /** Joins the pot at its side, this high (cm); else it comes in over the rim. */
+  low?: number;
+  /** Where it joins a bed or tray (cm). */
+  at?: P3;
+}
+export const PUMPS = "@pumps";
 
 export interface Spec {
   tent: Settings["tent"];
@@ -72,10 +101,10 @@ export function gridFor(n: number, w: number, d: number): [number, number] {
   return best;
 }
 
-/** n points on that grid, front row first, left to right; a short last row is centred. */
-export function gridPoints(n: number, w: number, d: number): [number, number][] {
+/** n points on that grid (or one with `rows` rows), front row first, left to right; a short last row is centred. */
+export function gridPoints(n: number, w: number, d: number, rows = 0): [number, number][] {
   if (n < 1) return [];
-  const [c, r] = gridFor(n, w, d), out: [number, number][] = [];
+  const [c, r] = rows ? [Math.ceil(n / rows), rows] : gridFor(n, w, d), out: [number, number][] = [];
   for (let i = 0; i < n; i++) {
     const row = Math.floor(i / c), inRow = Math.min(c, n - row * c);
     out.push([((i % c) + 0.5 - inRow / 2) * (w / c), d / 2 - (row + 0.5) * (d / r)]);
@@ -83,9 +112,18 @@ export function gridPoints(n: number, w: number, d: number): [number, number][] 
   return out;
 }
 
+/** Plants sit in net cups, at the places the channels, raft or lid give them. */
+export const inCups = (s: System): boolean => s === "nft" || s === "raft" || s === "aero";
+/** Water runs in a circle through these: they are nothing without a tank. */
+const FROM_TANK: readonly System[] = ["valve", "rdwc", "nft", "flood", "aero"];
+
 /** Number of plants: the user's, else one per probe, else by floor area. */
 export function plantCount(settings: Settings, probes: number): number {
   if (settings.plants.count > 0) return settings.plants.count;
+  if (inCups(settings.plants.system)) {
+    const gap = settings.plants.kind === "lettuce" || settings.plants.kind === "seedling" ? 22 : 40, fit = (v: number) => Math.max(1, Math.floor((v - 6) / gap));
+    return Math.min(MAX_PLANTS, fit(settings.tent.w) * fit(settings.tent.d));
+  }
   if (probes > 0) return Math.min(MAX_PLANTS, probes);
   const m2 = (settings.tent.w * settings.tent.d) / 10000;
   return clamp(Math.round(m2 * 3), 1, 12);
@@ -116,8 +154,19 @@ const overlaps = (a: Box, b: Box, gap: number): boolean =>
 /** Footprint (w x d, cm) and what the item's front faces by default. */
 export const FOOT: Record<LoadModel | "tank" | "strip" | "station" | "pedestal" | "tower", [number, number]> = {
   pump: [14, 18], heater: [24, 18], humidifier: [26, 26], dehumidifier: [36, 28], ac: [40, 36], light: [44, 8], co2: [18, 18],
-  purifier: [28, 28], airpump: [16, 12], other: [16, 12], tank: [60, 56], strip: [36, 14], station: [12, 12], pedestal: [36, 36], tower: [28, 28],
+  purifier: [28, 28], airpump: [16, 12], chiller: [30, 38], doser: [24, 14], other: [16, 12], tank: [60, 56], strip: [36, 14], station: [12, 12], pedestal: [36, 36], tower: [28, 28],
 };
+
+const TANKS = {
+  box: { w: 44, h: 46, d: 54 }, drum: { w: 44, h: 62, d: 44 }, can: { w: 26, h: 38, d: 20 }, bucket: { w: 32, h: 36, d: 32 }, ibc: { w: 62, h: 60, d: 62 },
+} as const;
+
+/** Sizes follow the litres (the table holds each kind's shape), within what fits a card. */
+export function tankSize(spec: NonNullable<Item["tank"]>): { w: number; h: number; d: number } {
+  const base = TANKS[spec.kind], vol = (base.w * base.h * base.d * (spec.kind === "box" || spec.kind === "ibc" || spec.kind === "can" ? 1 : 0.785)) / 1000;
+  const f = Math.max(0.55, Math.min(1.5, Math.cbrt(spec.litres / vol)));
+  return { w: base.w * f, h: base.h * f, d: base.d * f };
+}
 
 /** Finds free floor: inside along the walls, else rows outside. */
 class Floor {
@@ -141,6 +190,24 @@ class Floor {
     }
     return null;
   }
+  /** Free floor on the left that the tent does not hide in the first view (from the front right). */
+  beside([w, d]: [number, number], from = 14): Place {
+    const top = Math.max(this.d / 2, 60);
+    for (let out = from; out < 600; out += 6) {
+      const x = -(this.w / 2 + out + w / 2), last = Math.max(-top + d / 2, this.d / 2 - (out + w * 0.35) * 1.6);
+      for (let z = top - d / 2; z >= last; z -= 4) if (this.free({ x, z, w, d }, 7)) { this.block({ x, z, w, d }); return { x, y: 0, z, ry: 0 }; }
+    }
+    return this.outside(-1, [w, d]);
+  }
+  /** The next place in one row in front of the tank, from the tent outwards. */
+  before([w, d]: [number, number]): Place {
+    const top = Math.max(this.d / 2, 60), z = top + 8 + d / 2;
+    for (let out = 14; out < 900; out += 1) {
+      const x = -(this.w / 2 + out + w / 2);
+      if (this.free({ x, z, w, d }, 3)) { this.block({ x, z, w, d }); return { x, y: 0, z, ry: 0 }; }
+    }
+    return this.outside(-1, [w, d]);
+  }
   /** Next free spot in the columns beside the tent (side -1 left, 1 right). */
   outside(side: -1 | 1, size: [number, number]): Place {
     const [w, d] = size;
@@ -159,6 +226,52 @@ class Floor {
   }
 }
 
+const CHANNEL_CM = 6.5;
+/** Channels, table, tub or box of the systems that have one, sized for the tent. */
+export function bedFor(settings: Settings, count: number): BedSpec | null {
+  const P = settings.plants, { h } = settings.tent, w = settings.tent.w - 6, d = settings.tent.d - 6, sys = P.system;
+  const stand = Math.min(P.baseHeight, h - 60), none = { along: "x" as const, lanes: [], wide: 0, drop: 0 };
+  if (sys === "flood") return { system: sys, w, d, h: 14, y: Math.max(4, stand), ...none };
+  if (sys === "raft" || sys === "aero") return { system: sys, w, d, h: Math.round(clamp(h * 0.16, 14, 28)), y: P.base === "table" ? Math.max(0, stand) : 0, ...none };
+  if (sys !== "nft") return null;
+  // The channels run along the longer side and fall towards the left (or the front), where the tank stands.
+  const along = w >= d ? "x" : "z", len = Math.max(w, d), across = Math.min(w, d);
+  const n = P.channels || gridFor(count, len - 10, across)[1];
+  return {
+    system: sys, w, d, h: CHANNEL_CM, y: Math.max(8, stand), along, drop: Math.min(6, len * 0.025), wide: Math.min(12, (across / n) * 0.72),
+    lanes: Array.from({ length: n }, (_, i) => across / 2 - (i + 0.5) * (across / n)),
+  };
+}
+/** Places of the cups on a bed, plant 1 first: [x, y, z]. */
+export function cupPlaces(bed: BedSpec, count: number): P3[] {
+  if (bed.system !== "nft") return gridPoints(count, bed.w, bed.d).map(([x, z]) => [x, bed.y + bed.h, z]);
+  const x = bed.along === "x", len = (x ? bed.w : bed.d) - 10;
+  return gridPoints(count, len, x ? bed.d : bed.w, bed.lanes.length).map(([u, v]) => {
+    const y = bed.y + bed.h + bed.drop * (u / len + 0.5);
+    return x ? [u, y, v] : [-v, y, -u];
+  });
+}
+/** Where hoses join a bed: water in, water out, air. */
+export function bedPorts(b: BedSpec): { in: P3; out: P3; air: P3 } {
+  const X = b.w / 2, Z = b.d / 2;
+  if (b.system === "nft") {
+    const top = b.y + b.h + b.drop + 1;
+    return b.along === "x" ? { in: [X - 3, top, Z - 2], out: [3 - X, b.y - 4, Z * 0.5], air: [0, 0, 0] } : { in: [2 - X, top, 3 - Z], out: [-X * 0.5, b.y - 4, Z - 3], air: [0, 0, 0] };
+  }
+  if (b.system === "flood") return { in: [16 - X, b.y - 1.5, Math.min(9, Z * 0.4)], out: [16 - X, b.y - 1.5, -Math.min(9, Z * 0.4)], air: [0, 0, 0] };
+  const rim = b.y + b.h + 1;
+  return { in: b.system === "aero" ? [-X, b.y + b.h * 0.45, Z * 0.25] : [2 - X, rim, Z * 0.25], out: [-X, b.y + 4, -Z * 0.25], air: [2 - X, rim, Z * 0.6] };
+}
+/** The buckets in the order the water passes them: row by row, there and back. */
+export function snake(count: number, cols: number): number[] {
+  const out: number[] = [];
+  for (let r = 0; r * cols < count; r++) {
+    const row = Array.from({ length: Math.min(cols, count - r * cols) }, (_, i) => r * cols + i + 1);
+    out.push(...(r % 2 ? row.reverse() : row));
+  }
+  return out;
+}
+
 const FLOOR_MODELS: readonly LoadKind[] = ["heater", "humidifier", "dehumidifier", "ac", "co2", "purifier"];
 
 export function buildSpec(settings: Settings, eq: Equipment): Spec {
@@ -169,7 +282,7 @@ export function buildSpec(settings: Settings, eq: Equipment): Spec {
   const devices = eq.devices.filter((x) => !hidden.has(x.id));
   const of = (k: Device["kind"]) => devices.filter((x) => x.kind === k);
   const put = (it: Omit<Item, "place" | "build"> & { place: Place }): Item => {
-    const saved = settings.pos[it.id], p = saved ? { ...saved } : it.place;
+    const saved = it.moves.xz ? settings.pos[it.id] : undefined, p = saved ? { ...saved } : it.place;
     if (!it.moves.y) p.y = it.place.y;
     p.y = clamp(p.y, 0, Math.max(h, it.place.y));
     const { id: _i, place: _p, devices: _d, moves: _m, ...shape } = it;
@@ -177,30 +290,43 @@ export function buildSpec(settings: Settings, eq: Equipment): Spec {
     items.push(item);
     return item;
   };
-  const ALL = { xz: true, y: true, turn: true }, FLOOR = { xz: true, y: false, turn: true };
+  const ALL = { xz: true, y: true, turn: true }, FLOOR = { xz: true, y: false, turn: true }, FIXED = { xz: false, y: false, turn: false };
 
   // ── plants ──────────────────────────────────────────────────────────────────
-  const baseY = P.base === "table" ? Math.min(P.baseHeight, h - 60) : P.base === "tray" ? 3 : 0;
-  const probes = eq.devices.filter((x) => x.kind === "soil");
-  const count = plantCount(settings, probes.length);
-  const pts = gridPoints(count, w - 6, d - 6), [gc, gr] = gridFor(count, w - 6, d - 6);
-  const cell = Math.min((w - 6) / gc, (d - 6) / gr);
-  const r = Math.min(potRadius(P.pot, P.litres), cell * 0.47), potH = r * 2 * POT_TALL[P.pot];
+  const sys = P.system, probes = eq.devices.filter((x) => x.kind === "soil"), count = plantCount(settings, probes.length);
+  const bed = bedFor(settings, count), cups = !!bed && inCups(sys), bucket = sys === "dwc" || sys === "rdwc";
+  const baseY = bed ? (cups ? bed.y + bed.h + bed.drop : bed.y + 1.4) : P.base === "table" ? Math.min(P.baseHeight, h - 60) : P.base === "tray" ? 3 : 0;
+  const [gc, gr] = gridFor(count, w - 6, d - 6);
+  const pts: P3[] = cups ? cupPlaces(bed, count) : gridPoints(count, w - 6, d - 6).map(([x, z]) => [x, baseY, z]);
+  let cell = Math.min((w - 6) / gc, (d - 6) / gr);
+  if (sys === "nft") {
+    const x = bed!.along === "x", n = bed!.lanes.length;
+    cell = Math.min(((x ? bed!.w : bed!.d) - 10) / Math.ceil(count / n), (x ? bed!.d : bed!.w) / n);
+  }
+  const vessel: PotKind = bucket ? "bucket" : P.pot;
+  // Buckets leave room for the pipes between them, trays for their rim.
+  const most = sys === "rdwc" ? cell * 0.38 : sys === "valve" ? Math.max(cell * 0.3, Math.min(cell * 0.47, cell / 2 - 4)) : cell * 0.47;
+  const r = cups ? clamp(Math.min(cell * 0.16, sys === "nft" ? bed.wide / 2 - 0.8 : 9), Math.min(0.8, cell * 0.47), 4.2) : Math.min(potRadius(vessel, P.litres), most);
+  const potH = cups ? 0 : r * 2 * POT_TALL[vessel];
   const ripe = P.stage >= 0 ? P.stage / 100 : eq.plan ?? 0.5;
-  pts.forEach(([x, z], i) => {
+  if (bed) put({ id: "bed", kind: "bed", devices: [], moves: FIXED, place: { x: 0, y: 0, z: 0, ry: 0 }, bed });
+  pts.forEach(([x, y, z], i) => {
     const n = i + 1, mine = probes.filter((_, k) => k % count === i);
     // The plant never grows through the roof.
     const tall = clamp(P.heights[String(n)] ?? P.height, 5, Math.max(5, h - baseY - potH - 8));
     put({
-      id: `pot:${n}`, kind: "pot", devices: mine.filter((q) => !hidden.has(q.id)), moves: { xz: true, y: false, turn: true },
-      place: { x, y: baseY, z, ry: 0 },
+      id: `pot:${n}`, kind: "pot", devices: mine.filter((q) => !hidden.has(q.id)), moves: cups ? FIXED : { xz: true, y: false, turn: true },
+      place: { x, y, z, ry: 0 },
       pot: {
-        n, pot: P.pot, r, h: potH, plant: P.kind, height: tall, flat: P.flat, ripe: Math.round(ripe * 10) / 10,
+        n, pot: vessel, r, h: potH, plant: P.kind, height: tall, flat: P.flat, ripe: Math.round(ripe * 10) / 10,
         spread: Math.round(clamp(cell * 0.56, 8, 70)), probes: mine.length, soil: mine[0]?.substrate ?? "",
+        site: cups ? "cup" : bucket ? "bucket" : "pot", tray: sys === "valve" ? clamp(cell / 2 - r - 0.3, 0.6, 3.5) : 0,
+        roots: P.kind === "none" ? 0 : Math.round(bucket ? potH * 0.55 : sys === "raft" ? bed!.h * 0.6 : sys === "aero" ? bed!.h * 0.62 : 0),
       },
     });
   });
-  for (const it of items) floor.block({ x: it.place.x, z: it.place.z, w: r * 2, d: r * 2 });
+  if (bed) floor.block({ x: 0, z: 0, w, d });
+  else for (const it of items) floor.block({ x: it.place.x, z: it.place.z, w: r * 2, d: r * 2 });
 
   // ── lights ──────────────────────────────────────────────────────────────────
   const lights = of("light"), [lc, lr] = gridFor(Math.max(1, lights.length), w, d);
@@ -252,22 +378,56 @@ export function buildSpec(settings: Settings, eq: Equipment): Spec {
     place: { x: -w * 0.08 * (i + 1), y: clamp(Math.min(canopy + 3, hang - 10), 10, h - 15), z: d * 0.05, ry: 0 },
   }));
 
-  // ── watering: reservoir, pumps ──────────────────────────────────────────────
+  // ── water and air: tank, pumps, pipes ───────────────────────────────────────
   const loads = devices.filter((x) => x.kind === "load" && x.load !== "fan" && x.load !== "exhaust" && x.load !== "camera");
-  const pumps = loads.filter((x) => x.load === "pump");
-  const T = settings.tank;
-  let tankAt: Place | null = null;
-  if (!hidden.has("tank") && (T.show === "yes" || (T.show === "auto" && pumps.length > 0))) {
-    tankAt = floor.outside(-1, FOOT.tank);
-    tankAt = put({ id: "tank", kind: "tank", devices: [], moves: FLOOR, place: tankAt, tank: { kind: T.kind, litres: T.litres } }).place;
+  const pumps = loads.filter((x) => x.load === "pump"), airs = loads.filter((x) => x.load === "airpump"), water = devices.filter((x) => x.kind === "water");
+  const wet = sys !== "pots", T = settings.tank, find = (id: string) => items.find((i) => i.id === id);
+  const helped = loads.some((x) => x.load === "chiller" || x.load === "doser") || (water.length > 0 && !["dwc", "raft"].includes(sys)), ports = bed && bedPorts(bed);
+  let tank: Item | null = null, room = FOOT.tank;
+  if (!hidden.has("tank") && (T.show === "yes" || (T.show === "auto" && (pumps.length > 0 || helped || FROM_TANK.includes(sys))))) {
+    const air = airs.length > 0 && sys !== "dwc" && sys !== "raft";
+    const tankSpec = { kind: T.kind, litres: T.litres, air }, size = tankSize(tankSpec);
+    room = [size.w + 6, size.d + 6];
+    tank = put({ id: "tank", kind: "tank", devices: water, moves: FLOOR, place: floor.beside(room), tank: tankSpec });
+  } else if (water.length) {
+    // Without a tank the readings belong to the water the roots are in.
+    const it = find("bed") ?? (bucket ? find("pot:1") : undefined);
+    if (it) it.devices = [...water, ...it.devices];
   }
+  const order = snake(count, gc), first = `pot:${order[0]}`;
+  /** From a pump (or straight from the tank when no pump is known) to where the water goes. */
+  const feed = (from: string, device: string, pots: number[]): void => {
+    if (ports) links.push({ from, to: "bed", kind: "hose", device, at: ports.in });
+    else if (sys === "rdwc") links.push({ from, to: first, kind: "hose", device, low: 6 });
+    else for (const n of pots) links.push({ from, to: `pot:${n}`, kind: "hose", device, ...(sys === "valve" ? { low: 2.2 } : {}) });
+  };
+  const all = pts.map((_, i) => i + 1), beside = tank !== null || wet, serves = (x: Device): number[] => (x.pots?.length ? x.pots.filter((n) => n <= count) : all);
+  // One row before the tank, in the order of the plants they serve: their hoses never cross.
+  const helpers = loads.filter((x) => x.load === "pump" || (x.load === "airpump" && beside) || x.load === "doser");
+  const rank = (x: Device): number => (x.load === "pump" ? Math.min(...serves(x), 99) : x.load === "airpump" && (bucket || sys === "raft") ? Math.min(...airs.map((_, i) => i + 1).filter((i) => airs[i % airs.length] === x), 99) + 0.5 : -1);
+  const stands = new Map<string, Place>();
+  for (const x of [...helpers].sort((p, q) => rank(q) - rank(p) || helpers.indexOf(q) - helpers.indexOf(p))) stands.set(x.id, tank ? floor.before(FOOT[x.load as LoadModel]) : floor.beside(FOOT[x.load as LoadModel]));
   pumps.forEach((dev) => {
-    const at = floor.outside(-1, FOOT.pump);
-    put({ id: dev.id, kind: "device", model: "pump", devices: [dev], moves: FLOOR, place: { ...at, ry: Math.PI / 2 } });
-    if (tankAt) links.push({ from: "tank", to: dev.id, kind: "hose", device: dev.id });
-    const pots = dev.pots?.length ? dev.pots.filter((n) => n <= count) : pts.map((_, i) => i + 1);
-    for (const n of pots) links.push({ from: dev.id, to: `pot:${n}`, kind: "hose", device: dev.id });
+    put({ id: dev.id, kind: "device", model: "pump", devices: [dev], moves: FLOOR, place: stands.get(dev.id)! });
+    if (tank) links.push({ from: "tank", to: dev.id, kind: "hose", device: dev.id });
+    feed(dev.id, dev.id, serves(dev));
   });
+  if (tank && !pumps.length && FROM_TANK.includes(sys)) feed("tank", "", all);
+  if (sys === "rdwc") {
+    for (let i = 1; i < order.length; i++) links.push({ from: `pot:${order[i - 1]}`, to: `pot:${order[i]}`, kind: "pipe", device: PUMPS, low: 6 });
+    if (tank) links.push({ from: `pot:${order[order.length - 1]}`, to: "tank", kind: "pipe", device: PUMPS, low: 6 });
+  } else if (tank && ports && (sys !== "raft" || pumps.length)) links.push({ from: "bed", to: "tank", kind: "pipe", device: PUMPS, at: ports.out });
+  else if (tank && !bed && T.back && P.base !== "none") links.push({ from: "tray", to: "tank", kind: "pipe", device: PUMPS, at: [8 - w / 2, Math.max(1.2, baseY - 1.5), -Math.min(14, d * 0.2)] });
+  for (const dev of loads) {
+    const model = dev.load as LoadModel;
+    if (model !== "chiller" && model !== "doser" && !(model === "airpump" && beside)) continue;
+    put({ id: dev.id, kind: "device", model, devices: [dev], moves: FLOOR, place: stands.get(dev.id) ?? floor.beside(FOOT.chiller, tank ? 22 + room[0] : 14) });
+    if (model !== "airpump") { if (tank) links.push({ from: dev.id, to: "tank", kind: "hose", device: dev.id }); continue; }
+    if (sys === "raft") links.push({ from: dev.id, to: "bed", kind: "air", device: dev.id, at: ports!.air });
+    else if (tank && sys !== "dwc") links.push({ from: dev.id, to: "tank", kind: "air", device: dev.id });
+    // Several air pumps share the buckets.
+    if (bucket) for (const n of all) if (n % airs.length === airs.indexOf(dev)) links.push({ from: dev.id, to: `pot:${n}`, kind: "air", device: dev.id });
+  }
 
   // ── controllers ─────────────────────────────────────────────────────────────
   of("panel").forEach((dev, i) => put({
@@ -276,11 +436,11 @@ export function buildSpec(settings: Settings, eq: Equipment): Spec {
   }));
   for (const dev of devices.filter((x) => x.kind === "strip" || x.kind === "station")) {
     const kind = dev.kind as "strip" | "station", at = floor.outside(1, kind === "strip" ? [14, 50] : FOOT.station);
-    put({ id: dev.id, kind, devices: [dev], moves: ALL, outlets: dev.outlets?.length ?? 1, place: { ...at, ry: Math.PI / 2 } });
+    put({ id: dev.id, kind, devices: [dev], moves: ALL, outlets: dev.outlets?.length ?? 1, place: { ...at, ry: kind === "strip" ? -Math.PI / 2 : Math.PI / 2 } });
   }
 
   // ── climate and everything else on the floor ────────────────────────────────
-  const climate = [...devices.filter((x) => x.kind === "heater" || x.kind === "humidifier" || x.kind === "dehumidifier"), ...loads.filter((x) => x.load !== "pump")];
+  const climate = [...devices.filter((x) => x.kind === "heater" || x.kind === "humidifier" || x.kind === "dehumidifier"), ...loads.filter((x) => x.load !== "pump" && !items.some((i) => i.id === x.id))];
   let bar = 0;
   for (const dev of climate) {
     const model = (dev.kind === "load" ? dev.load : dev.kind) as LoadModel;
@@ -302,5 +462,5 @@ export function buildSpec(settings: Settings, eq: Equipment): Spec {
     if (dev.feed && !hidden.has(dev.feed) && items.some((i) => i.id === dev.feed)) links.push({ from: dev.feed, to: dev.id, kind: "cable", device: dev.id });
   }
   const net = P.net ? clamp(P.netHeight, baseY + potH + 2, h - 12) : 0;
-  return { tent: { ...settings.tent }, baseY, base: P.base, net, items, links };
+  return { tent: { ...settings.tent }, baseY, base: bed ? "none" : P.base, net, items, links };
 }

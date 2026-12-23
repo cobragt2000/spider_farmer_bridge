@@ -4,7 +4,7 @@
 import { centreOf, fitOrbit, PITCH_MAX, PRESET_FOV, type Orbit, type SceneBox, type Screen, type Vec3, type ViewMode } from "../ppfd/camera";
 import type { Item, Spec } from "./layout";
 
-const REACH: Partial<Record<Item["kind"], [number, number]>> = { tank: [34, 60], strip: [30, 12], station: [10, 20], device: [22, 62], panel: [10, 8], fan: [12, 12] };
+const REACH: Partial<Record<Item["kind"], [number, number]>> = { tank: [34, 60], bed: [10, 20], strip: [30, 12], station: [10, 20], device: [22, 62], panel: [10, 8], fan: [12, 12] };
 
 export function boxOf(spec: Spec): SceneBox {
   const { w, d, h } = spec.tent;

@@ -6,10 +6,14 @@ import { loc } from "../../core/i18n";
 import { PPFD_LIGHTS } from "../ppfd/lights";
 import { ppfdGrouped } from "../ppfd/model";
 import { isHidden, loadName, type Device, type Equipment } from "./equipment";
+import { inCups } from "./layout";
 import {
-  BASES, FAN_KINDS, LOAD_KINDS, MAX_EXTRAS, MAX_PLANTS, newExtraId, PLANT_KINDS, POT_KINDS, QUALITIES, TANK_KINDS, TENT_PRESETS, TENT_STYLES,
-  type BaseKind, type ExtraSetting, type FanKind, type LoadKind, type OutletSetting, type PlantKind, type PotKind, type Quality, type Settings, type TankKind, type TentStyle,
+  BASES, FAN_KINDS, LOAD_KINDS, MAX_CHANNELS, MAX_EXTRAS, MAX_PLANTS, newExtraId, PLANT_KINDS, POT_KINDS, QUALITIES, SYSTEMS, TANK_KINDS, TENT_PRESETS, TENT_STYLES,
+  type BaseKind, type ExtraSetting, type FanKind, type LoadKind, type OutletSetting, type PlantKind, type PotKind, type Quality, type Settings, type System, type TankKind, type TentStyle,
 } from "./settings";
+
+/** Readings of the water. */
+export type Reading = "level" | "ph" | "ec" | "temp";
 
 export interface SettingsHost {
   settings: Settings;
@@ -17,18 +21,32 @@ export interface SettingsHost {
   metric: boolean;
   /** Number of plants drawn now. */
   plants: number;
-  /** Entities that can be linked to an extra device, by kind. */
-  entities(kind: LoadKind | "level"): { id: string; name: string }[];
+  /** Channels drawn now (NFT). */
+  channels: number;
+  /** Entities that can be linked to an extra device or a reading of the water, by kind. */
+  entities(kind: LoadKind | Reading): { id: string; name: string }[];
   change(edit: (s: Settings) => void): void;
   resetAll(): void;
 }
 
 const styleName = (k: TentStyle): string => (k === "dark" ? loc("Black tent") : k === "light" ? loc("White tent") : loc("No tent (open room)"));
+export function systemName(k: System): string {
+  switch (k) {
+    case "pots": return loc("Pots (soil, coco, rockwool)");
+    case "valve": return loc("Self-filling pots (no pump)");
+    case "dwc": return loc("Bubble buckets (DWC)");
+    case "rdwc": return loc("Connected buckets (RDWC)");
+    case "nft": return loc("Channels (NFT)");
+    case "flood": return loc("Flood table (ebb and flow)");
+    case "raft": return loc("Floating raft");
+    default: return loc("Mist box (aeroponics)");
+  }
+}
 const plantName = (k: PlantKind): string =>
   k === "flower" ? loc("Flowering plant") : k === "veg" ? loc("Leafy plant (vegetative)") : k === "tomato" ? loc("Tomato") : k === "lettuce" ? loc("Lettuce / herbs")
     : k === "seedling" ? loc("Seedling") : loc("Empty pot");
 const potName = (k: PotKind): string =>
-  k === "fabric" ? loc("Fabric pot") : k === "plastic" ? loc("Round plastic pot") : k === "square" ? loc("Square pot") : k === "bucket" ? loc("Hydro bucket") : loc("Rockwool block");
+  k === "fabric" ? loc("Fabric pot") : k === "plastic" ? loc("Round plastic pot") : k === "square" ? loc("Square pot") : k === "bucket" ? loc("Bucket with lid") : loc("Rockwool block");
 const baseName = (k: BaseKind): string => (k === "none" ? loc("On the floor") : k === "tray" ? loc("Drip tray") : loc("Grow table"));
 const tankName = (k: TankKind): string =>
   k === "box" ? loc("Clear tank") : k === "drum" ? loc("Barrel") : k === "can" ? loc("Canister") : k === "bucket" ? loc("Bucket") : loc("Caged tank (IBC)");
@@ -73,6 +91,7 @@ export function renderSettings(h: SettingsHost): TemplateResult {
   const lights = there.filter((d) => d.kind === "light"), fans = there.filter((d) => d.kind === "fan" || d.load === "fan");
   const strips = h.eq.devices.filter((d) => d.outlets);
   const probes = h.eq.devices.filter((d) => d.kind === "soil").length;
+  const cups = inCups(p.system), bucket = p.system === "dwc" || p.system === "rdwc", stand = p.system === "nft" || p.system === "flood";
   return html`<div class="set">
     <h4>${loc("Tent")}</h4>
     ${select(loc("Size"), String(preset), [...TENT_PRESETS.map((x, i) => ({ v: String(i), t: size(x) })), { v: "-1", t: loc("Custom") }], (v) => {
@@ -85,18 +104,21 @@ export function renderSettings(h: SettingsHost): TemplateResult {
     ${select(loc("Look"), t.style, opts(TENT_STYLES, styleName), (v) => set((n) => { n.tent.style = v; }))}
 
     <h4>${loc("Plants")}</h4>
+    ${select(loc("Growing system"), p.system, opts(SYSTEMS, systemName), (v) => set((n) => { n.plants.system = v; }))}
+    ${p.system === "pots" || p.system === "valve" ? nothing : html`<div class="note">${loc("Bubbles and water move while your air pump and water pump run. Choose them under Outlets or Other devices.")}</div>`}
     ${slider(loc("Number of plants"), p.count, 0, MAX_PLANTS, 1, p.count ? String(p.count) : loc("Auto ({n})", { n: h.plants }), (v) => set((n) => { n.plants.count = v; }))}
-    ${probes ? html`<div class="note">${loc("Automatic draws one plant per soil probe. Drag plants to where they really stand with Arrange.")}</div>` : nothing}
+    ${probes && !cups ? html`<div class="note">${loc("Automatic draws one plant per soil probe. Drag plants to where they really stand with Arrange.")}</div>` : nothing}
     ${select(loc("Plant"), p.kind, opts(PLANT_KINDS, plantName), (v) => set((n) => { n.plants.kind = v; }))}
     ${p.kind === "flower" || p.kind === "veg" ? check(loc("Flat canopy (topped / netted)"), p.flat, (v) => set((n) => { n.plants.flat = v; })) : nothing}
     ${p.kind === "none" ? nothing : lengthSlider(loc("Plant height"), p.height, 5, 250, m, (v) => set((n) => { n.plants.height = v; n.plants.heights = {}; }))}
     ${p.kind === "flower" || p.kind === "tomato" ? html`
       ${check(loc("Ripeness follows the planting plan"), p.stage < 0, (v) => set((n) => { n.plants.stage = v ? -1 : 50; }))}
       ${p.stage >= 0 ? slider(loc("Ripeness"), p.stage, 0, 100, 5, `${p.stage} %`, (v) => set((n) => { n.plants.stage = v; })) : nothing}` : nothing}
-    ${select(loc("Pot"), p.pot, opts(POT_KINDS, potName), (v) => set((n) => { n.plants.pot = v; }))}
-    ${slider(loc("Pot size"), p.litres, 1, 60, 1, m ? `${Math.round(p.litres)} L` : `${(p.litres / 3.785).toFixed(1)} gal`, (v) => set((n) => { n.plants.litres = v; }))}
-    ${select(loc("Standing"), p.base, opts(BASES, baseName), (v) => set((n) => { n.plants.base = v; }))}
-    ${p.base === "table" ? lengthSlider(loc("Table height"), p.baseHeight, 10, 150, m, (v) => set((n) => { n.plants.baseHeight = v; })) : nothing}
+    ${p.system === "nft" ? slider(loc("Channels"), p.channels, 0, MAX_CHANNELS, 1, p.channels ? String(p.channels) : loc("Auto ({n})", { n: h.channels }), (v) => set((n) => { n.plants.channels = v; })) : nothing}
+    ${cups || bucket ? nothing : select(loc("Pot"), p.pot, opts(POT_KINDS, potName), (v) => set((n) => { n.plants.pot = v; }))}
+    ${cups ? nothing : slider(bucket ? loc("Bucket size") : loc("Pot size"), p.litres, 1, 60, 1, m ? `${Math.round(p.litres)} L` : `${(p.litres / 3.785).toFixed(1)} gal`, (v) => set((n) => { n.plants.litres = v; }))}
+    ${stand ? nothing : select(loc("Standing"), cups && p.base === "tray" ? "none" : p.base, opts(cups ? BASES.filter((x) => x !== "tray") : BASES, baseName), (v) => set((n) => { n.plants.base = v; }))}
+    ${stand || p.base === "table" ? lengthSlider(p.system === "nft" ? loc("Stand height") : loc("Table height"), p.baseHeight, 10, 150, m, (v) => set((n) => { n.plants.baseHeight = v; })) : nothing}
     ${check(loc("Support net"), p.net, (v) => set((n) => { n.plants.net = v; }))}
     ${p.net ? lengthSlider(loc("Net height"), p.netHeight, 10, Math.max(20, t.h - 12), m, (v) => set((n) => { n.plants.netHeight = v; })) : nothing}
 
@@ -124,11 +146,18 @@ export function renderSettings(h: SettingsHost): TemplateResult {
       ${strips.map((d) => outletRows(h, d))}` : nothing}
 
     <h4>${loc("Water tank")}</h4>
-    ${select(loc("Show"), s.tank.show, [{ v: "auto", t: loc("When there is a pump") }, { v: "yes", t: loc("Always") }, { v: "no", t: loc("Never") }] as const, (v) => set((n) => { n.tank.show = v; }))}
+    ${select(loc("Show"), s.tank.show, [{ v: "auto", t: loc("Automatic") }, { v: "yes", t: loc("Always") }, { v: "no", t: loc("Never") }] as const, (v) => set((n) => { n.tank.show = v; }))}
     ${s.tank.show === "no" ? nothing : html`
       ${select(loc("Tank"), s.tank.kind, opts(TANK_KINDS, tankName), (v) => set((n) => { n.tank.kind = v; }))}
       ${slider(loc("Volume"), s.tank.litres, 5, 300, 5, m ? `${Math.round(s.tank.litres)} L` : `${Math.round(s.tank.litres / 3.785)} gal`, (v) => set((n) => { n.tank.litres = v; }))}
-      ${entitySelect(loc("Level sensor (%)"), s.tank.level, h.entities("level"), (v) => set((n) => { n.tank.level = v; }))}`}
+      ${p.system === "pots" && p.base !== "none" ? check(loc("Drain water flows back into the tank"), s.tank.back, (v) => set((n) => { n.tank.back = v; })) : nothing}`}
+
+    <h4>${loc("Water readings")}</h4>
+    <div class="note">${loc("Link the sensors of your water, of any brand. Their values appear in the picture.")}</div>
+    ${entitySelect("pH", s.tank.ph, h.entities("ph"), (v) => set((n) => { n.tank.ph = v; }))}
+    ${entitySelect(loc("EC"), s.tank.ec, h.entities("ec"), (v) => set((n) => { n.tank.ec = v; }))}
+    ${entitySelect(loc("Water temperature"), s.tank.temp, h.entities("temp"), (v) => set((n) => { n.tank.temp = v; }))}
+    ${entitySelect(loc("Level sensor (%)"), s.tank.level, h.entities("level"), (v) => set((n) => { n.tank.level = v; }))}
 
     <h4>${loc("Other devices")}</h4>
     <div class="note">${loc("Add anything that is not a Spider Farmer device and link it to its Home Assistant entity.")}</div>
@@ -152,6 +181,9 @@ function entitySelect(label: string, now: string, list: { id: string; name: stri
   return select(label, now, [{ v: "", t: loc("— none —") }, ...(known ? [] : [{ v: now, t: now }]), ...list.map((e) => ({ v: e.id, t: e.name }))], set);
 }
 
+/** Systems in which each pump can water some plants and not others. */
+const ONE_BY_ONE: readonly System[] = ["pots", "valve", "dwc"];
+
 function outletRows(h: SettingsHost, strip: Device): TemplateResult {
   const set = h.change;
   return html`<div class="grp"><div class="gh">${strip.name}</div>
@@ -162,7 +194,7 @@ function outletRows(h: SettingsHost, strip: Device): TemplateResult {
       const edit = (f: (x: OutletSetting) => void) => set((n) => { const x = n.outlets[key] ?? { kind: "auto", pots: [] }; f(x); n.outlets[key] = x; });
       return html`${select(o.name, cur.kind, [{ v: "auto", t: auto }, { v: "none", t: loc("Nothing / do not show") }, ...opts(LOAD_KINDS, loadName)] as { v: OutletSetting["kind"]; t: string }[],
         (v) => edit((x) => { x.kind = v; }))}
-        ${load?.load === "pump" ? html`<div class="f pots"><span>${loc("Waters plant")}</span><span class="chips">
+        ${load?.load === "pump" && ONE_BY_ONE.includes(h.settings.plants.system) ? html`<div class="f pots"><span>${loc("Waters plant")}</span><span class="chips">
           ${Array.from({ length: h.plants }, (_, i) => i + 1).map((n) => {
             const on = cur.pots.includes(n) || (!cur.pots.length && (!load.pots?.length || load.pots.includes(n)));
             return html`<button class="chip ${on ? "on" : ""}" aria-pressed=${on ? "true" : "false"} @click=${() => edit((x) => {

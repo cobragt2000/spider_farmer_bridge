@@ -6,8 +6,11 @@ import type { LoadKind } from "./settings";
 const RULES: readonly (readonly [LoadKind, RegExp])[] = [
   ["dehumidifier", /dehumid|deshumid|déshumid|deumid|entfeucht|osuszacz/],
   ["humidifier", /humidif|umidific|befeucht|luftbefeucht|nawilżacz|fogger|mister/],
-  ["airpump", /air ?pump|air ?stone|bomba de aire|aireador|pompe à air|bulleur|pompa (?:dell'|d')?aria|luftpumpe|belüfterstein|pompka powietrza/],
-  ["pump", /pump|bomba|pompe|pompa|irrig|riego|arros|bewässer|nawadnia|podlewan|drip|goteo|watering|recirc/],
+  ["airpump", /air ?pump|air ?stone|aerator|bubbler|bomba de aire|aireador|oxigenador|pompe à air|bulleur|pompa (?:dell'|d')?aria|luftpumpe|belüfterstein|pompka powietrza/],
+  ["chiller", /chiller|water ?cool|enfriador de agua|enfriador del agua|refroidisseur|refrigerator[ei] d|wasserkühl|chłodziark|chłodnica|chłodzenie wody/],
+  // Only what clearly doses: a plain "nutrient pump" waters the plants.
+  ["doser", /\bdos(?:er|ing|eus|ier|ific|at|ag)|perist|dozow|dozuj|\bph ?(?:down|up|minus|plus|[-+])/],
+  ["pump", /pump|bomba|pompe|pompa|irrig|riego|arros|bewässer|nawadnia|podlewan|drip|goteo|watering|recirc|\br?dwc\b|\bnft\b|\bflood(?! ?light)/],
   ["purifier", /purif|luftreiniger|oczyszczacz/],
   ["heater", /heat|calefac|estuf|calentador|chauff|riscald|stufa|heiz|grzejnik|grzałka|radiator/],
   ["exhaust", /exhaust|extract|estrattore|abluft|blower|wyciąg|inline/],

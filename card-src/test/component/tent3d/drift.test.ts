@@ -6,7 +6,7 @@ import type * as THREE from "three";
 import type { HassEntity } from "../../../src/core/hass";
 import { SCENE_MS, SpiderTent3dCard } from "../../../src/cards/tent3d/card";
 import { seeded } from "../../../src/cards/tent3d/kit";
-import { FAN_KINDS, LOAD_KINDS, PLANT_KINDS, POT_KINDS, BASES, TANK_KINDS, type Settings } from "../../../src/cards/tent3d/settings";
+import { FAN_KINDS, LOAD_KINDS, PLANT_KINDS, POT_KINDS, BASES, SYSTEMS, TANK_KINDS, type Settings } from "../../../src/cards/tent3d/settings";
 import { mount, unmountAll, type Driver } from "../../harness/driver";
 import { st } from "../../harness/fake-hass";
 import { SETUPS } from "../../harness/fixtures-tent3d";
@@ -45,7 +45,7 @@ const settle = async (d: Driver): Promise<void> => { await d.settle(SCENE_MS + 5
 describe("a long-lived picture equals a fresh one", () => {
   for (let seed = 1; seed <= (Number(process.env.LIVES) || 8); seed++) it(`random life ${seed}`, async () => {
     const r = seeded(seed * 97), pick = <T,>(a: readonly T[]): T => a[Math.floor(r() * a.length)], names = Object.keys(SETUPS);
-    let s = SETUPS[pick(["watering", "full", "big", "tomato"])]();
+    let s = SETUPS[pick(["watering", "full", "big", "tomato", "rdwc", "nft", "dwc"])]();
     const d = await mount(TAG, { type: TAG, card_id: "t", defaults: { quality: "high" } }, s.hass), c = d.el as unknown as SpiderTent3dCard; // no stepping down
     await settle(d);
     for (let k = 0; k < 9; k++) {
@@ -61,8 +61,8 @@ describe("a long-lived picture equals a fresh one", () => {
       await d.setHass(d.hass.with(patch));
       if (r() < 0.8) c.change((x: Settings) => {
         x.tent.w = 40 + Math.round(r() * 260); x.tent.d = 40 + Math.round(r() * 200); x.tent.h = 80 + Math.round(r() * 160);
-        x.plants.kind = pick(PLANT_KINDS); x.plants.pot = pick(POT_KINDS); x.plants.base = pick(BASES); x.plants.count = Math.floor(r() * 14); x.plants.net = r() < 0.4; x.plants.flat = r() < 0.4; x.plants.height = 10 + Math.round(r() * 120);
-        x.tank.kind = pick(TANK_KINDS); x.tank.show = pick(["auto", "yes", "no"] as const);
+        x.plants.system = r() < 0.3 ? "pots" : pick(SYSTEMS); x.plants.channels = Math.floor(r() * 6); x.plants.kind = pick(PLANT_KINDS); x.plants.pot = pick(POT_KINDS); x.plants.base = pick(BASES); x.plants.count = Math.floor(r() * 14); x.plants.net = r() < 0.4; x.plants.flat = r() < 0.4; x.plants.height = 10 + Math.round(r() * 120);
+        x.tank.kind = pick(TANK_KINDS); x.tank.show = pick(["auto", "yes", "no"] as const); x.tank.back = r() < 0.5; x.tank.level = r() < 0.5 ? "sensor.tank_level" : ""; x.tank.ph = r() < 0.5 ? "sensor.tank_ph" : "";
         for (const o of ["ac5:1", "ac5:2", "ac10:1", "ac10:4", "st1:1"]) x.outlets[o] = { kind: pick(LOAD_KINDS), pots: r() < 0.5 ? [1 + Math.floor(r() * 6)] : [] };
         for (const f of ["dp1", "ac5"]) x.fans[f] = pick(FAN_KINDS);
         x.extras = r() < 0.5 ? [] : [{ id: "e1", kind: pick(LOAD_KINDS), entity: "", name: "Mine" }];

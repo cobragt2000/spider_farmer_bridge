@@ -13,14 +13,15 @@ import {
 import { PpfdControls, type HintKind } from "../ppfd/controls";
 import { disposeTree, Kit, Materials, srgb, type Three } from "./kit";
 import { LabelLayer, type LabelText } from "./labels";
-import type { Item, Spec } from "./layout";
+import { PUMPS, type Item, type Link, type Spec } from "./layout";
 import { buildBlower, buildFan, type FanPart } from "./models/air";
 import { buildCamera, buildPanel, buildSensor, buildStation, buildStrip } from "./models/control";
 import { buildDevice } from "./models/devices";
+import { buildBed } from "./models/hydro";
 import { buildLight, type LightPart } from "./models/light";
 import { buildPot, PlantCache } from "./models/plants";
 import { buildTent, type TentPart } from "./models/tent";
-import { buildLinks, buildTank, type Links, type TankPart } from "./models/water";
+import { buildLinks, buildTank, type Links } from "./models/water";
 import { boxOf, presetView } from "./orbit";
 import type { BuildCtx, Frame, Part } from "./part";
 import type { Place, Quality } from "./settings";
@@ -339,6 +340,7 @@ export class TentEngine {
       case "station": return buildStation(c);
       case "camera": return buildCamera(c);
       case "tank": return buildTank(c);
+      case "bed": return buildBed(c);
       default: return buildDevice(c);
     }
   }
@@ -367,30 +369,35 @@ export class TentEngine {
   private relink(): void {
     const spec = this.spec!;
     const near = (id: string) => { const p = this.built.get(id)?.item.place; return p ? [p.x, p.y, p.z].map(Math.round) : 0; };
-    const key = JSON.stringify([spec.links.map((l) => [l.from, l.to, near(l.from), near(l.to)]), spec.tent.w, spec.tent.d, this.low()]);
+    const key = JSON.stringify([spec.links.map((l) => [l.from, l.to, l.kind, l.device, l.low, l.at, near(l.from), near(l.to), this.built.get(l.to)?.item.pot?.r, this.built.get(l.to)?.item.pot?.h]), spec.tent.w, spec.tent.d, this.low()]);
     if (this.links?.key === key) return;
     if (this.links) { this.root.remove(this.links.l.group); this.links.l.dispose(); }
     this.links = { key, l: buildLinks(this.T!, this.M, { ...spec, items: spec.items.map((i) => this.built.get(i.id)?.item ?? i) }, this.low()) };
     this.root.add(this.links.l.group);
   }
 
+  /** Is water or air on its way in this hose or pipe? */
+  private runs(l: Link): boolean {
+    const on = (b: Built | undefined) => { const d = b?.item.devices[0]; return !!d?.on && !d.offline; };
+    return l.device === PUMPS ? [...this.built.values()].some((b) => b.item.model === "pump" && on(b)) : on(this.built.get(l.device));
+  }
   /** Live values: devices, hoses, wind, labels, lights. */
   private live(): void {
-    const spec = this.spec!, on = new Map<string, boolean>();
-    for (const i of spec.items) for (const d of i.devices) on.set(d.id, d.on && !d.offline);
-    const wet = new Map<string, boolean>();
+    const spec = this.spec!, drip = new Map<string, boolean>(), water = new Set<string>(), air = new Set<string>();
     for (const z of this.links!.l.hoses) {
-      const run = on.get(z.link.device) === true;
+      const run = this.runs(z.link);
       z.on(run);
-      if (z.to.startsWith("pot:")) wet.set(z.to, run || wet.get(z.to) === true);
+      if (run) for (const id of z.to) (z.link.kind === "air" ? air : water).add(id);
+      for (const id of z.over) drip.set(id, run || drip.get(id) === true);
     }
-    for (const b of this.built.values()) {
-      if (b.item.kind === "pot") {
-        const u = b.part.group.userData;
-        u.hosed = wet.has(b.item.id); u.wet = wet.get(b.item.id) === true; u.wind = this.windAt(b.item.place);
-      }
-      b.part.set?.(b.item.devices);
-      if (b.item.kind === "tank") (b.part as TankPart).level(this.opt.tankLevel);
+    const tank = this.built.has("tank");
+    for (const { item, part } of this.built.values()) {
+      const u = part.group.userData;
+      if (item.kind === "pot") { u.hosed = drip.has(item.id); u.wet = drip.get(item.id) === true; u.wind = this.windAt(item.place); }
+      u.air = air.has(item.id); u.run = water.has(item.id);
+      part.set?.(item.devices);
+      // The level sensor stands in the tank; without one, in the water the roots are in.
+      if (item.kind === "tank" || !tank) part.level?.(this.opt.tankLevel); else part.level?.(null);
     }
     const ids = new Set<string>();
     if (this.opt.labels) for (const i of spec.items) { const t = this.host.label(i); if (t) { ids.add(i.id); this.labels.set(i.id, t); } }
@@ -564,8 +571,9 @@ export class TentEngine {
     // Mouse: a click (no drag) selects; touch taps come through the controls.
     if (this.dragged || (e as PointerEvent).pointerType === "touch") return;
     const at = this.local(e);
-    // While arranging, items are picked on press; a click beside them lets go.
-    if (!this.editing || !this.pick(...at, MOUSE_REACH)) this.tap(...at, MOUSE_REACH);
+    // While arranging, what can be moved is picked on press; a click beside it lets go.
+    const hit = this.editing ? this.pick(...at, MOUSE_REACH) : null;
+    if (!hit || !this.built.get(hit.id)?.item.moves.xz) this.tap(...at, MOUSE_REACH);
   };
   /** Move an item now (drag, sliders); the caller saves it. */
   place(id: string, p: Place): void {
@@ -628,7 +636,7 @@ export class TentEngine {
     for (const b of this.built.values()) b.part.tick?.(f);
     for (const z of this.links?.l.hoses ?? []) z.tick(f.t, f.dt);
     this.paintSpots();
-    if (this.linksDirty) { this.linksDirty = false; this.relink(); for (const z of this.links!.l.hoses) z.on(this.built.get(z.link.device)?.item.devices[0]?.on === true); }
+    if (this.linksDirty) { this.linksDirty = false; this.relink(); for (const z of this.links!.l.hoses) z.on(this.runs(z.link)); }
     if (this.move) {
       const q = Math.min(1, (t - this.move.t0) / this.move.ms);
       this.orbit = lerpOrbit(this.move.from, this.move.to, ease(q));
@@ -656,8 +664,10 @@ export class TentEngine {
     this.labels.layout((id) => {
       const x = this.built.get(id);
       if (!x) return null;
-      const p = x.item.place;
-      return project(b, this.screen, [p.x / 100, (p.y + x.part.top) / 100, p.z / 100]);
+      const p = x.item.place, pot = x.item.pot;
+      // The readings of a bucket stand beside it: over it they would hide the water.
+      const [sx, sz] = x.part.side ?? (pot && x.item.devices[0]?.kind === "water" ? [-pot.r - 20, 0] : [0, 0]);
+      return project(b, this.screen, [(p.x + sx) / 100, (p.y + x.part.top) / 100, (p.z + sz) / 100]);
     }, { w: this.screen.w, h: this.screen.h, top: TOOLBAR_PX });
   }
   private outline(): void {

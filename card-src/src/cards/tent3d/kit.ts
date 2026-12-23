@@ -98,6 +98,9 @@ export class Materials {
       case "glass": return this.std({ color: 0xbfe0f2, roughness: 0.1, transparent: true, opacity: 0.35, depthWrite: false, side: two });
       case "tank": return this.std({ color: 0x9fb6c4, roughness: 0.3, transparent: true, opacity: 0.42, depthWrite: false, side: two });
       case "water": return this.std({ color: 0x2a9fd0, roughness: 0.15, transparent: true, opacity: 0.72, depthWrite: false });
+      case "waterClear": return this.std({ color: 0x2f9fd2, roughness: 0.12, transparent: true, opacity: 0.42, depthWrite: false });
+      case "clear": return this.std({ color: 0xb9cbd6, roughness: 0.25, transparent: true, opacity: 0.22, depthWrite: false, side: two });
+      case "smoke": return this.std({ color: 0x22323d, roughness: 0.3, transparent: true, opacity: 0.4, depthWrite: false, side: two });
       case "blue": return this.std({ color: 0x2d6fb7, roughness: 0.45 });
       case "wood": return this.std({ color: 0x8a6a45, roughness: 0.9 });
       case "carbon": return this.std({ color: 0x3a3f45, roughness: 0.85, metalness: 0.2 });
@@ -123,6 +126,28 @@ export class Materials {
       });
       case "plastic": return this.std({ color: 0x2a2e33, roughness: 0.6, side: two });
       case "bucket": return this.std({ color: 0xe3e6e8, roughness: 0.45, side: two });
+      case "root": return this.std({ color: 0xf0e8d2, roughness: 0.9 });
+      case "clay": return this.std({ color: 0xa5603c, roughness: 0.95 });
+      case "foam": return this.std({ color: 0xf4f6f7, roughness: 0.95 });
+      case "bubble": return new T.PointsMaterial({
+        color: 0xffffff, size: 0.075, transparent: true, opacity: 0.95, depthWrite: false,
+        map: this.tex(32, 32, (g) => {
+          g.clearRect(0, 0, 32, 32);
+          // A light middle and a darker rim: seen against pale walls and against dark water.
+          const c = g.createRadialGradient(13, 12, 1, 16, 16, 15);
+          c.addColorStop(0, "rgba(255,255,255,1)"); c.addColorStop(0.45, "rgba(255,255,255,.85)"); c.addColorStop(0.78, "rgba(120,196,232,.9)"); c.addColorStop(0.94, "rgba(40,120,170,.95)"); c.addColorStop(1, "rgba(40,120,170,0)");
+          g.fillStyle = c; g.beginPath(); g.arc(16, 16, 15, 0, 7); g.fill();
+        }),
+      });
+      case "mist": return new T.PointsMaterial({
+        color: 0xffffff, size: 0.3, transparent: true, opacity: 0.6, depthWrite: false,
+        map: this.tex(32, 32, (g) => {
+          g.clearRect(0, 0, 32, 32);
+          const c = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+          c.addColorStop(0, "rgba(226,244,252,.75)"); c.addColorStop(0.5, "rgba(214,238,250,.32)"); c.addColorStop(1, "rgba(214,238,250,0)");
+          g.fillStyle = c; g.fillRect(0, 0, 32, 32);
+        }),
+      });
       case "wool": return this.std({ color: 0xcfc6a8, roughness: 1 });
       case "foil": return this.std({ color: 0xf0f2f4, roughness: 0.5 });
       case "soil": case "soilClay": case "soilCoco": case "soilPeat": return this.soil(key);

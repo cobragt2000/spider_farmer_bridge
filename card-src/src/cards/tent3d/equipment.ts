@@ -16,7 +16,7 @@ import type { LoadKind, Settings } from "./settings";
 
 export type DeviceKind =
   | "light" | "fan" | "blower" | "heater" | "humidifier" | "dehumidifier" | "air" | "ppfd"
-  | "soil" | "panel" | "strip" | "station" | "load" | "camera";
+  | "soil" | "panel" | "strip" | "station" | "load" | "camera" | "water";
 
 export interface Row { label: string; value: string }
 export interface OutletState { n: number; name: string; on: boolean; offline: boolean; entity: string }
@@ -169,6 +169,7 @@ export class EquipmentReader {
     const out: Device[] = [];
     for (const s of slots) this.slotDevices(s, slots, out, settings);
     this.extras(settings, out);
+    this.water(settings, out);
     this.cameras(slots, out);
     this.tellApart(settings, out);
     return { slots, devices: out, plan: this.plan(slots) };
@@ -478,6 +479,20 @@ export class EquipmentReader {
     }
   }
 
+  /** Readings of the water: one device per sensor the user linked. */
+  private water(settings: Settings, out: Device[]): void {
+    const T = settings.tank, list = [["ph", "pH"], ["ec", loc("EC")], ["temp", loc("Water temperature")], ["level", loc("Level")]] as const;
+    for (const [key, name] of list) {
+      if (!T[key]) continue;
+      const v = this.show(this.get(T[key]));
+      out.push({
+        id: `water:${key}`, kind: "water", slot: "", name, entity: T[key], offline: !v, on: !!v, standby: false, level: 0, swing: 0, alert: "",
+        // A bare number would say nothing: "5.9" becomes "pH 5.9".
+        value: !v ? loc("Offline") : /\p{L}/u.test(v) ? v : `${name} ${v}`, rows: [{ label: name, value: v || loc("Offline") }],
+      });
+    }
+  }
+
   /** Time-lapse cameras of this tent (its overlay panel, or the only panel). */
   private cameras(slots: string[], out: Device[]): void {
     const single = ownOf(this.hass).slots.filter((s) => s.startsWith("dp")).length <= 1;
@@ -520,6 +535,8 @@ export function loadName(k: LoadKind): string {
     case "co2": return loc("CO₂ supply");
     case "purifier": return loc("Air purifier");
     case "airpump": return loc("Air pump");
+    case "chiller": return loc("Water chiller");
+    case "doser": return loc("Dosing pump");
     case "camera": return loc("Camera");
     default: return loc("Other device");
   }

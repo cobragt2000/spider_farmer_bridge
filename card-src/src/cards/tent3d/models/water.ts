@@ -1,22 +1,14 @@
-// Reservoir, hoses and cables. Hoses run as in a real tent: along the floor, under
-// the wall nearest to the pump, down their own lane inside and up the pot's side;
-// they are routed for any position of pump, pot and tent (also a pump inside).
+// The tank, and the tubes of all hoses, pipes, air lines and cables (routes.ts says where they run).
 import type * as THREE from "three";
-import type { Link, Spec } from "../layout";
-import { Eased, type BuildCtx, type Part } from "../part";
+import { tankSize, type Link, type P3, type Spec } from "../layout";
+import { routes } from "../routes";
+import { mergeGeometries } from "../kit";
+import { Bubbles, Eased, type BuildCtx, type Part } from "../part";
+import { flowMaterial, type FlowLook } from "./flow";
 
-export interface TankPart extends Part { level(share: number | null): void }
-
-const TANKS = {
-  box: { w: 44, h: 46, d: 54 }, drum: { w: 44, h: 62, d: 44 }, can: { w: 26, h: 38, d: 20 }, bucket: { w: 32, h: 36, d: 32 }, ibc: { w: 62, h: 60, d: 62 },
-} as const;
-
-export function buildTank(c: BuildCtx): TankPart {
+export function buildTank(c: BuildCtx): Part {
   const { T, M } = c, spec = c.item.tank!, k = c.kit();
-  // Sizes follow the litres (the table holds each kind's shape), within what fits a card.
-  const base = TANKS[spec.kind], vol = (base.w * base.h * base.d * (spec.kind === "box" || spec.kind === "ibc" || spec.kind === "can" ? 1 : 0.785)) / 1000;
-  const f = Math.max(0.55, Math.min(1.5, Math.cbrt(spec.litres / vol)));
-  const w = base.w * f, h = base.h * f, d = base.d * f, y0 = spec.kind === "ibc" ? 12 : 1.5, solid = spec.kind === "bucket" || spec.kind === "drum";
+  const { w, h, d } = tankSize(spec), y0 = spec.kind === "ibc" ? 12 : 1.5, solid = spec.kind === "bucket" || spec.kind === "drum";
   const round = solid, wall = solid ? (spec.kind === "drum" ? "blue" : "black") : "tank";
   if (round) k.cyl(wall, (w / 2) * (spec.kind === "bucket" ? 0.85 : 1), w / 2, h, [0, y0 + h / 2, 0], [0, 0, 0], 32).cyl(wall, w / 2 + 0.8, w / 2 + 0.8, 1.8, [0, y0 + h + 0.4, 0], [0, 0, 0], 32);
   else k.box(wall, [w, h, d], [0, y0 + h / 2, 0]);
@@ -36,20 +28,26 @@ export function buildTank(c: BuildCtx): TankPart {
     for (const q of [0.02, 0.35, 0.68, 1]) for (const s of [-1, 1]) k.box("alu", [w + 2, 0.7, 0.7], [0, y0 + h * q, s * (d / 2 + 0.8)]).box("alu", [0.7, 0.7, d + 2], [s * (w / 2 + 0.8), y0 + h * q, 0]);
     k.cyl("blue", 6, 6, 3, [0, y0 + h + 1.5, 0], [0, 0, 0], 20);
   }
+  if (spec.air) k.cyl("blue", 2.2, 2, 2.8, [w * 0.2, y0 + 2, d * 0.2], [0, 0, 0], 14);
   const group = k.build();
   // Water: inside see-through tanks, plus a gauge on solid ones when a level is known.
   const water = new T.Mesh(new T.BoxGeometry(w - 2, 1, d - 2), M.get("water")); water.visible = !solid; group.add(water);
   const gauge = new T.Mesh(new T.BoxGeometry(2, 1, 1), M.get("water")); gauge.visible = false; group.add(gauge);
+  const bubbles = spec.air && !solid ? new Bubbles(T, M, c.low ? 8 : 20, (i, n) => { const a = i * 2.39996, q = 3.2 * Math.sqrt(i / n); return [w * 0.2 + Math.cos(a) * q, d * 0.2 + Math.sin(a) * q]; }) : null, air = new Eased(0, 2);
+  if (bubbles) group.add(bubbles.points);
   const put = (s: number): void => {
     const q = Math.max(0.5, (h - 2) * s);
+    bubbles?.span(y0 + Math.min(4, q), y0 + 1 + q);
     water.scale.y = q; water.position.y = y0 + 1 + q / 2;
     gauge.scale.y = q; gauge.position.set(0, y0 + 1 + q / 2, d / 2 + 0.6);
   };
   put(0.7);
-  return { group, top: y0 + h + 8, level(s) { put(s ?? 0.7); gauge.visible = solid && s !== null; } };
+  return {
+    group, top: y0 + h + 8, level(s) { put(s ?? 0.7); gauge.visible = solid && s !== null; },
+    ...(bubbles ? { set: () => { air.to = group.userData.air === true ? 1 : 0; }, tick: (f) => bubbles.tick(f.t, air.step(f.dt)), busy: () => air.moving || air.v > 0 } satisfies Partial<Part> : {}),
+  };
 }
 
-type P3 = [number, number, number];
 /** Straight runs with rounded corners through `pts`. */
 function rounded(T: BuildCtx["T"], pts: P3[], r: number): THREE.CurvePath<THREE.Vector3> {
   const v = pts.map((p) => new T.Vector3(...p)).filter((p, i, a) => i === 0 || p.distanceTo(a[i - 1]) > 0.05);
@@ -66,77 +64,43 @@ function rounded(T: BuildCtx["T"], pts: P3[], r: number): THREE.CurvePath<THREE.
   return path;
 }
 
-/**
- * Floor route from outside point `a` to pot `b` (radius r, rim height `rim`).
- * Worked out in a frame whose +s axis points from the nearest wall into the tent.
- */
-export function hoseRoute(spec: Spec, a: P3, b: { x: number; z: number; y: number; r: number; h: number }, lane: number): P3[] {
-  const { w, d } = spec.tent, Y = 1.1;
-  const gaps: [number, number, number][] = [[-a[0] - w / 2, -1, 0], [a[0] - w / 2, 1, 0], [-a[2] - d / 2, 0, -1], [a[2] - d / 2, 0, 1]];
-  const [gap, nx, nz] = gaps.reduce((m, g) => (g[0] > m[0] ? g : m));
-  // s: into the tent, q: along the wall.
-  const S = (x: number, z: number) => -(x * nx + z * nz), Q = (x: number, z: number) => x * nz + z * nx;
-  const back = (s: number, q: number, y: number): P3 => [-s * nx + q * nz, y, -s * nz + q * nx];
-  const half = nx ? w / 2 : d / 2, sa = S(a[0], a[2]), qa = Q(a[0], a[2]), sb = S(b.x, b.z), qb = Q(b.x, b.z);
-  const side = lane % 2 ? 1 : -1, qr = qb + side * Math.min(3, b.r * 0.3), up = b.y + b.h + 3;
-  const edge = sb - b.r - 2, sl = Math.min(-half + 4 + lane * 1.7, edge - 1);
-  const pts: P3[] = [a];
-  if (gap > 0) {
-    // Outside: along the ground to the wall, under it at the pump's own height along the wall.
-    const span = nx ? d / 2 : w / 2, qw = Math.max(-span + 4, Math.min(span - 4, qa + (lane - 2) * 1.7));
-    pts.push(back(sa + 4, qa, a[1]), back(sa + 4, qa, Y), back(Math.max(sa + 4, -half - 6), qw, Y), back(sl, qw, Y), back(sl, qr, Y));
-  } else pts.push([a[0], Y, a[2]], back(sa, qr, Y));
-  // Up the pot's near side (over the table's edge where there is one) and to its middle.
-  const s0 = gap > 0 || sa <= edge ? edge : sb + b.r + 2;
-  pts.push(back(s0, qr, Y), back(s0, qr, up), back(sb + (s0 > sb ? 1 : -1) * b.r * 0.55, qr, up), back(sb + (s0 > sb ? 1 : -1) * b.r * 0.55, qr, up - 2.4));
-  return pts;
-}
-
-export interface Hose { link: Link; to: string; tick(t: number, dt: number): void; busy(): boolean; on(v: boolean): void }
+/** All lines of one device and kind: they run together, so they are one mesh. */
+export interface Hose { link: Link; to: string[]; /** Pots it drips into from above. */ over: string[]; tick(t: number, dt: number): void; busy(): boolean; on(v: boolean): void }
 export interface Links { group: THREE.Group; hoses: Hose[]; dispose(): void }
 
-const VERT = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }";
-const FRAG = `uniform float t; uniform float on; uniform float len; varying vec2 vUv;
-void main(){
-  float p = smoothstep(0.5, 1.0, fract(vUv.x * len / 14.0 - t * 1.5));
-  vec3 idle = vec3(0.30,0.36,0.41); vec3 wet = vec3(0.10,0.62,0.86) + vec3(0.35,0.36,0.14) * p;
-  float shade = 0.72 + 0.28 * sin(vUv.y * 6.2832);
-  gl_FragColor = vec4(mix(idle, wet, on) * shade, 1.0);
-}`;
+/** Radius, corner and colours by kind of line. */
+const LOOKS: Record<Link["kind"], { r: number; bend: number; look: Partial<FlowLook> }> = {
+  hose: { r: 0.75, bend: 2.2, look: {} }, pipe: { r: 1.5, bend: 3, look: { idle: 0x9aa3ab, gap: 20 } }, air: { r: 0.38, bend: 1.6, look: { idle: 0x6f8794, wet: 0xa9c6d3, pulse: 0x44332a, gap: 9 } }, cable: { r: 0.32, bend: 1.2, look: {} },
+};
 
 export function buildLinks(T: BuildCtx["T"], M: BuildCtx["M"], spec: Spec, low: boolean): Links {
-  const group = new T.Group(), hoses: Hose[] = [], own: THREE.Material[] = [];
-  const at = new Map(spec.items.map((i) => [i.id, i]));
-  const lanes = new Map<string, number>(), tube = (path: THREE.Curve<THREE.Vector3>, r: number, m: THREE.Material): THREE.Mesh => {
-    const len = path.getLength();
-    const mesh = new T.Mesh(new T.TubeGeometry(path, Math.max(12, Math.min(220, Math.round(len / (low ? 7 : 3.5)))), r, low ? 5 : 8, false), m);
+  const group = new T.Group(), hoses: Hose[] = [], own: THREE.Material[] = [], over = new Set(spec.links.filter((l) => l.kind === "hose" && l.low === undefined && l.to.startsWith("pot:")));
+  const show = (geo: THREE.BufferGeometry[], m: THREE.Material): void => {
+    if (!geo.length) return;
+    const mesh = new T.Mesh(mergeGeometries(T, geo.map((g) => ({ geo: g, m: null }))), m);
     mesh.userData.nopick = true;
     group.add(mesh);
-    return mesh;
   };
-  for (const l of spec.links) {
-    const a = at.get(l.from), b = at.get(l.to);
-    if (!a || !b) continue;
-    if (l.kind === "cable") {
-      const from = new T.Vector3(a.place.x, a.place.y + 3, a.place.z), to = new T.Vector3(b.place.x, b.place.y + 2, b.place.z);
-      const y = 0.6, m = from.clone().lerp(to, 0.5);
-      const mid = b.place.y > 30 ? new T.Vector3(to.x, y, to.z) : new T.Vector3(m.x + (to.z - from.z) * 0.12, y, m.z - (to.x - from.x) * 0.12);
-      const a1 = from.clone().lerp(mid, 0.25).setY(y), pts = [from, a1, mid, ...(b.place.y > 30 ? [] : [mid.clone().lerp(to, 0.75).setY(y)]), to];
-      tube(new T.CatmullRomCurve3(pts, false, "centripetal"), 0.32, M.get("cable"));
-      continue;
-    }
-    const lane = lanes.get(l.device) ?? lanes.size;
-    lanes.set(l.device, lane);
-    const mat = new T.ShaderMaterial({ uniforms: { t: { value: 0 }, on: { value: 0 }, len: { value: 1 } }, vertexShader: VERT, fragmentShader: FRAG });
+  const cables: THREE.BufferGeometry[] = [], lines = new Map<string, { link: Link; to: Set<string>; over: string[]; geo: THREE.BufferGeometry[] }>();
+  for (const { link, pts } of routes(spec)) {
+    const { r, bend } = LOOKS[link.kind], path = rounded(T, pts, bend), len = path.getLength();
+    // Straight runs need few segments; the corners get theirs from the curve's own points.
+    const geo = new T.TubeGeometry(path, Math.max(8, Math.min(low ? 90 : 200, Math.round(len / (low ? 6 : 3)))), r, low ? 5 : 8, false), uv = geo.attributes.uv as THREE.BufferAttribute;
+    if (link.kind === "cable") { cables.push(geo); continue; }
+    // Lengths go into the texture coordinates, so lines of any length can share a material.
+    for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * len);
+    const key = `${link.device}|${link.kind}`, line = lines.get(key) ?? { link, to: new Set(), over: [], geo: [] };
+    lines.set(key, line);
+    line.to.add(link.to); line.geo.push(geo);
+    if (over.has(link)) line.over.push(link.to);
+  }
+  show(cables, M.get("cable"));
+  for (const { link, to, over: drips, geo } of lines.values()) {
+    const mat = flowMaterial(T, LOOKS[link.kind].look), v = new Eased(0, 4);
     own.push(mat);
-    let path: THREE.Curve<THREE.Vector3>;
-    if (b.pot) path = rounded(T, hoseRoute(spec, [a.place.x, a.place.y + 12.5, a.place.z], { x: b.place.x, y: b.place.y, z: b.place.z, r: b.pot.r, h: b.pot.h }, lane), 3);
-    else path = new T.CatmullRomCurve3([new T.Vector3(a.place.x, 6, a.place.z), new T.Vector3((a.place.x + b.place.x) / 2, 2.4, (a.place.z + b.place.z) / 2), new T.Vector3(b.place.x, 5.4, b.place.z)]);
-    mat.uniforms.len.value = path.getLength();
-    tube(path, 0.75, mat);
-    const v = new Eased(0, 4);
+    show(geo, mat);
     hoses.push({
-      link: l, to: l.to, on: (x) => { v.to = x ? 1 : 0; }, busy: () => v.moving || v.v > 0,
+      link, to: [...to], over: drips, on: (x) => { v.to = x ? 1 : 0; }, busy: () => v.moving || v.v > 0,
       tick(t, dt) { mat.uniforms.on.value = v.step(dt); if (v.v > 0) mat.uniforms.t.value = t % 1000; },
     });
   }

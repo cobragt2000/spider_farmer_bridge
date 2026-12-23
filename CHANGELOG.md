@@ -16,6 +16,12 @@ Each section below is ready to paste into the matching GitHub release.
   - **Finds your devices by itself**, for any mix of display panels, light controllers, SE lights,
     AC5 / AC10 strips and S-Stations; ports with nothing plugged in are left out, and what an outlet feeds is
     read from its name and mode. Both can be changed.
+  - **Soil, coco or hydroponics:** pots, self-filling pots, bubble buckets (DWC), connected buckets (RDWC),
+    channels (NFT), flood table, floating raft and mist box (aeroponics), with roots, pipes and air lines.
+    Bubbles rise while the air pump runs and water flows while the water pump does. The pH, EC, temperature
+    and level of your water can come from any Home Assistant sensor; chillers and dosing pumps are drawn too.
+  - **Laid like an installer would:** hoses side by side along the wall and between the rows to their plant,
+    cables round the back of the tent or up its corners.
   - **Yours to arrange:** tent size, plants, pots, table or tray, net, light model and height, water tank,
     devices of other brands, and **Arrange** to drag every item to its real place. Settings are stored per
     panel and shared by all your screens.

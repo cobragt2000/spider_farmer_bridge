@@ -221,14 +221,19 @@ strips and S-Stations — and shows one model for each thing that is really ther
 - **Whatever is plugged into your outlets** — pumps, heaters, AC, CO2, purifiers, air pumps, fans …
   — recognised by the outlet's name and mode, or chosen by you
 - **Watering**: the tank, each pump and the hoses to the plants it waters; water runs while the pump does
+- **Hydroponics too**: bubble buckets (DWC), connected buckets (RDWC), channels (NFT), flood tables,
+  floating rafts, mist boxes (aeroponics) and self-filling pots — with their pipes, air lines, roots,
+  and bubbles that rise while the air pump runs
+- **Your water's pH, EC, temperature and level**, from any sensor in Home Assistant, plus water chillers
+  and dosing pumps
 
 **Two ways to use it.** As a tab of the main card: **Settings → Devices → Show 3D tab**. Or as a
 card of its own: add the *Spider Tent 3D Card* (no YAML needed).
 
 **Make it yours** on its *Settings* tab: tent size (presets from 60 × 60 to 300 × 300 cm, or any
-size), number and kind of plants, pots, tray or table, net, which of the found devices are shown
+size), growing system, number and kind of plants, pots, tray or table, net, which of the found devices are shown
 (ports with nothing plugged in are left out by themselves), light model and height, what each
-outlet feeds, which plants a pump waters, the water tank, and devices that are not from Spider
+outlet feeds, which plants a pump waters, the water tank and its readings, and devices that are not from Spider
 Farmer (link any Home Assistant entity). With **Arrange** you drag every item to where it really
 stands. If you already use the PPFD card, its tent size and light are taken over. Settings are
 saved in the integration, so every phone and computer shows the same tent.
@@ -250,6 +255,10 @@ unit_system: auto        # auto | metric | imperial (optional)
 <p align="center">
   <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_01.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_01.jpg" width="330" alt="Tent in 3D — a panel, an AC5 strip and four watered pots" /></a>
   <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_02.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_02.jpg" width="330" alt="Tent in 3D — two lights, climate devices, an AC10 strip and an S-Station" /></a>
+</p>
+<p align="center">
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_06.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_06.jpg" width="330" alt="Tent in 3D — connected buckets (RDWC) with a tank, a chiller and the water's readings" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_07.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_07.jpg" width="330" alt="Tent in 3D — lettuce in channels (NFT) with a dosing pump" /></a>
 </p>
 <p align="center">
   <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_03.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_03.jpg" width="245" alt="Tent in 3D — settings" /></a>

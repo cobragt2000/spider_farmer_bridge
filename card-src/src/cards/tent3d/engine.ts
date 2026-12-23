@@ -284,9 +284,11 @@ export class TentEngine {
     const ids = new Set(spec.items.map((i) => i.id)), tentKey = `${spec.tent.w},${spec.tent.d},${spec.tent.h}`;
     for (const id of [...this.built.keys()]) if (!ids.has(id)) this.drop(id);
     let shape = false;
-    for (const item of spec.items) {
+    for (const next of spec.items) {
+      let b = this.built.get(next.id);
+      // What is being dragged stays where the pointer has it, whatever arrives from Home Assistant meanwhile.
+      const item = b && this.drag?.id === next.id ? { ...next, place: b.item.place } : next;
       const key = `${item.build}|${tentKey}|${low}`;
-      let b = this.built.get(item.id);
       if (b && b.key !== key) { this.drop(item.id); b = undefined; }
       if (!b) {
         const part = this.tryMake(item, low);
@@ -299,7 +301,7 @@ export class TentEngine {
       } else {
         const p = b.item.place, q = item.place;
         b.item = item;
-        if (this.drag?.id !== item.id && (p.x !== q.x || p.y !== q.y || p.z !== q.z || p.ry !== q.ry)) { this.position(b, q); shape = true; }
+        if (p.x !== q.x || p.y !== q.y || p.z !== q.z || p.ry !== q.ry) { this.position(b, q); shape = true; }
       }
     }
     if (shape) this.collectPickables();

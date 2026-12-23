@@ -2,9 +2,10 @@
 // the form and follows every change; the card saves a moment later.
 import { html, nothing, type TemplateResult } from "lit";
 import { live } from "lit/directives/live.js";
-import { loc } from "../../core/i18n";
+import { currentLanguage, loc } from "../../core/i18n";
 import { PPFD_LIGHTS } from "../ppfd/lights";
 import { ppfdGrouped } from "../ppfd/model";
+import { DECORS, decorNext, decorOn, type Decor, type Holiday } from "./decor";
 import { isHidden, loadName, type Device, type Equipment } from "./equipment";
 import { inCups } from "./layout";
 import {
@@ -19,6 +20,8 @@ export interface SettingsHost {
   settings: Settings;
   eq: Equipment;
   metric: boolean;
+  /** ISO code of the country set in Home Assistant, "" = none. */
+  country: string;
   /** Number of plants drawn now. */
   plants: number;
   /** Channels drawn now (NFT). */
@@ -52,6 +55,28 @@ const tankName = (k: TankKind): string =>
   k === "box" ? loc("Clear tank") : k === "drum" ? loc("Barrel") : k === "can" ? loc("Canister") : k === "bucket" ? loc("Bucket") : loc("Caged tank (IBC)");
 const fanName = (k: FanKind): string => (k === "clip" ? loc("Clip fan") : k === "wall" ? loc("Wall fan") : k === "pedestal" ? loc("Pedestal fan") : loc("Tower fan"));
 const qualityName = (k: Quality): string => (k === "auto" ? loc("Automatic") : k === "low" ? loc("Simple (slow devices)") : loc("Always full"));
+
+export function holidayName(h: Holiday): string {
+  switch (h) {
+    case "newyear": return loc("New Year");
+    case "lunar": return loc("Lunar New Year");
+    case "valentine": return loc("Valentine's Day");
+    case "patrick": return loc("St. Patrick's Day");
+    case "easter": return loc("Easter");
+    case "eid": return loc("Eid al-Fitr");
+    case "halloween": return loc("Halloween");
+    case "dead": return loc("Day of the Dead");
+    case "diwali": return loc("Diwali");
+    default: return loc("Christmas");
+  }
+}
+const decorName = (k: Decor): string => (k === "none" ? loc("Off") : k === "auto" ? loc("Automatic (by date)") : holidayName(k));
+/** What "automatic" shows today, or what comes next and when. */
+function decorNote(country: string): string {
+  const now = new Date(), today = decorOn("auto", now, country), next = decorNext(now, country);
+  if (today) return loc("Today: {name}", { name: holidayName(today) });
+  return next ? loc("Nothing today. Next: {name}, from {date}", { name: holidayName(next.name), date: next.date.toLocaleDateString(currentLanguage(), { day: "numeric", month: "long" }) }) : "";
+}
 
 const value = (e: Event): string => (e.target as HTMLInputElement).value;
 const checked = (e: Event): boolean => (e.target as HTMLInputElement).checked;
@@ -165,6 +190,10 @@ export function renderSettings(h: SettingsHost): TemplateResult {
     ${s.extras.length < MAX_EXTRAS ? select(loc("Add a device"), "", [{ v: "", t: loc("Choose …") }, ...opts(LOAD_KINDS, loadName)] as { v: string; t: string }[], (v) => {
       if (v) set((n) => { n.extras.push({ id: newExtraId(), kind: v as LoadKind, entity: "", name: "" }); });
     }) : nothing}
+
+    <h4>${loc("Holiday decorations")}</h4>
+    ${select(loc("Decorate for"), s.decor, opts(DECORS, decorName), (v) => set((n) => { n.decor = v; }))}
+    ${s.decor === "auto" ? html`<div class="note">${decorNote(h.country)}</div>` : nothing}
 
     <h4>${loc("Display")}</h4>
     ${check(loc("Labels"), s.labels, (v) => set((n) => { n.labels = v; }))}

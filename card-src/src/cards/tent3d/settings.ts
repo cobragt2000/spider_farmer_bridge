@@ -7,6 +7,7 @@
 // Lengths are centimetres. x runs along the tent's width, z along its depth
 // (towards the door), y up; the tent's centre on the floor is the origin.
 import { lightOf } from "../ppfd/lights";
+import { DECORS, type Decor } from "./decor";
 
 export const TENT_STYLES = ["dark", "light", "room"] as const;
 /**
@@ -74,6 +75,8 @@ export interface Settings {
   shown: string[];
   pos: Record<string, Place>;
   labels: boolean; air: boolean; quality: Quality;
+  /** Holiday decorations. */
+  decor: Decor;
 }
 
 export const MAX_PLANTS = 36;
@@ -98,7 +101,7 @@ export function defaultSettings(): Settings {
     fans: {}, filter: true,
     tank: { show: "auto", kind: "box", litres: 50, back: false, level: "", ph: "", ec: "", temp: "" },
     outlets: {}, extras: [], hidden: [], shown: [], pos: {},
-    labels: true, air: true, quality: "auto",
+    labels: true, air: true, quality: "auto", decor: "none",
   };
 }
 
@@ -153,6 +156,7 @@ export function sanitize(raw: unknown, base: Settings = defaultSettings()): Sett
     },
     outlets: {}, extras: [], hidden: [], shown: [], pos: {},
     labels: flag(r.labels, base.labels), air: flag(r.air, base.air), quality: pick(r.quality, QUALITIES, base.quality),
+    decor: pick(r.decor, DECORS, base.decor),
   };
   for (const [id, v] of entries(l.models)) { const m = modelText(v); if (m) out.light.models[id] = m; }
   for (const [n, v] of entries(p.heights)) if (/^\d{1,2}$/.test(n)) out.plants.heights[n] = num(v, base.plants.height, 5, 300);

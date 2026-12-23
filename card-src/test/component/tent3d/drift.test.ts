@@ -5,6 +5,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import type * as THREE from "three";
 import type { HassEntity } from "../../../src/core/hass";
 import { SCENE_MS, SpiderTent3dCard } from "../../../src/cards/tent3d/card";
+import { HOLIDAYS } from "../../../src/cards/tent3d/decor";
 import { seeded } from "../../../src/cards/tent3d/kit";
 import { FAN_KINDS, LOAD_KINDS, PLANT_KINDS, POT_KINDS, BASES, SYSTEMS, TANK_KINDS, type Settings } from "../../../src/cards/tent3d/settings";
 import { mount, unmountAll, type Driver } from "../../harness/driver";
@@ -21,7 +22,7 @@ afterEach(() => { unmountAll(); restoreThree(); vi.useRealTimers(); });
 const n2 = (v: number): number => Math.round(v * 50) / 50;
 /** What is drawn, one line per item (without the phase of moving parts and blinking lamps). */
 function picture(c: SpiderTent3dCard): string[] {
-  const e = c.engine as unknown as { built: Map<string, { item: { place: Record<string, number> }; part: { group: THREE.Group } }>; links: { l: { group: THREE.Group } }; tent: { part: { group: THREE.Group } } };
+  const e = c.engine as unknown as { built: Map<string, { item: { place: Record<string, number> }; part: { group: THREE.Group } }>; links: { l: { group: THREE.Group } }; tent: { part: { group: THREE.Group } }; decor: { part: { group: THREE.Group } } | null };
   const where = (m: THREE.Mesh): number => { const a = m.geometry.attributes.position?.array as ArrayLike<number> ?? []; let t = 0; for (let i = 0; i < a.length; i++) t += a[i] * (1 + (i % 7)); return Math.round(t); };
   const looks = (g: THREE.Object3D, shape = false): string => {
     const out: string[] = [];
@@ -36,7 +37,7 @@ function picture(c: SpiderTent3dCard): string[] {
   };
   return [
     ...[...e.built].map(([id, b]) => `${id} @${["x", "y", "z", "ry"].map((k) => n2(b.item.place[k])).join(",")} ${looks(b.part.group)}`),
-    `links ${looks(e.links.l.group, true)}`, `tent ${looks(e.tent.part.group, true)}`,
+    `links ${looks(e.links.l.group, true)}`, `tent ${looks(e.tent.part.group, true)}`, `decor ${e.decor ? looks(e.decor.part.group, true) : ""}`,
   ].sort();
 }
 const labels = (d: Driver): string[] => d.all(".lb").map((l) => `${l.className.replace(/ in$/, "")}|${l.textContent}`).sort();
@@ -63,6 +64,7 @@ describe("a long-lived picture equals a fresh one", () => {
         x.tent.w = 40 + Math.round(r() * 260); x.tent.d = 40 + Math.round(r() * 200); x.tent.h = 80 + Math.round(r() * 160);
         x.plants.system = r() < 0.3 ? "pots" : pick(SYSTEMS); x.plants.channels = Math.floor(r() * 6); x.plants.kind = pick(PLANT_KINDS); x.plants.pot = pick(POT_KINDS); x.plants.base = pick(BASES); x.plants.count = Math.floor(r() * 14); x.plants.net = r() < 0.4; x.plants.flat = r() < 0.4; x.plants.height = 10 + Math.round(r() * 120);
         x.tank.kind = pick(TANK_KINDS); x.tank.show = pick(["auto", "yes", "no"] as const); x.tank.back = r() < 0.5; x.tank.level = r() < 0.5 ? "sensor.tank_level" : ""; x.tank.ph = r() < 0.5 ? "sensor.tank_ph" : "";
+        x.decor = r() < 0.4 ? "none" : pick(HOLIDAYS);
         for (const o of ["ac5:1", "ac5:2", "ac10:1", "ac10:4", "st1:1"]) x.outlets[o] = { kind: pick(LOAD_KINDS), pots: r() < 0.5 ? [1 + Math.floor(r() * 6)] : [] };
         for (const f of ["dp1", "ac5"]) x.fans[f] = pick(FAN_KINDS);
         x.extras = r() < 0.5 ? [] : [{ id: "e1", kind: pick(LOAD_KINDS), entity: "", name: "Mine" }];

@@ -15,11 +15,11 @@ export function boxOf(spec: Spec): SceneBox {
 /** Corners of everything that should be in the picture. */
 export function framed(spec: Spec, mode: ViewMode): Vec3[] {
   const { w, d, h } = spec.tent, pts: Vec3[] = [];
-  const top = spec.tent.style === "room" ? Math.max(120, ...spec.items.map((i) => i.place.y + 20)) : h + 6;
+  const top = spec.tent.style === "room" ? Math.max(120, ...spec.items.map((i) => i.place.y + 20)) : h + (spec.decor ? 15 : 6);
   const duct = spec.items.some((i) => i.kind === "blower") ? 14 : 0;
   for (const x of [-w / 2, w / 2]) for (const z of [-d / 2, d / 2]) for (const y of [0, mode === "top" ? 0 : top + duct]) pts.push([x / 100, y / 100, z / 100]);
   for (const it of spec.items) {
-    const r = REACH[it.kind];
+    const r: [number, number] | undefined = it.decor ? [Math.max(it.decor.w, it.decor.d) / 2, it.decor.h] : REACH[it.kind];
     if (!r) continue;
     const { x, y, z } = it.place;
     // Something parked far away must not shrink the tent to a dot.

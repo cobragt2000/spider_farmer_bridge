@@ -16,6 +16,7 @@ import { LabelLayer, type LabelText } from "./labels";
 import { PUMPS, type Item, type Link, type Spec } from "./layout";
 import { buildBlower, buildFan, type FanPart } from "./models/air";
 import { buildCamera, buildPanel, buildSensor, buildStation, buildStrip } from "./models/control";
+import { buildDecor, buildPiece, dress, wears, type DecorPart } from "./models/decor";
 import { buildDevice } from "./models/devices";
 import { buildBed } from "./models/hydro";
 import { buildLight, type LightPart } from "./models/light";
@@ -38,8 +39,12 @@ export interface EngineHost {
 }
 export interface EngineOptions { labels: boolean; air: boolean; quality: Quality; dark: boolean; tankLevel: number | null }
 
-interface Built { item: Item; part: Part; key: string }
+interface Built { item: Item; part: Part; key: string; /** Its holiday ornaments. */ worn?: { key: string; group: THREE.Group | null } }
 const MAX_SPOTS = 4;
+/** Plants that carry holiday ornaments. */
+const MAX_DRESSED = 16;
+/** Pause between frames when only lamps blink (ms). */
+const BLINK_MS = 125;
 /** How far from the pointer (px) an item still counts as pressed. */
 const MOUSE_REACH = 5, TOUCH_REACH = 12;
 const PICK_AROUND: readonly (readonly [number, number])[] = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]];
@@ -73,6 +78,7 @@ export class TentEngine {
   private readonly built = new Map<string, Built>();
   private tent: { part: TentPart; key: string } | null = null;
   private links: { l: Links; key: string } | null = null;
+  private decor: { part: DecorPart; key: string } | null = null;
   private pickables: THREE.Object3D[] = [];
   private spec: Spec | null = null;
   private opt: EngineOptions = { labels: true, air: true, quality: "auto", dark: true, tankLevel: null };
@@ -192,7 +198,7 @@ export class TentEngine {
     this.controls.detach();
     for (const id of [...this.built.keys()]) this.drop(id);
     if (this.links) this.links.l.dispose();
-    this.links = null; this.tent = null; this.drag = null; this.move = null;
+    this.links = null; this.tent = null; this.decor = null; this.drag = null; this.move = null;
     this.labels.clear();
     disposeTree(this.scene, this.M);
     for (const o of [this.ground, this.frame]) (o.material as THREE.Material).dispose();
@@ -304,6 +310,7 @@ export class TentEngine {
         if (p.x !== q.x || p.y !== q.y || p.z !== q.z || p.ry !== q.ry) { this.position(b, q); shape = true; }
       }
     }
+    this.decorate(low);
     if (shape) this.collectPickables();
     this.relink();
     if (this.selected && !ids.has(this.selected)) this.selected = null;
@@ -315,6 +322,29 @@ export class TentEngine {
     }
     this.renderer.shadowMap.needsUpdate = true;
     this.invalidate();
+  }
+
+  /** Holiday decorations: along the top of the tent, and what plants and tank wear. */
+  private decorate(low: boolean): void {
+    const spec = this.spec!, name = spec.decor, key = name && JSON.stringify([name, spec.tent, low]);
+    if ((this.decor?.key ?? "") !== key) {
+      if (this.decor) { this.root.remove(this.decor.part.group); disposeTree(this.decor.part.group, this.M); }
+      this.decor = null;
+      // Decorations are the last thing that may break the picture.
+      if (name) try { this.decor = { key, part: buildDecor(this.T!, this.M, spec, low) }; this.root.add(this.decor.part.group); } catch (e) { console.warn("spider-tent-3d-card: decorations", e); }
+    }
+    let plants = 0;
+    for (const b of this.built.values()) {
+      const on = name && wears(b.item) && (!b.item.pot || plants++ < MAX_DRESSED) ? `${name}|${low}` : "";
+      if ((b.worn?.key ?? "") === on) continue;
+      if (b.worn?.group) { b.worn.group.parent?.remove(b.worn.group); disposeTree(b.worn.group, this.M); }
+      b.worn = undefined;
+      if (!on || !name) continue;
+      let group: THREE.Group | null = null;
+      try { group = dress(this.T!, this.M, b.item, name, low); } catch (e) { console.warn("spider-tent-3d-card: decorations", e); }
+      if (group) (b.part.hang ?? b.part.group).add(group);
+      b.worn = { key: on, group };
+    }
   }
 
   private low(): boolean {
@@ -343,6 +373,7 @@ export class TentEngine {
       case "camera": return buildCamera(c);
       case "tank": return buildTank(c);
       case "bed": return buildBed(c);
+      case "decor": return buildPiece(c);
       default: return buildDevice(c);
     }
   }
@@ -600,22 +631,23 @@ export class TentEngine {
   private animated(): boolean {
     if (this.calm) return false;
     for (const b of this.built.values()) if (b.part.busy?.()) return true;
-    return !!this.links?.l.hoses.some((z) => z.busy());
+    return (!!this.decor?.part.falls && this.opt.air) || !!this.links?.l.hoses.some((z) => z.busy());
   }
   private readonly loop = (): void => {
     this.raf = 0;
     if (!this.T || !this.visible || this.lost || !this.spec) return;
     const t = now(), hurry = this.dirty || !!this.move || this.spinning || !!this.drag || t < this.fastUntil;
     const gap = this.move || this.drag || this.spinning || t < this.fastUntil ? 15 : this.step >= 3 ? 64 : 31;
-    const run = this.animated();
-    if (hurry || run) {
-      if (t - this.lastDraw >= gap) {
+    const run = this.animated(), blink = !run && !this.calm && !!this.decor;
+    if (hurry || run || blink) {
+      if (t - this.lastDraw >= (hurry || run ? gap : BLINK_MS)) {
         // A context can vanish in the middle of a frame, before its event arrives; three.js throws then.
         try { this.draw(t); } catch (e) {
           if (!this.gone()) console.error("spider-tent-3d-card:", e);
           return; // the next change or the restored context starts it again
         }
-        this.flowing = true;
+        // The pauses between blinking lamps are not a sign of a slow device.
+        this.flowing = !blink;
       }
       this.schedule();
     } else this.flowing = false;
@@ -637,6 +669,7 @@ export class TentEngine {
     const f: Frame = { t: this.clock, dt: this.calm ? 10 : dt, air: this.opt.air && !this.calm, draught };
     for (const b of this.built.values()) b.part.tick?.(f);
     for (const z of this.links?.l.hoses ?? []) z.tick(f.t, f.dt);
+    this.decor?.part.tick(f);
     this.paintSpots();
     if (this.linksDirty) { this.linksDirty = false; this.relink(); for (const z of this.links!.l.hoses) z.on(this.runs(z.link)); }
     if (this.move) {

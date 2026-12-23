@@ -238,6 +238,15 @@ Farmer (link any Home Assistant entity). With **Arrange** you drag every item to
 stands. If you already use the PPFD card, its tent size and light are taken over. Settings are
 saved in the integration, so every phone and computer shows the same tent.
 
+**Holiday decorations**, if you like (off by default): *Settings → Holiday decorations*. Choose
+New Year, Lunar New Year, Valentine's Day, St. Patrick's Day, Easter, Eid al-Fitr, Halloween, Day of
+the Dead, Diwali or Christmas, or *Automatic*, which decorates the tent when the day comes, going by
+the date and the country Home Assistant is set to.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_08.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_08.jpg" width="500" alt="Tent in 3D — decorated for Christmas, Easter, Halloween and the Day of the Dead" /></a>
+</p>
+
 Tap an item for its values and to open it in Home Assistant. The card only looks: it **never
 switches anything**.
 

@@ -25,6 +25,9 @@ Each section below is ready to paste into the matching GitHub release.
   - **Yours to arrange:** tent size, plants, pots, table or tray, net, light model and height, water tank,
     devices of other brands, and **Arrange** to drag every item to its real place. Settings are stored per
     panel and shared by all your screens.
+  - **Holiday decorations** (off by default): New Year, Lunar New Year, Valentine's Day, St. Patrick's Day,
+    Easter, Eid al-Fitr, Halloween, Day of the Dead, Diwali and Christmas, chosen by hand or automatically
+    by the date and your country.
   - **View only.** The card never switches anything; a tap shows the values and opens the entity in Home
     Assistant.
   - Draws only while visible and moving, and lowers its detail on slow devices.

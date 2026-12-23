@@ -150,6 +150,7 @@ equipment.ts     which devices exist, their state, alerts and rows (states only,
 guess.ts         what an outlet feeds, from its name (six languages)
 layout.ts        pure: Spec = every item with its place, size and links; free floor, light and filter size
 routes.ts        pure: the way of every hose, pipe and cable: right angles, in lanes, along walls and aisles
+decor.ts         pure: holidays, which one a date and a country call for, size of their floor pieces
 orbit.ts         framing; the camera maths, gestures and full screen are the PPFD card's modules
 engine.ts        renderer, frames on demand, live values, picking, dragging, lights and shadows,
                  detail steps for slow devices, lost contexts, clean-up
@@ -159,12 +160,18 @@ labels.ts        pure placement (never overlapping) + leader lines + the HTML la
 settings-tab.ts  the Settings tab;  card.ts the element (tabs, details, arranging, saving)
 models/          tent, plants, light, air (fans, exhaust), devices, control (panel, strips, sensors),
                  water (tank, all lines), hydro (buckets, cups, channels, flood table, raft, mist box),
-                 flow (the shader of running water)
+                 flow (the shader of running water), decor + festive (holiday decorations)
 ```
 
 Growing systems (`plants.system`): `pots` and `valve` stand on their own, `dwc` / `rdwc` are buckets,
 `nft`, `flood`, `raft` and `aero` add one item "bed" that the plants share. `layout.ts` decides the
 plumbing as `Link`s (hose, pipe, air); a link runs with its `device`, or with any pump (`PUMPS`).
+
+Holiday decorations (`decor`: none, auto or a holiday): the pieces on the floor are ordinary items
+(`decor:<holiday>:<n>`), so they can be moved and hidden; `engine.decorate()` adds the garlands and what
+plants and tank wear. To add a holiday: `HOLIDAYS`, `PIECES` and `seasons()` in `decor.ts`, its entries in
+the tables of `models/decor.ts` and `models/festive.ts`, its name in `settings-tab.ts` and the languages.
+Lunar New Year, Eid and Diwali are listed until 2038; browsers do not compute those calendars reliably.
 
 Rules: the card calls no service except `sf.set_card_option`. A change of values never rebuilds a
 model (`Item.build` decides). Geometry is centimetres (`root` scales to metres), hex colours are sRGB
@@ -174,8 +181,9 @@ given-back WebGL context cannot be used again.
 Tests: `test/unit/tent3d/` (settings, discovery, layout, routes), `test/component/tent3d/` with the real
 three.min.js and a renderer that draws nothing (`test/harness/real-three.ts` counts what is not
 disposed): `card` (life cycle, saving, arranging), `tab` (inside the tent card), `hostile` (damaged
-states, older Home Assistant) and `drift` (after a random life of changes the picture must equal a
-freshly opened one; `LIVES=400 npx vitest run test/component/tent3d/drift.test.ts` for more).
+states, older Home Assistant), `decor` (every holiday on every installation) and `drift` (after a
+random life of changes the picture must equal a freshly opened one;
+`LIVES=400 npx vitest run test/component/tent3d/drift.test.ts` for more).
 
 ## Conventions (all modules)
 

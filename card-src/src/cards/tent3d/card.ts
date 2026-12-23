@@ -22,10 +22,11 @@ import { TentEngine } from "./engine";
 import { EquipmentReader, type Device, type Equipment } from "./equipment";
 import type { Three } from "./kit";
 import type { LabelText } from "./labels";
+import { decorOn } from "./decor";
 import { buildSpec, type Item, type Spec } from "./layout";
 import { Tent3dPersistence } from "./persist";
 import { defaultSettings, fromPpfd, sanitize, type LoadKind, type Place, type Settings } from "./settings";
-import { lengthSlider, renderSettings, systemName, type Reading } from "./settings-tab";
+import { holidayName, lengthSlider, renderSettings, systemName, type Reading } from "./settings-tab";
 import { tent3dStyles } from "./styles";
 
 export const SAVE_MS = 700;
@@ -155,7 +156,7 @@ export class SpiderTent3dCard extends LitElement {
     this.load();
     try {
       const eq = new EquipmentReader(this.hass, this.get).read(this.config, this.settings);
-      this.spec = buildSpec(this.settings, eq);
+      this.spec = buildSpec(this.settings, eq, decorOn(this.settings.decor, new Date(), this.country));
       this.eq = eq;
     } catch (e) {
       // Keep the last good picture; the card must never take the dashboard with it.
@@ -271,6 +272,9 @@ export class SpiderTent3dCard extends LitElement {
     this.confirmReset = false;
     this.change((s) => { Object.assign(s, sanitize(this.config?.defaults)); });
   }
+  get country(): string {
+    return String((this.hass?.config as { country?: string | null } | undefined)?.country ?? "");
+  }
   get metric(): boolean {
     return resolveMetric(this.config?.unit_system, this.hass);
   }
@@ -333,6 +337,7 @@ export class SpiderTent3dCard extends LitElement {
   private titleOf(i: Item): string {
     if (i.kind === "tank") return loc("Water tank");
     if (i.bed) return systemName(i.bed.system);
+    if (i.decor) return `${holidayName(i.decor.name)} ${i.decor.n}`;
     if (i.kind === "pot") return loc("Plant {n}", { n: i.pot!.n });
     return i.devices[0]?.name ?? "";
   }

@@ -18,6 +18,8 @@ export interface Frame {
 
 export interface Part {
   group: THREE.Group;
+  /** Ornaments hang here instead of on `group` (they sway with the plant). */
+  hang?: THREE.Group;
   /** Where the label points, cm above the origin. */
   top: number;
   /** The label points here (x, z in cm) instead of at the middle. */

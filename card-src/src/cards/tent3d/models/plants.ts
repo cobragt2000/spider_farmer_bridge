@@ -226,7 +226,7 @@ export function buildPot(c: BuildCtx, plants: PlantCache): Part {
   let blow = 0, ax = 0, az = 0;
   const phase = p.n * 1.37;
   return {
-    group, top: h * 0.35, // the label sits on the pot, not on the plant
+    group, hang: sway, top: h * 0.35, // the label sits on the pot, not on the plant
     set() {
       ring.visible = group.userData.hosed === true;
       wet.to = group.userData.wet === true ? 1 : 0;

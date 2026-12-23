@@ -7,12 +7,13 @@
 // a wall spot is really free, else in a row outside (watering on the left, climate
 // on the right), so nothing overlaps whatever the setup.
 import { lightOf, PPFD_LIGHTS, type PpfdLight } from "../ppfd/lights";
+import { PIECES, type Holiday } from "./decor";
 import { isHidden, type Device, type Equipment } from "./equipment";
 import {
   clamp, MAX_PLANTS, type FanKind, type LoadKind, type Place, type PlantKind, type PotKind, type Settings, type System, type TankKind,
 } from "./settings";
 
-export type ItemKind = "pot" | "light" | "fan" | "blower" | "device" | "air" | "ppfd" | "panel" | "strip" | "station" | "tank" | "camera" | "bed";
+export type ItemKind = "pot" | "light" | "fan" | "blower" | "device" | "air" | "ppfd" | "panel" | "strip" | "station" | "tank" | "camera" | "bed" | "decor";
 
 export interface LightSpec { model: string; w: number; l: number; bars: number }
 export interface PotSpec {
@@ -53,6 +54,8 @@ export interface Item {
   model?: LoadModel;
   tank?: { kind: TankKind; litres: number; air: boolean };
   bed?: BedSpec;
+  /** A holiday decoration on the floor: the n-th one of its kind (1 = the big one), and its size. */
+  decor?: { name: Holiday; n: number; w: number; d: number; h: number };
   outlets?: number;
   /** Exhaust fans: length of the carbon filter in front, 0 = none. */
   filter?: number;
@@ -81,6 +84,8 @@ export interface Spec {
   net: number;
   items: Item[];
   links: Link[];
+  /** The holiday it is decorated for, "" = none. */
+  decor: Holiday | "";
 }
 
 export const POT_TALL: Record<PotKind, number> = { fabric: 0.95, plastic: 1.05, square: 1.1, bucket: 1.15, block: 0.7 };
@@ -208,6 +213,33 @@ class Floor {
     }
     return this.outside(-1, [w, d]);
   }
+  /** A place for something tall that hides nothing in the first view and widens the picture little. */
+  clear([w, d]: [number, number]): Place {
+    const [c, s] = LOOK, across = (x: number, z: number) => x * c - z * s, top = Math.max(this.d / 2, 60), half = (b: { w: number; d: number }) => (b.w * c + b.d * s) / 2, edge = half({ w: this.w, d: this.d });
+    const near = (x: number, z: number) => x * s + z * c, all = this.taken.map((t) => ({ a: across(t.x, t.z), r: half(t), n: near(t.x, t.z) }));
+    const left = Math.min(-edge, ...all.map((t) => t.a - t.r)), right = Math.max(edge, ...all.map((t) => t.a + t.r));
+    let best: Box | null = null, least = Infinity;
+    for (const side of [1, -1]) for (let out = 8; out < 420; out += 5) for (let z = top + 12; z >= -top; z -= 8) {
+      const x = side * (this.w / 2 + out + w / 2), a = across(x, z), r = half({ w, d }), b = { x, z, w, d };
+      if (side * a < edge + r * 0.86) continue;
+      // Neither behind something nor in front of it.
+      const covered = all.reduce((q, t) => q + Math.max(0, Math.min(a + r, t.a + t.r) - Math.max(a - r, t.a - t.r)) * (t.n > near(x, z) ? 2 : 0.8), 0);
+      const cost = covered + Math.max(0, a + r - right) + Math.max(0, left - a + r) + out * 0.05 + Math.abs(z - this.d / 4) * 0.08;
+      if (cost < least && this.free(b, 6)) { least = cost; best = b; }
+    }
+    if (!best) return this.outside(1, [w, d]);
+    this.block(best);
+    return { x: best.x, y: 0, z: best.z, ry: 0 };
+  }
+  /** Low things in front of the tent, near `x` first. */
+  front([w, d]: [number, number], x: number): Place {
+    const z = this.d / 2 + 13 + d / 2;
+    for (let i = 0; i < 60; i++) {
+      const b = { x: x + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 6, z: z + Math.floor(i / 30) * 30, w, d };
+      if (this.free(b, 4)) { this.block(b); return { x: b.x, y: 0, z: b.z, ry: 0 }; }
+    }
+    return this.outside(1, [w, d]);
+  }
   /** Next free spot in the columns beside the tent (side -1 left, 1 right). */
   outside(side: -1 | 1, size: [number, number]): Place {
     const [w, d] = size;
@@ -226,6 +258,8 @@ class Floor {
   }
 }
 
+/** Where the first view looks from (radians round from the front): cosine and sine. */
+const LOOK: readonly [number, number] = [Math.cos(0.52), Math.sin(0.52)];
 const CHANNEL_CM = 6.5;
 /** Channels, table, tub or box of the systems that have one, sized for the tent. */
 export function bedFor(settings: Settings, count: number): BedSpec | null {
@@ -274,7 +308,7 @@ export function snake(count: number, cols: number): number[] {
 
 const FLOOR_MODELS: readonly LoadKind[] = ["heater", "humidifier", "dehumidifier", "ac", "co2", "purifier"];
 
-export function buildSpec(settings: Settings, eq: Equipment): Spec {
+export function buildSpec(settings: Settings, eq: Equipment, decor: Holiday | "" = ""): Spec {
   const { w, d, h } = settings.tent, P = settings.plants;
   const hidden = new Set([...settings.hidden, ...eq.devices.filter((x) => isHidden(settings, x)).map((x) => x.id)]);
   const items: Item[] = [], links: Link[] = [];
@@ -461,6 +495,17 @@ export function buildSpec(settings: Settings, eq: Equipment): Spec {
   for (const dev of devices) {
     if (dev.feed && !hidden.has(dev.feed) && items.some((i) => i.id === dev.feed)) links.push({ from: dev.feed, to: dev.id, kind: "cable", device: dev.id });
   }
+  // ── holiday decorations ─────────────────────────────────────────────────────
+  if (decor) {
+    const scale = clamp(Math.max(w, d) / 120, 0.75, 1.5);
+    PIECES[decor].forEach(([pw, pd, ph], i) => {
+      const n = i + 1, id = `decor:${decor}:${n}`;
+      if (hidden.has(id)) return;
+      const f = i ? Math.min(scale, 1.2) : Math.min(scale, Math.max(0.5, (h * 0.62) / ph)), size: [number, number] = [Math.round(pw * f), Math.round(pd * f)];
+      const at = i ? floor.front(size, (i === 1 ? -0.2 : 0.26) * w) : floor.clear(size);
+      put({ id, kind: "decor", devices: [], moves: FLOOR, decor: { name: decor, n, w: size[0], d: size[1], h: Math.round(ph * f) }, place: { ...at, ry: 0.3 } });
+    });
+  }
   const net = P.net ? clamp(P.netHeight, baseY + potH + 2, h - 12) : 0;
-  return { tent: { ...settings.tent }, baseY, base: bed ? "none" : P.base, net, items, links };
+  return { tent: { ...settings.tent }, baseY, base: bed ? "none" : P.base, net, items, links, decor };
 }

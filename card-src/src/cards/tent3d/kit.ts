@@ -148,6 +148,11 @@ export class Materials {
           g.fillStyle = c; g.fillRect(0, 0, 32, 32);
         }),
       });
+      // Drawn around small lamps and as falling snow; coloured per point.
+      case "halo": return new T.PointsMaterial({
+        size: 0.17, vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending, map: this.dot(["rgba(255,255,255,.95)", "rgba(255,255,255,.28)"]),
+      });
+      case "flake": return new T.PointsMaterial({ size: 0.05, vertexColors: true, transparent: true, depthWrite: false, map: this.dot(["rgba(255,255,255,1)", "rgba(255,255,255,.75)"]) });
       case "wool": return this.std({ color: 0xcfc6a8, roughness: 1 });
       case "foil": return this.std({ color: 0xf0f2f4, roughness: 0.5 });
       case "soil": case "soilClay": case "soilCoco": case "soilPeat": return this.soil(key);
@@ -167,10 +172,34 @@ export class Materials {
       case "netLine": return new T.LineBasicMaterial(this.linear({ color: 0xe6eaee, transparent: true, opacity: 0.7 }));
       case "rope": return new T.LineBasicMaterial(this.linear({ color: 0xaab1ba, transparent: true, opacity: 0.7 }));
       case "edge": return new T.LineBasicMaterial(this.linear({ color: 0x8b98a6, transparent: true, opacity: 0.7 }));
+      default: return this.colour(key);
+    }
+  }
+  /**
+   * Plain colours by name: "#rrggbb" plastic, "*rrggbb" shiny metal, "~rrggbb" soft and dull,
+   * "=rrggbb" paper seen from both sides, "+rrggbb" lit from within.
+   */
+  private colour(key: string): Mat {
+    const color = parseInt(key.slice(1), 16);
+    switch (Number.isFinite(color) && key.length === 7 ? key[0] : "") {
+      case "#": return this.std({ color, roughness: 0.5 });
+      case "*": return this.std({ color, roughness: 0.24, metalness: 0.6 });
+      case "~": return this.std({ color, roughness: 0.95 });
+      case "=": return this.std({ color, roughness: 0.8, side: this.T.DoubleSide });
+      case "+": return this.std({ color, emissive: color, emissiveIntensity: 0.38, roughness: 0.6, side: this.T.DoubleSide });
       default: return this.std({ color: 0x888888 });
     }
   }
 
+  /** A soft round spot: colour in the middle and half way out. */
+  private dot([a, b]: [string, string]): THREE.Texture | null {
+    return this.tex(32, 32, (g) => {
+      g.clearRect(0, 0, 32, 32);
+      const c = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      c.addColorStop(0, a); c.addColorStop(0.35, b); c.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = c; g.fillRect(0, 0, 32, 32);
+    });
+  }
   private leaf(key: string): THREE.Material {
     const c = { leaf: ["#27661f", "#4a9338"], leaf2: ["#317629", "#5fa546"], leafTomato: ["#28602a", "#458a3d"], leafLettuce: ["#6fae3e", "#b4d96e"] }[key as "leaf"];
     const map = this.tex(64, 64, (g) => {
@@ -294,6 +323,17 @@ export class Kit {
     }
     this.parts.clear();
     return into;
+  }
+}
+
+/** Draws into another kit, moved, turned and scaled: for things made of many pieces. */
+export class Local extends Kit {
+  constructor(private readonly outer: Kit, private readonly base: THREE.Matrix4) {
+    super(outer.T, outer.M);
+  }
+  override add(m: string | Mat, geo: THREE.BufferGeometry, at: THREE.Matrix4 | null = null): this {
+    this.outer.add(m, geo, at ? this.base.clone().multiply(at) : this.base);
+    return this;
   }
 }
 

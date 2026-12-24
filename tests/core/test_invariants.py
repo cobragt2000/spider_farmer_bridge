@@ -252,6 +252,16 @@ def test_ppfd_maximum_set_below_the_minimum_never_means_full_power() -> None:
     assert after("ppfd_max", "0") == (40, 100)               # 0 = not set, as before
 
 
+def test_a_dehumidifier_on_low_stays_on_low() -> None:
+    """The manual gear Low is 0, which was taken for "not set" and became High."""
+    blk = {"modeType": 4, "mOnOff": 1, "mLevel": 0}
+    climate.apply_config(blk, "dehumidifier", "auto_gear", "High")
+    assert (blk["mLevel"], blk["level"]) == (0, 1)
+    heat = {"modeType": 3, "mOnOff": 1, "mLevel": 0}
+    climate.apply_config(heat, "heater", "auto_gear", "5")
+    assert (heat["mLevel"], heat["level"]) == (1, 5)         # a heater has no level 0
+
+
 def test_invariant_23_only_matching_period_enabled_with_weekmask() -> None:
     blk = light.sync_periods({"modeType": 12, "timePeriod": [{"enabled": 1}], "ppfdPeriod": [{}]})
     assert blk["timePeriod"][0]["enabled"] == 0 and blk["ppfdPeriod"][0] == {

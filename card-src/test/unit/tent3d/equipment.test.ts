@@ -132,6 +132,21 @@ describe("tent3d equipment", () => {
     ];
     for (const [n, k] of list) expect(guessLoad(n), n).toBe(k);
   });
+  it("knows the rest of the gear by name, in every language", () => {
+    const list: [string, string | null][] = [
+      ["Sulfur burner", "sulfur"], ["Sublimador de azufre", "sulfur"], ["Lampe à soufre", "sulfur"], ["Schwefelverdampfer", "sulfur"], ["Vaporizzatore di zolfo", "sulfur"], ["Odparowywacz siarki", "sulfur"],
+      ["RO osmosis", "osmosis"], ["Ósmosis inversa", "osmosis"], ["Osmose inverse", "osmosis"], ["Umkehrosmose", "osmosis"], ["Osmosi inversa", "osmosis"], ["Odwrócona osmoza", "osmosis"],
+      ["Water heater", "waterheater"], ["Reservoir heater", "waterheater"], ["Calentador de agua", "waterheater"], ["Calentador depósito", "waterheater"], ["Chauffe-eau", "waterheater"], ["Heizstab", "waterheater"], ["Riscaldatore acquario", "waterheater"], ["Grzałka do wody", "waterheater"],
+      ["Auto top-off", "valve"], ["Tank refill", "valve"], ["Auto-fill", "valve"], ["Llenado depósito", "valve"], ["Bomba de relleno", "valve"], ["Remplissage", "valve"], ["Nachfüllpumpe", "valve"], ["Rabbocco", "valve"], ["Napełnianie", "valve"],
+      ["Mixing pump", "mixer"], ["Stirrer", "mixer"], ["Agitador", "mixer"], ["Mélangeur", "mixer"], ["Rührwerk", "mixer"], ["Mescolatore", "mixer"], ["Mieszadło", "mixer"],
+      ["UV sterilizer", "uv"], ["UV bar", "light"], ["Esterilizador", "uv"], ["Stérilisateur", "uv"], ["Ozone", "purifier"],
+      ["Cloner", "cloner"], ["Esquejera", "cloner"], ["Propagator", "propagator"], ["Germinador", "propagator"], ["Mini-serre", "propagator"], ["Anzuchtbox", "propagator"],
+      ["Compost tea", "brewer"], ["Té de compost", "brewer"], ["Komposttee", "brewer"], ["Biofilter", "fishfilter"], ["Fish feeder", "feeder"], ["Comedero", "feeder"], ["Aquarium", "fishtank"], ["Pecera", "fishtank"], ["Trimmer", "trimmer"],
+      // Must not be taken for one of them.
+      ["Aquarium light", "light"], ["Aquarium pump", "pump"], ["Propagation heat mat", "heater"], ["Clone light", "light"], ["Seedling light", "light"], ["Desktop", null], ["Laptop offline", null], ["Nutrient feeder", null], ["Remix", null], ["Compost bin", null],
+    ];
+    for (const [n, k] of list) expect(guessLoad(n), n).toBe(k);
+  });
   it("reads the water: bare numbers get their name, missing sensors say so", () => {
     const e = read(SETUPS.rdwc()).devices.filter((d) => d.kind === "water");
     expect(e.map((d) => d.value)).toEqual(["pH 5.9", "1.8 mS/cm", "19.5 °C", "Level 76 %"]);

@@ -148,6 +148,9 @@ persist.ts       card_options "tent3d:<card_id>" + localStorage; first start fro
 equipment.ts     which devices exist, their state, alerts and rows (states only, one indexed pass);
                  `absent`: the controller has the port but nothing hangs on it
 guess.ts         what an outlet feeds, from its name (six languages)
+catalog.ts       pure: every kind of device, the looks it comes in, the floor each takes, where it goes by
+                 itself (on the floor, by the tank, on its rim, on a wall, hung …) and where hoses join it
+names.ts         what kinds, looks and plants are called, and the menus they stand in
 layout.ts        pure: Spec = every item with its place, size and links; free floor, light and filter size
 duct.ts          pure: the way of the exhaust duct from its fan to the end the user placed, and its tube
 routes.ts        pure: the way of every hose, pipe and cable: right angles, in lanes, along walls and aisles
@@ -155,19 +158,34 @@ decor.ts         pure: holidays, which one a date and a country call for, size o
 orbit.ts         framing; the camera maths, gestures and full screen are the PPFD card's modules
 engine.ts        renderer, frames on demand, live values, picking, dragging, lights and shadows,
                  detail steps for slow devices, lost contexts, clean-up
-kit.ts           shared materials + textures, primitives merged into one mesh per material
+kit.ts           shared materials + textures, primitives merged into one mesh per material (plants also with
+                 a colour per vertex: the light each leaf gets); greens.ts paints leaves and husks
 part.ts          the contract of a model: group, set(devices), tick(frame), busy()
 labels.ts        pure placement (never overlapping) + leader lines + the HTML layer
 settings-tab.ts  the Settings tab;  card.ts the element (tabs, details, arranging, saving)
 models/          shapes (turned parts, wires, guards, propellers, louvres: what the others are made of), tent,
-                 plants, pots, light, fans, air (exhaust, duct), devices, control (panel, strips, sensors),
+                 plants (the flowering one; foliage: its leaves, limbs and flowers; species: all others), pots,
+                 light, fans, air (exhaust, duct), devices (the usual looks; climate, gear, garden: all others;
+                 cabinet: what their cases have in common), co2, control (panel, strips, sensors),
                  water (tank, all lines), hydro (buckets, cups, channels, flood table, raft, mist box),
                  flow (the shader of running water), decor + festive (holiday decorations)
 ```
 
-The end of an exhaust duct is an item of its own (`duct:<fan>`, `Item.of`, `tied` while it still goes along
-with its fan); its part gets `follow(place)` whenever the fan moves. Clip fans look for the nearest pole
+The end of a duct is an item of its own (`duct:<fan>`, or `duct:<machine>:in` / `:out` for the collars a look
+has in the catalog; `Item.of`, `tied` while it still goes along with its machine); its part gets `follow(place)`
+whenever that moves. Clip fans look for the nearest pole
 (`poleNear`) and lights for the bars above them (`hooksOn`) each time they are placed.
+
+Every plant is drawn twice from the same random numbers (`Kit.far`): simply, with every part in its place but
+made of a few faces, and in full. The full drawing is made and shown when the camera is so close that the
+difference can be seen (`engine.focus()`, `Part.close`); the shadow is always that of the simple one, which then
+lies in a layer that only the sun looks at (`SHADE_LAYER`).
+
+To add a look of a device: its entry in `CATALOG` (`catalog.ts`), its drawing in `models/climate.ts`, `gear.ts`
+or `garden.ts` (a `Draw`: what is built with the kit, plus its lamp, rotors, mist, bubbles, cords …), its name in
+`names.ts` and the languages. The tests then check it by themselves. A new kind also goes into `LOAD_KINDS`
+(`settings.ts`), `loadGroups()` and, if its name gives it away, `guess.ts`. A plant: `PLANT_KINDS`, `SPECIES`
+(`models/species.ts`), `plantName()` and `plantGroups()`.
 
 Growing systems (`plants.system`): `pots` and `valve` stand on their own, `dwc` / `rdwc` are buckets,
 `nft`, `flood`, `raft` and `aero` add one item "bed" that the plants share. `layout.ts` decides the
@@ -184,10 +202,12 @@ model (`Item.build` decides). Geometry is centimetres (`root` scales to metres),
 and converted once (`srgb()`). Everything built is disposed; each attach gets a new canvas because a
 given-back WebGL context cannot be used again.
 
-Tests: `test/unit/tent3d/` (settings, discovery, layout, routes, duct, and `fans`: every model is finite,
-faces outwards and is not too heavy), `test/component/tent3d/` with the real
+Tests: `test/unit/tent3d/` (settings, discovery, layout, routes, duct, names, and `fans` / `models`: every look
+of every device and every plant is finite, faces outwards, keeps to its floor and is not too heavy),
+`test/component/tent3d/` with the real
 three.min.js and a renderer that draws nothing (`test/harness/real-three.ts` counts what is not
-disposed): `card` (life cycle, saving, arranging), `tab` (inside the tent card), `hostile` (damaged
+disposed): `card` (life cycle, saving, arranging), `choose` (models, plants, CO₂, ducts, a finger on the sliders),
+`close` (the two drawings of a plant), `tab` (inside the tent card), `hostile` (damaged
 states, older Home Assistant), `decor` (every holiday on every installation) and `drift` (after a
 random life of changes the picture must equal a freshly opened one;
 `LIVES=400 npx vitest run test/component/tent3d/drift.test.ts` for more).

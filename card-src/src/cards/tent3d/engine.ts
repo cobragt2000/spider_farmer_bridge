@@ -15,13 +15,14 @@ import { disposeTree, Kit, Materials, srgb, type Three } from "./kit";
 import { LabelLayer, type LabelText } from "./labels";
 import { ductHome, PUMPS, type Item, type Link, type Spec } from "./layout";
 import { buildBlower, buildDuct } from "./models/air";
+import { buildGas, buildRing } from "./models/co2";
 import { buildCamera, buildPanel, buildSensor, buildStation, buildStrip } from "./models/control";
 import { buildDecor, buildPiece, dress, wears, type DecorPart } from "./models/decor";
 import { buildFan, type FanPart } from "./models/fans";
 import { buildDevice } from "./models/devices";
 import { buildBed } from "./models/hydro";
 import { buildLight, type LightPart } from "./models/light";
-import { buildPot, PlantCache } from "./models/plants";
+import { buildPot, PlantCache, SHADE_LAYER } from "./models/plants";
 import { buildTent, type TentPart } from "./models/tent";
 import { buildLinks, buildTank, type Links } from "./models/water";
 import { boxOf, presetView } from "./orbit";
@@ -51,6 +52,10 @@ const MOUSE_REACH = 5, TOUCH_REACH = 12;
 const PICK_AROUND: readonly (readonly [number, number])[] = [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]];
 /** A line of sight flatter than this does not say where on the floor something is. */
 const MIN_SLOPE = 0.12;
+/** From how many pixels a centimetre on a plant is drawn in full; where they are finer (phones), from half as many again. */
+const CLOSE = 4.2;
+/** Time a frame may spend on making the full drawings of plants (ms); the rest follow in the next ones. */
+const MAKE_MS = 6;
 /** Detail steps: 0 full, 1 no antialias pixels, 2 no shadows, 3 simple models at 15 fps. */
 type Step = 0 | 1 | 2 | 3;
 
@@ -102,6 +107,9 @@ export class TentEngine {
   lost = false;
   private drag: { id: string; pid: number; dx: number; dz: number; y: number; moved: boolean; start: Place; flat: boolean } | null = null;
   private linksDirty = false;
+  /** Counts how often something was put somewhere, and what the labels were last laid out for. */
+  private moves = 0;
+  private laidOut = "";
   private readonly calm: boolean;
   private readonly controls: PpfdControls;
 
@@ -144,6 +152,9 @@ export class TentEngine {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFSoftShadowMap;
     renderer.shadowMap.autoUpdate = false;
+    // The sun also sees the simple drawing of plants that are shown in full: it casts their shadow.
+    const shadows = renderer.shadowMap, cast = shadows.render;
+    shadows.render = (lights, scene, camera) => { camera.layers.enable(SHADE_LAYER); cast.call(shadows, lights, scene, camera); camera.layers.disable(SHADE_LAYER); };
     this.M = new Materials(T);
     this.plants = new PlantCache(T, this.M);
     this.labels = new LabelLayer(overlay);
@@ -213,7 +224,7 @@ export class TentEngine {
     try { if (!this.gone()) this.renderer.forceContextLoss(); } catch { /* not supported */ }
     c.remove();
     this.pickables = [];
-    this.framedKey = "";
+    this.framedKey = ""; this.laidOut = "";
     this.T = null;
   }
 
@@ -317,7 +328,7 @@ export class TentEngine {
     this.relink();
     if (this.selected && !ids.has(this.selected)) this.selected = null;
     this.live();
-    const fk = `${geo}|${spec.items.map((i) => i.id + (i.model ?? "")).join()}`;
+    const fk = `${geo}|${spec.items.map((i) => [i.id, i.model, i.look, i.gas?.bottles, i.gas?.kg].join(":")).join()}`;
     if (this.framedKey !== fk) {
       this.framedKey = fk;
       if (!this.touched) { this.move = null; this.orbit = presetView(this.mode, spec, this.screen); }
@@ -376,8 +387,9 @@ export class TentEngine {
       case "camera": return buildCamera(c);
       case "tank": return buildTank(c);
       case "bed": return buildBed(c);
+      case "ring": return buildRing(c);
       case "decor": return buildPiece(c);
-      default: return buildDevice(c);
+      default: return item.gas ? buildGas(c) : buildDevice(c);
     }
   }
   private drop(id: string): void {
@@ -389,6 +401,7 @@ export class TentEngine {
     disposeTree(b.part.group, this.M);
   }
   private position(b: Built, p: Place): void {
+    this.moves++;
     b.part.group.position.set(p.x, p.y, p.z);
     b.part.group.rotation.y = p.ry;
     b.part.moved?.(p);
@@ -487,6 +500,7 @@ export class TentEngine {
       s.intensity = (g * 1.05) / Math.sqrt(n);
     });
     const lit = n ? sum / n : 0;
+    this.M.glow(lit);
     this.hemi.intensity = (this.opt.dark ? 0.3 : 0.45) + lit * 0.16;
     this.key.intensity = 0.5 + lit * 0.05;
   }
@@ -539,6 +553,7 @@ export class TentEngine {
   pick(x: number, y: number, reach = 0): { id: string; y: number } | null {
     if (!this.T) return null;
     const ray = new this.T.Raycaster();
+    ray.layers.enable(SHADE_LAYER);
     this.syncCamera();
     this.cam.updateMatrixWorld(); this.root.updateMatrixWorld(true);
     for (const [i, k] of reach ? PICK_AROUND : [[0, 0]]) {
@@ -619,7 +634,7 @@ export class TentEngine {
     if (!b) return;
     b.item = { ...b.item, place: p };
     this.position(b, p);
-    for (const q of this.built.values()) if (q.item.of === id && q.item.tied) { q.item = { ...q.item, place: ductHome(p, this.spec!.tent) }; this.position(q, q.item.place); }
+    for (const q of this.built.values()) if (q.item.of === id && q.item.tied) { q.item = { ...q.item, place: ductHome(p, this.spec!.tent, q.item.mouth) }; this.position(q, q.item.place); }
     this.linksDirty = true;
     if (b.item.kind === "light") this.setupSpots();
     this.invalidate();
@@ -687,11 +702,23 @@ export class TentEngine {
     this.syncCamera();
     const eye = eyeOf(this.orbit);
     this.tent?.part.view(eye[0] * 100, eye[1] * 100, eye[2] * 100);
+    this.focus(eye);
     this.outline();
     if (t - this.lastShadow > 160 || this.drag) { this.lastShadow = t; this.renderer.shadowMap.needsUpdate = this.step < 2; }
     this.renderer.render(this.scene, this.cam);
     this.layoutLabels();
     this.measure(t);
+  }
+  /** Plants are drawn in full only from where the difference can be seen. */
+  private focus([ex, ey, ez]: readonly number[]): void {
+    const r = this.ratio(), px = (this.screen.h * r) / (2 * Math.tan((this.orbit.fov * Math.PI) / 360)) / Math.sqrt(Math.max(1, r)), t0 = now();
+    let more = false;
+    for (const { item: { place: p }, part: { close: c } } of this.built.values()) {
+      if (!c) continue;
+      const y = Math.max(p.y + c.from, Math.min(p.y + c.to, ey * 100)), d = Math.hypot(ex * 100 - p.x, ey * 100 - y, ez * 100 - p.z) - c.r;
+      if (!c.show(px > CLOSE * Math.max(1, d), now() - t0 < MAKE_MS)) more = true;
+    }
+    if (more) this.invalidate();
   }
   private syncCamera(): void {
     const eye = eyeOf(this.orbit), [near, far] = clipPlanes(this.orbit, this.box());
@@ -701,6 +728,10 @@ export class TentEngine {
     this.cam.updateProjectionMatrix();
   }
   private layoutLabels(): void {
+    // Nothing to do while the view, the texts and what they belong to stay as they are.
+    const o = this.orbit, key = [o.yaw, o.pitch, o.dist, o.fov, ...o.target, this.screen.w, this.screen.h, this.labels.version, this.moves].join();
+    if (key === this.laidOut) return;
+    this.laidOut = key;
     const b = basisOf(this.orbit);
     this.labels.layout((id) => {
       const x = this.built.get(id);

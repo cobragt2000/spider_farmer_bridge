@@ -32,6 +32,11 @@ export interface Part {
   busy?(): boolean;
   /** Water level 0…1 (null = not known). */
   level?(share: number | null): void;
+  /**
+   * It has a full drawing for when the camera is close. What it covers: from and to a height, `r` about
+   * its middle (cm). `show` is false when the full one has yet to be made and `make` is false.
+   */
+  close?: { from: number; to: number; r: number; show(on: boolean, make: boolean): boolean };
   /** After the item moved (y in cm). */
   moved?(place: Item["place"]): void;
   /** After it or the item it belongs to moved: where that one is. */

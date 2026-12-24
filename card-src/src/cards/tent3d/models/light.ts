@@ -77,6 +77,8 @@ export function fixture(k: Kit, leds: THREE.Material[], L: { span: number; len: 
   }
 }
 
+/** Steps round the beam. */
+const SIDES = 48;
 export function buildLight(c: BuildCtx): LightPart {
   const { T, M, tent } = c, L = c.item.light!;
   const led = M.lamp();
@@ -86,12 +88,17 @@ export function buildLight(c: BuildCtx): LightPart {
   const group = new T.Group(), k = c.kit();
   fixture(new Local(k, turned), [led], { span, len, bars: L.bars }); k.build(group);
   const ropes = new T.Group(); group.add(ropes);
-  const haze = new T.MeshBasicMaterial({ color: srgb(T, 0xffe2b0), transparent: true, opacity: 0, depthWrite: false, vertexColors: true, side: T.DoubleSide, blending: T.AdditiveBlending });
+  // The beam fades towards the floor and where its side is seen edge-on, so it has no outline.
+  const strength = { value: 0 }, haze = new T.ShaderMaterial({
+    uniforms: { tint: { value: srgb(T, 0xffe2b0) }, strength }, transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending,
+    vertexShader: "varying vec3 vN; varying vec3 vP; varying float vUp; void main() { vec4 p = modelViewMatrix * vec4(position, 1.0); vN = normalMatrix * normal; vP = -p.xyz; vUp = uv.y; gl_Position = projectionMatrix * p; }",
+    fragmentShader: "uniform vec3 tint; uniform float strength; varying vec3 vN; varying vec3 vP; varying float vUp; void main() { float f = abs(dot(normalize(vN), normalize(vP))); gl_FragColor = vec4(tint, strength * pow(f, 1.8) * vUp * vUp); }",
+  });
   const cone = new T.Mesh(new T.BufferGeometry(), haze);
   cone.userData.nopick = true; cone.renderOrder = 5;
   group.add(cone);
   const dim = new Eased(0, 4);
-  const paint = (): void => { led.emissiveIntensity = dim.v * 1.6; haze.opacity = dim.v * 0.13; cone.visible = dim.v > 0.01; };
+  const paint = (): void => { led.emissiveIntensity = dim.v * 1.6; strength.value = dim.v * 0.2; cone.visible = dim.v > 0.01; };
   paint();
   let was = "";
   return {
@@ -110,18 +117,16 @@ export function buildLight(c: BuildCtx): LightPart {
       // The cone widens towards the floor but stays inside the tent.
       const drop = Math.max(6, p.y - 3), grow = 1 + Math.min(0.9, (drop / Math.max(30, long)) * 0.45);
       const hx = Math.min(tent.w / 2 - Math.abs(p.x) * 0.6, (L.w / 2) * grow), hz = Math.min(tent.d / 2 - Math.abs(p.z) * 0.6, (L.l / 2) * grow);
-      const a: Vec[] = [[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1]], v2: number[] = [];
-      for (let i = 0; i < 4; i++) {
-        const m = a[i], n = a[(i + 1) % 4];
-        const t0 = [m[0] * L.w * 0.47, 0, m[2] * L.l * 0.47], t1 = [n[0] * L.w * 0.47, 0, n[2] * L.l * 0.47];
-        const b0 = [m[0] * Math.max(5, hx), -drop, m[2] * Math.max(5, hz)], b1 = [n[0] * Math.max(5, hx), -drop, n[2] * Math.max(5, hz)];
-        v2.push(...t0, ...b0, ...b1, ...t0, ...b1, ...t1);
+      // A rectangle with round corners at the fixture, a wider one below.
+      const pos: number[] = [], uv: number[] = [], idx: number[] = [], round = (v: number): number => Math.sign(v) * Math.abs(v) ** 0.45;
+      for (let i = 0; i <= SIDES; i++) {
+        const a = (i / SIDES) * Math.PI * 2, x = round(Math.cos(a)), z = round(Math.sin(a));
+        pos.push(x * L.w * 0.47, 0, z * L.l * 0.47, x * Math.max(5, hx), -drop, z * Math.max(5, hz)); uv.push(i / SIDES, 1, i / SIDES, 0);
+        if (i < SIDES) { const q = i * 2; idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); }
       }
       cone.geometry.dispose();
-      cone.geometry = new T.BufferGeometry();
-      cone.geometry.setAttribute("position", new T.Float32BufferAttribute(v2, 3));
-      // Strong at the fixture, gone near the floor (vertex order: top, low, low, top, low, top).
-      cone.geometry.setAttribute("color", new T.Float32BufferAttribute(Array.from({ length: 4 }, () => [1, 0, 0, 1, 0, 1]).flat().flatMap((q) => [1, 1, 1, q]), 4));
+      const g = (cone.geometry = new T.BufferGeometry()) as THREE.BufferGeometry;
+      g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
     },
     dispose() { (haze as THREE.Material).dispose(); },
   };

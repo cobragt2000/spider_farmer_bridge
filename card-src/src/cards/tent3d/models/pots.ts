@@ -75,9 +75,10 @@ function fabric(k: Kit, p: PotSpec, seg: number, low: boolean): void {
 
 /** Earth in a pot of radius `r`: uneven, and a little higher around the stem. */
 function earth(k: Kit, m: string, r: number, y: number, n: number, seg: number): void {
-  const rows = [0, 1, 2, 3, 4, 5];
-  band(k, m, rows.map(() => y), (_a, _y, i) => Math.max(0.02, (r * i) / 5), seg, 4, r / 9,
-    (a, i) => r * 0.06 * (1 - i / 5) ** 1.5 + (i > 0 && i < 5 ? r * 0.018 * (Math.sin(a * 5 + i * 1.9 + n) + 0.7 * Math.sin(a * 9 - i * 3.3)) : 0));
+  // From the wall inwards, so that it is seen from above.
+  const rows = [5, 4, 3, 2, 1, 0];
+  band(k, m, rows.map(() => y), (_a, _y, q) => Math.max(0.02, (r * rows[q]) / 5), seg, 4, r / 9,
+    (a, q) => { const i = rows[q]; return r * 0.06 * (1 - i / 5) ** 1.5 + (i > 0 && i < 5 ? r * 0.018 * (Math.sin(a * 5 + i * 1.9 + n) + 0.7 * Math.sin(a * 9 - i * 3.3)) : 0); });
 }
 
 /** The pot of a plant in soil (or its block), filled up to `soilY`. */

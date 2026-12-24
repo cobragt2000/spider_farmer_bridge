@@ -2,9 +2,18 @@
 // PPFD card's camera module; here the framed volume is the tent plus what stands
 // around it. Metres.
 import { centreOf, fitOrbit, PITCH_MAX, PRESET_FOV, type Orbit, type SceneBox, type Screen, type Vec3, type ViewMode } from "../ppfd/camera";
-import type { Item, Spec } from "./layout";
+import { sizeOf, type Item, type Spec } from "./layout";
+import { gasSize } from "./models/co2";
 
+/** How far things reach to the sides and up (cm). */
 const REACH: Partial<Record<Item["kind"], [number, number]>> = { tank: [34, 60], bed: [10, 20], strip: [30, 12], station: [10, 20], device: [22, 62], panel: [10, 8], fan: [12, 12] };
+
+function reach(it: Item): [number, number] | undefined {
+  if (it.decor) return [Math.max(it.decor.w, it.decor.d) / 2, it.decor.h];
+  if (it.gas) { const { foot, top } = gasSize(it.gas); return [Math.max(...foot) / 2, top]; }
+  const usual = REACH[it.kind];
+  return usual && it.kind === "device" && it.model ? [Math.max(usual[0], ...sizeOf(it.model, it.look).map((v) => v / 2)), usual[1]] : usual;
+}
 
 export function boxOf(spec: Spec): SceneBox {
   const { w, d, h } = spec.tent;
@@ -24,7 +33,7 @@ export function framed(spec: Spec, mode: ViewMode): Vec3[] {
       const { x, y, z } = it.place, near = (v: number, half: number): number => Math.max(-half - 120, Math.min(half + 120, v));
       pts.push([near(x, w / 2) / 100, mode === "top" ? 0 : y / 100, near(z, d / 2) / 100]);
     }
-    const r: [number, number] | undefined = it.decor ? [Math.max(it.decor.w, it.decor.d) / 2, it.decor.h] : REACH[it.kind];
+    const r = reach(it);
     if (!r) continue;
     const { x, y, z } = it.place;
     // Something parked far away must not shrink the tent to a dot.

@@ -49,6 +49,8 @@ interface Tag { el: HTMLDivElement; key: string; w: number; h: number; text: Lab
 export class LabelLayer {
   private readonly tags = new Map<string, Tag>();
   compact = false;
+  /** Goes up with every text that came, went or changed: the labels have to be laid out again. */
+  version = 0;
   private readonly lines = document.createElementNS("http://www.w3.org/2000/svg", "path");
   constructor(private readonly host: HTMLElement) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -60,7 +62,7 @@ export class LabelLayer {
 
   set(id: string, text: LabelText | null): void {
     let t = this.tags.get(id);
-    if (!text) { if (t) { t.el.remove(); this.tags.delete(id); } return; }
+    if (!text) { if (t) { t.el.remove(); this.tags.delete(id); this.version++; } return; }
     if (!t) {
       const el = document.createElement("div");
       el.className = "lb";
@@ -71,7 +73,7 @@ export class LabelLayer {
     t.text = text;
     const key = JSON.stringify([text.name, text.value, text.tone, text.more, this.compact]);
     if (key === t.key) return;
-    t.key = key; t.w = 0;
+    t.key = key; t.w = 0; this.version++;
     t.el.className = `lb ${text.tone}${this.compact ? " sm" : ""}${t.shown ? " in" : ""}`;
     t.el.textContent = "";
     const add = (cls: string, s: string): void => { const e = document.createElement("span"); e.className = cls; e.textContent = s; t!.el.appendChild(e); };

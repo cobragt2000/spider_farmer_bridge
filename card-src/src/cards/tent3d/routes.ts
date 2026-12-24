@@ -7,7 +7,9 @@
 // behind the row -> up the pot's back. The lanes are ordered by where the lines go
 // (front row first), so in the standard layout no line crosses another.
 // Cables: from the strip around the back of the tent, or along the edges inside.
-import { FOOT, tankSize, type Item, type Link, type P3, type Spec } from "./layout";
+import { lookInfo } from "./catalog";
+import { FOOT, sizeOf, tankSize, type Item, type Link, type P3, type Spec } from "./layout";
+import { gasSize } from "./models/co2";
 import { isStanding, plugOf } from "./models/fans";
 
 export interface Route { link: Link; pts: P3[] }
@@ -21,7 +23,7 @@ const turned = (i: Item, x: number, z: number): [number, number] => { const c = 
 /** Floor an item covers, as a box along the axes. */
 export function footOf(i: Item): Foot | null {
   let size: [number, number];
-  if (i.tank) { const t = tankSize(i.tank); size = [t.w, t.d]; } else if (i.kind === "pot") { const q = i.pot!; if (q.site === "cup") return null; const r = (q.r + q.tray) * 2; size = [r, r]; } else if (i.kind === "device" && i.model !== "light") size = FOOT[i.model!] ?? FOOT.other;
+  if (i.tank) { const t = tankSize(i.tank); size = [t.w, t.d]; } else if (i.gas) size = gasSize(i.gas).foot; else if (i.kind === "pot") { const q = i.pot!; if (q.site === "cup") return null; const r = (q.r + q.tray) * 2; size = [r, r]; } else if (i.kind === "device" && i.model !== "light") size = sizeOf(i.model!, i.look);
   else if (i.kind === "strip" || i.kind === "station") size = FOOT[i.kind];
   else if (i.kind === "fan" && isStanding(i.fan)) size = FOOT[i.fan];
   else return null;
@@ -54,13 +56,15 @@ const sideOf = (w: number, d: number, x: number, z: number): number => {
 function hoses(spec: Spec, at: Map<string, Item>): Route[] {
   const { w, d } = spec.tent, out: Route[] = [], walls: Line[][] = [[], [], [], []];
   const bed = at.get("bed")?.bed;
+  let over = 0;
   for (const link of spec.links) {
     if (link.kind === "cable") continue;
     const a = at.get(link.from), b = at.get(link.to);
     if (!b || (!a && link.from !== "tray")) continue;
     if (a?.pot && b.pot) { const p = betweenPots(a, b, link.low ?? 6); if (p) out.push({ link, pts: p }); continue; }
+    if (b.ring) { if (a?.gas) out.push({ link, pts: toRing(a, b, w, d) }); continue; }
     const back = b.kind === "tank" && (!a || a.kind === "pot" || a.kind === "bed"), src = back ? b : a!, goal = back ? a : b;
-    if (goal && goal.kind !== "pot" && goal.kind !== "bed") { out.push(...beside(link, a!, b)); continue; }
+    if (goal && goal.kind !== "pot" && goal.kind !== "bed") { out.push(...beside(link, a!, b, portsOf(a!) ?? portsOf(b) ? over++ : 0, [w, d])); continue; }
     const side = sideOf(w, d, src.place.x, src.place.z), f = frameOf(w, d, side), key = `${link.device}|${link.kind}`;
     let line = walls[side].find((l) => l.key === key && l.back === back);
     if (!line) walls[side].push((line = { key, src, back, kind: link.kind, goals: [] }));
@@ -130,18 +134,43 @@ function betweenPots(a: Item, b: Item, low: number): P3[] | null {
   return [[a.place.x + (dx / len) * p, a.place.y + low, a.place.z + (dz / len) * p], [b.place.x - (dx / len) * q, b.place.y + low, b.place.z - (dz / len) * q]];
 }
 
-/** Between the tank and what stands around it. */
-function beside(link: Link, a: Item, b: Item): Route[] {
+/** From the flow meter down to the floor, into the tent at the nearest pole, up that pole and over to the ring. */
+function toRing(a: Item, b: Item, w: number, d: number): P3[] {
+  const o = gasSize(a.gas!).out, [x, z] = turned(a, o[0], o[2]), [ex, ez] = turned(a, o[0] + 3, o[2]), f = frameOf(w, d, sideOf(w, d, a.place.x, a.place.z)), y = b.place.y, R = b.ring!;
+  const s = f.s(ex, ez), q = f.q(ex, ez), pole = (f.span - 3.6) * Math.sign(q || 1), lane = 3.6 - f.half, half = (f.lateral ? R.w : R.d) / 2, side = (f.lateral ? R.d : R.w) / 2;
+  const outside = Math.min(s, -f.half - 5), into = Math.max(-side * 0.5, Math.min(side * 0.5, pole));
+  return [[x, a.place.y + o[1], z], [ex, a.place.y + o[1], ez], f.at(s, q, 0.6), f.at(outside, q, 0.6), f.at(outside, pole, 0.6), f.at(lane, pole, 0.6), f.at(lane, pole, y), f.at(lane, into, y), f.at(-half, into, y)];
+}
+
+/** Where hoses to the tank leave a device. */
+const portsOf = (i: Item): readonly P3[] | undefined => (i.model ? lookInfo(i.model, i.look ?? "")?.ports : undefined);
+/** Between the tank and what stands around it. `lane`: how many devices have their hoses there already. */
+function beside(link: Link, a: Item, b: Item, lane: number, [w, d]: [number, number]): Route[] {
   const tank = a.tank ? a : b, dev = a.tank ? b : a, t = tankSize(tank.tank!), T = tank.place, p = dev.place, top = T.y + t.h + 6;
   const x = clamp(p.x, T.x - t.w / 2 + 4, T.x + t.w / 2 - 4), z = clamp(p.z, T.z - t.d / 2 + 4, T.z + t.d / 2 - 4);
-  if (dev.model === "chiller") {
-    const to = T.x + Math.sign(p.x - T.x || -1) * t.w * 0.22, high = Math.max(top, p.y + 44);
-    return [6, -6].map((k) => {
-      const [cx, cz] = turned(dev, 6, k), into = clamp(cz, T.z - t.d / 2 + 4, T.z + t.d / 2 - 4), pts: P3[] = [[cx, p.y + 39, cz], [cx, high, cz], [to, high, cz], [to, high, into], [to, T.y + t.h * 0.55, into]];
-      return { link, pts: k > 0 ? pts.reverse() : pts };
+  const ports = portsOf(dev);
+  if (ports) {
+    // Up, over the rim and into the water; each further device a step higher, so that the lines run side by side.
+    const deep = T.y + t.h * 0.55, spots = ports.map(([px, , pz]) => turned(dev, px, pz)), level = (z: number): number => clamp(z, T.z - t.d / 2 + 4, T.z + t.d / 2 - 4);
+    // Far away, or with the tent in between: down to the floor, around the tent and up the tank's side.
+    const tent: Foot = { x: 0, z: 0, w, d }, last = spots[0][1];
+    if (Math.abs(p.x - T.x) > 190 || crosses([p.x, last], [T.x, last], tent) || crosses([T.x, last], [T.x, T.z], tent)) {
+      const dir = Math.sign(T.x - p.x) || -1, dev0 = footOf(dev), half = dev0 ? dev0.w / 2 : 12;
+      return ports.map(([, py], k) => {
+        const n = lane * 2 + k, [cx, cz] = spots[k], ring = new Ring(w, d, 7 + n * LANE), y0 = p.y + py, out = p.x + dir * (half + 2.4 + k * LANE), away = Math.sign(-T.x) || 1;
+        const tz = T.z + (k - (ports.length - 1) / 2) * 6 - t.d * 0.2, side = T.x + away * (t.w / 2 + 2.4 + n * LANE), rim = Math.max(top, 14) + n * 0.8, from: P2 = [out, cz], a0 = ring.on(...from), b0 = ring.on(side, tz);
+        const pts: P3[] = [[cx, y0, cz], [cx, y0 + 5, cz], [out, y0 + 5, cz], ...([from, a0, ...ring.between(a0, b0), b0, [side, tz]] as P2[]).map(([x, z]): P3 => [x, HOSE_Y, z]), [side, rim, tz], [T.x + away * t.w * 0.2, rim, tz], [T.x + away * t.w * 0.2, deep, tz]];
+        return { link, pts: ports.length > 1 && !k ? pts.reverse() : pts };
+      });
+    }
+    return ports.map(([, py], k) => {
+      const [cx, cz] = spots[k], twin = spots.findIndex((q) => Math.abs(q[1] - cz) < LANE), high = Math.max(top, p.y + py + 5) + (lane * 2 + (k > twin ? 1 : 0)) * LANE;
+      const side = Math.sign(cx - T.x || -1), to = T.x + side * Math.max(-t.w * 0.3, t.w * 0.22 - (lane * 2 + (k > twin ? 1 : 0)) * LANE), into = level(cz);
+      const pts: P3[] = Math.abs(cx - T.x) < t.w / 2 - 3 ? [[cx, p.y + py, cz], [cx, high, cz], [cx, high, T.z + (k - (ports.length - 1) / 2) * 6], [cx, deep, T.z + (k - (ports.length - 1) / 2) * 6]] : [[cx, p.y + py, cz], [cx, high, cz], [to, high, cz], [to, high, into], [to, deep, into]];
+      // Of two hoses the first brings the water.
+      return { link, pts: ports.length > 1 && !k ? pts.reverse() : pts };
     });
   }
-  if (dev.model === "doser") return [{ link, pts: [[p.x, p.y + 20, p.z - 3], [p.x, top, p.z - 3], [p.x, top, T.z], [x, top, T.z], [x, T.y + t.h * 0.55, T.z]] }];
   // Pumps and air pumps: straight back to the tank's front when they stand before it.
   const before = p.z > T.z + t.d / 2, air = dev.model === "airpump", y = p.y + (air ? 4.6 : 5.4);
   let pts: P3[];

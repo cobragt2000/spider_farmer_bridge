@@ -33,6 +33,29 @@ export function wires(T: Three, paths: Vec[][], r: number, sides: number): THREE
   return g;
 }
 
+/** A round tube along the points `mid` (x, y, z of one after the other), `r(i)` thick at each; `u(i)` is its place along the texture. */
+export function sweep(T: Three, mid: ArrayLike<number>, r: (i: number) => number, sides: number, u: (i: number) => number): THREE.BufferGeometry {
+  const steps = mid.length / 3 - 1, row = sides + 1, count = (steps + 1) * row, pos = new Float32Array(count * 3), nor = new Float32Array(count * 3), uv = new Float32Array(count * 2), idx = new Uint16Array(steps * sides * 6);
+  // A frame that goes along without twisting: n and b across the tube, t along it.
+  let nx = 0, ny = 0, nz = 0, o = 0, q = 0;
+  for (let i = 0; i <= steps; i++) {
+    const p = Math.max(0, i - 1) * 3, f = Math.min(steps, i + 1) * 3; let tx = mid[f] - mid[p], ty = mid[f + 1] - mid[p + 1], tz = mid[f + 2] - mid[p + 2], l = Math.hypot(tx, ty, tz) || 1; tx /= l; ty /= l; tz /= l;
+    if (!i) { if (Math.abs(tx) < 0.7) nx = 1; else nz = 1; }
+    let w = nx * tx + ny * ty + nz * tz; nx -= tx * w; ny -= ty * w; nz -= tz * w; l = Math.hypot(nx, ny, nz);
+    if (l < 1e-4) { [nx, ny, nz] = Math.abs(ty) < 0.7 ? [0, 1, 0] : [0, 0, 1]; w = nx * tx + ny * ty + nz * tz; nx -= tx * w; ny -= ty * w; nz -= tz * w; l = Math.hypot(nx, ny, nz); }
+    nx /= l; ny /= l; nz /= l;
+    const bx = ty * nz - tz * ny, by = tz * nx - tx * nz, bz = tx * ny - ty * nx, thick = r(i), along = u(i);
+    for (let j = 0; j <= sides; j++, o++) {
+      const a = (j / sides) * TAU, s = Math.sin(a), c = -Math.cos(a), x = c * nx + s * bx, y = c * ny + s * by, z = c * nz + s * bz;
+      nor[o * 3] = x; nor[o * 3 + 1] = y; nor[o * 3 + 2] = z; pos[o * 3] = mid[i * 3] + x * thick; pos[o * 3 + 1] = mid[i * 3 + 1] + y * thick; pos[o * 3 + 2] = mid[i * 3 + 2] + z * thick; uv[o * 2] = along; uv[o * 2 + 1] = j / sides;
+      if (i && j) { const d = o - 1, e = d - row; idx[q++] = e; idx[q++] = d; idx[q++] = e + 1; idx[q++] = d; idx[q++] = o; idx[q++] = e + 1; }
+    }
+  }
+  const g = new T.BufferGeometry();
+  g.setAttribute("position", new T.BufferAttribute(pos, 3)); g.setAttribute("normal", new T.BufferAttribute(nor, 3)); g.setAttribute("uv", new T.BufferAttribute(uv, 2)); g.setIndex(new T.BufferAttribute(idx, 1));
+  return g;
+}
+
 /** A part turned round z: its outline as [z, radius], from the back to the front. */
 export function round(k: Kit, m: string, line: [number, number][], seg: number, at: Vec = [0, 0, 0]): void {
   k.add(m, new k.T.LatheGeometry(line.map(([z, r]) => new k.T.Vector2(r, z)), k.seg(seg)), k.matrix(at, [HALF, 0, 0]));
@@ -55,8 +78,8 @@ export function guard(k: Kit, m: string, g: Guard, low: boolean): void {
   k.add(m, wires(k.T, Array.from({ length: n }, (_, i) => Array.from({ length: seg + 1 }, (_, j): P3 => {
     const q = 1 - (1 - j / seg) ** 1.5, r = g.r0 + (g.r1 - g.r0) * q, a = (i / n) * TAU + g.curl * q;
     return [Math.cos(a) * r, Math.sin(a) * r, z(q)];
-  })), g.wire, low ? 3 : 4));
-  for (const q of low && g.rings.length > 4 ? g.rings.filter((_, i) => i % 2) : g.rings) k.add(m, new k.T.TorusGeometry(g.r0 + (g.r1 - g.r0) * q, g.wire * 1.15, low ? 3 : 5, g.round), k.matrix([0, 0, z(q)]));
+  })), g.wire, 3));
+  for (const q of low && g.rings.length > 4 ? g.rings.filter((_, i) => i % 2) : g.rings) k.add(m, new k.T.TorusGeometry(g.r0 + (g.r1 - g.r0) * q, g.wire * 1.15, 3, g.round), k.matrix([0, 0, z(q)]));
 }
 export interface Blade { r0: number; r1: number; chord: number; root: number; tip: number; sweep: number; cup: number }
 /** One twisted, cupped blade that points along x; the air goes to +z. */

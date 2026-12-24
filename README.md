@@ -221,8 +221,18 @@ strips and S-Stations — and shows one model for each thing that is really ther
   bends and leaves the tent there
 - **Heater, humidifier, dehumidifier** with their state and alerts (tank empty / full)
 - **Soil probes** in their pots, air and PPFD sensors with their readings, and the panel's own screen
-- **Whatever is plugged into your outlets** — pumps, heaters, AC, CO2, purifiers, air pumps, fans …
-  — recognised by the outlet's name and mode, or chosen by you
+- **Whatever is plugged into your outlets**, recognised by the outlet's name and mode, or chosen by
+  you from 40 kinds of devices in about a hundred models: climate and air, water and hydroponics, fish
+  (aquaponics), living soil, seedlings, control and safety, harvest. A heater can be a ceramic one, an
+  oil radiator or a heat mat; an air conditioner a portable one, a split on the wall or one in a
+  window. The ends of the two ducts of a dehumidifier are dragged to where yours go
+- **The CO₂ supply**: one to four cylinders in their rack, regulator, valve and flow meter, and the
+  ring over the plants. The gas flows while the valve is open, the card tells how long it lasts, and
+  warns when the tent holds too much
+- **Plants that look like yours**: six varieties of the flowering plant (hybrid, indica, sativa,
+  purple, white, autoflowering), free-growing or topped under a net, and seventeen others, from
+  tomatoes, peppers and strawberries to basil, orchids and mushrooms. Single pots can hold a plant of
+  their own
 - **Watering**: the tank, each pump and the hoses to the plants it waters; water runs while the pump does
 - **Hydroponics too**: bubble buckets (DWC), connected buckets (RDWC), channels (NFT), flood tables,
   floating rafts, mist boxes (aeroponics) and self-filling pots — with their pipes, air lines, roots,
@@ -230,16 +240,22 @@ strips and S-Stations — and shows one model for each thing that is really ther
 - **Your water's pH, EC, temperature and level**, from any sensor in Home Assistant, plus water chillers
   and dosing pumps
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_09.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_09.jpg" width="400" alt="Tent in 3D — models of heaters, humidifiers, dehumidifiers, air conditioners, air purifiers and exhaust fans" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_10.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_10.jpg" width="260" alt="Tent in 3D — the plants: six varieties of the flowering plant and seventeen others" /></a>
+</p>
+
 **Two ways to use it.** As a tab of the main card: **Settings → Devices → Show 3D tab**. Or as a
 card of its own: add the *Spider Tent 3D Card* (no YAML needed).
 
 **Make it yours** on its *Settings* tab: tent size (presets from 60 × 60 to 300 × 300 cm, or any
-size), growing system, number and kind of plants, pots (fabric ones in black, beige or white), tray or table, net, which of the found devices are shown
-(ports with nothing plugged in are left out by themselves), light model and height, what each
-outlet feeds, which plants a pump waters, the water tank and its readings, and devices that are not from Spider
-Farmer (link any Home Assistant entity). With **Arrange** you drag every item to where it really
-stands. If you already use the PPFD card, its tent size and light are taken over. Settings are
-saved in the integration, so every phone and computer shows the same tent.
+size), growing system, number, kind and variety of plants, pots (fabric ones in black, beige or
+white), tray or table, net, which of the found devices are shown (ports with nothing plugged in are
+left out by themselves) and which model each of them is, light model and height, what each outlet
+feeds, which plants a pump waters, the CO₂ supply, the water tank and its readings, and devices that
+are not from Spider Farmer (link any Home Assistant entity). With **Arrange** you drag every item to
+where it really stands. If you already use the PPFD card, its tent size and light are taken over.
+Settings are saved in the integration, so every phone and computer shows the same tent.
 
 **Holiday decorations**, if you like (off by default): *Settings → Holiday decorations*. Choose
 New Year, Lunar New Year, Valentine's Day, St. Patrick's Day, Easter, Eid al-Fitr, Halloween, Day of
@@ -254,7 +270,9 @@ Tap an item for its values and to open it in Home Assistant. The card only looks
 switches anything**.
 
 It is made to be light on phones and tablets: it draws only while it is on screen and something
-moves, and *Quality: Automatic* lowers the detail by itself on a slow device.
+moves, plants are drawn in full detail only when you zoom in, and *Quality: Automatic* lowers the
+detail by itself on a slow device. Scrolling the settings with a finger never moves a slider by
+accident.
 
 ```yaml
 type: custom:spider-tent-3d-card

@@ -25,6 +25,16 @@ Each section below is ready to paste into the matching GitHub release.
   - **Your fans, your duct, your pots:** nine kinds of fans (clip fans hold on to the nearest pole by themselves),
     an exhaust duct in black, soundproof or silver that reaches to wherever you put its end, and fabric pots in
     black, beige or white.
+  - **About a hundred models of 40 kinds of devices** for outlets and for what you add by hand: heaters,
+    humidifiers, dehumidifiers, air conditioners (portable, split, window), purifiers, exhaust fans, pumps,
+    chillers, water heaters, dosing pumps, reverse osmosis, filters, fish tanks and their filters, worm bins,
+    compost tea, propagators, thermostats, a UPS, smoke detectors, drying nets and more. A dehumidifier with
+    two ducts stands beside the tent, and the end of each duct is dragged to where it really goes.
+  - **CO₂ supply:** cylinders, regulator, valve, flow meter and the ring over the plants. It shows whether the
+    valve is open, works out how long the gas lasts, and warns when the reading of the tent is too high.
+  - **23 plants:** six varieties of the flowering plant and seventeen vegetables, herbs and house plants, with
+    leaves, flowers and fruit of their own; single pots can hold another plant than the rest. They are drawn in
+    full only when you come close, so they cost no more than simpler ones.
   - **Yours to arrange:** tent size, plants, pots, table or tray, net, light model and height, water tank,
     devices of other brands, and **Arrange** to drag every item to its real place. Settings are stored per
     panel and shared by all your screens.

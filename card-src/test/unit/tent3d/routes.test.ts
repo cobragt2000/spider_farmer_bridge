@@ -84,6 +84,8 @@ describe("tent3d routes", () => {
       // A chiller has two hoses, there and back.
       for (const r of routes(s).filter((q) => at.get(q.link.from)?.model !== "chiller")) for (const [id, p] of [[r.link.from, r.pts[0]], [r.link.to, r.pts[r.pts.length - 1]]] as [string, P3][]) {
         const i = at.get(id); if (!i || i.kind === "bed") continue;
+        // The gas goes into the ring at its near edge, not at its middle.
+        if (i.ring) { expect(Math.abs(p[0] - i.place.x)).toBeLessThanOrEqual(i.ring.w / 2 + 1); expect(Math.abs(p[2] - i.place.z)).toBeLessThanOrEqual(i.ring.d / 2 + 1); expect(Math.abs(p[1] - i.place.y)).toBeLessThan(6); continue; }
         const f = footOf(i);
         if (f) { expect(Math.abs(p[0] - f.x), `${k} ${r.link.from}>${r.link.to}`).toBeLessThanOrEqual(f.w / 2 + 2.5); expect(Math.abs(p[2] - f.z), `${k} ${r.link.from}>${r.link.to}`).toBeLessThanOrEqual(f.d / 2 + 2.5); }
       }

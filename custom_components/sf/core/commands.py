@@ -237,6 +237,23 @@ def _release_light(module: str, ctx: BuildContext, *, level: int | None = None,
                       plan_active=bool(new_plan.get("enabled")))
 
 
+def _unless_free(released: BuildResult | None, module: str, ctx: BuildContext,
+                 **wanted: int) -> BuildResult | None:
+    """``released`` (see :func:`_release_light`), or None when the light takes an ordinary command.
+
+    A light that is out of the plan already can have been switched, dimmed or put in another mode
+    since, and the running stage does not show that: only when the light itself is as ``wanted``
+    there is nothing to do."""
+    if not isinstance(released, Unchanged):
+        return released
+    need = _need(ctx, module_key(module))
+    if need:
+        return need
+    blk = ctx.store.get(module_key(module))
+    have = blk.value if blk and isinstance(blk.value, dict) else {}
+    return released if all(have.get(k) == v for k, v in wanted.items()) else None
+
+
 def _light(module: str, subfield: str | None, value: str, ctx: BuildContext) -> BuildResult:
     if subfield is not None and subfield not in light.CONFIG_SUBFIELDS:
         return Refuse(RefusalReason.UNKNOWN_COMMAND, f"{module}/{subfield}")
@@ -244,7 +261,7 @@ def _light(module: str, subfield: str | None, value: str, ctx: BuildContext) -> 
     # A Manual pick on a plan-controlled light opts it OUT of the plan (its PPFD settings are kept),
     # so Manual sticks instead of the plan re-asserting PPFD on the next sync.
     if ctx.plan_active and subfield == "mode" and str(value) == "Manual":
-        released = _release_light(module, ctx)
+        released = _unless_free(_release_light(module, ctx), module, ctx, modeType=0)
         if released is not None:
             return released
     if ctx.plan_active and subfield is not None and not activation:
@@ -271,7 +288,9 @@ def _light(module: str, subfield: str | None, value: str, ctx: BuildContext) -> 
             state_on = onoff(cmd.get("state", "ON"))
             lvl = light_pct(cmd["brightness"], on_floor=state_on == 1)
             if lvl is not None:
-                released = _release_light(module, ctx, level=lvl, on=bool(state_on))
+                released = _unless_free(
+                    _release_light(module, ctx, level=lvl, on=bool(state_on)), module, ctx,
+                    mOnOff=state_on, **({"mLevel": lvl} if state_on else {}))
                 if released is not None:
                     return released
     block = _module_block(ctx, module)

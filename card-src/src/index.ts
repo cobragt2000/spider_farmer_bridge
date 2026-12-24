@@ -15,6 +15,8 @@ import { SpiderTimelapseCard } from "./cards/timelapse/card";
 import { SpiderTimelapseCardEditor } from "./cards/timelapse/editor";
 import { SpiderAiStatsCard } from "./cards/ai/card";
 import { SpiderAiStatsCardEditor } from "./cards/ai/editor";
+import { SpiderTent3dCard } from "./cards/tent3d/card";
+import { SpiderTent3dCardEditor } from "./cards/tent3d/editor";
 import { selfHeal } from "./self-heal";
 
 // Replaced with package.json's version by the build (rollup replace).
@@ -31,6 +33,8 @@ export const ELEMENTS: [string, CustomElementConstructor][] = [
   [tag("spider-farmer-card-editor"), SpiderFarmerCardEditor],
   [tag("spider-light-card"), SpiderLightCard],
   [tag("ppfd-3d-card"), SpiderPpfdCard],
+  [tag("spider-tent-3d-card"), SpiderTent3dCard],
+  [tag("spider-tent-3d-card-editor"), SpiderTent3dCardEditor],
 ];
 
 export function defineAll(): void {
@@ -54,6 +58,7 @@ export const PICKER: PickerEntry[] = [
   { type: tag("ppfd-3d-card"), name: "PPFD 3D Grow Light Card", description: "3D PPFD visualizer for Spider Farmer SE4500, SE5000, SF2000, SF7000 & G1000W", preview: true, documentationURL: DOCS },
   { type: tag("spider-timelapse-card"), name: "Spider Time-lapse Card", description: "Camera time-lapse for the Spider Farmer Bridge — capture, scrub, env overlay, export", preview: true, documentationURL: DOCS },
   { type: tag("spider-ai-card"), name: "Spider AI Climate Stats", description: "Adaptive-climate learning: confidence, per-metric response models, cross-coupling", preview: true, documentationURL: DOCS },
+  { type: tag("spider-tent-3d-card"), name: "Spider Tent 3D Card", description: "Your whole tent in 3D, live: lights, fans, climate, watering, probes and strips", preview: true, documentationURL: DOCS },
 ];
 
 const w = window as unknown as { customCards?: PickerEntry[] };

@@ -40,7 +40,10 @@
 // bridge → passerelle (product name Spider Farmer Bridge kept)
 // firmware → micrologiciel (backend) Wi-Fi, VPD, PPFD, DLI, EC, CO₂, units: unchanged
 
+import tent3d from "./tent3d";
+
 const table: Record<string, string> = {
+  ...tent3d,
  // ── Climate AI card ──
   "Failed:": "Échec :",
   "Clean learning data — start over?\n\nWipes ALL captured learning data and begins fresh from live capture. Saved learning profiles are kept and can be reloaded. This cannot be undone.": "Effacer les données d'apprentissage et repartir de zéro ?\n\nEfface TOUTES les données d'apprentissage capturées et repart à neuf depuis la capture en direct. Les profils d'apprentissage enregistrés sont conservés et peuvent être rechargés. Cette action est irréversible.",

@@ -43,6 +43,7 @@ export const TENT_OPTIONS = {
   soilKeep: spec("soil_keep", oneOf(["replace", "keep", "stats"] as const), "replace" as "replace" | "keep" | "stats", { cache: "soilKeep" }),
   showTimelapseTab: spec("timelapse_tab", bool01, false),
   showPpfdTab: spec("ppfd_tab", bool01, false, { cache: "showPpfdTab" }),
+  showTent3dTab: spec("tent3d_tab", bool01, false),
   showAiTab: spec("ai_tab", bool01, false, { cache: "showAiTab" }),
   showAiTile: spec("ai_tile", bool01, false, { cache: "showAiTile" }),
   showDeviceQuick: spec("device_quick", bool01, false, { cache: "showDeviceQuick" }),
@@ -116,6 +117,7 @@ export type TentStore = OptionsStore<TentOptions>;
  * olq_<slot>_<n> outlet quick-toggle snapshot (JSON)
  * dlq_<suffix> device quick-toggle snapshot (JSON {mode})
  * plan_templates planting-plan "My templates" (JSON)
+ * tent3d:<card_id> 3D tent card settings (JSON; tent3d_tab_<panel> for the tab)
  * ppfd:<card_id> embedded/standalone PPFD card settings (JSON; ppfd_tab_<panel> for the tab)
  */
 export const DYNAMIC_PREFIXES = ["outlet_name_", "oletdir_", "olq_", "dlq_"] as const;

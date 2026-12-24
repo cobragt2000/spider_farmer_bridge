@@ -42,6 +42,7 @@ import tent from "./tent";
 import tabs from "./tabs";
 import timelapse from "./timelapse";
 import dynamic from "./dynamic";
+import tent3d from "./tent3d";
 
-const pl: Record<string, string> = { ...dynamic, ...ai, ...lightPpfd, ...tent, ...tabs, ...timelapse };
+const pl: Record<string, string> = { ...dynamic, ...ai, ...lightPpfd, ...tent, ...tabs, ...timelapse, ...tent3d };
 export default pl;

@@ -1,7 +1,7 @@
-// Time-lapse, PPFD and Climate AI tabs: the standalone cards embedded and bound
+// Time-lapse, PPFD, 3D and Climate AI tabs: the standalone cards embedded and bound
 // to this card's panel.
 //
-// All three are created with document.createElement + setConfig (not by
+// All of them are created with document.createElement + setConfig (not by
 // handing the time-lapse card `.config=` in the template, which skips setConfig).
 
 import { html, nothing } from "lit";
@@ -21,6 +21,8 @@ interface CardEl extends HTMLElement {
 
 export class EmbeddedTabs implements TentModule {
   private ppfdEl?: CardEl;
+  private tent3dEl?: CardEl;
+  private tent3dKey = "";
   private aiEl?: CardEl;
   private tlEl?: CardEl;
   private tlCfgKey = "";
@@ -37,6 +39,8 @@ export class EmbeddedTabs implements TentModule {
     if (this.embedPanel !== this.ctx.panel) {
       this.embedPanel = this.ctx.panel;
       this.ppfdEl = undefined;
+      this.tent3dEl = undefined;
+      this.tent3dKey = "";
       this.aiEl = undefined;
       this.tlEl = undefined;
       this.tlCfgKey = "";
@@ -45,7 +49,7 @@ export class EmbeddedTabs implements TentModule {
 
   /** A hass update this card skipped: the embedded cards still get it. */
   passHass(): void {
-    for (const el of [this.ppfdEl, this.aiEl, this.tlEl]) if (el && el.isConnected) el.hass = this.ctx.hass;
+    for (const el of [this.ppfdEl, this.tent3dEl, this.aiEl, this.tlEl]) if (el && el.isConnected) el.hass = this.ctx.hass;
   }
 
   renderAi(): unknown {
@@ -73,6 +77,23 @@ export class EmbeddedTabs implements TentModule {
     }
     this.ppfdEl.hass = this.ctx.hass;
     return html`<div style="padding:2px">${this.ppfdEl}</div>`;
+  }
+
+  renderTent3d(): unknown {
+    this.ensurePanel();
+    const { panel, config } = this.ctx;
+    const cfg: Record<string, unknown> = {
+      type: `custom:${tag("spider-tent-3d-card")}`, panel, card_id: `tent3d_tab_${panel || "x"}`,
+      ...(config.outlets?.length ? { outlets: config.outlets } : {}),
+    };
+    const key = JSON.stringify(cfg);
+    if (!this.tent3dEl) {
+      this.tent3dEl = document.createElement(tag("spider-tent-3d-card")) as CardEl;
+      (this.tent3dEl as { embedded?: boolean }).embedded = true;
+    }
+    if (key !== this.tent3dKey) { this.tent3dKey = key; this.tent3dEl.setConfig(cfg); }
+    this.tent3dEl.hass = this.ctx.hass;
+    return html`<div style="padding:2px">${this.tent3dEl}</div>`;
   }
 
   renderTimelapse(): unknown {

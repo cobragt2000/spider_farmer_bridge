@@ -116,6 +116,8 @@ export function devicesSection(sv: SettingsView, open: boolean, onToggle: () => 
       ${note("Adds a \"Time-lapse\" tab to this panel's card for a grow time-lapse. Pick its camera in the tab; it reuses the Spider Time-lapse card (frames, scrub/play, MP4 export, env overlay).")}
       ${boolRow(sv, "Show PPFD tab", "showPpfdTab")}
       ${note("Adds a \"PPFD\" tab with the 3D PPFD visualizer, bound to this panel. Pick the light model and options in the tab.")}
+      ${boolRow(sv, "Show 3D tab", "showTent3dTab")}
+      ${note("Adds a \"3D\" tab with your whole tent in 3D, live: lights, fans, climate devices, watering, probes and strips. Set the tent's size, plants and what each outlet feeds in the tab.")}
       ${boolRow(sv, "Show Climate AI tab", "showAiTab")}
       ${note("Adds a \"Climate AI\" tab with the adaptive-climate learning view for this panel (opt-in; observe-only).")}
       ${boolRow(sv, "Show Climate AI tile", "showAiTile")}

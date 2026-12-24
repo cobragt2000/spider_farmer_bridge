@@ -14,7 +14,7 @@ const OFFLINE_SAVED = {
 
 const TAGS = ["spider-farmer-card", "spider-farmer-card-editor", "spider-light-card", "spider-light-card-editor",
   "ppfd-3d-card", "spider-ppfd-card-editor", "spider-timelapse-card", "spider-timelapse-card-editor",
-  "spider-ai-card", "spider-ai-card-editor"];
+  "spider-ai-card", "spider-ai-card-editor", "spider-tent-3d-card", "spider-tent-3d-card-editor"];
 type CardCtor = CustomElementConstructor & { getStubConfig?: (h?: unknown) => unknown; getConfigElement?: () => HTMLElement };
 
 const scenarios: Scenario[] = [
@@ -40,6 +40,12 @@ const scenarios: Scenario[] = [
     name: "tent-tabs-visible-all-features",
     tag: TENT, config: cfg,
     hass: () => panelHass({ outlets_log: "1", device_log: "1", vpd_graph: "1", timelapse_tab: "1", ppfd_tab: "1", ai_tab: "1" }),
+    run: async () => {},
+    result: (d) => d.texts(".tab"),
+  },
+  {
+    name: "tent-tabs-visible-3d",
+    tag: TENT, config: cfg, hass: () => panelHass({ ppfd_tab: "1", tent3d_tab: "1", ai_tab: "1" }),
     run: async () => {},
     result: (d) => d.texts(".tab"),
   },

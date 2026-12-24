@@ -37,7 +37,10 @@
 // Kept as is: VPD, PPFD, DLI, EC, CO₂/CO2, Wi-Fi, kPa, µmol/m²/s, mol/m²/d, W, kWh,
 // Spider Farmer, GGS, SE, S-Station, Spider Light, product/card names.
 
+import tent3d from "./tent3d";
+
 const table: Record<string, string> = {
+  ...tent3d,
  // cards/ai/actions.ts
   "Failed:": "Error:",
   "Clean learning data — start over?\n\nWipes ALL captured learning data and begins fresh from live capture. Saved learning profiles are kept and can be reloaded. This cannot be undone.": "¿Borrar los datos de aprendizaje y empezar de cero?\n\nElimina TODOS los datos de aprendizaje capturados y vuelve a empezar con la captura en vivo. Los perfiles de aprendizaje guardados se conservan y pueden volver a cargarse. No se puede deshacer.",

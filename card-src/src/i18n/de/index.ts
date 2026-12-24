@@ -16,9 +16,10 @@ import ppfd from "./ppfd";
 import timelapse from "./timelapse";
 import ai from "./ai";
 import editors from "./editors";
+import tent3d from "./tent3d";
 
 const de: Record<string, string> = {
   ...baseline, ...core, ...tent, ...overview, ...devices, ...environment, ...outlets, ...logs,
-  ...vpd, ...calibration, ...settings, ...light, ...ppfd, ...timelapse, ...ai, ...editors,
+  ...vpd, ...calibration, ...settings, ...light, ...ppfd, ...timelapse, ...ai, ...editors, ...tent3d,
 };
 export default de;

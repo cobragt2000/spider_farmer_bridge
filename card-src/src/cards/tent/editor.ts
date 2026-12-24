@@ -75,6 +75,7 @@ export class SpiderFarmerCardEditor extends LitElement {
       : undefined;
     const outletsLogOn = co?.outlets_log === "1";
     const vpdOn = co?.vpd_graph === "1";
+    const tent3dOn = co?.tent3d_tab === "1";
     const deviceLogOn = co?.device_log === "1";
     const label = (slot: string): string => {
       const name = idx.slotDeviceName(slot);
@@ -109,6 +110,7 @@ export class SpiderFarmerCardEditor extends LitElement {
             ${hasOutlets ? html`<option value="outlets" ?selected=${dt === "outlets"}>${loc("Outlets")}</option>` : nothing}
             ${hasOutlets && outletsLogOn ? html`<option value="outlets_log" ?selected=${dt === "outlets_log"}>${loc("Outlets Log")}</option>` : nothing}
             ${deviceLogOn ? html`<option value="device_log" ?selected=${dt === "device_log"}>${loc("Device Log")}</option>` : nothing}
+            ${tent3dOn ? html`<option value="3d" ?selected=${dt === "3d"}>${loc("3D")}</option>` : nothing}
             ${vpdOn ? html`<option value="vpd" ?selected=${dt === "vpd"}>VPD</option>` : nothing}
             <option value="calibration" ?selected=${dt === "calibration" || dt === "cali"}>${loc("Calibration")}</option>
             <option value="alerts" ?selected=${dt === "alerts"}>${loc("Alerts")}</option>

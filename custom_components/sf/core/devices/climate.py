@@ -243,8 +243,9 @@ def apply_config(block: JsonDict, module: str, subfield: str, value: str) -> Non
         tp[0].setdefault("weekmask", 127)
     if gear is not None:
         block["level"] = gear
-        # mLevel stays the real manual setpoint, not the gear echo.
-        block["mLevel"] = int(stored_mlevel or 1)
+        # mLevel stays the real manual setpoint, not the gear echo (0 is Low on a dehumidifier).
+        block["mLevel"] = max(LEVEL_RANGE[module][0],
+                              int(1 if stored_mlevel is None else stored_mlevel))
     elif module == "dehumidifier" and "mLevel" in block:
         block["level"] = int(block["mLevel"])
 

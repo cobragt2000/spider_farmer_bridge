@@ -41,6 +41,7 @@ CONFIG_SUBFIELDS = frozenset({
 PLAN_MODE_ACTIVATIONS = frozenset({"Manual", "PPFD - Plan", "Planting Plan"})
 
 PPFD_TARGET_MIN = 20        # µmol (invariant 22)
+PPFD_LIMITS = frozenset({"ppfd_min", "ppfd_max"})      # the dimming range of the PPFD mode
 PPFD_DIM_MIN = 11           # %
 PPFD_DIM_MAX_DEFAULT = 100  # %
 THRESHOLD_FLOOR_F = 59      # below the valid 59-122 °F range means "off"
@@ -176,8 +177,12 @@ def apply_subfield(block: JsonDict, subfield: str, value: object, unit: TempUnit
         block["ppfdMaxBrightness"] = max(0, min(100, int(float(str(value)))))
 
 
-def floor_ppfd(block: JsonDict) -> JsonDict:
-    """A PPFD-mode block can not be saved "on but dark" (invariant 22)."""
+def floor_ppfd(block: JsonDict, limits_edited: bool = False) -> JsonDict:
+    """A PPFD-mode block can not be saved "on but dark" (invariant 22).
+
+    A maximum below the minimum means full power, except when the user just set one of the two:
+    asking for at most 30 % must not give 100 %, so the maximum then rises to the minimum only.
+    """
     if block.get("modeType") != 12:
         return block
     pp = block.get("ppfdPeriod")
@@ -185,13 +190,15 @@ def floor_ppfd(block: JsonDict) -> JsonDict:
         pp[0]["brightness"] = max(PPFD_TARGET_MIN, int(pp[0].get("brightness", 0) or 0))
     mn = min(100, max(PPFD_DIM_MIN, int(block.get("ppfdMinBrightness", 0) or 0)))
     mx = int(block.get("ppfdMaxBrightness", 0) or 0)
+    if limits_edited and mx > 0:
+        mx = max(mn, mx)
     mx = PPFD_DIM_MAX_DEFAULT if mx < mn else min(100, mx)
     block["ppfdMinBrightness"] = mn
     block["ppfdMaxBrightness"] = mx
     return block
 
 
-def sync_periods(block: JsonDict) -> JsonDict:
+def sync_periods(block: JsonDict, limits_edited: bool = False) -> JsonDict:
     """Enable only the period that matches ``modeType``, each with weekmask 127 (invariant 23)."""
     mt = block.get("modeType", 0)
     tp0 = _period0(block, "timePeriod")
@@ -201,7 +208,7 @@ def sync_periods(block: JsonDict) -> JsonDict:
     pp0.setdefault("weekmask", 127)
     pp0["enabled"] = 1 if mt == 12 else 0
     if mt == 12:
-        floor_ppfd(block)
+        floor_ppfd(block, limits_edited)
     return block
 
 
@@ -216,9 +223,11 @@ def apply_config(block: JsonDict, subfield: str, value: str, unit: TempUnit) -> 
             raise ValueError("apply_bundle payload is not an object")
         for k, v in payload.items():
             apply_subfield(block, str(k), v, unit)
+        limits = not PPFD_LIMITS.isdisjoint(payload)
     else:
         apply_subfield(block, subfield, value, unit)
-    sync_periods(block)
+        limits = subfield in PPFD_LIMITS
+    sync_periods(block, limits)
     strip_live(block)
 
 

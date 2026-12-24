@@ -68,6 +68,7 @@ class HubTimings:
     cb_retry: tuple[float, ...] = poller.CB_RETRY_DELAYS_SEC
     sweep_interval: float = 5.0         #
     read_timeout: float = 6.0           # read-and-wait before a write is refused
+    reread_timeout: float = 2.0         # the same for a block that was changed on the device
     relink_wait: float = 10.0           # connect sequence: wait for a same-source reconnect
 
 
@@ -186,6 +187,9 @@ class Hub:
         if msg is None:
             return
         if msg.method == envelope.SET_CONFIG_FIELD:
+            kp = tuple(str(p) for p in msg.key_path or ())
+            if kp and kp[-1] in msg.params:
+                s.store.config.fold_path(kp, msg.params[kp[-1]])
             self._confirm(s, poller.confirm_read(msg.key_path))
         elif msg.method == envelope.SET_CONFIG_FILE:
             light = msg.params.get("configFile")
@@ -435,6 +439,7 @@ class Hub:
             await self._load(target, result.keys)
             if not (s.connected and target.connected):        # dropped while waiting (C14)
                 return CommandResult.no_session(request.mac)
+            target.store.config.trust(result.keys)
             result = self._build(builder, self._context(target, route))
         if isinstance(result, cm.Needs):
             return CommandResult.refused(RefusalReason.NOT_LOADED, ", ".join(result.keys))
@@ -482,8 +487,13 @@ class Hub:
         raise TypeError(f"not a builder request: {request!r}")
 
     async def _load(self, s: DeviceSession, keys: Iterable[str]) -> None:
-        """Read the missing blocks and wait for them (read-and-wait)."""
+        """Read the missing blocks and wait for them (read-and-wait); not as long for blocks we
+        only read again to be sure."""
         keys = list(keys)
+        cfg = s.store.config
+        within = self.timings.read_timeout
+        if all(cfg.get(k) is not None for k in keys):
+            within = min(within, self.timings.reread_timeout)
         file_needed = False
         for key in keys:
             path = read_path(key)
@@ -493,8 +503,7 @@ class Hub:
                 s.send(s.request(envelope.GET_CONFIG_FIELD, {"keyPath": path}))
         if file_needed:
             s.send(s.request(envelope.GET_CONFIG_FILE))
-        await asyncio.gather(*(s.store.config.wait_loaded(k, self.timings.read_timeout)
-                               for k in keys))
+        await asyncio.gather(*(cfg.wait_loaded(k, within) for k in keys))
 
     def _send(self, origin: DeviceSession, target: DeviceSession, write: cm.Write) -> CommandResult:
         req = target.request(write.method, write.params)

@@ -10,7 +10,8 @@ The original code kept one merged cache per module (``device_state``/``light_sta
   A write folds its new block back in immediately (invariant 27). Every fold advances a write
   generation; a read answer whose request was sent before the last fold of a block is older
   than what we wrote and must not replace it (audit C1: the next write would undo the earlier
-  one on the device).
+  one on the device). A block can also be *doubted*: the live frames show that somebody changed
+  the device since we read it, so the next command reads it again before it builds on it.
 - :class:`LiveState` holds the merged per-module view the display decoders fall back to for
   config-only keys (exactly the original code cache, so decoded strings stay identical), the last
   non-zero level per module, and the log cursors. Nothing in it is ever written to a device.
@@ -20,7 +21,7 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import copy
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -80,6 +81,7 @@ class ConfigStore:
         self._waiters: dict[str, list[asyncio.Future[None]]] = {}
         self._generation = 0
         self._written: dict[str, int] = {}     # key -> generation of a write not yet re-read
+        self._doubted: set[str] = set()        # changed on the device since we read them
 
     @property
     def generation(self) -> int:
@@ -87,7 +89,8 @@ class ConfigStore:
         return self._generation
 
     def is_loaded(self, key: str) -> bool:
-        return key in self._blocks
+        """There is a block a command may build on."""
+        return key in self._blocks and key not in self._doubted
 
     def get(self, key: str) -> Block | None:
         return self._blocks.get(key)
@@ -112,6 +115,7 @@ class ConfigStore:
             if sent_gen is None or sent_gen < written:
                 return False
             del self._written[key]
+        self._doubted.discard(key)
         self._blocks[key] = Block(copy.deepcopy(value), self._clock(), source)
         for fut in self._waiters.pop(key, []):
             if not fut.done():
@@ -122,7 +126,33 @@ class ConfigStore:
         """A block we just wrote (optimistic, invariant 27); keeps the block loaded."""
         self._generation += 1
         self._written[key] = self._generation
+        self._doubted.discard(key)
         self._blocks[key] = Block(copy.deepcopy(value), self._clock(), "write")
+
+    def fold_path(self, key_path: Sequence[str], value: Any) -> None:
+        """What the SF app wrote at ``key_path``, seen on the cloud leg: a command sent before the
+        confirm read must build on it, or it would undo it. Merged, in case it is not the whole
+        block; a block we never read is left alone."""
+        def onto(old: Any) -> Any:
+            return {**old, **value} if isinstance(old, dict) and isinstance(value, dict) else value
+
+        key, parent = key_of(tuple(key_path)), key_of(tuple(key_path[:-1]))
+        if key in self._blocks:
+            self.fold(key, onto(self._blocks[key].value))
+        elif parent in self._blocks and isinstance(self._blocks[parent].value, dict):
+            block = self.copy_of(parent)
+            block[key_path[-1]] = onto(block.get(key_path[-1]))
+            self.fold(parent, block)
+
+    def doubt(self, key: str) -> None:
+        """The device reports something else than this block says. Not while a write of ours is
+        still to be re-read: the live frames are behind then."""
+        if key in self._blocks and key not in self._written:
+            self._doubted.add(key)
+
+    def trust(self, keys: Iterable[str]) -> None:
+        """No answer came: what we have is still the best there is."""
+        self._doubted.difference_update(keys)
 
     def update_outlet(self, key: str, outlet_key: str, obj: Mapping[str, Any]) -> None:
         """Fold one written outlet object into its loaded strip block."""
@@ -137,7 +167,7 @@ class ConfigStore:
 
     async def wait_loaded(self, key: str, within: float) -> bool:
         """Wait until ``key`` is loaded (now or by a later :meth:`load`); False on timeout."""
-        if key in self._blocks:
+        if self.is_loaded(key):
             return True
         fut: asyncio.Future[None] = asyncio.get_running_loop().create_future()
         self._waiters.setdefault(key, []).append(fut)
@@ -149,7 +179,7 @@ class ConfigStore:
             waiters = self._waiters.get(key)
             if waiters and fut in waiters:
                 waiters.remove(fut)
-        return key in self._blocks
+        return self.is_loaded(key)
 
     def release_waiters(self) -> None:
         """The device is gone: wake every waiter; :meth:`wait_loaded` then returns False.
@@ -172,6 +202,7 @@ class LiveState:
     last_level: dict[str, int] = field(default_factory=dict)
     alarm_cursor: LogCursor = field(default_factory=LogCursor)
     oplog_cursor: LogCursor = field(default_factory=LogCursor)
+    seen: dict[str, tuple[Any, ...]] = field(default_factory=dict)     # see changed_by_hand()
 
     def merge(self, d: Mapping[str, Any]) -> None:
         """Merge the module blocks of a getDevSta/getConfigField ``data``."""
@@ -208,3 +239,56 @@ class DeviceStore:
     def close(self) -> None:
         with contextlib.suppress(RuntimeError):
             self.config.release_waiters()
+
+
+# Their live ``on``/``level`` equal the stored ``mOnOff``/``mLevel`` while they are in Manual. Not
+# the climate devices: on/off is the op log's (invariant 29) and the level pulses (invariant 30).
+_FOLLOW = ("light", "light2", "fan", "blower")
+_STRIPS = ("outlet", "ps5", "ps10")
+_OWN = ("modeType", "mOnOff", "mLevel")
+
+
+def changed_by_hand(store: DeviceStore, d: Mapping[str, Any]) -> list[str]:
+    """Blocks that no longer describe the device: a getDevSta shows an on/off, level or mode that is
+    new and not what we have on file, so somebody used the controller's own screen or knob.
+
+    Only what is *new* counts: something that always differs must not cost a read per command.
+    """
+    out: list[str] = []
+    for module in VIEW_MODULES:
+        live = d.get(module)
+        key = OUTLET if module == OUTLET else module_key(module)
+        blk = store.config.get(key)
+        if not isinstance(live, dict) or blk is None or not isinstance(blk.value, dict):
+            continue
+        if module in _STRIPS:
+            parts = [(f"{key}/{n}", o, blk.value.get(n)) for n, o in live.items()]
+        else:
+            parts = [(key, live, blk.value)]
+        for name, now, stored in parts:
+            if isinstance(now, dict) and isinstance(stored, dict) and _news(
+                    store.live.seen, name, now, stored, module in _FOLLOW or module in _STRIPS):
+                out.append(key)
+    return out
+
+
+def _news(seen: dict[str, tuple[Any, ...]], name: str, now: Mapping[str, Any],
+          stored: Mapping[str, Any], follows: bool) -> bool:
+    values = tuple(_number(now.get(k)) for k in (*_OWN, "on", "level"))
+    if seen.get(name) == values:
+        return False
+    seen[name] = values
+    pairs = list(zip(values, _OWN, strict=False))
+    if follows and not _number(stored.get("modeType")):
+        on, level = values[3:]
+        pairs.append((on, "mOnOff"))
+        if on:
+            pairs.append((level, "mLevel"))
+    return any(v is not None and k in stored and v != _number(stored[k]) for v, k in pairs)
+
+
+def _number(value: object) -> int | None:
+    try:
+        return int(float(value))  # type: ignore[arg-type]
+    except (ValueError, TypeError, OverflowError):
+        return None

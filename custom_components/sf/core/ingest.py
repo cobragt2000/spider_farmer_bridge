@@ -57,6 +57,7 @@ from .store import (
     SE_LIGHT,
     SENCONFIG,
     TARGET,
+    changed_by_hand,
     key_of,
     module_key,
 )
@@ -131,6 +132,9 @@ def ingest(host: IngestHost, s: DeviceSession, topic: Topic, msg: Message) -> No
     else:
         settled = False
     s.store.live.merge(d)
+    if method == envelope.GET_DEV_STA:
+        for key in changed_by_hand(s.store, d):
+            s.store.config.doubt(key)
     sent_gen = answered.gen if answered is not None else None
     if method == envelope.GET_CONFIG_FIELD:
         _load_field_blocks(s, d, sent_gen)
@@ -152,7 +156,7 @@ def _mark_absent(s: DeviceSession, key_path: tuple[str, ...]) -> None:
     2026-11-20: ``["device","light2"]`` -> ``data: {}``). Blocks only the config file carries are
     never marked, a targeted read is not their source (invariant 13)."""
     key = key_of(key_path)
-    if key not in CONFIG_FILE_ONLY and not s.store.config.is_loaded(key):
+    if key not in CONFIG_FILE_ONLY and s.store.config.get(key) is None:
         s.store.config.load(key, None, "absent")
 
 

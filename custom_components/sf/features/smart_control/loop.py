@@ -174,11 +174,14 @@ class ControlLoop:
         await self.rt.outlet_env.tick(allow, now)
 
     async def _actuate(self, mac: str, cmd: str) -> bool:
-        """The dehumidifier gear in full Manual via apply_bundle. True when sent."""
+        """The dehumidifier in full Manual via apply_bundle. True when sent.
+
+        ``gear`` is the manual gear (``mLevel``); ``auto_gear`` is the one of the Humidity mode, which
+        a dehumidifier in Manual does not run at."""
         if cmd == LOW:
-            payload: dict[str, Any] = {"mode": "Manual", "onoff": 1, "auto_gear": "Low"}
+            payload: dict[str, Any] = {"mode": "Manual", "onoff": 1, "gear": "Low"}
         elif cmd == HIGH:
-            payload = {"mode": "Manual", "onoff": 1, "auto_gear": "High"}
+            payload = {"mode": "Manual", "onoff": 1, "gear": "High"}
         else:
             payload = {"mode": "Manual", "onoff": 0}
         self.rt.diag.bus_event(f"smart_control {mac} dehumidifier -> {cmd}")

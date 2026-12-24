@@ -62,6 +62,29 @@ async def _elapse(hass: HomeAssistant, seconds: float) -> None:
     await hass.async_block_till_done(wait_background_tasks=True)
 
 
+async def test_smart_control_sets_the_gear_the_dehumidifier_runs_at(hass: HomeAssistant) -> None:
+    """In Manual the dehumidifier runs at ``mLevel``. Low and High only reached ``level``, the gear of
+    the Humidity mode, so it always ran at whatever had been set by hand (and Low became High)."""
+    entry = make_entry(options={"smart_control": {CB_LC: {**SMART, "escalate_after_s": 0, "ease_band": 3}}})
+    await setup_entry(hass, entry)
+    link = await device(hass, entry, CB)                      # humidity 61 % > 50 + 5
+    held = {**DEHUM, "mLevel": 1}
+    link.responder = config_responder({"dehumidifier": held})
+
+    def gears() -> list[tuple[int, int, int]]:
+        return [(b["modeType"], b["mOnOff"], b["mLevel"]) for r in link.sent if r["method"] == "setConfigField"
+                for b in [r["params"].get("dehumidifier")] if b]
+
+    await _elapse(hass, 16)
+    assert gears() == [(0, 1, 0)]                             # on at Low
+    await _elapse(hass, 31)                                   # the humidity does not fall
+    assert gears() == [(0, 1, 0), (0, 1, 1)]                  # High
+    frame(entry, link, "getDevSta", {**CB_FRAME, "sensor": {**CB_FRAME["sensor"], "humi": 52.0}})
+    await _elapse(hass, 46)
+    assert gears()[-1] == (0, 1, 0)                           # close to the target: Low again
+    await unload(hass, entry)
+
+
 async def test_the_15_s_timer_drives_smart_control(hass: HomeAssistant) -> None:
     entry = make_entry(options={"smart_control": {CB_LC: SMART}})
     await setup_entry(hass, entry)

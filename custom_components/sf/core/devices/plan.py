@@ -20,6 +20,7 @@ from ..api import PlanLight, PlanProgress, PlanStage, TempUnit
 from .common import JsonDict, as_dict, first_dict, onoff
 from .light import (
     PPFD_DIM_MIN,
+    PPFD_LIMITS,
     PPFD_TARGET_MIN,
     THRESHOLD_FLOOR_F,
     apply_subfield,
@@ -209,7 +210,7 @@ def apply_plan_light(base_light: object, edit: object) -> Any:
         bl["ppfdMinBrightness"] = int(edit["ppfd_min"])
     if edit.get("ppfd_max") is not None:
         bl["ppfdMaxBrightness"] = int(edit["ppfd_max"])
-    floor_ppfd(bl)
+    floor_ppfd(bl, any(edit.get(k) is not None for k in PPFD_LIMITS))
     return bl
 
 
@@ -324,14 +325,16 @@ def edit_running_light(stored: JsonDict, module: str, subfield: str, value: str,
             raise ValueError("apply_bundle payload is not an object")
         for k, v in payload.items():
             one(str(k), v)
+        limits = not PPFD_LIMITS.isdisjoint(payload)
     else:
         one(subfield, value)
+        limits = subfield in PPFD_LIMITS
     # Enforce invariant 23 (only the period matching modeType is enabled) after the edit. Without
     # this, switching a Manual light into the plan (save & apply -> mode "PPFD - Plan") left modeType
     # at 12 with ppfdPeriod still disabled -> a PPFD light with no active period, which the SF app
     # renders as an empty "no light adaptor" box (the #1 plan-light corruption). sync_periods also
     # floors PPFD for a modeType-12 block.
-    sync_periods(block)
+    sync_periods(block, limits)
     return plan
 
 

@@ -237,6 +237,21 @@ def test_invariant_22_ppfd_floors() -> None:
     assert (blk["ppfdMinBrightness"], blk["ppfdMaxBrightness"]) == (11, 100)
 
 
+def test_ppfd_maximum_set_below_the_minimum_never_means_full_power() -> None:
+    """At most 30 % with a minimum of 40 % gave 100 %."""
+    def after(sub: str, value: str) -> tuple[int, int]:
+        blk = {"modeType": 12, "ppfdPeriod": [{"brightness": 600}], "ppfdMinBrightness": 40, "ppfdMaxBrightness": 60}
+        light.apply_config(blk, sub, value, TempUnit.CELSIUS)
+        return blk["ppfdMinBrightness"], blk["ppfdMaxBrightness"]
+
+    assert after("ppfd_max", "30") == (40, 40)
+    assert after("ppfd_min", "80") == (80, 80)
+    assert after("ppfd_max", "50") == (40, 50)
+    assert after("apply_bundle", json.dumps({"ppfd_max": 30, "ppfd_min": 20})) == (20, 30)
+    assert after("apply_bundle", json.dumps({"ppfd_max": 30})) == (40, 40)
+    assert after("ppfd_max", "0") == (40, 100)               # 0 = not set, as before
+
+
 def test_invariant_23_only_matching_period_enabled_with_weekmask() -> None:
     blk = light.sync_periods({"modeType": 12, "timePeriod": [{"enabled": 1}], "ppfdPeriod": [{}]})
     assert blk["timePeriod"][0]["enabled"] == 0 and blk["ppfdPeriod"][0] == {

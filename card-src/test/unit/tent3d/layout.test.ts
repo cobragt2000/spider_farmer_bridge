@@ -3,7 +3,8 @@ import { describe, expect, it } from "vitest";
 import { EquipmentReader } from "../../../src/cards/tent3d/equipment";
 import { seeded } from "../../../src/cards/tent3d/kit";
 import { placeLabels } from "../../../src/cards/tent3d/labels";
-import { autoLight, bedPorts, buildSpec, gridFor, gridPoints, inCups, PUMPS, snake, type Item, type Link, type Spec } from "../../../src/cards/tent3d/layout";
+import { autoLight, bedPorts, buildSpec, gridFor, gridPoints, inCups, PUMPS, sizeOf, snake, type Item, type Link, type Spec } from "../../../src/cards/tent3d/layout";
+import { gasSize } from "../../../src/cards/tent3d/models/co2";
 import { presetView } from "../../../src/cards/tent3d/orbit";
 import { basisOf, project, VIEW_MODES } from "../../../src/cards/ppfd/camera";
 import { BASES, LOAD_KINDS, PLANT_KINDS, POT_KINDS, sanitize, SYSTEMS, TENT_PRESETS, type Settings } from "../../../src/cards/tent3d/settings";
@@ -79,6 +80,16 @@ describe("tent3d layout", () => {
     expect([bare.duct, bare.fan.ducted]).toEqual([undefined, false]);
     expect(at({ hidden: [fan.id] }).duct).toBeUndefined();
   });
+  it("a dehumidifier with two ducts stands along the tent; each duct is placed by its end", () => {
+    const at = (patch: object = {}) => specOf("full", { looks: { "dehumidifier:dp1": "duct" }, ...patch }), s = at(), box = s.items.find((i) => i.id === "dehumidifier:dp1")!, ducts = s.items.filter((i) => i.of === box.id);
+    check(s); expect(ducts.map((i) => [i.id, i.mouth!.sucks, i.tied])).toEqual([["duct:dehumidifier:dp1:in", true, true], ["duct:dehumidifier:dp1:out", false, true]]);
+    expect(Math.abs(box.place.ry)).toBeCloseTo(Math.PI / 2, 6); expect(Math.abs(box.place.x)).toBeGreaterThan(s.tent.w / 2 + 23);
+    for (const i of ducts) expect(Math.abs(i.place.x) < s.tent.w / 2 && Math.abs(i.place.z) < s.tent.d / 2 && i.place.y < s.tent.h).toBe(true);
+    const put = at({ pos: { "duct:dehumidifier:dp1:out": { x: 10, y: 150, z: -20, ry: 0 } } }).items.find((i) => i.id === "duct:dehumidifier:dp1:out")!;
+    expect([put.place, put.tied, put.build === ducts[1].build]).toEqual([{ x: 10, y: 150, z: -20, ry: 0 }, false, true]);
+    // The household kind has none.
+    expect(specOf("full").items.some((i) => i.of === box.id)).toBe(false);
+  });
   it("more probes than plants share pots; pumps only reach plants that exist", () => {
     const s = specOf("full", { plants: { count: 3 }, outlets: { "ac10:1": { kind: "pump", pots: [2, 9] } } });
     expect(pots(s).map((p) => p.devices.length)).toEqual([3, 3, 2]);
@@ -109,6 +120,17 @@ describe("tent3d layout", () => {
       for (const x of [-1, 1]) for (const z of [-1, 1]) for (const y of m === "top" ? [0] : [0, 1]) {
         const p = project(b, scr, [(x * s.tent.w) / 200, s.tent.style === "room" ? 0 : (y * s.tent.h) / 100, (z * s.tent.d) / 200]);
         expect(p.x, `${k} ${m}`).toBeGreaterThanOrEqual(0); expect(p.x).toBeLessThanOrEqual(w); expect(p.y).toBeGreaterThanOrEqual(0); expect(p.y).toBeLessThanOrEqual(h);
+      }
+    }
+  });
+  it("so is all of what stands beside it, wide things too", () => {
+    const kinds = [["fishtank", "round"], ["ac", "split"], ["dehumidifier", "duct"], ["heater", "tube"], ["co2", ""]] as const;
+    for (const [kind, look] of kinds) for (const bottles of [1, 4]) for (const [w, h] of [[900, 560], [340, 320], [340, 600]]) for (const m of VIEW_MODES) {
+      const s = specOf("watering", { extras: [{ id: "a", kind }], looks: look ? { "extra:a": look } : {}, co2: { bottles, kg: 20 } }), it = s.items.find((i) => i.id === "extra:a")!, scr = { w, h, top: 44 }, b = basisOf(presetView(m, s, scr));
+      const [fw, fd] = it.gas ? gasSize(it.gas).foot : sizeOf(kind, look), c = Math.cos(it.place.ry), n = Math.sin(it.place.ry);
+      for (const x of [-fw / 2, fw / 2]) for (const z of [-fd / 2, fd / 2]) {
+        const p = project(b, scr, [(it.place.x + x * c + z * n) / 100, it.place.y / 100, (it.place.z + z * c - x * n) / 100]);
+        expect(p.x, `${kind} ${m}`).toBeGreaterThanOrEqual(0); expect(p.x, `${kind} ${m}`).toBeLessThanOrEqual(w);
       }
     }
   });

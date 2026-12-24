@@ -6,7 +6,7 @@ import { Local, mergeGeometries, type Kit, type Vec } from "../kit";
 import { Bubbles, Eased, type BuildCtx, type Part } from "../part";
 import type { TankKind } from "../settings";
 import { flowMaterial, type FlowLook } from "./flow";
-import { round, seam, stand } from "./shapes";
+import { round, seam, stand, sweep } from "./shapes";
 
 const HALF = Math.PI / 2;
 
@@ -95,20 +95,21 @@ export function buildTank(c: BuildCtx): Part {
   };
 }
 
-/** Straight runs with rounded corners through `pts`. */
-function rounded(T: BuildCtx["T"], pts: P3[], r: number): THREE.CurvePath<THREE.Vector3> {
-  const v = pts.map((p) => new T.Vector3(...p)).filter((p, i, a) => i === 0 || p.distanceTo(a[i - 1]) > 0.05);
-  const path = new T.CurvePath<THREE.Vector3>();
-  let from = v[0];
+/**
+ * A line through `pts`: straight runs with rounded corners, `bend` wide. It has rows of faces where
+ * it turns and none in between. Its texture runs by length, so lines of any length share a material.
+ */
+export function pipe(T: BuildCtx["T"], pts: readonly P3[], r: number, bend: number, sides: number, turns = 5): THREE.BufferGeometry {
+  const far = (a: P3, b: P3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), v = pts.filter((p, i) => !i || far(p, pts[i - 1]) > 0.05), mid: number[] = [], along: number[] = [];
+  const add = (p: P3): void => { const n = mid.length, d = n ? far(p, [mid[n - 3], mid[n - 2], mid[n - 1]]) : 0; if (n && d < 0.01) return; mid.push(...p); along.push((along[along.length - 1] ?? 0) + d); };
+  add(v[0]);
   for (let i = 1; i < v.length - 1; i++) {
-    const a = v[i - 1], b = v[i], d = v[i + 1], q = Math.min(r, b.distanceTo(a) / 2, b.distanceTo(d) / 2);
-    const s = b.clone().addScaledVector(b.clone().sub(a).normalize(), -q), e = b.clone().addScaledVector(d.clone().sub(b).normalize(), q);
-    if (from.distanceTo(s) > 0.01) path.add(new T.LineCurve3(from, s));
-    path.add(new T.QuadraticBezierCurve3(s, b, e));
-    from = e;
+    const a = v[i - 1], b = v[i], d = v[i + 1], la = far(a, b), ld = far(b, d), q = Math.min(bend, la / 2, ld / 2), on = (p: P3, l: number): P3 => [b[0] + ((p[0] - b[0]) * q) / l, b[1] + ((p[1] - b[1]) * q) / l, b[2] + ((p[2] - b[2]) * q) / l], s = on(a, la), e = on(d, ld);
+    for (let j = 0; j <= turns; j++) { const t = j / turns, x = (1 - t) ** 2, y = 2 * t * (1 - t), z = t * t; add([s[0] * x + b[0] * y + e[0] * z, s[1] * x + b[1] * y + e[1] * z, s[2] * x + b[2] * y + e[2] * z]); }
   }
-  path.add(new T.LineCurve3(from, v[v.length - 1]));
-  return path;
+  if (v.length > 1) add(v[v.length - 1]);
+  if (mid.length < 6) { mid.push(mid[0], mid[1] + 0.1, mid[2]); along.push(0.1); }
+  return sweep(T, mid, () => r, sides, (i) => along[i]);
 }
 
 /** All lines of one device and kind: they run together, so they are one mesh. */
@@ -130,12 +131,8 @@ export function buildLinks(T: BuildCtx["T"], M: BuildCtx["M"], spec: Spec, low: 
   };
   const cables: THREE.BufferGeometry[] = [], lines = new Map<string, { link: Link; to: Set<string>; over: string[]; geo: THREE.BufferGeometry[] }>();
   for (const { link, pts } of routes(spec)) {
-    const { r, bend } = LOOKS[link.kind], path = rounded(T, pts, bend), len = path.getLength();
-    // Straight runs need few segments; the corners get theirs from the curve's own points.
-    const geo = new T.TubeGeometry(path, Math.max(8, Math.min(low ? 90 : 200, Math.round(len / (low ? 6 : 3)))), r, low ? 5 : 8, false), uv = geo.attributes.uv as THREE.BufferAttribute;
+    const { r, bend } = LOOKS[link.kind], geo = pipe(T, pts, r, bend, low ? 5 : r < 0.5 ? 6 : 8, low ? 3 : 5);
     if (link.kind === "cable") { cables.push(geo); continue; }
-    // Lengths go into the texture coordinates, so lines of any length can share a material.
-    for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * len);
     const key = `${link.device}|${link.kind}`, line = lines.get(key) ?? { link, to: new Set(), over: [], geo: [] };
     lines.set(key, line);
     line.to.add(link.to); line.geo.push(geo);

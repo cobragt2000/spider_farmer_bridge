@@ -11,6 +11,7 @@ import { loc, setLanguage } from "../../core/i18n";
 import { notifyFrom, ServiceClient } from "../../core/services";
 import { notLoadedText } from "../../core/settings/store";
 import { tag } from "../../core/variant";
+import { RangeGuard } from "../../ui/range-guard";
 import { VisibilityController } from "../../ui/visibility";
 import type { ViewMode } from "../ppfd/camera";
 import { resolveMetric } from "../ppfd/config";
@@ -18,6 +19,7 @@ import type { HintKind } from "../ppfd/controls";
 import { FullscreenToggle } from "../ppfd/fullscreen";
 import { loadThree } from "../ppfd/three";
 import { stubConfig, type Tent3dConfig } from "./config";
+import { READS } from "./catalog";
 import { TentEngine } from "./engine";
 import { EquipmentReader, type Device, type Equipment } from "./equipment";
 import type { Three } from "./kit";
@@ -43,6 +45,7 @@ const EXTRA_DOMAINS: Record<string, readonly string[]> = {
   camera: ["camera"], fan: ["fan", "switch", "input_boolean"], exhaust: ["fan", "switch", "input_boolean"], light: ["light", "switch", "input_boolean"],
   heater: ["climate", "switch", "input_boolean", "binary_sensor"], ac: ["climate", "switch", "fan", "input_boolean", "binary_sensor"],
   humidifier: ["humidifier", "switch", "input_boolean", "binary_sensor"], dehumidifier: ["humidifier", "switch", "climate", "input_boolean", "binary_sensor"],
+  co2: ["switch", "valve", "input_boolean", "binary_sensor"], valve: ["valve", "switch", "input_boolean", "binary_sensor"], safety: ["binary_sensor", "sensor"],
 };
 const ANY = ["switch", "input_boolean", "binary_sensor", "fan", "light", "valve", "humidifier", "climate"] as const;
 
@@ -100,6 +103,8 @@ export class SpiderTent3dCard extends LitElement {
     label: (i) => this.labelOf(i),
     lost: () => this.reviveSoon(),
   });
+  /** Scrolling the settings with a finger must not move their sliders. */
+  protected readonly sliders = new RangeGuard(this);
   private readonly vis = new VisibilityController(this, (v) => { this.engine.setVisible(v); if (v && this.engine.lost) this.reviveSoon(); });
 
   public setConfig(config: Tent3dConfig): void {
@@ -291,7 +296,12 @@ export class SpiderTent3dCard extends LitElement {
     const reading = READINGS[kind as Reading] as (typeof READINGS)[Reading] | undefined;
     const ok = reading
       ? list.filter((id) => { const a = h.states[id].attributes; return SENSORS.test(id) && reading(String(a.device_class ?? ""), String(a.unit_of_measurement ?? ""), `${id.split(".")[1].replace(/_/g, " ")} ${String(a.friendly_name ?? "")}`); })
-      : list.filter((id) => (EXTRA_DOMAINS[kind as LoadKind] ?? ANY).includes(id.split(".")[0]) && !h.entities?.[id]?.hidden);
+      : list.filter((id) => {
+        const domain = id.split(".")[0];
+        return !h.entities?.[id]?.hidden && ((EXTRA_DOMAINS[kind as LoadKind] ?? ANY).includes(domain)
+          // Of the sensors only those that give a number.
+          || (READS.includes(kind as LoadKind) && ["sensor", "number", "input_number"].includes(domain) && (toNum(h.states[id].state) !== null || !!h.states[id].attributes.unit_of_measurement)));
+      });
     return ok.map((id) => ({ id, name: String(h.states[id].attributes.friendly_name || id) })).sort((a, b) => a.name.localeCompare(b.name));
   }
 
@@ -309,7 +319,7 @@ export class SpiderTent3dCard extends LitElement {
       name: d.name, value: d.alert || d.value, more, priority: d.alert ? 100 : priority,
       tone: d.alert ? "alert" : d.offline ? "off" : i.kind === "air" || i.kind === "ppfd" || i.kind === "pot" ? "data" : d.on ? "on" : "off",
     });
-    if (!d || i.kind === "duct") return null;
+    if (!d || i.kind === "duct" || i.kind === "ring") return null;
     if (i.model === "pump") {
       // Several pumps in their row share one label; their own ones would cover each other.
       const row = (this.spec?.items ?? []).filter((x) => x.model === "pump" && !this.settings.pos[x.id]).sort((a, b) => a.place.x - b.place.x);
@@ -336,7 +346,8 @@ export class SpiderTent3dCard extends LitElement {
   }
   private titleOf(i: Item): string {
     if (i.kind === "tank") return loc("Water tank");
-    if (i.kind === "duct") return `${i.devices[0]?.name ?? ""} · ${loc("Duct")}`;
+    if (i.kind === "duct") return `${i.devices[0]?.name ?? ""} · ${i.mouth ? (i.mouth.sucks ? loc("Duct, air in") : loc("Duct, air out")) : loc("Duct")}`;
+    if (i.kind === "ring") return `${i.devices[0]?.name ?? ""} · ${loc("Ring")}`;
     if (i.bed) return systemName(i.bed.system);
     if (i.decor) return `${holidayName(i.decor.name)} ${i.decor.n}`;
     if (i.kind === "pot") return loc("Plant {n}", { n: i.pot!.n });

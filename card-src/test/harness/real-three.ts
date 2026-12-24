@@ -41,7 +41,7 @@ export function installThree(): Gpu {
     x.addEventListener("dispose", gone);
   };
   class Renderer {
-    domElement: HTMLCanvasElement; shadowMap = { enabled: false, type: 0, autoUpdate: true, needsUpdate: false };
+    domElement: HTMLCanvasElement; shadowMap = { enabled: false, type: 0, autoUpdate: true, needsUpdate: false, render(): void {} };
     outputEncoding = 0; toneMapping = 0; toneMappingExposure = 1; private gone = false;
     info = { render: { calls: 0, triangles: 0 }, memory: { geometries: 0, textures: 0 } };
     constructor(p: { canvas: HTMLCanvasElement }) {

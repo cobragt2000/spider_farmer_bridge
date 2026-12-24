@@ -10,7 +10,9 @@ import { attrNum, attrObj, isUnavailable, toNum, type HassEntity, type HomeAssis
 import { loc } from "../../core/i18n";
 import { ids, OBJECT_PREFIX as P, objectId, sfId, type Domain } from "../../core/ids";
 import { cardOptView } from "../../core/variant";
+import { READS, RUNS_ALONE } from "./catalog";
 import { guessLoad } from "./guess";
+import { deviceName } from "./names";
 import type { Tent3dConfig } from "./config";
 import type { LoadKind, Settings } from "./settings";
 
@@ -69,6 +71,11 @@ export interface Equipment {
 }
 
 type Get = (id: string) => HassEntity | undefined;
+
+/** A reading at which nobody should go in (ppm; the usual limit at work is 5000). */
+const DANGER_PPM = 5000;
+/** Weight of a litre of CO₂ at 20 °C. */
+const GRAMS_PER_LITRE = 1.84;
 
 /** dp1, ac5, ac5_2, ac10, st1, lc1, se1 — a second strip of a type gets a "_2" slot. */
 const ANY_SLOT = new RegExp(`^${P}(dp\\d+|ac5(?:_\\d+)?|ac10(?:_\\d+)?|st\\d+|lc\\d+|se\\d+)_[a-z]`);
@@ -171,6 +178,7 @@ export class EquipmentReader {
     this.extras(settings, out);
     this.water(settings, out);
     this.cameras(slots, out);
+    this.gas(settings, slots, out);
     this.tellApart(settings, out);
     return { slots, devices: out, plan: this.plan(slots) };
   }
@@ -465,16 +473,19 @@ export class EquipmentReader {
       const e = x.entity ? this.get(x.entity) : undefined;
       const s = e?.state ?? "";
       const n = toNum(s), off = !!x.entity && (!e || isUnavailable(e));
-      const on = !off && (/^(on|heat|heating|cool|cooling|dry|drying|humidifying|fan_only|auto|heat_cool|open|playing|recording|streaming|idle_on)$/.test(s) || (n !== null && n > 0));
+      // A sensor linked to a device shows its reading; one that gives an answer is at work.
+      const reads = !!e && !off && READS.includes(x.kind) && /^(sensor|number|input_number)\./.test(x.entity);
+      const on = !off && (reads || (!x.entity && RUNS_ALONE.includes(x.kind))
+        || /^(on|heat|heating|cool|cooling|dry|drying|humidifying|fan_only|auto|heat_cool|open|opening|playing|recording|streaming|idle_on)$/.test(s) || (n !== null && n > 0));
       const action = String(e?.attributes.hvac_action ?? e?.attributes.action ?? "");
       const idle = on && /^(idle|off)$/.test(action);
       const lv = share(e ? attrNum(e, "percentage") : null, 100) ?? share(e ? attrNum(e, "brightness") : null, 255) ?? 1;
-      const camera = x.kind === "camera";
+      const camera = x.kind === "camera", alarm = x.kind === "safety" && on && !!x.entity && !reads;
       out.push({
         id: `extra:${x.id}`, kind: camera ? "camera" : "load", load: x.kind, slot: "", feed: "", entity: x.entity,
-        name: x.name || String(e?.attributes.friendly_name || "") || loadName(x.kind),
-        offline: off, on: camera ? !off : on && !idle, standby: idle && !camera, level: on && !idle ? lv : 0, swing: 0, rows: [], alert: "", pots: [],
-        value: !x.entity ? "" : off ? loc("Offline") : camera ? "" : idle ? loc("Standby") : on ? loc("On") : loc("Off"),
+        name: x.name || String(e?.attributes.friendly_name || "") || deviceName(x.kind, settings.looks[`extra:${x.id}`]),
+        offline: off, on: camera ? !off : on && !idle, standby: idle && !camera, level: on && !idle ? lv : 0, swing: 0, rows: [], alert: alarm ? loc("Alarm") : "", pots: [],
+        value: !x.entity ? "" : off ? loc("Offline") : reads ? this.show(e) : x.kind === "safety" ? (on ? loc("Alarm") : loc("No alarm")) : camera ? "" : idle ? loc("Standby") : on ? loc("On") : loc("Off"),
       });
     }
   }
@@ -490,6 +501,26 @@ export class EquipmentReader {
         // A bare number would say nothing: "5.9" becomes "pH 5.9".
         value: !v ? loc("Offline") : /\p{L}/u.test(v) ? v : `${name} ${v}`, rows: [{ label: name, value: v || loc("Offline") }],
       });
+    }
+  }
+
+  /** The CO₂ supply: is its valve open, what the tent's sensor reads, how long the gas lasts. */
+  private gas(settings: Settings, slots: string[], out: Device[]): void {
+    const { bottles, kg, flow, limit } = settings.co2;
+    const reading = slots.map((s) => this.e("sensor", s, "co2")).find((e) => toNum(e?.state) !== null), ppm = toNum(reading?.state);
+    const alert = ppm === null ? "" : ppm >= DANGER_PPM ? loc("CO₂ dangerous: air the room before going in") : ppm > limit ? loc("CO₂ too high") : "";
+    if (alert) for (const d of out) if (d.kind === "air" && toNum(this.e("sensor", d.slot, "co2")?.state) === ppm) d.alert = alert;
+    for (const d of out) {
+      if (d.load !== "co2") continue;
+      if (alert && !d.offline) d.alert = alert;
+      if (d.entity && !d.offline) d.value = d.on ? loc("Valve open") : loc("Valve closed");
+      const hours = flow ? (bottles * kg * 1000) / GRAMS_PER_LITRE / flow / 60 : 0;
+      d.rows = [
+        ...(d.entity ? [{ label: loc("Valve"), value: d.offline ? loc("Offline") : d.on ? loc("Open") : loc("Closed") }] : []),
+        ...(ppm === null ? [] : [{ label: loc("CO₂ in the tent"), value: this.show(reading) }]),
+        { label: loc("Cylinders"), value: `${bottles} × ${kg} kg` },
+        ...(flow ? [{ label: loc("Flow with the valve open"), value: `${flow} L/min` }, { label: loc("Full cylinders last"), value: loc("{n} h with the valve open", { n: hours < 10 ? hours.toFixed(1) : Math.round(hours) }) }] : []),
+      ];
     }
   }
 
@@ -520,25 +551,3 @@ export class EquipmentReader {
     return null;
   }
 }
-
-/** Name of a kind of load. */
-export function loadName(k: LoadKind): string {
-  switch (k) {
-    case "pump": return loc("Water pump");
-    case "heater": return loc("Heater");
-    case "humidifier": return loc("Humidifier");
-    case "dehumidifier": return loc("Dehumidifier");
-    case "ac": return loc("Air conditioner");
-    case "fan": return loc("Fan");
-    case "exhaust": return loc("Exhaust fan");
-    case "light": return loc("Extra light");
-    case "co2": return loc("CO₂ supply");
-    case "purifier": return loc("Air purifier");
-    case "airpump": return loc("Air pump");
-    case "chiller": return loc("Water chiller");
-    case "doser": return loc("Dosing pump");
-    case "camera": return loc("Camera");
-    default: return loc("Other device");
-  }
-}
-

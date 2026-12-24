@@ -5,9 +5,10 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vite
 import type * as THREE from "three";
 import type { HassEntity } from "../../../src/core/hass";
 import { SCENE_MS, SpiderTent3dCard } from "../../../src/cards/tent3d/card";
+import { looksOf } from "../../../src/cards/tent3d/catalog";
 import { HOLIDAYS } from "../../../src/cards/tent3d/decor";
 import { seeded } from "../../../src/cards/tent3d/kit";
-import { FAN_KINDS, LOAD_KINDS, PLANT_KINDS, POT_KINDS, BASES, SYSTEMS, TANK_KINDS, type Settings } from "../../../src/cards/tent3d/settings";
+import { CYLINDER_KG, FAN_KINDS, LOAD_KINDS, PLANT_KINDS, POT_KINDS, BASES, STRAIN_KINDS, SYSTEMS, TANK_KINDS, type Settings } from "../../../src/cards/tent3d/settings";
 import { mount, unmountAll, type Driver } from "../../harness/driver";
 import { st } from "../../harness/fake-hass";
 import { SETUPS } from "../../harness/fixtures-tent3d";
@@ -67,6 +68,9 @@ describe("a long-lived picture equals a fresh one", () => {
         x.decor = r() < 0.4 ? "none" : pick(HOLIDAYS);
         for (const o of ["ac5:1", "ac5:2", "ac10:1", "ac10:4", "st1:1"]) x.outlets[o] = { kind: pick(LOAD_KINDS), pots: r() < 0.5 ? [1 + Math.floor(r() * 6)] : [] };
         for (const f of ["dp1", "ac5"]) x.fans[f] = pick(FAN_KINDS);
+        x.plants.strain = pick(STRAIN_KINDS); x.plants.mix = r() < 0.5 ? {} : { [1 + Math.floor(r() * 6)]: pick([...PLANT_KINDS, ...STRAIN_KINDS]), 2: pick(STRAIN_KINDS) };
+        x.looks = r() < 0.3 ? {} : Object.fromEntries(["load:ac5:1", "load:ac5:2", "load:ac10:1", "load:ac10:4", "extra:e1", "heater:dp1", "humidifier:dp1", "dehumidifier:dp1", "blower:dp1"].map((id) => [id, pick(looksOf(pick(LOAD_KINDS)).concat("none"))]));
+        x.co2 = { bottles: 1 + Math.floor(r() * 4), kg: pick(CYLINDER_KG), flow: r() < 0.5 ? 0 : 5, limit: pick([800, 2000]), ring: r() < 0.6 };
         x.extras = r() < 0.5 ? [] : [{ id: "e1", kind: pick(LOAD_KINDS), entity: "", name: "Mine" }];
         x.pos = r() < 0.5 ? {} : { "pot:2": { x: 10, y: 0, z: -12, ry: 1 }, tank: { x: -200, y: 0, z: 40, ry: 0.5 } };
       });

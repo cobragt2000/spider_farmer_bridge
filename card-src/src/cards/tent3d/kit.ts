@@ -5,30 +5,32 @@
 // material, so a device costs a handful of draw calls instead of dozens: a tent
 // with 16 plants and every accessory stays usable on a wall tablet.
 import type * as THREE from "three";
+import { GREENS, HUSKS, paintHusks, paintLeaves } from "./greens";
+import { seeded } from "./seed";
+
+export { seeded };
 
 export type Three = typeof THREE;
 export type Vec = readonly [number, number, number];
 type Mat = THREE.Material;
 
-/** A repeatable 0…1 random source: the same tent looks the same after a reload. */
-export function seeded(seed: number): () => number {
-  let s = (Math.abs(Math.floor(seed)) * 7919 + 13) % 2147483646 + 1;
-  return () => (s = (s * 16807) % 2147483647) / 2147483647;
-}
-
+/** Parts of a plant too thin for their shadow to be missed. */
+const FINE = /^(?:hair|sugar)/;
 /** r128 takes colours as linear: convert the usual sRGB hex values. */
 export const srgb = (T: Three, hex: number): THREE.Color => new T.Color(hex).convertSRGBToLinear();
 
-function canvasTexture(T: Three, w: number, h: number, paint: (g: CanvasRenderingContext2D) => void, rx = 1, ry = 1): THREE.Texture | null {
+/** Depth of the relief of leaves. */
+const RELIEF = 0.02;
+
+function canvasTexture(T: Three, w: number, h: number, paint: (g: CanvasRenderingContext2D) => void, colour = true): THREE.Texture | null {
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
   const g = c.getContext("2d");
   if (!g) return null;
   paint(g);
   const t = new T.CanvasTexture(c);
-  t.encoding = T.sRGBEncoding;
+  if (colour) t.encoding = T.sRGBEncoding;
   t.wrapS = t.wrapT = T.RepeatWrapping;
-  t.repeat.set(rx, ry);
   t.anisotropy = 4;
   return t;
 }
@@ -43,6 +45,8 @@ const speckle = (g: CanvasRenderingContext2D, w: number, h: number, base: string
 export class Materials {
   private readonly shared = new Map<string, Mat>();
   private readonly owned = new Set<Mat>();
+  /** Leaves and husks without their relief, which nobody sees from a distance. */
+  private readonly flat = new Map<Mat, Mat>();
   private readonly textures: THREE.Texture[] = [];
   private dots: THREE.Texture | null = null;
   constructor(private readonly T: Three) {}
@@ -56,16 +60,39 @@ export class Materials {
   private std(p: THREE.MeshStandardMaterialParameters): THREE.MeshStandardMaterial {
     return new this.T.MeshStandardMaterial(this.linear(p as object));
   }
-  private tex(w: number, h: number, paint: (g: CanvasRenderingContext2D) => void, rx = 1, ry = 1): THREE.Texture | null {
-    const t = canvasTexture(this.T, w, h, paint, rx, ry);
+  /** `colour`: false for a relief. */
+  private tex(w: number, h: number, paint: (g: CanvasRenderingContext2D) => void, colour = true): THREE.Texture | null {
+    const t = canvasTexture(this.T, w, h, paint, colour);
     if (t) this.textures.push(t);
     return t;
   }
 
   get(key: string): Mat {
     let m = this.shared.get(key);
-    if (!m) { m = this.make(key); this.shared.set(key, m); }
+    if (!m) { m = this.make(key); if (FINE.test(key)) m.userData.fine = true; this.shared.set(key, m); }
     return m;
+  }
+  /** The material something is drawn with from a distance: no relief, and one colour for its glow, so that a dot on the screen takes one look at a picture instead of three. */
+  plain(m: Mat): Mat {
+    if (!(m as THREE.MeshStandardMaterial).bumpMap) return m;
+    let p = this.flat.get(m) as THREE.MeshStandardMaterial | undefined;
+    if (!p) {
+      const [key] = [...this.shared].find(([, x]) => x === m)!;
+      p = (m as THREE.MeshStandardMaterial).clone(); p.bumpMap = p.emissiveMap = null; p.emissive = this.mean(key);
+      this.flat.set(m, p);
+    }
+    return p;
+  }
+  /** What the leaves called `from` have to be multiplied by to look like those called `to`. */
+  shift(from: string, to: string): Tint {
+    const a = this.mean(from), b = this.mean(to);
+    return [b.r / a.r, b.g / a.g, b.b / a.b];
+  }
+  /** Colour of leaves or husks on the whole. */
+  private mean(key: string): THREE.Color {
+    const all = key in GREENS ? GREENS[key].tints.slice(0, 3).map(([, mid]) => mid) : HUSKS[key].map(([, mid]) => mid), sum = new this.T.Color(0);
+    for (const c of all) sum.add(srgb(this.T, parseInt(c.slice(1), 16)));
+    return sum.multiplyScalar(1 / all.length);
   }
   /** A material of one device (its glow changes on its own); free it with `drop`. */
   own(p: THREE.MeshStandardMaterialParameters): THREE.MeshStandardMaterial {
@@ -88,10 +115,19 @@ export class Materials {
   drop(m: Mat): void {
     if (this.owned.delete(m)) m.dispose();
   }
+  /** Frees the pictures of leaves and husks of which no plant is left; made again when one comes back. */
+  forget(gone: ReadonlySet<Mat>, used: ReadonlySet<Mat>): void {
+    for (const [key, m] of [...this.shared]) {
+      const { map, bumpMap } = m as THREE.MeshStandardMaterial, p = this.flat.get(m), any = (l: ReadonlySet<Mat>): boolean => l.has(m) || (!!p && l.has(p));
+      if (!(key in GREENS || key in HUSKS) || !any(gone) || any(used)) continue;
+      for (const t of [map, bumpMap]) if (t) { t.dispose(); const i = this.textures.indexOf(t); if (i >= 0) this.textures.splice(i, 1); }
+      m.dispose(); this.shared.delete(key); p?.dispose(); this.flat.delete(m);
+    }
+  }
   dispose(): void {
-    for (const m of [...this.shared.values(), ...this.owned]) m.dispose();
+    for (const m of [...this.shared.values(), ...this.flat.values(), ...this.owned]) m.dispose();
     for (const t of this.textures) t.dispose();
-    this.shared.clear(); this.owned.clear(); this.textures.length = 0; this.dots = null;
+    this.shared.clear(); this.flat.clear(); this.owned.clear(); this.textures.length = 0; this.dots = null;
   }
 
   private make(key: string): Mat {
@@ -123,8 +159,21 @@ export class Materials {
       case "water": return this.std({ color: 0x2a9fd0, roughness: 0.15, transparent: true, opacity: 0.72, depthWrite: false });
       case "waterClear": return this.std({ color: 0x2f9fd2, roughness: 0.12, transparent: true, opacity: 0.42, depthWrite: false });
       case "clear": return this.std({ color: 0xb9cbd6, roughness: 0.25, transparent: true, opacity: 0.22, depthWrite: false, side: two });
+      case "clear2": return this.std({ color: 0xdfe9ef, roughness: 0.25, transparent: true, opacity: 0.6, depthWrite: false });
       case "smoke": return this.std({ color: 0x22323d, roughness: 0.3, transparent: true, opacity: 0.4, depthWrite: false, side: two });
+      case "co2Label": return this.std({
+        color: 0xffffff, roughness: 0.6,
+        map: this.tex(256, 128, (g) => {
+          g.fillStyle = "#f2f4f3"; g.fillRect(0, 0, 256, 128);
+          g.fillStyle = "#1f8a4c"; g.fillRect(0, 0, 256, 18); g.fillRect(0, 112, 256, 16);
+          // The green diamond of gases that do not burn.
+          g.save(); g.translate(58, 65); g.rotate(Math.PI / 4); g.fillRect(-25, -25, 50, 50); g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.strokeRect(-20, -20, 40, 40); g.restore();
+          g.fillStyle = "#fff"; g.fillRect(53, 54, 10, 22); g.fillRect(55.5, 48, 5, 7);
+          g.fillStyle = "#1b1f23"; g.font = "bold 50px sans-serif"; g.textBaseline = "middle"; g.fillText("CO", 108, 62); g.font = "bold 30px sans-serif"; g.fillText("2", 184, 78);
+        }),
+      });
       case "blue": return this.std({ color: 0x2d6fb7, roughness: 0.45 });
+      case "wall": return this.std({ color: 0x9aa1a6, roughness: 0.95 });
       case "wood": return this.std({ color: 0x8a6a45, roughness: 0.9 });
       case "carbon": return this.std({ color: 0x3a3f45, roughness: 0.85, metalness: 0.2 });
       case "pvc": return this.std({ color: 0xb9c1c9, roughness: 0.45 });
@@ -132,17 +181,12 @@ export class Materials {
       case "gas": return this.std({ color: 0x5d7f6a, roughness: 0.4, metalness: 0.3 });
       case "lens": return this.std({ color: 0x0b0d12, roughness: 0.05, metalness: 0.4 });
       case "tray": return this.std({ color: 0xdfe4e7, roughness: 0.5 });
-      case "stem": return this.std({ color: 0x6d9244, roughness: 0.8 });
+      case "stem": return this.std({ color: 0x73864a, roughness: 0.82 });
       case "stemTomato": return this.std({ color: 0x5f8a3c, roughness: 0.85 });
-      case "tomato": return this.std({ color: 0xd23a22, roughness: 0.3 });
-      case "tomatoGreen": return this.std({ color: 0x8fb24a, roughness: 0.4 });
+      case "berry": case "berryPink": case "berryPale": return this.berry(key);
       case "blossom": return this.std({ color: 0xf2cf3a, roughness: 0.7, side: two });
       case "hair": return this.std({ color: 0xc4682a, roughness: 0.9 });
       case "hairYoung": return this.std({ color: 0xf3efdc, roughness: 0.9 });
-      case "leaf": case "leaf2": case "leafTomato": case "leafLettuce": return this.leaf(key);
-      case "bud": return this.std({ color: 0x9cbf6b, roughness: 0.85, flatShading: true });
-      case "bud2": return this.std({ color: 0xc3d79a, roughness: 0.8, flatShading: true });
-      case "budCore": return this.std({ color: 0x6f9446, roughness: 0.9 });
       case "felt-black": case "felt-beige": case "felt-white": case "hem-black": case "hem-beige": case "hem-white": return this.felt(key);
       case "plastic": return this.std({ color: 0x2a2e33, roughness: 0.6, side: two });
       case "bucket": return this.std({ color: 0xe3e6e8, roughness: 0.45, side: two });
@@ -197,12 +241,12 @@ export class Materials {
       case "netLine": return new T.LineBasicMaterial(this.linear({ color: 0xe6eaee, transparent: true, opacity: 0.7 }));
       case "rope": return new T.LineBasicMaterial(this.linear({ color: 0xaab1ba, transparent: true, opacity: 0.7 }));
       case "edge": return new T.LineBasicMaterial(this.linear({ color: 0x8b98a6, transparent: true, opacity: 0.7 }));
-      default: return this.colour(key);
+      default: return key in GREENS || key in HUSKS ? this.green(key) : this.colour(key);
     }
   }
   /**
    * Plain colours by name: "#rrggbb" plastic, "*rrggbb" shiny metal, "~rrggbb" soft and dull,
-   * "=rrggbb" paper seen from both sides, "+rrggbb" lit from within.
+   * "=rrggbb" paper seen from both sides, "^rrggbb" the skin of a fruit, "+rrggbb" lit from within.
    */
   private colour(key: string): Mat {
     const color = parseInt(key.slice(1), 16);
@@ -211,6 +255,7 @@ export class Materials {
       case "*": return this.std({ color, roughness: 0.24, metalness: 0.6 });
       case "~": return this.std({ color, roughness: 0.95 });
       case "=": return this.std({ color, roughness: 0.8, side: this.T.DoubleSide });
+      case "^": return this.std({ color, roughness: 0.3 });
       case "+": return this.std({ color, emissive: color, emissiveIntensity: 0.38, roughness: 0.6, side: this.T.DoubleSide });
       default: return this.std({ color: 0x888888 });
     }
@@ -244,17 +289,29 @@ export class Materials {
       g.fillStyle = c; g.fillRect(0, 0, 32, 32);
     });
   }
-  private leaf(key: string): THREE.Material {
-    const c = { leaf: ["#27661f", "#4a9338"], leaf2: ["#317629", "#5fa546"], leafTomato: ["#28602a", "#458a3d"], leafLettuce: ["#6fae3e", "#b4d96e"] }[key as "leaf"];
-    const map = this.tex(64, 64, (g) => {
-      const l = g.createLinearGradient(0, 0, 64, 0);
-      l.addColorStop(0, c[0]); l.addColorStop(0.5, c[1]); l.addColorStop(1, c[0]);
-      g.fillStyle = l; g.fillRect(0, 0, 64, 64);
-      g.strokeStyle = "rgba(226,240,200,.6)"; g.lineWidth = 2; g.beginPath(); g.moveTo(32, 0); g.lineTo(32, 64); g.stroke();
-      g.strokeStyle = "rgba(210,232,180,.3)"; g.lineWidth = 1;
-      for (let y = 6; y < 64; y += 9) { g.beginPath(); g.moveTo(32, y); g.lineTo(3, y - 9); g.moveTo(32, y); g.lineTo(61, y - 9); g.stroke(); }
+  /**
+   * Leaves and the husks of flowers: one picture with a column per tint (greens.ts) and its relief.
+   * They let some of the light through (see `glow`) and are shaded per vertex.
+   */
+  private green(key: string): THREE.Material {
+    const q = GREENS[key], w = q ? 512 : 256, h = q ? 256 : 128, paint = (relief: boolean) => (g: CanvasRenderingContext2D): void => (q ? paintLeaves(g, w, h, q, relief) : paintHusks(g, w, h, key, relief));
+    const map = this.tex(w, h, paint(false)), bumpMap = this.tex(w, h, paint(true), false);
+    return this.std({ color: 0xffffff, map, bumpMap, bumpScale: q ? RELIEF * (0.5 + q.bulge) : RELIEF, roughness: q ? q.rough : 0.72, side: q ? this.T.DoubleSide : this.T.FrontSide, vertexColors: true, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.03 });
+  }
+  /** Light 0…1 that falls on the plants: seen from below or behind, leaves are never black then. */
+  glow(lit: number): void {
+    for (const [key, m] of this.shared) if (key in GREENS || key in HUSKS) for (const x of [m, this.flat.get(m)]) if (x) (x as THREE.MeshStandardMaterial).emissiveIntensity = 0.02 + (key in HUSKS ? 0.06 : 0.1) * lit;
+  }
+  /** Skin of a strawberry with its seeds. */
+  private berry(key: string): THREE.Material {
+    const [skin, pit, seed] = { berry: ["#c4161c", "#8f0c14", "#f0d27a"], berryPink: ["#e07f62", "#b9563f", "#f2dd9c"], berryPale: ["#c9d59a", "#a3b26c", "#eef0c2"] }[key as "berry"];
+    return this.std({
+      color: 0xffffff, roughness: 0.36,
+      map: this.tex(128, 64, (g) => {
+        g.fillStyle = skin; g.fillRect(0, 0, 128, 64);
+        for (let y = 0; y < 8; y++) for (let x = 0; x < 13; x++) { const px = (x + (y % 2) / 2) * 9.85 + 4, py = y * 8 + 4; g.fillStyle = pit; g.beginPath(); g.ellipse(px, py, 2.6, 2.3, 0, 0, 7); g.fill(); g.fillStyle = seed; g.beginPath(); g.ellipse(px, py, 1.1, 1.7, 0, 0, 7); g.fill(); }
+      }),
     });
-    return this.std({ color: 0xffffff, map, roughness: 0.6, side: this.T.DoubleSide });
   }
   private soil(key: string): THREE.Material {
     const base = { soil: "#3b2b1e", soilClay: "#5a4536", soilCoco: "#6b4a2c", soilPeat: "#241a13" }[key as "soil"];
@@ -265,35 +322,47 @@ export class Materials {
   }
 }
 
-interface Piece { geo: THREE.BufferGeometry; m: THREE.Matrix4 | null }
+/** What the material's colour is multiplied by in one piece: plants shade their inner leaves with it. */
+export type Tint = readonly [number, number, number];
+interface Piece { geo: THREE.BufferGeometry; m: THREE.Matrix4 | null; tint?: Tint }
 
-/** Merge geometries (position / normal / uv) into one; the inputs are disposed. */
-export function mergeGeometries(T: Three, list: Piece[]): THREE.BufferGeometry {
+/** Copies `n` points to `to`, from place `at` on, through the 4x4 matrix `e`. Plain arithmetic: a plant has tens of thousands of them. */
+export function moved(from: ArrayLike<number>, n: number, e: ArrayLike<number> | null, to: Float32Array, at: number): void {
+  if (!e) { for (let i = 0; i < n * 3; i++) to[at + i] = from[i]; return; }
+  const a0 = e[0], a1 = e[1], a2 = e[2], b0 = e[4], b1 = e[5], b2 = e[6], c0 = e[8], c1 = e[9], c2 = e[10], d0 = e[12], d1 = e[13], d2 = e[14];
+  for (let i = 0, o = at; i < n * 3; i += 3, o += 3) {
+    const x = from[i], y = from[i + 1], z = from[i + 2];
+    to[o] = a0 * x + b0 * y + c0 * z + d0; to[o + 1] = a1 * x + b1 * y + c1 * z + d1; to[o + 2] = a2 * x + b2 * y + c2 * z + d2;
+  }
+}
+/** The same for directions, through a 3x3 matrix; they come out one long. */
+export function turned(from: ArrayLike<number>, n: number, e: ArrayLike<number> | null, to: Float32Array, at: number): void {
+  if (!e) { for (let i = 0; i < n * 3; i++) to[at + i] = from[i]; return; }
+  const a0 = e[0], a1 = e[1], a2 = e[2], b0 = e[3], b1 = e[4], b2 = e[5], c0 = e[6], c1 = e[7], c2 = e[8];
+  for (let i = 0, o = at; i < n * 3; i += 3, o += 3) {
+    const x = from[i], y = from[i + 1], z = from[i + 2], p = a0 * x + b0 * y + c0 * z, q = a1 * x + b1 * y + c1 * z, r = a2 * x + b2 * y + c2 * z, l = Math.sqrt(p * p + q * q + r * r) || 1;
+    to[o] = p / l; to[o + 1] = q / l; to[o + 2] = r / l;
+  }
+}
+
+/** Merge geometries (position / normal / uv, and `tinted` a colour) into one; the inputs are disposed. */
+export function mergeGeometries(T: Three, list: Piece[], tinted = false): THREE.BufferGeometry {
   let nv = 0, ni = 0;
   for (const { geo } of list) {
     nv += geo.attributes.position.count;
     ni += geo.index ? geo.index.count : geo.attributes.position.count;
   }
   const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2);
-  const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+  const idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni), col = tinted ? new Float32Array(nv * 3).fill(1) : null;
   let v = 0, k = 0;
-  const done = new Set<THREE.BufferGeometry>();
-  const p = new T.Vector3(), nm = new T.Matrix3();
-  for (const { geo, m } of list) {
-    const gp = geo.attributes.position, gn = geo.attributes.normal, gu = geo.attributes.uv, n = gp.count;
-    if (m) nm.getNormalMatrix(m);
-    for (let i = 0; i < n; i++) {
-      p.set(gp.getX(i), gp.getY(i), gp.getZ(i));
-      if (m) p.applyMatrix4(m);
-      pos[(v + i) * 3] = p.x; pos[(v + i) * 3 + 1] = p.y; pos[(v + i) * 3 + 2] = p.z;
-      if (gn) {
-        p.set(gn.getX(i), gn.getY(i), gn.getZ(i));
-        if (m) p.applyMatrix3(nm).normalize();
-        nor[(v + i) * 3] = p.x; nor[(v + i) * 3 + 1] = p.y; nor[(v + i) * 3 + 2] = p.z;
-      }
-      if (gu) { uv[(v + i) * 2] = gu.getX(i); uv[(v + i) * 2 + 1] = gu.getY(i); }
-    }
-    if (geo.index) for (let i = 0; i < geo.index.count; i++) idx[k++] = geo.index.getX(i) + v;
+  const done = new Set<THREE.BufferGeometry>(), nm = new T.Matrix3();
+  for (const { geo, m, tint } of list) {
+    const n = geo.attributes.position.count, at = v * 3;
+    if (col && tint) for (let i = at, end = i + n * 3; i < end; i += 3) { col[i] = tint[0]; col[i + 1] = tint[1]; col[i + 2] = tint[2]; }
+    moved(geo.attributes.position.array, n, m?.elements ?? null, pos, at);
+    if (geo.attributes.normal) turned(geo.attributes.normal.array, n, m ? nm.getNormalMatrix(m).elements : null, nor, at);
+    if (geo.attributes.uv) uv.set(geo.attributes.uv.array, v * 2);
+    if (geo.index) { const I = geo.index.array, c = geo.index.count; for (let i = 0; i < c; i++) idx[k++] = I[i] + v; }
     else for (let i = 0; i < n; i++) idx[k++] = v + i;
     v += n;
     done.add(geo);
@@ -303,6 +372,7 @@ export function mergeGeometries(T: Three, list: Piece[]): THREE.BufferGeometry {
   out.setAttribute("position", new T.BufferAttribute(pos, 3));
   out.setAttribute("normal", new T.BufferAttribute(nor, 3));
   out.setAttribute("uv", new T.BufferAttribute(uv, 2));
+  if (col) out.setAttribute("color", new T.BufferAttribute(col, 3));
   out.setIndex(new T.BufferAttribute(idx, 1));
   return out;
 }
@@ -325,11 +395,12 @@ const ALIKE: Record<string, string> = { rubber: "black", steel: "black", lens: "
 
 export class Kit {
   private readonly parts = new Map<Mat, Piece[]>();
-  /** `low`: fewer faces and materials, for slow devices. */
-  constructor(readonly T: Three, readonly M: Materials, readonly low = false) {}
+  /** `low`: fewer faces and materials, for slow devices. `far`: the same thing with simpler parts, for as long as it is seen from a distance. */
+  constructor(readonly T: Three, readonly M: Materials, readonly low = false, readonly far = false) {}
 
   mat(m: string | Mat): Mat {
-    return typeof m === "string" ? this.M.get((this.low && ALIKE[m]) || m) : m;
+    const x = typeof m === "string" ? this.M.get((this.low && ALIKE[m]) || m) : m;
+    return this.far ? this.M.plain(x) : x;
   }
   /** Steps round a curved shape. */
   seg(n: number): number {
@@ -340,10 +411,10 @@ export class Kit {
     return new T.Matrix4().compose(
       new T.Vector3(...pos), new T.Quaternion().setFromEuler(new T.Euler(...(rot as [number, number, number]))), new T.Vector3(s[0], s[1], s[2]));
   }
-  /** `geo` may be used several times in one kit; it is disposed by build(). */
-  add(m: string | Mat, geo: THREE.BufferGeometry, at: THREE.Matrix4 | null = null): this {
+  /** `geo` may be used several times in one kit; it is disposed by build(). `tint` counts for materials with colours per vertex. */
+  add(m: string | Mat, geo: THREE.BufferGeometry, at: THREE.Matrix4 | null = null, tint?: Tint): this {
     const mat = this.mat(m), list = this.parts.get(mat);
-    if (list) list.push({ geo, m: at }); else this.parts.set(mat, [{ geo, m: at }]);
+    if (list) list.push({ geo, m: at, tint }); else this.parts.set(mat, [{ geo, m: at, tint }]);
     return this;
   }
   box(m: string | Mat, size: Vec, pos: Vec, rot: Vec = [0, 0, 0]): this {
@@ -386,9 +457,10 @@ export class Kit {
   /** One merged mesh per material, added to `into`. */
   build(into: THREE.Group = new this.T.Group()): THREE.Group {
     for (const [mat, list] of this.parts) {
-      const mesh = new this.T.Mesh(mergeGeometries(this.T, list), mat);
+      const mesh = new this.T.Mesh(mergeGeometries(this.T, list, (mat as THREE.MeshStandardMaterial).vertexColors === true), mat);
       const solid = !mat.transparent && mat.type !== "MeshBasicMaterial";
-      mesh.castShadow = solid; mesh.receiveShadow = solid;
+      // Hairs and the frosted leaves between flowers are too thin for a shadow to be missed.
+      mesh.castShadow = solid && !mat.userData.fine; mesh.receiveShadow = solid;
       into.add(mesh);
     }
     this.parts.clear();
@@ -399,10 +471,10 @@ export class Kit {
 /** Draws into another kit, moved, turned and scaled: for things made of many pieces. */
 export class Local extends Kit {
   constructor(private readonly outer: Kit, private readonly base: THREE.Matrix4) {
-    super(outer.T, outer.M, outer.low);
+    super(outer.T, outer.M, outer.low, outer.far);
   }
-  override add(m: string | Mat, geo: THREE.BufferGeometry, at: THREE.Matrix4 | null = null): this {
-    this.outer.add(m, geo, at ? this.base.clone().multiply(at) : this.base);
+  override add(m: string | Mat, geo: THREE.BufferGeometry, at: THREE.Matrix4 | null = null, tint?: Tint): this {
+    this.outer.add(m, geo, at ? this.base.clone().multiply(at) : this.base, tint);
     return this;
   }
 }
@@ -412,6 +484,7 @@ export function disposeTree(root: THREE.Object3D, M: Materials): void {
   root.traverse((o) => {
     const m = o as THREE.Mesh;
     m.geometry?.dispose?.();
+    if ((o as THREE.InstancedMesh).isInstancedMesh) (o as THREE.InstancedMesh).dispose();
     for (const x of Array.isArray(m.material) ? m.material : m.material ? [m.material] : []) if (M.isOwn(x)) M.drop(x);
   });
 }

@@ -1,6 +1,7 @@
 // The duct leaves the fan in line, bends no tighter than a real one, ends where the
 // user put it and leaves the tent square to the wall or roof it crosses.
 import { describe, expect, it } from "vitest";
+import { lookInfo } from "../../../src/cards/tent3d/catalog";
 import { crossing, ductAim, ductEnd, ductPath, outlet, pathLength, ribbed } from "../../../src/cards/tent3d/duct";
 import { seeded } from "../../../src/cards/tent3d/kit";
 import { ductHome, type P3 } from "../../../src/cards/tent3d/layout";
@@ -116,5 +117,32 @@ describe("exhaust duct", () => {
       if (sides > 10) expect(wrong / (idx.length / 3)).toBeLessThan(0.01);
       expect(radius(verts - 1)).toBeGreaterThan(size(sub(path[path.length - 1], path[0])) > 12 ? 6.5 : 5);
     }
+  });
+});
+
+describe("the two ducts of a machine beside the tent", () => {
+  const { in: IN, out: OUT } = lookInfo("dehumidifier", "duct")!.ducts!;
+  it("leave its collars straight, go square through the nearest wall and end just inside it", () => {
+    let tight = 99;
+    for (let w = 60; w <= 300; w += 40) for (let d = 60; d <= 300; d += 40) for (const h of [120, 200]) for (const [sx, sz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) for (const slide of [-0.3, 0, 0.4]) {
+      const tent = { ...sanitize({}).tent, w, d, h }, off = 37, box: Place = sx ? { x: sx * (w / 2 + off), y: 0, z: slide * d, ry: (sx * Math.PI) / 2 } : { x: slide * w, y: 0, z: sz * (d / 2 + off), ry: sz < 0 ? Math.PI : 0 };
+      const ends = [IN, OUT].map((mouth) => {
+        const end = ductHome(box, tent, mouth), { from, out } = outlet(box, mouth), to: P3 = [end.x, end.y, end.z], aim = ductAim(from, out, to, tent), path = ductPath(from, out, to, aim), hole = crossing(path, tent)!, n: P3 = [sx, 0, sz], name = `${w}x${d}x${h} ${sx},${sz} ${slide} ${mouth.sucks}`;
+        expect(Math.hypot(from[0] - box.x, from[2] - box.z), name).toBeCloseTo(38, 6);
+        expect((sx ? w : d) / 2 - dot(to, n), name).toBeCloseTo(9, 6); expect(Math.abs(end.x), name).toBeLessThan(w / 2); expect(Math.abs(end.z), name).toBeLessThan(d / 2); expect(end.y > 10 && end.y < h - 10, name).toBe(true);
+        expect(dot(aim, n), name).toBeLessThan(-0.99); expect(path.flat().every(Number.isFinite), name).toBe(true);
+        expect(dot(sub(path[1], path[0]), out) / size(sub(path[1], path[0])), name).toBeGreaterThan(0.95);
+        // It leaves the tent's wall where it should, towards the machine.
+        expect(dot(hole.at, n) - (sx ? w : d) / 2, name).toBeLessThan(12); expect(dot(hole.way, n), name).toBeGreaterThan(0.7);
+        tight = Math.min(tight, tightest(path)); return end;
+      });
+      expect(ends[1].y).toBeGreaterThan(ends[0].y + 15);
+    }
+    expect(tight).toBeGreaterThan(5);
+  });
+  it("deep inside the tent they end the way they arrive; a machine inside keeps its ducts there", () => {
+    const tent = { ...sanitize({}).tent, w: 120, d: 120, h: 200 }, box: Place = { x: 97, y: 0, z: 0, ry: Math.PI / 2 }, { from, out } = outlet(box, OUT), aim = ductAim(from, out, [-30, 150, 20], tent);
+    expect(size(aim)).toBeCloseTo(1, 6); expect(aim[1]).toBeGreaterThan(0.3);
+    const inside = ductHome({ x: 0, y: 0, z: 0, ry: 0 }, tent, OUT); expect([inside.x, inside.z]).toEqual([38, 0]); expect(inside.y).toBeGreaterThan(40);
   });
 });

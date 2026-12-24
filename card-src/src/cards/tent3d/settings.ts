@@ -16,7 +16,12 @@ export const TENT_STYLES = ["dark", "light", "room"] as const;
  * flooded and drains; a raft on one tub; a closed box with a mist on the roots.
  */
 export const SYSTEMS = ["pots", "valve", "dwc", "rdwc", "nft", "flood", "raft", "aero"] as const;
-export const PLANT_KINDS = ["flower", "veg", "tomato", "lettuce", "seedling", "none"] as const;
+export const PLANT_KINDS = [
+  "flower", "veg", "tomato", "pepper", "chilli", "aubergine", "cucumber", "strawberry", "lettuce", "redLettuce", "kale", "basil", "mint",
+  "orchid", "monstera", "cactus", "sprouts", "mushrooms", "seedling", "none",
+] as const;
+/** Varieties of the flowering plant: they differ in shape and colour. */
+export const STRAIN_KINDS = ["hybrid", "indica", "sativa", "purple", "white", "auto"] as const;
 export const POT_KINDS = ["fabric", "plastic", "square", "bucket", "block"] as const;
 export const BASES = ["none", "tray", "table"] as const;
 export const TANK_KINDS = ["box", "drum", "can", "bucket", "ibc"] as const;
@@ -26,16 +31,24 @@ export const FAN_KINDS = ["clip", "clip20", "mini", "axial", "wall", "pedestal",
 export const DUCT_KINDS = ["black", "quiet", "alu"] as const;
 /** Colour of pots that hold soil. */
 export const POT_COLORS = ["black", "beige", "white"] as const;
+/** Sizes of CO₂ cylinders (kg of gas). */
+export const CYLINDER_KG = [2, 5, 10, 20] as const;
 export const QUALITIES = ["auto", "low", "high"] as const;
 /** What can be plugged into an outlet or added by hand. */
 export const LOAD_KINDS = [
   "pump", "heater", "humidifier", "dehumidifier", "ac", "fan", "exhaust", "light",
   "co2", "purifier", "airpump", "chiller", "doser", "camera", "other",
+  "sulfur", "waterheater", "uv", "osmosis", "filter", "mixer", "meter", "valve", "fishtank", "fishfilter", "feeder",
+  "worms", "brewer", "cones", "tensiometer", "sprayer", "trap", "propagator", "cloner",
+  "controller", "sensor", "ups", "safety", "dryer", "scale", "trimmer",
 ] as const;
 
 export type TentStyle = (typeof TENT_STYLES)[number];
 export type System = (typeof SYSTEMS)[number];
 export type PlantKind = (typeof PLANT_KINDS)[number];
+export type StrainKind = (typeof STRAIN_KINDS)[number];
+/** What a single pot can hold instead of what the others do: a kind of plant or a variety of the flowering one. */
+export type PotPlant = PlantKind | StrainKind;
 export type PotKind = (typeof POT_KINDS)[number];
 export type BaseKind = (typeof BASES)[number];
 export type TankKind = (typeof TANK_KINDS)[number];
@@ -58,7 +71,9 @@ export interface Settings {
     channels: number;
     /** 0 = automatic (one per soil probe, else by floor area). */
     count: number;
-    kind: PlantKind; flat: boolean; height: number;
+    kind: PlantKind; strain: StrainKind; flat: boolean; height: number;
+    /** Pots with another plant than the rest: number -> plant. */
+    mix: Record<string, PotPlant>;
     /** Ripeness 0…100, -1 = from the running planting plan. */
     stage: number;
     pot: PotKind; color: PotColor; litres: number; base: BaseKind; baseHeight: number;
@@ -76,8 +91,15 @@ export interface Settings {
     /** Entities with the readings of the water. */
     level: string; ph: string; ec: string; temp: string;
   };
+  /**
+   * The CO₂ supply: its cylinders, what flows through the open valve (L/min, 0 = not
+   * known), the reading of the tent above which it warns (ppm), and the ring over the plants.
+   */
+  co2: { bottles: number; kg: number; flow: number; limit: number; ring: boolean };
   outlets: Record<string, OutletSetting>;
   extras: ExtraSetting[];
+  /** Which look a device has: its id -> one of the looks of its kind (catalog.ts). */
+  looks: Record<string, string>;
   hidden: string[];
   /** Devices to show although their port looks empty. */
   shown: string[];
@@ -90,6 +112,7 @@ export interface Settings {
 export const MAX_PLANTS = 36;
 export const MAX_EXTRAS = 16;
 export const MAX_CHANNELS = 12;
+export const MAX_CYLINDERS = 4;
 /** How far above the tent a duct may end (cm). */
 export const OVERHEAD = 60;
 const MAX_KEYS = 160;
@@ -105,12 +128,13 @@ export function defaultSettings(): Settings {
     tent: { w: 120, d: 120, h: 200, style: "dark" },
     light: { model: "", height: 0, models: {} },
     plants: {
-      system: "pots", channels: 0, count: 0, kind: "flower", flat: false, height: 60, stage: -1, pot: "fabric", color: "black", litres: 11,
+      system: "pots", channels: 0, count: 0, kind: "flower", strain: "hybrid", mix: {}, flat: false, height: 60, stage: -1, pot: "fabric", color: "black", litres: 11,
       base: "none", baseHeight: 40, net: false, netHeight: 60, heights: {},
     },
     fans: {}, filter: true, duct: "black",
     tank: { show: "auto", kind: "box", litres: 50, back: false, level: "", ph: "", ec: "", temp: "" },
-    outlets: {}, extras: [], hidden: [], shown: [], pos: {},
+    co2: { bottles: 1, kg: 10, flow: 0, limit: 2000, ring: true },
+    outlets: {}, extras: [], looks: {}, hidden: [], shown: [], pos: {},
     labels: true, air: true, quality: "auto", decor: "none",
   };
 }
@@ -135,10 +159,15 @@ export const entityText = (v: unknown): string => (typeof v === "string" && ENTI
 /** Own keys that are safe to copy into a plain object. */
 const entries = (v: unknown): [string, unknown][] =>
   Object.entries(rec(v)).filter(([k]) => k.length <= 60 && k !== "__proto__" && k !== "constructor").slice(0, MAX_KEYS);
+/** Another plant in single pots: { number: a kind of plant or a variety of the flowering one }. */
+function mixOf(v: unknown): Record<string, PotPlant> {
+  const all: readonly string[] = [...PLANT_KINDS, ...STRAIN_KINDS];
+  return Object.fromEntries(entries(v).filter(([k, x]) => /^\d{1,2}$/.test(k) && +k >= 1 && +k <= MAX_PLANTS && all.includes(x as string)) as [string, PotPlant][]);
+}
 const modelText = (v: unknown): string => (typeof v === "string" && lightOf(v) ? v : "");
 
 export function sanitize(raw: unknown, base: Settings = defaultSettings()): Settings {
-  const r = rec(raw), t = rec(r.tent), l = rec(r.light), p = rec(r.plants), k = rec(r.tank);
+  const r = rec(raw), t = rec(r.tent), l = rec(r.light), p = rec(r.plants), k = rec(r.tank), g = rec(r.co2);
   const h = num(t.h, base.tent.h, 60, 400);
   const out: Settings = {
     tent: {
@@ -152,7 +181,7 @@ export function sanitize(raw: unknown, base: Settings = defaultSettings()): Sett
     plants: {
       system: pick(p.system, SYSTEMS, base.plants.system), channels: Math.round(num(p.channels, base.plants.channels, 0, MAX_CHANNELS)),
       count: Math.round(num(p.count, base.plants.count, 0, MAX_PLANTS)),
-      kind: pick(p.kind, PLANT_KINDS, base.plants.kind), flat: flag(p.flat, base.plants.flat),
+      kind: pick(p.kind, PLANT_KINDS, base.plants.kind), strain: pick(p.strain, STRAIN_KINDS, base.plants.strain), mix: mixOf(p.mix), flat: flag(p.flat, base.plants.flat),
       height: num(p.height, base.plants.height, 5, 300), stage: num(p.stage, base.plants.stage, -1, 100),
       pot: pick(p.pot, POT_KINDS, base.plants.pot), color: pick(p.color, POT_COLORS, base.plants.color), litres: num(p.litres, base.plants.litres, 0.5, 100),
       base: pick(p.base, BASES, base.plants.base), baseHeight: num(p.baseHeight, base.plants.baseHeight, 10, 150),
@@ -164,13 +193,18 @@ export function sanitize(raw: unknown, base: Settings = defaultSettings()): Sett
       litres: num(k.litres, base.tank.litres, 1, 2000), back: flag(k.back, base.tank.back),
       level: entityText(k.level), ph: entityText(k.ph), ec: entityText(k.ec), temp: entityText(k.temp),
     },
-    outlets: {}, extras: [], hidden: [], shown: [], pos: {},
+    co2: {
+      bottles: Math.round(num(g.bottles, base.co2.bottles, 1, MAX_CYLINDERS)), kg: CYLINDER_KG.find((x) => x === num(g.kg, 0, 0, 99)) ?? base.co2.kg,
+      flow: Math.round(num(g.flow, base.co2.flow, 0, 60) * 10) / 10, limit: Math.round(num(g.limit, base.co2.limit, 400, 5000)), ring: flag(g.ring, base.co2.ring),
+    },
+    outlets: {}, extras: [], looks: {}, hidden: [], shown: [], pos: {},
     labels: flag(r.labels, base.labels), air: flag(r.air, base.air), quality: pick(r.quality, QUALITIES, base.quality),
     decor: pick(r.decor, DECORS, base.decor),
   };
   for (const [id, v] of entries(l.models)) { const m = modelText(v); if (m) out.light.models[id] = m; }
   for (const [n, v] of entries(p.heights)) if (/^\d{1,2}$/.test(n)) out.plants.heights[n] = num(v, base.plants.height, 5, 300);
   for (const [id, v] of entries(r.fans)) out.fans[id] = pick(v, FAN_KINDS, "clip");
+  for (const [id, v] of entries(r.looks)) if (typeof v === "string" && /^[a-z0-9]{1,16}$/.test(v)) out.looks[id] = v;
   for (const [id, v] of entries(r.outlets)) {
     const o = rec(v);
     const pots = Array.isArray(o.pots) ? o.pots : [];

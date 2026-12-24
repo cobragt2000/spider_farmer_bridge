@@ -1,183 +1,195 @@
 // Plants, and the pot each stands in (pots.ts, hydro.ts). A plant is generated once per shape (a few variants, reused by
 // every pot with the same settings) and merged per material, so 36 plants stay
-// light. Heights are cm above the pot's soil.
+// light. There are two drawings of each: a simple one, which also casts the shadow, and the
+// full one, made when the camera first comes close. Heights are cm above the pot's soil.
 import type * as THREE from "three";
 import { Kit, seeded, type Three, type Vec } from "../kit";
 import type { PotSpec } from "../layout";
 import type { Materials } from "../kit";
 import { Eased, type BuildCtx, type Frame, type Part } from "../part";
+import { GOLDEN, Leaves, limb, Spikes, STRAINS, type Detail, type Room, type Strain } from "./foliage";
 import { bucketVessel, cupVessel, valveTray, type Vessel } from "./hydro";
 import { drawPot } from "./pots";
+import { SPECIES } from "./species";
 
 const TAU = Math.PI * 2;
 
-/** One leaflet: a pointed, slightly folded blade along +y, `n` segments per side. */
-function blade(T: Three, len: number, wide: number, n: number, bend: number): THREE.BufferGeometry {
-  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, y = len * t, half = (wide / 2) * Math.sin(Math.PI * Math.min(1, 0.08 + t * 0.92)) * (1 - t * 0.25), z = -bend * len * t * t;
-    pos.push(-half, y, z + half * 0.35, 0, y, z, half, y, z + half * 0.35);
-    uv.push(0, t, 0.5, t, 1, t);
-    if (i < n) { const a = i * 3; idx.push(a, a + 1, a + 3, a + 1, a + 4, a + 3, a + 1, a + 2, a + 4, a + 2, a + 5, a + 4); }
-  }
-  const g = new T.BufferGeometry();
-  g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-  g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
-  g.setIndex(idx);
-  g.computeVertexNormals();
-  return g;
-}
+/** What is known of a flowering plant: height and reach, how ripe, and the height of a net it is tied under (0 = none). */
+interface Habit { H: number; R: number; room: Room; flowering: boolean; ripe: number; net: number; detail: Detail; rnd: () => number; strain: Strain }
 
-/** Palmate leaf: 7 (or 5) leaflets fanned around the stalk. */
-function palmate(k: Kit, mat: string, at: THREE.Matrix4, size: number, low: boolean): void {
-  const fan: [number, number][] = low ? [[0, 1], [-0.62, 0.8], [0.62, 0.8]] : [[0, 1], [-0.5, 0.86], [0.5, 0.86], [-1, 0.62], [1, 0.62], [-1.5, 0.36], [1.5, 0.36]];
-  for (const [a, l] of fan) k.add(mat, blade(k.T, size * l, size * l * 0.27, low ? 2 : 4, 0.18), at.clone().multiply(k.matrix([0, 0, 0], [0, 0, -a])));
-}
-/** Compound (tomato) leaf: leaflet pairs along a midrib. */
-function compound(k: Kit, at: THREE.Matrix4, size: number, low: boolean): void {
-  const pairs = low ? 2 : 3;
-  for (let i = 0; i < pairs; i++) for (const s of [-1, 1]) {
-    k.add("leafTomato", blade(k.T, size * (0.5 - i * 0.06), size * 0.24, low ? 2 : 3, 0.25), at.clone().multiply(k.matrix([0, size * (0.25 + i * 0.24), 0], [0, 0, -s * 1.05])));
-  }
-  k.add("leafTomato", blade(k.T, size * 0.5, size * 0.28, low ? 2 : 3, 0.25), at.clone().multiply(k.matrix([0, size * 0.78, 0])));
-}
-/** Transform of a leaf at `p` pointing outwards at angle `a`, raised by `up` (0 = flat). */
-function leafAt(k: Kit, p: Vec, a: number, up: number): THREE.Matrix4 {
-  const T = k.T, out = new T.Vector3(Math.cos(a) * Math.cos(up), Math.sin(up), Math.sin(a) * Math.cos(up));
-  const nrm = new T.Vector3(-Math.cos(a) * Math.sin(up), Math.cos(up), -Math.sin(a) * Math.sin(up));
-  const right = out.clone().cross(nrm);
-  return new T.Matrix4().makeBasis(right, out, nrm).setPosition(p[0], p[1], p[2]);
-}
-
-/**
- * A flower: small pointed calyxes in a spiral around a stalk, fat below and pointed on
- * top, with sugar leaves sticking out and hairs that turn from white to rust brown.
- * `low` keeps to one material: fewer draw calls when there are many plants.
- */
-function bud(k: Kit, p: Vec, len: number, r: number, rnd: () => number, ripe: number, low: boolean): void {
-  const T = k.T, n = Math.max(low ? 7 : 12, Math.min(low ? 16 : 40, Math.round(len * (low ? 1.4 : 3))));
-  k.rod(low ? "bud" : "budCore", [p[0], p[1] - 0.6, p[2]], [p[0], p[1] + len * 0.92, p[2]], r * 0.62, r * 0.2, 6);
-  for (let i = 0; i < n; i++) {
-    const t = (i + 0.5) / n, a = i * 2.39996 + rnd() * 0.5, girth = r * (t < 0.18 ? 0.7 + t * 1.7 : 1.05 - 0.78 * ((t - 0.18) / 0.82)), size = r * (0.62 - 0.22 * t) * (0.85 + rnd() * 0.3);
-    const c = Math.cos(a), z = Math.sin(a), q = girth * 0.62;
-    k.add(low || i % 3 ? "bud" : "bud2", new T.OctahedronGeometry(size, 0), leafAt(k, [p[0] + c * q, p[1] + t * len, p[2] + z * q], a, 0.75 + t * 0.6).multiply(k.matrix([0, 0, 0], [0, rnd() * 1.5, 0], [0.78, 1.5, 0.78])));
-    if (i % (low ? 5 : 3) === 0) k.add(low ? "leaf" : "leaf2", blade(T, r * (2.3 - t), r * 0.5, 2, 0.12), leafAt(k, [p[0] + c * q * 0.6, p[1] + t * len, p[2] + z * q * 0.6], a + 0.4, 0.35 + t * 0.6));
-    if (!low && rnd() < 0.45) {
-      const h = girth + size * 0.9;
-      k.rod(ripe > 0.55 && rnd() < ripe ? "hair" : "hairYoung", [p[0] + c * girth * 0.7, p[1] + t * len + 0.2, p[2] + z * girth * 0.7], [p[0] + Math.cos(a + 0.5) * h, p[1] + t * len + size + 0.5, p[2] + Math.sin(a + 0.5) * h], 0.09, 0.05, 3);
+/** Trained plant (topped, tied down, or under a net): limbs lie flat, shoots rise from them to one even height. */
+function canopy(k: Kit, { H, room, flowering, ripe, net, detail, rnd, strain }: Habit): void {
+  const leaves = new Leaves(k, rnd, detail, room, strain), spikes = flowering ? new Spikes(k, rnd, detail, 0.17 * strain.fat, ripe, 1, undefined, strain) : null, age = Math.max(0, ripe - 0.7);
+  // It fills the room it has: with its neighbours, a closed roof of leaves.
+  const most = H * 0.85, x0 = Math.max(room[0] + 3, -most), z0 = Math.max(room[2] + 3, -most), W = Math.min(room[1] - 3, most) - x0, D = Math.min(room[3] - 3, most) - z0;
+  const fit = (s: number): number => Math.max(2, Math.min(detail > 1 ? (s > 62 ? 6 : 4) : 3, Math.round(s / 10.5))), nx = fit(W), nz = fit(D), gap = Math.sqrt((W * D) / (nx * nz)), size = Math.max(4, Math.min(14, gap * 1.05, H * 0.3));
+  const fork = Math.max(H * 0.1, Math.min(H * 0.24, 16)), lie = Math.min(H * 0.78, Math.max(fork + H * 0.06, net > fork ? net - 4 : fork + (H - fork) * 0.36));
+  const thick = Math.min(1.15, 0.35 + H * 0.01), steps = [3, 5, 8][detail], sides = [4, 5, 7][detail];
+  // The closed roof leaves little light for what is under it.
+  const lit = (y: number): number => 0.12 + 0.88 * Math.max(0, Math.min(1, (y - lie * 0.7) / (H * 0.9 - lie * 0.7))) ** 0.75;
+  limb(k, [[0, -2, 0], [0.3, fork * 0.5, -0.2], [0, fork, 0]], thick, thick * 0.82, 3, sides);
+  for (let i = 0; i < 1 + detail; i++) leaves.put([0, fork * (0.4 + i * 0.24), 0], i * 2.1 + rnd(), 0.2, size * 0.75, size * 0.3, age * 2, 0.15);
+  const arms = Array.from({ length: 4 }, (_, i) => {
+    const a = (i + 0.5) * (TAU / 4) + (rnd() - 0.5) * 0.35, end: Vec = [x0 + W * (0.5 + Math.cos(a) * 0.31), lie, z0 + D * (0.5 + Math.sin(a) * 0.31)];
+    limb(k, [[0, fork - 0.5, 0], [end[0] * 0.32, fork + (lie - fork) * 0.55, end[2] * 0.32], end], thick * 0.68, thick * 0.48, steps, sides);
+    // Long bare limbs, under a high net, carry a few leaves on their way up.
+    const more = Math.min(7, Math.round((lie - fork) / 15));
+    if (more > 2) for (let q = 0; q < more; q++) { const u = (q + 0.5) / more, f = u < 0.55 ? u * 0.58 : 0.32 + (u - 0.55) * 1.51; leaves.put([end[0] * f, fork + (lie - fork) * u, end[2] * f], a + q * GOLDEN, 0.3, size * (0.8 + rnd() * 0.3), size * 0.34, age * 1.6, 0.2 + 0.15 * u); }
+    else for (const t of detail ? [0.4, 0.8] : [0.7]) leaves.put([end[0] * t, fork + (lie - fork) * (t < 0.5 ? 0.5 : 0.86), end[2] * t], a + (rnd() < 0.5 ? -1 : 1) * (0.7 + rnd() * 0.5), 0.35, size * 0.95, size * 0.33, age * 1.6, 0.25);
+    return end;
+  });
+  for (let i = 0; i < nx * nz; i++) {
+    const near = (n: number): number => n + 0.5 + (rnd() - 0.5) * 0.42, x = x0 + (near(i % nx) * W) / nx, z = z0 + (near(Math.floor(i / nx)) * D) / nz;
+    const from = arms.reduce((p, q) => (Math.hypot(q[0] - x, q[2] - z) < Math.hypot(p[0] - x, p[2] - z) ? q : p)), len = spikes ? Math.max(3, Math.min(24, (H - lie) * 0.56, gap * 2.1)) * Math.min(1.2, strain.long) * (0.42 + 0.62 * ripe) * (0.86 + rnd() * 0.26) : 0;
+    const base = H - rnd() * H * 0.045 - (len || size * 0.4), bend = lie + H * 0.02 + rnd() * 2;
+    limb(k, [[from[0] * 0.9, lie - 1.2, from[2] * 0.9], [from[0] + (x - from[0]) * 0.78, bend, from[2] + (z - from[2]) * 0.78], [x, lie + (base - lie) * 0.5, z], [x, base + len * 0.3, z]], thick * 0.4, thick * 0.23, steps, Math.min(5, sides));
+    const n = Math.max([3, 4, 5][detail], Math.min(13, Math.round((base - lie) / [11, 8, 6][detail]))) + (spikes ? 0 : 1);
+    for (let q = 0; q < n; q++) {
+      const t = (q + 0.6) / n, y = lie + 2 + (base - lie) * t;
+      leaves.put([x, y, z], q * GOLDEN + i + rnd() * 0.6, 0.3 + rnd() * 0.25, size * (1.05 - 0.42 * t) * (0.85 + rnd() * 0.3), size * (0.42 - 0.22 * t), age * (1.4 - t), lit(y));
     }
+    tip(leaves, spikes, [x, base, z], len, size * 0.55, i, detail, 0.9);
   }
 }
-
-/** Bushy plant: a main stem with side branches, or a flat (topped) canopy. */
-function bush(k: Kit, H: number, spread: number, flat: boolean, flowering: boolean, ripe: number, rnd: () => number, low: boolean): void {
-  const R = Math.min(spread, Math.max(6, H * (flat ? 0.75 : 0.42)));
-  const leaf = Math.max(3.5, Math.min(13, 4 + H * 0.12)), mat = () => (low || rnd() > 0.5 ? "leaf" : "leaf2");
-  const tips: { p: Vec; len: number }[] = [];
-  if (flat) {
-    const y0 = H * 0.24, arms = 4, n = Math.max(6, Math.min(low ? 9 : 16, Math.round(R * 0.7)));
-    k.rod("stem", [0, 0, 0], [0, y0, 0], 1, 0.8);
-    const elbows: Vec[] = [];
-    for (let i = 0; i < arms; i++) { const a = (i / arms) * TAU + rnd() * 0.4, e: Vec = [Math.cos(a) * R * 0.4, y0 + H * 0.12, Math.sin(a) * R * 0.4]; k.rod("stem", [0, y0, 0], e, 0.75, 0.6); elbows.push(e); palmate(k, mat(), leafAt(k, [e[0] * 0.5, (y0 + e[1]) / 2, e[2] * 0.5], a + 0.8, 0.05), leaf * 1.3, low); }
-    for (let i = 0; i < n; i++) {
-      // Sunflower spacing: an even canopy whatever the number of tips.
-      const a = i * 2.39996, q = R * Math.sqrt((i + 0.5) / n), blen = flowering ? Math.min(13, H * 0.2) * (0.7 + 0.4 * ripe) : 0;
-      const p: Vec = [Math.cos(a) * q, Math.max(y0 + 3, H - blen - rnd() * H * 0.05), Math.sin(a) * q];
-      const e = elbows.reduce((b, c) => (Math.hypot(c[0] - p[0], c[2] - p[2]) < Math.hypot(b[0] - p[0], b[2] - p[2]) ? c : b));
-      k.rod("stem", e, p, 0.5, 0.35);
-      for (const t of [0.12, 0.45, 0.75, 0.97]) palmate(k, mat(), leafAt(k, [e[0] + (p[0] - e[0]) * t, e[1] + (p[1] - e[1]) * t, e[2] + (p[2] - e[2]) * t], a + (rnd() - 0.5) * 2.4, 0.2), leaf * (1.25 - t * 0.35 + rnd() * 0.2), low);
-      tips.push({ p, len: blen });
-    }
-  } else {
-    const top = flowering ? H * 0.8 : H * 0.95;
-    k.rod("stem", [0, 0, 0], [0, top, 0], Math.min(1.3, 0.5 + H * 0.008), 0.35, 7);
-    const nodes = Math.max(3, Math.min(low ? 6 : 9, Math.round(H / 8)));
-    for (let i = 0; i < nodes; i++) {
-      const t = (i + 0.7) / (nodes + 0.4), y = top * (0.08 + 0.86 * t), reach = R * (1 - 0.66 * t) * (i === 0 ? 0.85 : 1);
-      for (const s of [0, Math.PI]) {
-        // Branches leave the stem flat and bend up to the light.
-        const a = i * 1.57 + s + rnd() * 0.5, blen = flowering ? Math.min(11, 3 + H * 0.07) * (0.6 + 0.5 * ripe) * (1 - t * 0.25) : 0;
-        const along = (f: number): Vec => [Math.cos(a) * reach * f, Math.min(H - 2 - blen, y + reach * (0.3 * f + 0.62 * f * f)), Math.sin(a) * reach * f], mid = along(0.55), p = along(1);
-        k.rod("stem", [0, y, 0], mid, 0.42, 0.34, 5).rod("stem", mid, p, 0.34, 0.24, 5);
-        palmate(k, mat(), leafAt(k, [Math.cos(a + 0.6) * 1.2, y, Math.sin(a + 0.6) * 1.2], a + 0.8, 0.1), leaf * (1.4 - t * 0.5), low);
-        palmate(k, mat(), leafAt(k, mid, a - 0.75, 0.15), leaf * (1.2 - t * 0.45), low);
-        palmate(k, mat(), leafAt(k, along(0.85), a + 0.6, 0.3), leaf * (0.95 - t * 0.3), low);
-        tips.push({ p, len: blen });
-        if (flowering && !low && reach > 9) tips.push({ p: [mid[0], mid[1] + 0.5, mid[2]], len: blen * 0.5 });
-      }
-    }
-    tips.push({ p: [0, top, 0], len: flowering ? H * 0.2 : 0 });
-  }
-  for (const { p, len } of tips) {
-    if (len > 0) bud(k, p, len, Math.min(3.2, 0.8 + len * 0.17) * (0.7 + 0.45 * ripe), rnd, ripe, low);
-    else for (let q = 0; q < 3; q++) palmate(k, mat(), leafAt(k, p, q * 2.1 + rnd(), 0.6), leaf * 0.55, low);
-  }
+/** End of a shoot: a flower spike with a few small leaves at its foot, or a tuft of young leaves. */
+function tip(leaves: Leaves, spikes: Spikes | null, p: Vec, len: number, size: number, turn: number, detail: Detail, lit: number): void {
+  spikes?.put(p, len, 1, 0.16, lit);
+  const n = spikes ? 1 + detail : 3 + detail;
+  for (let q = 0; q < n; q++) leaves.put([p[0], p[1] + len * (0.02 + q * 0.13), p[2]], q * 2.2 + turn * 1.7, spikes ? 0.5 : 0.55 + q * 0.14, size * (1 - q * 0.12), size * 0.26, 0, lit + 0.08);
 }
-
-function tomato(k: Kit, H: number, spread: number, ripe: number, rnd: () => number, low: boolean): void {
-  const R = Math.min(spread, Math.max(7, H * 0.32)), nodes = Math.max(3, Math.min(low ? 7 : 11, Math.round(H / 8)));
-  k.rod("alu", [2, -4, 0], [2, H + 4, 0], 0.35, 0.35, 5);
-  k.rod("stemTomato", [0, 0, 0], [0, H, 0], Math.min(1.2, 0.5 + H * 0.007), 0.35, 7);
+/** Free-growing plant: a leader with a spike on top, branches in pairs that bend up to the light. */
+function bush(k: Kit, { H, R: reach, room, flowering, ripe, detail, rnd, strain }: Habit): void {
+  const leaves = new Leaves(k, rnd, detail, room, strain), age = Math.max(0, ripe - 0.7), swell = 0.42 + 0.62 * ripe, lone = strain.lone === true;
+  // The many small spikes of the branches are made simpler than the one on top.
+  const spikes = flowering ? new Spikes(k, rnd, Math.max(0, detail - 1) as Detail, 0.19 * strain.fat, ripe, 1, undefined, strain) : null;
+  const leader = flowering ? new Spikes(k, rnd, detail, 0.15 * strain.fat * (lone ? 1.05 : 1), ripe, detail ? (lone ? 0.6 : 0.68) : 1, 1, strain) : null;
+  const R = Math.min(Math.min(reach, Math.max(6, H * 0.4)) * strain.reach, within(room) + 2);
+  const crown = spikes ? Math.min(lone ? 52 : 34 * strain.long, H * (lone ? 0.46 : 0.3 * strain.long)) * swell : 0, top = H - (crown || Math.min(6, H * 0.08)), size = Math.max(4, Math.min(14, 4 + H * 0.12, 3 + within(room))), thick = Math.min(1.1, 0.3 + H * 0.009);
+  const nodes = Math.max(3, Math.min([5, 7, 9][detail], Math.round((H / 8) * strain.branches))), steps = [2, 3, 5][detail], sides = [4, 5, 7][detail];
+  // Light: from above and from outside.
+  const lit = ([x, y, z]: Vec): number => 0.08 + 0.5 * Math.min(1, Math.hypot(x, z) / (R * Math.max(0.3, 1 - (0.62 * y) / H))) + 0.52 * (y / H) ** 1.4;
+  limb(k, [[0, -2, 0], [0.4, H * 0.3, 0.2], [-0.2, H * 0.6, 0], [0, top + crown * 0.4, 0]], thick, 0.32, [3, 5, 8][detail], sides);
   for (let i = 0; i < nodes; i++) {
-    const t = (i + 0.6) / nodes, y = H * t, a = i * 2.4 + rnd() * 0.4, size = R * (1.05 - 0.45 * t);
-    compound(k, leafAt(k, [0, y, 0], a, 0.35 - 0.35 * (1 - t)), size, low);
-    compound(k, leafAt(k, [0, y + 1, 0], a + 2.2, 0.25), size * 0.85, low);
-    if (i > 0 && i < nodes - 1 && i % 2 === 0) {
-      // Lower trusses ripen first.
-      const b = a + 1.1, n = low ? 3 : 5;
-      for (let q = 0; q < n; q++) {
-        const s = q % 2 ? 1 : -1, p: Vec = [Math.cos(b) * (3.4 + q * 0.7) - Math.sin(b) * s * 1.5, y - 1.5 - q * 1.9, Math.sin(b) * (3.4 + q * 0.7) + Math.cos(b) * s * 1.5], done = ripe * 1.4 - t > q * 0.06;
-        if (ripe < 0.18) k.ball("blossom", 0.8, p, 1, 6, 4); else k.ball(done ? "tomato" : "tomatoGreen", (1.2 + ripe * 1.2) * (1 - q * 0.05), p, 1, 9, 7);
-      }
-      k.rod("stemTomato", [0, y, 0], [Math.cos(b) * (3.4 + n * 0.7), y - n * 1.8, Math.sin(b) * (3.4 + n * 0.7)], 0.25, 0.15, 4);
+    const t = (i + 0.7) / (nodes + 0.4), y = top * (0.08 + 0.88 * t), out = R * (1 - 0.62 * t) * (i ? 1 : 0.85);
+    for (const s of [0, Math.PI]) {
+      const a = i * 1.57 + s + rnd() * 0.5, len = spikes ? Math.min(17 * strain.long, 4 + H * 0.12 * strain.long) * swell * (1 - t * 0.3) * (lone ? 0.62 : 1) : 0;
+      const along = (f: number): Vec => [Math.cos(a) * out * f, Math.min(H - 2 - len, y + out * (0.34 * f + 0.66 * f * f)), Math.sin(a) * out * f], end = along(1), node: Vec = [Math.cos(a + 0.8), y, Math.sin(a + 0.8)];
+      limb(k, [[0, y, 0], along(0.4), along(0.75), end], thick * 0.36, thick * 0.2, steps, Math.min(5, sides));
+      leaves.put(node, a + 0.8, 0.15, size * (1.4 - t * 0.5), size * 0.45, age * (1.6 - t), lit([node[0] * size, y, node[2] * size]));
+      for (const f of detail ? [0.42, 0.7, 0.9] : [0.7]) leaves.put(along(f), a + (rnd() < 0.5 ? -1 : 1) * (0.6 + rnd() * 0.4), 0.25, size * (1.18 - t * 0.4) * (1.1 - f * 0.4), size * 0.28, age, lit(along(f)));
+      tip(leaves, spikes, end, len, size * 0.6, i, detail, lit([end[0], end[1] + len / 2, end[2]]));
+      if (spikes && detail > 1 && out > 9) spikes.put(along(0.62), len * 0.55, 1.1, 0.4, lit(along(0.62)));
     }
   }
+  tip(leaves, leader, [0, top, 0], crown, size * 0.7, 1, detail, 1);
 }
 
-function lettuce(k: Kit, H: number, spread: number, rnd: () => number, low: boolean): void {
-  const h = Math.min(H, 32), R = Math.min(spread, h * 0.75), n = low ? 14 : 24;
-  for (let i = 0; i < n; i++) {
-    const t = i / n, a = i * 2.39996, up = 0.25 + t * 1.05, len = R * (1.1 - 0.45 * t);
-    k.add("leafLettuce", blade(k.T, len, len * 0.8, low ? 3 : 5, -0.12 + rnd() * 0.1), leafAt(k, [Math.cos(a) * 0.6, 0.4 + t * 1.5, Math.sin(a) * 0.6], a, up));
-  }
-}
-function seedling(k: Kit, H: number, rnd: () => number): void {
-  const h = Math.min(H, 14);
-  k.rod("stem", [0, 0, 0], [0, h * 0.7, 0], 0.25, 0.2, 5);
-  for (let i = 0; i < 4; i++) k.add("leaf2", blade(k.T, h * (i < 2 ? 0.45 : 0.3), h * 0.18, 3, 0.2), leafAt(k, [0, h * (i < 2 ? 0.7 : 0.45), 0], i * 1.57 + rnd() * 0.3 + (i > 1 ? 1.57 : 0), 0.45));
+/** How far it is from the foot of a plant to the nearest side of its room. */
+const within = (r: Room): number => Math.max(6, Math.min(-r[0], r[1], -r[2], r[3]));
+/** Faces looked at in one go. */
+const STRETCH = 240;
+/**
+ * Finding what is under a finger tests every face of a mesh, and a plant has tens of thousands.
+ * Its faces lie next to each other leaf by leaf: here only the stretches whose box the ray meets are looked at.
+ */
+function quickPick(T: Three, mesh: THREE.Mesh): void {
+  const g = mesh.geometry, faces = g.index ? g.index.count / 3 : 0;
+  if (faces < STRETCH * 4) return;
+  const usual = T.Mesh.prototype.raycast, back = new T.Matrix4(), ray = new T.Ray(), box = new T.Box3(), hit = new T.Vector3();
+  mesh.raycast = (caster, hits) => {
+    let boxes = g.userData.boxes as Float32Array | undefined;
+    if (!boxes) {
+      const P = g.attributes.position.array, I = g.index!.array; boxes = g.userData.boxes = new Float32Array(Math.ceil(faces / STRETCH) * 6);
+      for (let q = 0; q < boxes.length; q += 6) {
+        for (let e = 0; e < 3; e++) { boxes[q + e] = Infinity; boxes[q + 3 + e] = -Infinity; }
+        for (let i = (q / 6) * STRETCH * 3, end = Math.min(I.length, i + STRETCH * 3); i < end; i++) for (let e = 0; e < 3; e++) { const v = P[I[i] * 3 + e]; if (v < boxes[q + e]) boxes[q + e] = v; if (v > boxes[q + 3 + e]) boxes[q + 3 + e] = v; }
+      }
+    }
+    ray.copy(caster.ray).applyMatrix4(back.copy(mesh.matrixWorld).invert());
+    for (let q = 0; q < boxes.length; q += 6) {
+      box.min.set(boxes[q], boxes[q + 1], boxes[q + 2]); box.max.set(boxes[q + 3], boxes[q + 4], boxes[q + 5]);
+      if (!ray.intersectBox(box, hit)) continue;
+      g.setDrawRange((q / 6) * STRETCH * 3, STRETCH * 3); usual.call(mesh, caster, hits);
+    }
+    g.setDrawRange(0, Infinity);
+  };
 }
 
-const VARIANTS = 3;
+/** What still sticks out of a crowded tent is pressed flat against its wall (cm past the plant's room). */
+const EDGE = 4.5;
+function press(g: THREE.Group, [x0, x1, z0, z1]: Room): void {
+  g.traverse((o) => {
+    const p = (o as THREE.Mesh).geometry?.attributes.position;
+    if (!p) return;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), z = p.getZ(i);
+      if (x < x0 - EDGE) p.setX(i, x0 - EDGE); else if (x > x1 + EDGE) p.setX(i, x1 + EDGE);
+      if (z < z0 - EDGE) p.setZ(i, z0 - EDGE); else if (z > z1 + EDGE) p.setZ(i, z1 + EDGE);
+    }
+  });
+}
+/** Different plants of the same size; more of them where they are seen close. */
+const VARIANTS = [3, 3, 5];
+/** What only the sun sees: the simple drawing of a plant that is shown in full. */
+export const SHADE_LAYER = 1;
+interface Made { group: THREE.Group; full: THREE.Group | null; draw: () => THREE.Group }
+export interface Plant {
+  key: string;
+  /** Holds its drawings. */
+  group: THREE.Group;
+  /** Shows it in full or simply. Not done (false) when the full drawing has yet to be made and `make` is false. */
+  close(on: boolean, make: boolean): boolean;
+}
 /** Plants by shape: geometry is shared between pots and freed with the cache. */
 export class PlantCache {
-  private readonly made = new Map<string, THREE.Group>();
+  private readonly made = new Map<string, Made>();
   private readonly users = new Map<string, number>();
   constructor(private readonly T: Three, private readonly M: Materials) {}
 
-  take(p: PotSpec, low: boolean): { key: string; group: THREE.Group } | null {
+  take(p: PotSpec, low: boolean): Plant | null {
     if (p.plant === "none") return null;
-    const key = [p.plant, p.flat, Math.round(p.height), p.spread, p.ripe, low, p.n % VARIANTS].join("|");
-    let g = this.made.get(key);
-    if (!g) {
-      const k = new Kit(this.T, this.M, low), rnd = seeded((p.n % VARIANTS) * 31 + 7), H = p.height;
-      if (p.plant === "tomato") tomato(k, H, p.spread, p.ripe, rnd, low);
-      else if (p.plant === "lettuce") lettuce(k, H, p.spread, rnd, low);
-      else if (p.plant === "seedling") seedling(k, H, rnd);
-      else bush(k, H, p.spread, p.flat, p.plant === "flower", p.ripe, rnd, low);
-      g = k.build();
-      this.made.set(key, g);
-    }
+    const detail = low ? 0 : p.detail, key = [p.plant, p.strain, p.flat, Math.round(p.height), p.spread, p.ripe, p.flat && p.net, p.room, p.r, low, detail, p.n % VARIANTS[detail]].join("|");
+    let m = this.made.get(key);
+    if (!m) { m = { group: this.draw(p, low, detail, true), full: null, draw: () => this.draw(p, low, detail, false) }; this.made.set(key, m); }
     this.users.set(key, (this.users.get(key) ?? 0) + 1);
-    const copy = g.clone(true); // meshes are new, geometry and materials shared
-    copy.traverse((o) => { o.userData.shared = true; });
-    return { key, group: copy };
+    // Meshes are new, geometry and materials shared.
+    const one = m, group = new this.T.Group(), simple = one.group.clone(true); let full: THREE.Group | null = null, near = false;
+    simple.traverse((o) => { o.userData.shared = true; if ((o as THREE.Mesh).isMesh) quickPick(this.T, o as THREE.Mesh); });
+    group.add(simple);
+    return { key, group, close: (on, make) => {
+      if (on === near) return true;
+      if (on && !full) {
+        if (!one.full && !make) return false;
+        full = (one.full ??= one.draw()).clone(true); full.userData.nopick = true;
+        full.traverse((o) => { o.userData.shared = true; o.castShadow = false; });
+        group.add(full);
+      }
+      near = on; full!.visible = on;
+      simple.traverse((o) => o.layers.set(on ? SHADE_LAYER : 0));
+      return true;
+    } };
+  }
+  private draw(p: PotSpec, low: boolean, detail: Detail, far: boolean): THREE.Group {
+    const k = new Kit(this.T, this.M, low, far), rnd = seeded((p.n % VARIANTS[detail]) * 31 + 7), H = p.height;
+    if (p.plant === "flower" || p.plant === "veg") (p.flat ? canopy : bush)(k, { H, R: p.spread, room: p.room, flowering: p.plant === "flower", ripe: p.ripe, net: p.net, detail, rnd, strain: STRAINS[p.strain] });
+    else if (p.plant !== "none") SPECIES[p.plant].draw({ k, H, R: Math.min(p.spread, within(p.room) + 1), ripe: p.ripe, detail, rnd, room: p.room, pot: p.r });
+    const g = k.build();
+    press(g, p.room);
+    return g;
   }
   drop(key: string): void {
     const n = (this.users.get(key) ?? 1) - 1;
     if (n > 0) { this.users.set(key, n); return; }
     this.users.delete(key);
-    this.made.get(key)?.traverse((o) => (o as THREE.Mesh).geometry?.dispose?.());
+    const gone = this.made.get(key), of = (list: Iterable<Made>): Set<THREE.Material> => {
+      const all = new Set<THREE.Material>();
+      for (const { group, full } of list) for (const g of [group, full]) g?.traverse((o) => { const m = (o as THREE.Mesh).material; if (m) all.add(m as THREE.Material); });
+      return all;
+    };
+    for (const g of [gone?.group, gone?.full]) g?.traverse((o) => (o as THREE.Mesh).geometry?.dispose?.());
     this.made.delete(key);
+    // Pictures that no other plant uses go with it.
+    if (gone) this.M.forget(of([gone]), of(this.made.values()));
   }
 }
 
@@ -214,6 +226,7 @@ export function buildPot(c: BuildCtx, plants: PlantCache): Part {
   const phase = p.n * 1.37;
   return {
     group, hang: sway, top: h * 0.35, // the label sits on the pot, not on the plant
+    close: plant ? { from: y0, to: y0 + p.height, r: p.spread, show: (on, make) => plant.close(on, make) } : undefined,
     set() {
       ring.visible = group.userData.hosed === true;
       wet.to = group.userData.wet === true ? 1 : 0;

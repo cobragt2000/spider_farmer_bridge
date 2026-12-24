@@ -78,6 +78,7 @@ export const tent3dStyles = css`
   .f > span:first-child { flex: 1 1 40%; min-width: 0; overflow-wrap: anywhere; }
   .two { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 14px; }
   .f.sub { padding-left: 12px; }
+  .more > summary { padding: 6px 0; font-size: 13.5px; cursor: pointer; }
   .f.chk { justify-content: flex-start; cursor: pointer; }
   .f.chk > span { flex: 1; }
   .f input[type="checkbox"] { width: 18px; height: 18px; flex: none; accent-color: var(--primary-color, #ff7a1a); }

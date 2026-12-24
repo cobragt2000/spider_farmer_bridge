@@ -2,7 +2,7 @@
 import type * as THREE from "three";
 import { srgb, type Kit, type Materials, type Three, type Vec } from "./kit";
 import type { Device } from "./equipment";
-import type { Item } from "./layout";
+import type { Item, Spec } from "./layout";
 
 /** Moving air, mist or heat, drawn as short fading strokes. */
 export interface Puff { pos: Vec; dir: Vec }
@@ -34,6 +34,8 @@ export interface Part {
   level?(share: number | null): void;
   /** After the item moved (y in cm). */
   moved?(place: Item["place"]): void;
+  /** After it or the item it belongs to moved: where that one is. */
+  follow?(of: Item["place"]): void;
   /** Extra clean-up besides geometries and own materials. */
   dispose?(): void;
 }
@@ -43,7 +45,7 @@ export interface BuildCtx {
   M: Materials;
   kit: () => Kit;
   item: Item;
-  tent: { w: number; d: number; h: number };
+  tent: Spec["tent"];
   low: boolean;
 }
 

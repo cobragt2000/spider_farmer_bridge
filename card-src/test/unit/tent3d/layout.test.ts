@@ -63,6 +63,22 @@ describe("tent3d layout", () => {
     for (const id of ["tank", "panel:dp1", "load:ac10:1"]) expect(s.items.some((i) => i.id === id)).toBe(false);
     check(s);
   });
+  it("each exhaust fan has its duct, placed by its end", () => {
+    const at = (patch: unknown) => { const s = specOf("watering", patch), get = (k: string) => s.items.find((i) => i.kind === k); return { fan: get("blower")!, duct: get("duct") }; };
+    const { fan, duct } = at({}), id = duct!.id, { h } = specOf("watering").tent;
+    expect([id, duct!.of, duct!.tied, fan.ducted]).toEqual([`duct:${fan.id}`, fan.id, true, true]);
+    expect(duct!.place.y).toBe(h + 14); expect(Math.abs(duct!.place.z - fan.place.z)).toBeLessThan(2);
+    // It follows a fan that was moved, stays where it was put, and never ends far above the tent.
+    expect(at({ pos: { [fan.id]: { x: -10, y: 90, z: 5, ry: 0 } } }).duct!.place).toMatchObject({ x: 12, z: 5 });
+    const put = at({ pos: { [id]: { x: -80, y: 120, z: 3, ry: 0 } } }).duct!;
+    expect([put.place, put.tied]).toEqual([{ x: -80, y: 120, z: 3, ry: 0 }, false]);
+    expect(at({ pos: { [id]: { x: 0, y: 9999, z: 0, ry: 0 } } }).duct!.place.y).toBe(h + 60);
+    // The model does not change when only its place does.
+    expect(put.build).toBe(duct!.build);
+    const bare = at({ hidden: [id] });
+    expect([bare.duct, bare.fan.ducted]).toEqual([undefined, false]);
+    expect(at({ hidden: [fan.id] }).duct).toBeUndefined();
+  });
   it("more probes than plants share pots; pumps only reach plants that exist", () => {
     const s = specOf("full", { plants: { count: 3 }, outlets: { "ac10:1": { kind: "pump", pots: [2, 9] } } });
     expect(pots(s).map((p) => p.devices.length)).toEqual([3, 3, 2]);

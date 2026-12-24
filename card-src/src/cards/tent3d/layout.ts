@@ -8,16 +8,22 @@
 // on the right), so nothing overlaps whatever the setup.
 import { lightOf, PPFD_LIGHTS, type PpfdLight } from "../ppfd/lights";
 import { PIECES, type Holiday } from "./decor";
+import { ductEnd } from "./duct";
 import { isHidden, type Device, type Equipment } from "./equipment";
+import { FANS, isStanding, WALL_FAN } from "./models/fans";
+import { roofBars } from "./models/light";
 import {
-  clamp, MAX_PLANTS, type FanKind, type LoadKind, type Place, type PlantKind, type PotKind, type Settings, type System, type TankKind,
+  clamp, MAX_PLANTS, OVERHEAD, type DuctKind, type FanKind, type LoadKind, type Place, type PlantKind, type PotColor, type PotKind, type Settings, type System, type TankKind,
 } from "./settings";
 
-export type ItemKind = "pot" | "light" | "fan" | "blower" | "device" | "air" | "ppfd" | "panel" | "strip" | "station" | "tank" | "camera" | "bed" | "decor";
+export type ItemKind = "pot" | "light" | "fan" | "blower" | "duct" | "device" | "air" | "ppfd" | "panel" | "strip" | "station" | "tank" | "camera" | "bed" | "decor";
+
+/** Where the duct of an exhaust fan ends until the user moves it: clear of the bars under the roof. */
+export const ductHome = (fan: Place, tent: Settings["tent"]): Place => ductEnd(fan, tent, tent.style === "room" ? [] : roofBars(tent.d));
 
 export interface LightSpec { model: string; w: number; l: number; bars: number }
 export interface PotSpec {
-  n: number; pot: PotKind; r: number; h: number; plant: PlantKind; height: number; flat: boolean; ripe: number;
+  n: number; pot: PotKind; color: PotColor; r: number; h: number; plant: PlantKind; height: number; flat: boolean; ripe: number;
   spread: number; probes: number; soil: string;
   /** What holds the plant: a pot, a bucket of water, or a net cup in a channel, raft or lid. */
   site: "pot" | "bucket" | "cup";
@@ -57,8 +63,13 @@ export interface Item {
   /** A holiday decoration on the floor: the n-th one of its kind (1 = the big one), and its size. */
   decor?: { name: Holiday; n: number; w: number; d: number; h: number };
   outlets?: number;
-  /** Exhaust fans: length of the carbon filter in front, 0 = none. */
+  /** Exhaust fans: length of the carbon filter in front, 0 = none; and whether a duct is on. */
   filter?: number;
+  ducted?: boolean;
+  /** A duct is placed by its end: its look, the exhaust fan it comes from, and whether the end still goes where that fan goes. */
+  duct?: DuctKind;
+  of?: string;
+  tied?: boolean;
 }
 /**
  * A cable from a strip to its load, or water and air on their way: a hose from a pump,
@@ -157,9 +168,9 @@ const overlaps = (a: Box, b: Box, gap: number): boolean =>
   Math.abs(a.x - b.x) < (a.w + b.w) / 2 + gap && Math.abs(a.z - b.z) < (a.d + b.d) / 2 + gap;
 
 /** Footprint (w x d, cm) and what the item's front faces by default. */
-export const FOOT: Record<LoadModel | "tank" | "strip" | "station" | "pedestal" | "tower", [number, number]> = {
+export const FOOT: Record<LoadModel | "tank" | "strip" | "station" | "pedestal" | "tower" | "box" | "floor", [number, number]> = {
   pump: [14, 18], heater: [24, 18], humidifier: [26, 26], dehumidifier: [36, 28], ac: [40, 36], light: [44, 8], co2: [18, 18],
-  purifier: [28, 28], airpump: [16, 12], chiller: [30, 38], doser: [24, 14], other: [16, 12], tank: [60, 56], strip: [36, 14], station: [12, 12], pedestal: [36, 36], tower: [28, 28],
+  purifier: [28, 28], airpump: [16, 12], chiller: [30, 38], doser: [24, 14], other: [16, 12], tank: [60, 56], strip: [36, 14], station: [12, 12], pedestal: [40, 40], tower: [30, 30], box: [40, 22], floor: [44, 32],
 };
 
 const TANKS = {
@@ -318,8 +329,8 @@ export function buildSpec(settings: Settings, eq: Equipment, decor: Holiday | ""
   const put = (it: Omit<Item, "place" | "build"> & { place: Place }): Item => {
     const saved = it.moves.xz ? settings.pos[it.id] : undefined, p = saved ? { ...saved } : it.place;
     if (!it.moves.y) p.y = it.place.y;
-    p.y = clamp(p.y, 0, Math.max(h, it.place.y));
-    const { id: _i, place: _p, devices: _d, moves: _m, ...shape } = it;
+    p.y = clamp(p.y, 0, it.duct ? h + OVERHEAD : Math.max(h, it.place.y));
+    const { id: _i, place: _p, devices: _d, moves: _m, tied: _t, ...shape } = it;
     const item: Item = { ...it, place: p, build: JSON.stringify(shape) };
     items.push(item);
     return item;
@@ -352,7 +363,7 @@ export function buildSpec(settings: Settings, eq: Equipment, decor: Holiday | ""
       id: `pot:${n}`, kind: "pot", devices: mine.filter((q) => !hidden.has(q.id)), moves: cups ? FIXED : { xz: true, y: false, turn: true },
       place: { x, y, z, ry: 0 },
       pot: {
-        n, pot: vessel, r, h: potH, plant: P.kind, height: tall, flat: P.flat, ripe: Math.round(ripe * 10) / 10,
+        n, pot: vessel, color: P.color, r, h: potH, plant: P.kind, height: tall, flat: P.flat, ripe: Math.round(ripe * 10) / 10,
         spread: Math.round(clamp(cell * 0.56, 8, 70)), probes: mine.length, soil: mine[0]?.substrate ?? "",
         site: cups ? "cup" : bucket ? "bucket" : "pot", tray: sys === "valve" ? clamp(cell / 2 - r - 0.3, 0.6, 3.5) : 0,
         roots: P.kind === "none" ? 0 : Math.round(bucket ? potH * 0.55 : sys === "raft" ? bed!.h * 0.6 : sys === "aero" ? bed!.h * 0.62 : 0),
@@ -381,12 +392,14 @@ export function buildSpec(settings: Settings, eq: Equipment, decor: Holiday | ""
   fans.forEach((dev, i) => {
     const fan = settings.fans[dev.id] ?? "clip", [sx, sz] = corners[i % 4];
     let place: Place;
-    if (fan === "pedestal" || fan === "tower") {
+    if (isStanding(fan)) {
       place = floor.inside(FOOT[fan]) ?? { ...floor.outside(1, FOOT[fan]), ry: -Math.PI / 2 };
       if (fan === "pedestal") place.y = Math.min(110, h * 0.6);
     } else {
-      const x = sx * (w / 2 - (fan === "wall" ? 14 : 9)), z = sz * (d / 2 - (fan === "wall" ? 14 : 9));
-      place = { x, y: clamp(h * (0.72 - 0.16 * (Math.floor(i / 4) % 3)), 30, h - 15), z, ry: Math.atan2(-x, -z) };
+      // On a pole in the corner, so far from it that the head can swing; a wall fan flat on the side wall. Below the lamp.
+      const { r } = FANS[fan], y = clamp(Math.min(h * (0.72 - 0.16 * (Math.floor(i / 4) % 3)), hang - r - 5), Math.min(30, h / 2), h - 15);
+      const x = sx * Math.max(0, w / 2 - r - 1.8), z = sz * Math.max(0, d / 2 - r - 1.8);
+      place = fan === "wall" ? { x: sx * Math.max(0, w / 2 - WALL_FAN), y, z: sz * d * 0.18, ry: -sx * (Math.PI / 2) } : { x, y, z, ry: Math.atan2(-x, -z) };
     }
     put({ id: dev.id, kind: "fan", devices: [dev], moves: ALL, fan, place });
   });
@@ -395,11 +408,12 @@ export function buildSpec(settings: Settings, eq: Equipment, decor: Holiday | ""
     const side = i % 2 ? -1 : 1, down = Math.floor(i / 2) * 30;
     // The fan body lies along x near the back wall; its duct leaves through the roof
     // on the outer side, the filter fills what room is left towards the middle.
-    const off = Math.min(w / 2 - 27, w * 0.24), room = Math.min(30, w / 2 + off - 14);
-    put({
-      id: dev.id, kind: "blower", devices: [dev], moves: ALL, filter: settings.filter && room >= 12 ? Math.round(room) : 0,
+    const off = Math.min(w / 2 - 32, w * 0.24), room = Math.min(30, w / 2 + off - 14), end = `duct:${dev.id}`, ducted = !hidden.has(end);
+    const fan = put({
+      id: dev.id, kind: "blower", devices: [dev], moves: ALL, filter: settings.filter && room >= 12 ? Math.round(room) : 0, ducted,
       place: { x: side * off, y: Math.max(Math.min(40, h * 0.7), h - 18 - down), z: -d / 2 + Math.min(15, d / 4), ry: side > 0 ? 0 : Math.PI },
     });
+    if (ducted) put({ id: end, kind: "duct", devices: [dev], moves: { xz: true, y: true, turn: false }, duct: settings.duct, of: dev.id, tied: !settings.pos[end], place: ductHome(fan.place, settings.tent) });
   });
 
   // ── sensors ─────────────────────────────────────────────────────────────────

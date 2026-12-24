@@ -22,6 +22,9 @@ Each section below is ready to paste into the matching GitHub release.
     and level of your water can come from any Home Assistant sensor; chillers and dosing pumps are drawn too.
   - **Laid like an installer would:** hoses side by side along the wall and between the rows to their plant,
     cables round the back of the tent or up its corners.
+  - **Your fans, your duct, your pots:** nine kinds of fans (clip fans hold on to the nearest pole by themselves),
+    an exhaust duct in black, soundproof or silver that reaches to wherever you put its end, and fabric pots in
+    black, beige or white.
   - **Yours to arrange:** tent size, plants, pots, table or tray, net, light model and height, water tank,
     devices of other brands, and **Arrange** to drag every item to its real place. Settings are stored per
     panel and shared by all your screens.

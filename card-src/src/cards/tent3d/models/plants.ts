@@ -1,4 +1,4 @@
-// Pots and plants. A plant is generated once per shape (a few variants, reused by
+// Plants, and the pot each stands in (pots.ts, hydro.ts). A plant is generated once per shape (a few variants, reused by
 // every pot with the same settings) and merged per material, so 36 plants stay
 // light. Heights are cm above the pot's soil.
 import type * as THREE from "three";
@@ -7,6 +7,7 @@ import type { PotSpec } from "../layout";
 import type { Materials } from "../kit";
 import { Eased, type BuildCtx, type Frame, type Part } from "../part";
 import { bucketVessel, cupVessel, valveTray, type Vessel } from "./hydro";
+import { drawPot } from "./pots";
 
 const TAU = Math.PI * 2;
 
@@ -158,7 +159,7 @@ export class PlantCache {
     const key = [p.plant, p.flat, Math.round(p.height), p.spread, p.ripe, low, p.n % VARIANTS].join("|");
     let g = this.made.get(key);
     if (!g) {
-      const k = new Kit(this.T, this.M), rnd = seeded((p.n % VARIANTS) * 31 + 7), H = p.height;
+      const k = new Kit(this.T, this.M, low), rnd = seeded((p.n % VARIANTS) * 31 + 7), H = p.height;
       if (p.plant === "tomato") tomato(k, H, p.spread, p.ripe, rnd, low);
       else if (p.plant === "lettuce") lettuce(k, H, p.spread, rnd, low);
       else if (p.plant === "seedling") seedling(k, H, rnd);
@@ -188,21 +189,7 @@ export function buildPot(c: BuildCtx, plants: PlantCache): Part {
   const seg = c.low ? 18 : 30;
   if (p.tray) valveTray(k, r, p.tray);
   const hydro: Vessel | null = p.site === "bucket" ? bucketVessel(c, k, p) : p.site === "cup" ? cupVessel(c, k, p) : null;
-  if (hydro) { /* drawn */ } else if (p.pot === "square") {
-    const s = r * 1.62;
-    for (const [x, z, sx, sz] of [[0, -s / 2, s, 0.8], [0, s / 2, s, 0.8], [-s / 2, 0, 0.8, s], [s / 2, 0, 0.8, s]]) k.box("plastic", [sx, h, sz], [x, h / 2, z]);
-    k.box("plastic", [s, 0.6, s], [0, 0.3, 0]).box(soil, [s - 0.8, 0.6, s - 0.8], [0, soilY - 0.3, 0]);
-  } else if (p.pot === "block") {
-    k.box("foil", [r * 1.6, h, r * 1.6], [0, h / 2, 0]).box("wool", [r * 1.55, 0.8, r * 1.55], [0, h, 0]);
-  } else {
-    const mat = p.pot === "fabric" ? "fabric" : p.pot === "bucket" ? "bucket" : "plastic", foot = p.pot === "fabric" ? r * 0.94 : r * 0.8;
-    k.cyl(mat, foot, r, h, [0, h / 2, 0], [0, 0, 0], seg, true).disc(mat, foot, [0, 0.4, 0], [-Math.PI / 2, 0, 0], seg);
-    k.ring(mat, r, Math.min(0.8, r * 0.06), [0, h, 0], [Math.PI / 2, 0, 0], seg);
-    if (p.pot === "bucket") {
-      k.cyl("bucket", r * 1.02, r * 1.02, 1.6, [0, h + 0.4, 0], [0, 0, 0], seg).cyl("black", r * 0.5, r * 0.5, 0.6, [0, h + 1.4, 0], [0, 0, 0], seg);
-    } else k.disc(soil, r * 0.97, [0, soilY, 0], [-Math.PI / 2, 0, 0], seg);
-    if (p.pot === "fabric" && !c.low) for (const s of [-1, 1]) k.ring("fabric", r * 0.22, 0.5, [s * r * 0.99, h - 1, 0], [0, Math.PI / 2, 0], 12, Math.PI);
-  }
+  if (!hydro) drawPot(k, p, soil, soilY, seg, c.low);
   // One spike per soil probe in this pot, near the front edge, with its cable.
   const y0 = hydro ? hydro.y : p.pot === "bucket" ? h + 1.6 : soilY;
   for (let i = 0; i < (p.site === "cup" ? 0 : Math.min(4, p.probes)); i++) {

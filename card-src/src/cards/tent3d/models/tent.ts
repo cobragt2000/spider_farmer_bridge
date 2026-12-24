@@ -4,6 +4,9 @@
 import type * as THREE from "three";
 import { Kit, type Materials, type Three, type Vec } from "../kit";
 import type { Spec } from "../layout";
+import { POLE } from "./fans";
+import { roofBars } from "./light";
+import { drawnPort, meshVent } from "./shapes";
 
 export interface TentPart {
   group: THREE.Group;
@@ -12,9 +15,9 @@ export interface TentPart {
 }
 
 /** Grow-area floor, table or tray, and the net: rebuilt with the tent. */
-export function buildTent(T: Three, M: Materials, spec: Spec): TentPart {
+export function buildTent(T: Three, M: Materials, spec: Spec, low = false): TentPart {
   const { w, d, h, style } = spec.tent, group = new T.Group();
-  const k = new Kit(T, M);
+  const k = new Kit(T, M, low);
   const walls: { g: THREE.Group; n: Vec; p: Vec }[] = [];
   if (style === "room") {
     k.box("floorIn", [w, 0.4, d], [0, -0.1, 0]);
@@ -29,34 +32,28 @@ export function buildTent(T: Three, M: Materials, spec: Spec): TentPart {
     k.box("floorIn", [w - 1, 0.3, d - 1], [0, 0.1, 0]);
     // Spill tray lip and frame.
     for (const [sx, sz, x, z] of [[w, 1, 0, -d / 2 + 0.5], [w, 1, 0, d / 2 - 0.5], [1, d, -w / 2 + 0.5, 0], [1, d, w / 2 - 0.5, 0]]) k.box("rubber", [sx, 4, sz], [x, 2, z]);
-    const X = w / 2 + 0.9, Z = d / 2 + 0.9, top = h + 0.9;
+    // The poles stand inside the cloth, in the corners and along the roof.
+    const X = w / 2 - POLE, Z = d / 2 - POLE, top = h - POLE;
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.rod("steel", [sx * X, 0, sz * Z], [sx * X, top, sz * Z], 0.9, 0.9, 8);
     for (const s of [-1, 1]) { k.rod("steel", [-X, top, s * Z], [X, top, s * Z], 0.9, 0.9, 8); k.rod("steel", [s * X, top, -Z], [s * X, top, Z], 0.9, 0.9, 8); }
-    // Hanging bars; one per metre of depth, at least two.
-    const bars = Math.max(2, Math.round(d / 60));
-    for (let i = 0; i < bars; i++) { const z = ((i + 0.5) / bars - 0.5) * d; k.rod("alu", [-w / 2, h - 3, z], [w / 2, h - 3, z], 0.8, 0.8, 8); }
+    for (const z of roofBars(d)) k.rod("alu", [-w / 2, h - 3, z], [w / 2, h - 3, z], 0.8, 0.8, 10);
     k.build(group);
     const edges = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(w, h, d)), M.get("edge"));
     edges.position.y = h / 2; group.add(edges);
 
     const cloth = style === "light" ? "clothLight" : "clothDark";
     const wall = (n: Vec, p: Vec, rot: Vec, draw: (k: Kit) => void): void => {
-      const g = new T.Group(), kk = new Kit(T, M);
+      const g = new T.Group(), kk = new Kit(T, M, low);
       draw(kk); kk.build(g);
       g.position.set(...(p as [number, number, number])); g.rotation.set(rot[0], rot[1], rot[2]);
       g.traverse((o) => { o.castShadow = false; o.userData.nopick = true; });
       group.add(g); walls.push({ g, n, p });
     };
-    // Local axes of a wall: x along it, y up, z out of the tent.
+    // Local axes of a wall: x along it, y up, z out of the tent; what is drawn faces inwards.
     const port = (kk: Kit, x: number, y: number, r: number): void => {
-      kk.ring("zip", r + 0.8, 0.7, [x, y, 0.1]).disc("hole", r, [x, y, -0.3], [0, 0, 0], 28).cyl(cloth, r + 1, r + 0.4, 11, [x, y, 5.5], [Math.PI / 2, 0, 0], 22, true);
+      drawnPort(kk, r, [x, y, 0], [0, Math.PI, 0], low); kk.cyl(cloth, r + 1, r + 0.4, 11, [x, y, 5.5], [Math.PI / 2, 0, 0], 22, true);
     };
-    const vent = (kk: Kit, x: number, y: number, vw: number, vh: number): void => {
-      kk.box("hole", [vw, vh, 0.1], [x, y, -0.2]);
-      for (let i = 0; i <= 6; i++) kk.box("zip", [0.3, vh, 0.2], [x - vw / 2 + (vw * i) / 6, y, -0.3]);
-      for (let i = 0; i <= 3; i++) kk.box("zip", [vw, 0.3, 0.2], [x, y - vh / 2 + (vh * i) / 3, -0.3]);
-      kk.cyl(cloth, 1.2, 1.2, vw, [x, y + vh / 2 + 1.4, 0.8], [0, 0, Math.PI / 2], 10);
-    };
+    const vent = (kk: Kit, x: number, y: number, vw: number, vh: number): void => meshVent(kk, vw, vh, [x, y, 0], [0, Math.PI, 0], cloth);
     const r = Math.max(w, d) >= 120 ? 10 : 7.5, vw = (s: number) => Math.min(34, s * 0.4);
     const zip = (kk: Kit, x0: number, y0: number, x1: number, y1: number) => kk.box("zip", [Math.abs(x1 - x0) || 0.9, Math.abs(y1 - y0) || 0.9, 0.5], [(x0 + x1) / 2, (y0 + y1) / 2, 0]);
     const side = (span: number, vented: boolean) => (kk: Kit): void => {
@@ -74,7 +71,7 @@ export function buildTent(T: Three, M: Materials, spec: Spec): TentPart {
   }
 
   // Tray or table under the pots.
-  const b = new Kit(T, M), tw = w - 6, td = d - 6;
+  const b = new Kit(T, M, low), tw = w - 6, td = d - 6;
   if (spec.base !== "none") {
     const y = spec.baseY - 2;
     b.box("tray", [tw, 1.4, td], [0, y + 0.7, 0]);

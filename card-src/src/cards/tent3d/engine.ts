@@ -13,10 +13,11 @@ import {
 import { PpfdControls, type HintKind } from "../ppfd/controls";
 import { disposeTree, Kit, Materials, srgb, type Three } from "./kit";
 import { LabelLayer, type LabelText } from "./labels";
-import { PUMPS, type Item, type Link, type Spec } from "./layout";
-import { buildBlower, buildFan, type FanPart } from "./models/air";
+import { ductHome, PUMPS, type Item, type Link, type Spec } from "./layout";
+import { buildBlower, buildDuct } from "./models/air";
 import { buildCamera, buildPanel, buildSensor, buildStation, buildStrip } from "./models/control";
 import { buildDecor, buildPiece, dress, wears, type DecorPart } from "./models/decor";
+import { buildFan, type FanPart } from "./models/fans";
 import { buildDevice } from "./models/devices";
 import { buildBed } from "./models/hydro";
 import { buildLight, type LightPart } from "./models/light";
@@ -281,19 +282,20 @@ export class TentEngine {
     this.spec = spec; this.opt = opt;
     if (!this.T) return;
     if (before.quality !== opt.quality) { this.step = opt.quality === "low" ? 3 : 0; this.slow = { n: 0, ms: 0 }; this.applyStep(); }
-    const low = this.low(), geo = JSON.stringify([spec.tent, spec.baseY, spec.base, spec.net]);
+    const low = this.low(), geo = JSON.stringify([spec.tent, spec.baseY, spec.base, spec.net, low]);
     if (!this.tent || this.tent.key !== geo) {
       if (this.tent) { this.root.remove(this.tent.part.group); disposeTree(this.tent.part.group, this.M); }
-      this.tent = { key: geo, part: buildTent(this.T, this.M, spec) };
+      this.tent = { key: geo, part: buildTent(this.T, this.M, spec, low) };
       this.root.add(this.tent.part.group);
     }
-    const ids = new Set(spec.items.map((i) => i.id)), tentKey = `${spec.tent.w},${spec.tent.d},${spec.tent.h}`;
+    const ids = new Set(spec.items.map((i) => i.id)), tentKey = JSON.stringify(spec.tent);
     for (const id of [...this.built.keys()]) if (!ids.has(id)) this.drop(id);
     let shape = false;
     for (const next of spec.items) {
       let b = this.built.get(next.id);
       // What is being dragged stays where the pointer has it, whatever arrives from Home Assistant meanwhile.
-      const item = b && this.drag?.id === next.id ? { ...next, place: b.item.place } : next;
+      const held = this.drag && (this.drag.id === next.id || (next.tied && this.drag.id === next.of));
+      const item = b && held ? { ...next, place: b.item.place } : next;
       const key = `${item.build}|${tentKey}|${low}`;
       if (b && b.key !== key) { this.drop(item.id); b = undefined; }
       if (!b) {
@@ -360,12 +362,13 @@ export class TentEngine {
   }
   private make(item: Item, low: boolean): Part {
     const T = this.T!, M = this.M;
-    const c: BuildCtx = { T, M, kit: () => new Kit(T, M), item, tent: this.spec!.tent, low };
+    const c: BuildCtx = { T, M, kit: () => new Kit(T, M, low), item, tent: this.spec!.tent, low };
     switch (item.kind) {
       case "pot": return buildPot(c, this.plants);
       case "light": return buildLight(c);
       case "fan": return buildFan(c);
       case "blower": return buildBlower(c);
+      case "duct": return buildDuct(c);
       case "air": case "ppfd": return buildSensor(c);
       case "panel": return buildPanel(c, (slot) => this.spec?.items.find((i) => i.kind === "air" && i.devices[0]?.slot === slot)?.devices[0]);
       case "strip": return buildStrip(c);
@@ -401,6 +404,7 @@ export class TentEngine {
   }
   private relink(): void {
     const spec = this.spec!;
+    for (const { item, part } of this.built.values()) { const of = item.of && this.built.get(item.of); if (of) part.follow?.(of.item.place); }
     const near = (id: string) => { const p = this.built.get(id)?.item.place; return p ? [p.x, p.y, p.z].map(Math.round) : 0; };
     const key = JSON.stringify([spec.links.map((l) => [l.from, l.to, l.kind, l.device, l.low, l.at, near(l.from), near(l.to), this.built.get(l.to)?.item.pot?.r, this.built.get(l.to)?.item.pot?.h]), spec.tent.w, spec.tent.d, this.low()]);
     if (this.links?.key === key) return;
@@ -548,8 +552,9 @@ export class TentEngine {
     return null;
   }
   private tap(x: number, y: number, reach = TOUCH_REACH): void {
-    const hit = this.pick(x, y, reach);
-    this.select(hit?.id ?? null);
+    const id = this.pick(x, y, reach)?.id;
+    // Only when arranging is a duct a thing of its own; else it stands for its fan.
+    this.select((id && !this.editing && this.built.get(id)?.item.of) || id || null);
     this.host.select(this.selected);
   }
   private downAt: [number, number] | null = null;
@@ -614,6 +619,7 @@ export class TentEngine {
     if (!b) return;
     b.item = { ...b.item, place: p };
     this.position(b, p);
+    for (const q of this.built.values()) if (q.item.of === id && q.item.tied) { q.item = { ...q.item, place: ductHome(p, this.spec!.tent) }; this.position(q, q.item.place); }
     this.linksDirty = true;
     if (b.item.kind === "light") this.setupSpots();
     this.invalidate();

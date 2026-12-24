@@ -215,7 +215,10 @@ everything the integration knows — display panels, light controllers, SE light
 strips and S-Stations — and shows one model for each thing that is really there:
 
 - **Lights** in their real size (all 22 fixtures) with a light cone that follows the brightness
-- **Fans and exhaust** turning at their speed, moving air you can see, and plants that sway in it
+- **Fans and exhaust** turning at their speed, moving air you can see, and plants that sway in it.
+  Nine kinds of fans to choose from; clip fans take hold of the nearest tent pole by themselves
+- **The exhaust duct**, black, soundproof or silver: move its end to where yours goes and it stretches,
+  bends and leaves the tent there
 - **Heater, humidifier, dehumidifier** with their state and alerts (tank empty / full)
 - **Soil probes** in their pots, air and PPFD sensors with their readings, and the panel's own screen
 - **Whatever is plugged into your outlets** — pumps, heaters, AC, CO2, purifiers, air pumps, fans …
@@ -231,7 +234,7 @@ strips and S-Stations — and shows one model for each thing that is really ther
 card of its own: add the *Spider Tent 3D Card* (no YAML needed).
 
 **Make it yours** on its *Settings* tab: tent size (presets from 60 × 60 to 300 × 300 cm, or any
-size), growing system, number and kind of plants, pots, tray or table, net, which of the found devices are shown
+size), growing system, number and kind of plants, pots (fabric ones in black, beige or white), tray or table, net, which of the found devices are shown
 (ports with nothing plugged in are left out by themselves), light model and height, what each
 outlet feeds, which plants a pump waters, the water tank and its readings, and devices that are not from Spider
 Farmer (link any Home Assistant entity). With **Arrange** you drag every item to where it really

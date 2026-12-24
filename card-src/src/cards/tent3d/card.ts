@@ -25,7 +25,7 @@ import type { LabelText } from "./labels";
 import { decorOn } from "./decor";
 import { buildSpec, type Item, type Spec } from "./layout";
 import { Tent3dPersistence } from "./persist";
-import { defaultSettings, fromPpfd, sanitize, type LoadKind, type Place, type Settings } from "./settings";
+import { defaultSettings, fromPpfd, OVERHEAD, sanitize, type LoadKind, type Place, type Settings } from "./settings";
 import { holidayName, lengthSlider, renderSettings, systemName, type Reading } from "./settings-tab";
 import { tent3dStyles } from "./styles";
 
@@ -309,7 +309,7 @@ export class SpiderTent3dCard extends LitElement {
       name: d.name, value: d.alert || d.value, more, priority: d.alert ? 100 : priority,
       tone: d.alert ? "alert" : d.offline ? "off" : i.kind === "air" || i.kind === "ppfd" || i.kind === "pot" ? "data" : d.on ? "on" : "off",
     });
-    if (!d) return null;
+    if (!d || i.kind === "duct") return null;
     if (i.model === "pump") {
       // Several pumps in their row share one label; their own ones would cover each other.
       const row = (this.spec?.items ?? []).filter((x) => x.model === "pump" && !this.settings.pos[x.id]).sort((a, b) => a.place.x - b.place.x);
@@ -336,6 +336,7 @@ export class SpiderTent3dCard extends LitElement {
   }
   private titleOf(i: Item): string {
     if (i.kind === "tank") return loc("Water tank");
+    if (i.kind === "duct") return `${i.devices[0]?.name ?? ""} · ${loc("Duct")}`;
     if (i.bed) return systemName(i.bed.system);
     if (i.decor) return `${holidayName(i.decor.name)} ${i.decor.n}`;
     if (i.kind === "pot") return loc("Plant {n}", { n: i.pot!.n });
@@ -440,8 +441,9 @@ export class SpiderTent3dCard extends LitElement {
     const deg = Math.round((((p.ry * 180) / Math.PI + 540) % 360) - 180);
     return html`
       ${i.moves.xz ? nothing : html`<div class="note">${loc("Its place follows the growing system (Settings).")}</div>`}
+      ${i.duct ? html`<div class="note">${loc("Put its end where you want it: the duct stretches and bends by itself.")}</div>` : nothing}
       ${i.moves.xz ? html`${len(loc("Left / right"), p.x, -far(t.w / 2), far(t.w / 2), (v) => set({ x: v }))}${len(loc("Back / front"), p.z, -far(t.d / 2), far(t.d / 2), (v) => set({ z: v }))}` : nothing}
-      ${i.moves.y ? len(loc("Height"), p.y, 0, t.h, (v) => set({ y: v })) : nothing}
+      ${i.moves.y ? len(loc("Height"), p.y, 0, i.duct ? t.h + OVERHEAD : t.h, (v) => set({ y: v })) : nothing}
       ${i.moves.turn ? html`<label class="f sl"><span>${loc("Turn")}</span><input type="range" min="-180" max="180" step="5" .value=${String(deg)} @input=${(e: Event) => set({ ry: (Number((e.target as HTMLInputElement).value) * Math.PI) / 180 })}><b>${deg}°</b></label>` : nothing}
       ${i.pot && i.pot.plant !== "none" ? len(loc("Plant height"), this.settings.plants.heights[String(i.pot.n)] ?? this.settings.plants.height, 5, 250, (v) => this.change((s) => { s.plants.heights[String(i.pot!.n)] = v; })) : nothing}
       <div class="act">

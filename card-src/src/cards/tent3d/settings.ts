@@ -20,7 +20,12 @@ export const PLANT_KINDS = ["flower", "veg", "tomato", "lettuce", "seedling", "n
 export const POT_KINDS = ["fabric", "plastic", "square", "bucket", "block"] as const;
 export const BASES = ["none", "tray", "table"] as const;
 export const TANK_KINDS = ["box", "drum", "can", "bucket", "ibc"] as const;
-export const FAN_KINDS = ["clip", "wall", "pedestal", "tower"] as const;
+/** Clip fans hold on to a pole of the tent; "axial" is the square kind known from computers. */
+export const FAN_KINDS = ["clip", "clip20", "mini", "axial", "wall", "pedestal", "tower", "box", "floor"] as const;
+/** Duct of the exhaust fan: black, black and padded against noise, bare aluminium. */
+export const DUCT_KINDS = ["black", "quiet", "alu"] as const;
+/** Colour of pots that hold soil. */
+export const POT_COLORS = ["black", "beige", "white"] as const;
 export const QUALITIES = ["auto", "low", "high"] as const;
 /** What can be plugged into an outlet or added by hand. */
 export const LOAD_KINDS = [
@@ -35,6 +40,8 @@ export type PotKind = (typeof POT_KINDS)[number];
 export type BaseKind = (typeof BASES)[number];
 export type TankKind = (typeof TANK_KINDS)[number];
 export type FanKind = (typeof FAN_KINDS)[number];
+export type DuctKind = (typeof DUCT_KINDS)[number];
+export type PotColor = (typeof POT_COLORS)[number];
 export type Quality = (typeof QUALITIES)[number];
 export type LoadKind = (typeof LOAD_KINDS)[number];
 
@@ -54,13 +61,14 @@ export interface Settings {
     kind: PlantKind; flat: boolean; height: number;
     /** Ripeness 0…100, -1 = from the running planting plan. */
     stage: number;
-    pot: PotKind; litres: number; base: BaseKind; baseHeight: number;
+    pot: PotKind; color: PotColor; litres: number; base: BaseKind; baseHeight: number;
     net: boolean; netHeight: number;
     /** Heights of single plants: plant number -> cm. */
     heights: Record<string, number>;
   };
   fans: Record<string, FanKind>;
   filter: boolean;
+  duct: DuctKind;
   tank: {
     show: "auto" | "yes" | "no"; kind: TankKind; litres: number;
     /** What drips from pots on a tray or table runs back into the tank. */
@@ -82,6 +90,8 @@ export interface Settings {
 export const MAX_PLANTS = 36;
 export const MAX_EXTRAS = 16;
 export const MAX_CHANNELS = 12;
+/** How far above the tent a duct may end (cm). */
+export const OVERHEAD = 60;
 const MAX_KEYS = 160;
 
 /** Common tent footprints, cm (width x depth x height). */
@@ -95,10 +105,10 @@ export function defaultSettings(): Settings {
     tent: { w: 120, d: 120, h: 200, style: "dark" },
     light: { model: "", height: 0, models: {} },
     plants: {
-      system: "pots", channels: 0, count: 0, kind: "flower", flat: false, height: 60, stage: -1, pot: "fabric", litres: 11,
+      system: "pots", channels: 0, count: 0, kind: "flower", flat: false, height: 60, stage: -1, pot: "fabric", color: "black", litres: 11,
       base: "none", baseHeight: 40, net: false, netHeight: 60, heights: {},
     },
-    fans: {}, filter: true,
+    fans: {}, filter: true, duct: "black",
     tank: { show: "auto", kind: "box", litres: 50, back: false, level: "", ph: "", ec: "", temp: "" },
     outlets: {}, extras: [], hidden: [], shown: [], pos: {},
     labels: true, air: true, quality: "auto", decor: "none",
@@ -144,11 +154,11 @@ export function sanitize(raw: unknown, base: Settings = defaultSettings()): Sett
       count: Math.round(num(p.count, base.plants.count, 0, MAX_PLANTS)),
       kind: pick(p.kind, PLANT_KINDS, base.plants.kind), flat: flag(p.flat, base.plants.flat),
       height: num(p.height, base.plants.height, 5, 300), stage: num(p.stage, base.plants.stage, -1, 100),
-      pot: pick(p.pot, POT_KINDS, base.plants.pot), litres: num(p.litres, base.plants.litres, 0.5, 100),
+      pot: pick(p.pot, POT_KINDS, base.plants.pot), color: pick(p.color, POT_COLORS, base.plants.color), litres: num(p.litres, base.plants.litres, 0.5, 100),
       base: pick(p.base, BASES, base.plants.base), baseHeight: num(p.baseHeight, base.plants.baseHeight, 10, 150),
       net: flag(p.net, base.plants.net), netHeight: num(p.netHeight, base.plants.netHeight, 10, 350), heights: {},
     },
-    fans: {}, filter: flag(r.filter, base.filter),
+    fans: {}, filter: flag(r.filter, base.filter), duct: pick(r.duct, DUCT_KINDS, base.duct),
     tank: {
       show: pick(k.show, ["auto", "yes", "no"] as const, base.tank.show), kind: pick(k.kind, TANK_KINDS, base.tank.kind),
       litres: num(k.litres, base.tank.litres, 1, 2000), back: flag(k.back, base.tank.back),
@@ -182,7 +192,7 @@ export function sanitize(raw: unknown, base: Settings = defaultSettings()): Sett
   for (const [id, v] of entries(r.pos)) {
     const o = rec(v);
     // Whole centimetres and hundredths of a radian: the stored value stays short.
-    out.pos[id] = { x: whole(o.x, -900, 900), y: whole(o.y, 0, 400), z: whole(o.z, -900, 900), ry: Math.round(num(o.ry, 0, -7, 7) * 100) / 100 };
+    out.pos[id] = { x: whole(o.x, -900, 900), y: whole(o.y, 0, 400 + OVERHEAD), z: whole(o.z, -900, 900), ry: Math.round(num(o.ry, 0, -7, 7) * 100) / 100 };
   }
   return out;
 }

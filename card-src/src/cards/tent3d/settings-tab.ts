@@ -9,8 +9,8 @@ import { DECORS, decorNext, decorOn, type Decor, type Holiday } from "./decor";
 import { isHidden, loadName, type Device, type Equipment } from "./equipment";
 import { inCups } from "./layout";
 import {
-  BASES, FAN_KINDS, LOAD_KINDS, MAX_CHANNELS, MAX_EXTRAS, MAX_PLANTS, newExtraId, PLANT_KINDS, POT_KINDS, QUALITIES, SYSTEMS, TANK_KINDS, TENT_PRESETS, TENT_STYLES,
-  type BaseKind, type ExtraSetting, type FanKind, type LoadKind, type OutletSetting, type PlantKind, type PotKind, type Quality, type Settings, type System, type TankKind, type TentStyle,
+  BASES, DUCT_KINDS, FAN_KINDS, LOAD_KINDS, MAX_CHANNELS, MAX_EXTRAS, MAX_PLANTS, newExtraId, PLANT_KINDS, POT_COLORS, POT_KINDS, QUALITIES, SYSTEMS, TANK_KINDS, TENT_PRESETS, TENT_STYLES,
+  type BaseKind, type DuctKind, type ExtraSetting, type FanKind, type LoadKind, type OutletSetting, type PlantKind, type PotColor, type PotKind, type Quality, type Settings, type System, type TankKind, type TentStyle,
 } from "./settings";
 
 /** Readings of the water. */
@@ -50,10 +50,14 @@ const plantName = (k: PlantKind): string =>
     : k === "seedling" ? loc("Seedling") : loc("Empty pot");
 const potName = (k: PotKind): string =>
   k === "fabric" ? loc("Fabric pot") : k === "plastic" ? loc("Round plastic pot") : k === "square" ? loc("Square pot") : k === "bucket" ? loc("Bucket with lid") : loc("Rockwool block");
+const colorName = (k: PotColor): string => (k === "black" ? loc("Black") : k === "beige" ? loc("Beige") : loc("White"));
+const ductName = (k: DuctKind): string => (k === "black" ? loc("Black") : k === "quiet" ? loc("Black, soundproof") : loc("Silver (aluminium)"));
 const baseName = (k: BaseKind): string => (k === "none" ? loc("On the floor") : k === "tray" ? loc("Drip tray") : loc("Grow table"));
 const tankName = (k: TankKind): string =>
   k === "box" ? loc("Clear tank") : k === "drum" ? loc("Barrel") : k === "can" ? loc("Canister") : k === "bucket" ? loc("Bucket") : loc("Caged tank (IBC)");
-const fanName = (k: FanKind): string => (k === "clip" ? loc("Clip fan") : k === "wall" ? loc("Wall fan") : k === "pedestal" ? loc("Pedestal fan") : loc("Tower fan"));
+const fanName = (k: FanKind): string =>
+  k === "clip" ? loc("Swinging clip fan, 15 cm (6 in)") : k === "clip20" ? loc("Swinging clip fan, 20 cm (8 in)") : k === "mini" ? loc("Small clip fan") : k === "axial" ? loc("Axial fan (square)")
+    : k === "wall" ? loc("Wall fan") : k === "pedestal" ? loc("Pedestal fan") : k === "tower" ? loc("Tower fan") : k === "box" ? loc("Box fan") : loc("Floor fan");
 const qualityName = (k: Quality): string => (k === "auto" ? loc("Automatic") : k === "low" ? loc("Simple (slow devices)") : loc("Always full"));
 
 export function holidayName(h: Holiday): string {
@@ -113,7 +117,7 @@ export function renderSettings(h: SettingsHost): TemplateResult {
   const preset = TENT_PRESETS.findIndex(([w, d, q]) => w === t.w && d === t.d && q === t.h);
   const size = ([w, d, q]: readonly [number, number, number]) => (m ? `${w} × ${d} × ${q} cm` : [w, d, q].map((v) => (v / 30.48).toFixed(1)).join(" × ") + " ft");
   const found = h.eq.devices.filter((d) => LISTED.includes(d.kind)), there = h.eq.devices.filter((d) => !isHidden(s, d));
-  const lights = there.filter((d) => d.kind === "light"), fans = there.filter((d) => d.kind === "fan" || d.load === "fan");
+  const lights = there.filter((d) => d.kind === "light"), fans = there.filter((d) => d.kind === "fan" || d.load === "fan"), exhausts = there.filter((d) => d.kind === "blower" || d.load === "exhaust");
   const strips = h.eq.devices.filter((d) => d.outlets);
   const probes = h.eq.devices.filter((d) => d.kind === "soil").length;
   const cups = inCups(p.system), bucket = p.system === "dwc" || p.system === "rdwc", stand = p.system === "nft" || p.system === "flood";
@@ -141,6 +145,7 @@ export function renderSettings(h: SettingsHost): TemplateResult {
       ${p.stage >= 0 ? slider(loc("Ripeness"), p.stage, 0, 100, 5, `${p.stage} %`, (v) => set((n) => { n.plants.stage = v; })) : nothing}` : nothing}
     ${p.system === "nft" ? slider(loc("Channels"), p.channels, 0, MAX_CHANNELS, 1, p.channels ? String(p.channels) : loc("Auto ({n})", { n: h.channels }), (v) => set((n) => { n.plants.channels = v; })) : nothing}
     ${cups || bucket ? nothing : select(loc("Pot"), p.pot, opts(POT_KINDS, potName), (v) => set((n) => { n.plants.pot = v; }))}
+    ${cups || bucket || !["fabric", "plastic", "square"].includes(p.pot) ? nothing : select(loc("Pot color"), p.color, opts(POT_COLORS, colorName), (v) => set((n) => { n.plants.color = v; }))}
     ${cups ? nothing : slider(bucket ? loc("Bucket size") : loc("Pot size"), p.litres, 1, 60, 1, m ? `${Math.round(p.litres)} L` : `${(p.litres / 3.785).toFixed(1)} gal`, (v) => set((n) => { n.plants.litres = v; }))}
     ${stand ? nothing : select(loc("Standing"), cups && p.base === "tray" ? "none" : p.base, opts(cups ? BASES.filter((x) => x !== "tray") : BASES, baseName), (v) => set((n) => { n.plants.base = v; }))}
     ${stand || p.base === "table" ? lengthSlider(p.system === "nft" ? loc("Stand height") : loc("Table height"), p.baseHeight, 10, 150, m, (v) => set((n) => { n.plants.baseHeight = v; })) : nothing}
@@ -162,9 +167,12 @@ export function renderSettings(h: SettingsHost): TemplateResult {
       ${check(loc("Light height automatic"), s.light.height === 0, (v) => set((n) => { n.light.height = v ? 0 : Math.round(t.h - 45); }))}
       ${s.light.height > 0 ? lengthSlider(loc("Light height (from the floor)"), s.light.height, 20, t.h - 8, m, (v) => set((n) => { n.light.height = v; })) : nothing}` : nothing}
 
-    ${fans.length || there.some((d) => d.kind === "blower") ? html`<h4>${loc("Air")}</h4>
+    ${fans.length || exhausts.length ? html`<h4>${loc("Air")}</h4>
       ${fans.map((d) => select(d.name, s.fans[d.id] ?? "clip", opts(FAN_KINDS, fanName), (v) => set((n) => { n.fans[d.id] = v; delete n.pos[d.id]; })))}
-      ${check(loc("Carbon filter on the exhaust fan"), s.filter, (v) => set((n) => { n.filter = v; }))}` : nothing}
+      ${exhausts.length ? html`${check(loc("Carbon filter on the exhaust fan"), s.filter, (v) => set((n) => { n.filter = v; }))}${check(loc("Duct on the exhaust fan"), !exhausts.every((d) => s.hidden.includes(`duct:${d.id}`)), (v) => set((n) => {
+        n.hidden = n.hidden.filter((x) => !x.startsWith("duct:")).concat(v ? [] : exhausts.map((d) => `duct:${d.id}`));
+      }))}
+        ${exhausts.every((d) => s.hidden.includes(`duct:${d.id}`)) ? nothing : select(loc("Duct"), s.duct, opts(DUCT_KINDS, ductName), (v) => set((n) => { n.duct = v; }))}` : nothing}` : nothing}
 
     ${strips.length ? html`<h4>${loc("Outlets")}</h4>
       <div class="note">${loc("What is plugged in? “Automatic” goes by the outlet's name and mode.")}</div>

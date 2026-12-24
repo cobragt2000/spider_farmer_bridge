@@ -1,9 +1,11 @@
 // <spider-tent-3d-card> with the real three.js and a renderer that draws nothing.
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import type * as THREE from "three";
 import { basisOf, project, type Orbit, type Screen } from "../../../src/cards/ppfd/camera";
 import { REVIVE_MS, SAVE_MS, SCENE_MS, SpiderTent3dCard } from "../../../src/cards/tent3d/card";
 import { SpiderTent3dCardEditor } from "../../../src/cards/tent3d/editor";
-import { defaultSettings, sanitize, type Settings } from "../../../src/cards/tent3d/settings";
+import { ductHome } from "../../../src/cards/tent3d/layout";
+import { defaultSettings, FAN_KINDS, sanitize, type Settings } from "../../../src/cards/tent3d/settings";
 import { mount, unmountAll, type Driver } from "../../harness/driver";
 import { st, type FakeHass } from "../../harness/fake-hass";
 import { hassOf, SETUPS, slot } from "../../harness/fixtures-tent3d";
@@ -315,6 +317,114 @@ describe("spider-tent-3d-card growing in water", () => {
     gpu.run(2); const a = len();
     e.place("pot:2", { x: 5, y: 0, z: 40, ry: 0 }); gpu.run(3);
     expect(len()).not.toBe(a);
+    expect(errors).toEqual([]);
+  });
+});
+
+describe("spider-tent-3d-card: the duct of the exhaust fan", () => {
+  type V = { x: number; y: number; z: number };
+  type Mesh = { isMesh?: boolean; geometry: { attributes: { position: { array: ArrayLike<number>; count: number } }; index: unknown; type: string } };
+  const FAN = "blower:dp1", DUCT = "duct:blower:dp1";
+  const built = (d: Driver, id: string) => (card(d).engine["built" as never] as Map<string, { item: { place: V & { ry: number }; tied?: boolean }; part: { group: { position: V; children: Mesh[] } } }>).get(id);
+  /** Middle of the first and of the last ring of the tube, in the tent. */
+  const ends = (d: Driver): [number[], number[]] => {
+    const { group } = built(d, DUCT)!.part, p = group.children[0].geometry.attributes.position, per = 23, at = (from: number): number[] => {
+      const o = [0, 0, 0];
+      for (let i = 0; i < per - 1; i++) for (let k = 0; k < 3; k++) o[k] += p.array[(from + i) * 3 + k] / (per - 1);
+      return [o[0] + group.position.x, o[1] + group.position.y, o[2] + group.position.z];
+    };
+    return [at(0), at(p.count - per)];
+  };
+  const near = (a: number[], b: number[], by = 0.6): void => { for (let k = 0; k < 3; k++) expect(Math.abs(a[k] - b[k])).toBeLessThan(by); };
+  const place = (d: Driver, id: string): number[] => { const { x, y, z } = built(d, id)!.item.place; return [x, y, z]; };
+  const slider = async (d: Driver, label: string, v: number): Promise<void> => { const f = d.all(".info .f.sl").find((x) => x.querySelector("span")!.textContent === label)!; await d.change(f.querySelector("input")!, String(v), ["input"]); gpu.run(2); };
+
+  it("reaches from the fan to where its end is put, and back to its place", async () => {
+    const d = await up("watering", { defaults: { tent: { w: 100, d: 100, h: 200 } } }), c = card(d), home = place(d, DUCT);
+    expect(home[1]).toBe(214);
+    near(ends(d)[1], home);
+    await d.click(d.find(".vb", "Arrange"));
+    await d.change(d.all("select.pick")[0], DUCT, ["change"]);
+    expect(d.texts(".info .ih span").join()).toContain("Duct");
+    expect(d.texts(".info .f.sl span")).toEqual(["Left / right", "Back / front", "Height"]);
+    expect(d.texts(".info .note").join()).toContain("stretches and bends");
+    await slider(d, "Height", 150); await slider(d, "Left / right", -70);
+    near(place(d, DUCT), [-70, 150, home[2]], 0.01);
+    near(ends(d)[1], place(d, DUCT));
+    const fan = built(d, FAN)!.item.place;
+    near(ends(d)[0], [fan.x + 9.2, fan.y, fan.z]);
+    await d.settle(SAVE_MS + 50);
+    expect(c.settings.pos[DUCT]).toEqual({ x: -70, y: 150, z: Math.round(home[2]), ry: 0 });
+    await d.click(d.find(".info .btn", "Back to its place")); await d.settle(SCENE_MS + 5); gpu.run(2);
+    near(place(d, DUCT), home, 0.01); near(ends(d)[1], home);
+    expect(errors).toEqual([]);
+  });
+  it("goes along with its fan until it is placed, then stays and stretches", async () => {
+    const d = await up("watering"), e = card(d).engine, a = place(d, DUCT), f = built(d, FAN)!.item.place;
+    e.place(FAN, { ...f, x: f.x - 12, z: f.z + 20 }); gpu.run(2);
+    const home = ductHome({ ...f, x: f.x - 12, z: f.z + 20 }, card(d).settings.tent);
+    near(place(d, DUCT), [home.x, home.y, home.z]); near(ends(d)[1], place(d, DUCT)); expect(place(d, DUCT)).not.toEqual(a);
+    card(d).change((s) => { s.pos[DUCT] = { x: -90, y: 100, z: 10, ry: 0 }; }); await d.settle(SCENE_MS + 5); gpu.run(2);
+    e.place(FAN, { ...f, y: f.y - 30 }); gpu.run(2);
+    expect(place(d, DUCT)).toEqual([-90, 100, 10]); near(ends(d)[1], [-90, 100, 10]); near(ends(d)[0], [f.x + 9.2, f.y - 30, f.z]);
+    expect(errors).toEqual([]);
+  });
+  it("without it the fan stands alone; there is no label of its own", async () => {
+    const d = await up("watering"), c = card(d);
+    expect(d.texts(".lb").filter((t) => /exhaust/i.test(t))).toHaveLength(1);
+    await d.tab("Settings");
+    const box = () => d.all(".set .chk").find((x) => x.textContent!.includes("Duct on the exhaust fan"))!.querySelector("input") as HTMLInputElement;
+    const looks = () => d.all(".set .f").some((x) => x.querySelector("span")?.textContent === "Duct");
+    expect([box().checked, looks()]).toEqual([true, true]);
+    box().checked = false; box().dispatchEvent(new Event("change")); await d.settle(SCENE_MS + 5); gpu.run(2);
+    expect(c.settings.hidden).toEqual([DUCT]); expect(built(d, DUCT)).toBeUndefined(); expect(built(d, FAN)).toBeTruthy(); expect(looks()).toBe(false);
+    box().checked = true; box().dispatchEvent(new Event("change")); await d.settle(SCENE_MS + 5); gpu.run(2);
+    expect(c.settings.hidden).toEqual([]); expect(built(d, DUCT)).toBeTruthy();
+    expect(errors).toEqual([]);
+  });
+  it("every look and every pot color can be chosen, and frees the last one", async () => {
+    const d = await up("watering"), c = card(d);
+    const round = async () => {
+      for (const [duct, color, pot] of [["quiet", "beige", "plastic"], ["alu", "white", "square"], ["quiet", "beige", "fabric"], ["black", "white", "fabric"], ["black", "black", "fabric"]] as const) {
+        c.change((s) => { s.duct = duct; s.plants.color = color; s.plants.pot = pot; }); await d.settle(SCENE_MS + 5); gpu.run(2);
+      }
+    };
+    await round();
+    const n = [gpu.geometries.size, gpu.materials.size, gpu.textures.size];
+    await round();
+    expect([gpu.geometries.size, gpu.materials.size, gpu.textures.size]).toEqual(n);
+    expect(errors).toEqual([]);
+  });
+});
+
+describe("spider-tent-3d-card: circulation fans", () => {
+  const FAN = "fan:dp1";
+  const built = (d: Driver, id: string) => (card(d).engine["built" as never] as Map<string, { item: { place: { x: number; y: number; z: number; ry: number }; fan?: string }; part: { group: THREE.Group } }>).get(id);
+  const parts = (d: Driver): THREE.Object3D => built(d, FAN)!.part.group;
+  it("every model can be chosen, runs, swings and frees the last one", async () => {
+    const d = await up("watering"), c = card(d);
+    const round = async () => {
+      for (const k of [...FAN_KINDS.slice(1), FAN_KINDS[0]]) {
+        c.change((s) => { s.fans[FAN] = k; delete s.pos[FAN]; }); await d.settle(SCENE_MS + 5); gpu.run(3);
+        expect(built(d, FAN)!.item.fan).toBe(k);
+        const rotor = parts(d).getObjectByName("rotor")!, was = [rotor.rotation.z, rotor.rotation.y];
+        gpu.run(8);
+        expect([rotor.rotation.z, rotor.rotation.y], k).not.toEqual(was);
+      }
+    };
+    await round();
+    const n = [gpu.geometries.size, gpu.materials.size, gpu.textures.size];
+    await round();
+    expect([gpu.geometries.size, gpu.materials.size, gpu.textures.size]).toEqual(n);
+    expect(errors).toEqual([]);
+  }, 20_000);
+  it("a clip fan lets go of one pole and takes the next as it is moved, without leaving anything behind", async () => {
+    const d = await up("watering"), e = card(d).engine, at = built(d, FAN)!.item.place, { w, d: deep } = card(d).settings.tent;
+    gpu.run(2);
+    const n = gpu.geometries.size;
+    for (let i = 0; i < 60; i++) { const a = i * 0.7; e.place(FAN, { x: Math.cos(a) * w * 0.45, y: 60 + (i % 9) * 10, z: Math.sin(a) * deep * 0.45, ry: a }); gpu.run(1); }
+    e.place(FAN, { ...at }); gpu.run(2);
+    expect(gpu.geometries.size).toBe(n);
     expect(errors).toEqual([]);
   });
 });

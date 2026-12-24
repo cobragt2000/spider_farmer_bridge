@@ -8,6 +8,7 @@
 // (front row first), so in the standard layout no line crosses another.
 // Cables: from the strip around the back of the tent, or along the edges inside.
 import { FOOT, tankSize, type Item, type Link, type P3, type Spec } from "./layout";
+import { isStanding, plugOf } from "./models/fans";
 
 export interface Route { link: Link; pts: P3[] }
 export interface Foot { x: number; z: number; w: number; d: number }
@@ -22,7 +23,7 @@ export function footOf(i: Item): Foot | null {
   let size: [number, number];
   if (i.tank) { const t = tankSize(i.tank); size = [t.w, t.d]; } else if (i.kind === "pot") { const q = i.pot!; if (q.site === "cup") return null; const r = (q.r + q.tray) * 2; size = [r, r]; } else if (i.kind === "device" && i.model !== "light") size = FOOT[i.model!] ?? FOOT.other;
   else if (i.kind === "strip" || i.kind === "station") size = FOOT[i.kind];
-  else if (i.kind === "fan" && (i.fan === "pedestal" || i.fan === "tower")) size = FOOT[i.fan];
+  else if (i.kind === "fan" && isStanding(i.fan)) size = FOOT[i.fan];
   else return null;
   if (i.place.y > 30 && i.kind !== "fan" && i.kind !== "pot") return null;
   const c = Math.abs(Math.cos(i.place.ry)), s = Math.abs(Math.sin(i.place.ry));
@@ -208,8 +209,8 @@ function cables(spec: Spec, at: Map<string, Item>): Route[] {
   // Cables from the front of the strip run next to the tent, those from its back further out: no crossing.
   list.sort((p, q) => q.start[q.start.length - 1][2] - p.start[p.start.length - 1][2]);
   list.forEach(({ link, a, b, start }, k) => {
-    const N = list.length, step = Math.min(0.9, 8 / N), s0 = start[start.length - 1], from: P2 = [s0[0], s0[2]], to: P2 = [b.place.x, b.place.z];
-    const outside = Math.abs(to[0]) > W || Math.abs(to[1]) > D, stands = b.place.y <= 30 || b.fan === "pedestal" || b.fan === "tower";
+    const N = list.length, step = Math.min(0.9, 8 / N), s0 = start[start.length - 1], from: P2 = [s0[0], s0[2]], plug = b.fan ? plugOf(b.fan, b.place.y) : [0, 1, 0], to: P2 = turned(b, plug[0], plug[2]), end = b.place.y + plug[1];
+    const outside = Math.abs(to[0]) > W || Math.abs(to[1]) > D, stands = b.place.y <= 30 || isStanding(b.fan);
     const lay = (pts: P2[], y = CABLE_Y): P3[] => pts.map(([x, z]) => [x, y, z]);
     if (outside) {
       const m = 3 + k * step, ring = new Ring(w, d, m), a0 = ring.on(...from), left = to[0] < 0 ? -1 : 1, off = 3 + k * step;
@@ -236,7 +237,7 @@ function cables(spec: Spec, at: Map<string, Item>): Route[] {
         }
         if (c < least) { least = c; best = way; }
       }
-      out.push({ link, pts: [...start, ...lay(best.slice(1)), ...(stands ? [] : [[to[0], b.place.y, to[1]] as P3])] });
+      out.push({ link, pts: [...start, ...lay(best.slice(1)), ...(stands ? [] : [[to[0], end, to[1]] as P3])] });
       return;
     }
     const m = -(2.2 + (N - 1 - k) * step), ring = new Ring(w, d, m), a0 = ring.on(...from), X = ring.X, Z = ring.Z;
@@ -250,14 +251,14 @@ function cables(spec: Spec, at: Map<string, Item>): Route[] {
         for (let i = 1; i < way.length; i++) { c += Math.abs(way[i][0] - way[i - 1][0]) + Math.abs(way[i][1] - way[i - 1][1]); if (i === way.length - 1) for (const f of pots) if (crosses(way[i - 1], way[i], f)) c += 400; }
         if (c < least) { least = c; best = way; }
       }
-      out.push({ link, pts: [...start, ...lay(best), ...(stands ? [] : [[to[0], b.place.y, to[1]] as P3])] });
+      out.push({ link, pts: [...start, ...lay(best), ...(stands ? [] : [[to[0], end, to[1]] as P3])] });
       return;
     }
     // Hanging: up the nearest corner; then straight over, or along the roof and down.
     const corners: P2[] = [[X, -Z], [-X, -Z], [X, Z], [-X, Z]];
     const cost = (c: P2) => { let t = 0, p = a0; for (const q of [...ring.between(a0, c), c]) { t += Math.abs(q[0] - p[0]) + Math.abs(q[1] - p[1]); p = q; } return t * 0.3 + Math.hypot(c[0] - to[0], c[1] - to[1]) + (c[1] > 0 ? 15 : 0); };
-    const c = corners.sort((p, q) => cost(p) - cost(q))[0], close = Math.hypot(c[0] - to[0], c[1] - to[1]) < 30, y = close ? b.place.y : h - 2.5;
-    out.push({ link, pts: [...start, ...lay([a0, ...ring.between(a0, c), c]), [c[0], y, c[1]], [to[0], y, c[1]], [to[0], y, to[1]], ...(close ? [] : [[to[0], b.place.y + 1, to[1]] as P3])] });
+    const c = corners.sort((p, q) => cost(p) - cost(q))[0], close = Math.hypot(c[0] - to[0], c[1] - to[1]) < 30, y = close ? end : h - 3.4;
+    out.push({ link, pts: [...start, ...lay([a0, ...ring.between(a0, c), c]), [c[0], y, c[1]], [to[0], y, c[1]], [to[0], y, to[1]], ...(close ? [] : [[to[0], end, to[1]] as P3])] });
   });
   return out;
 }

@@ -18,7 +18,7 @@ class Trim implements Extra {
   private readonly movers: ((t: number) => void)[] = [];
   private lit: THREE.MeshStandardMaterial | null = null;
   constructor(private readonly T: Three, private readonly M: Materials, readonly low: boolean) {
-    this.kit = new Kit(T, M); this.group = new T.Group();
+    this.kit = new Kit(T, M, low); this.group = new T.Group();
     this.group.userData.nopick = true;
   }
   get fire(): THREE.MeshStandardMaterial {
@@ -30,7 +30,7 @@ class Trim implements Extra {
     return l;
   }
   loose(draw: (k: Kit) => void, move: (o: THREE.Group, t: number) => void): void {
-    const k = new Kit(this.T, this.M);
+    const k = new Kit(this.T, this.M, this.low);
     draw(k);
     const o = k.build();
     this.movers.push((t) => move(o, t));
@@ -39,7 +39,7 @@ class Trim implements Extra {
   done(shadows: boolean): this {
     this.kit.build(this.group);
     if (!shadows) this.group.traverse((o) => { o.castShadow = false; });
-    for (const l of this.strings) this.group.add(l.build(() => new Kit(this.T, this.M), this.low));
+    for (const l of this.strings) this.group.add(l.build(() => new Kit(this.T, this.M, this.low), this.low));
     this.tick(0);
     return this;
   }

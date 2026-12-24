@@ -3,8 +3,10 @@
 // air and light sensors and the time-lapse camera.
 import type * as THREE from "three";
 import type { Device } from "../equipment";
+import { Local, type Kit, type Vec } from "../kit";
 import type { BuildCtx, Part } from "../part";
 import { outletSpot } from "../routes";
+import { round, seam, stand } from "./shapes";
 
 const HALF = Math.PI / 2;
 
@@ -42,10 +44,14 @@ function screen(c: BuildCtx, w: number, h: number): { mesh: THREE.Mesh; draw: (l
 
 export function buildPanel(c: BuildCtx, climate: (slot: string) => Device | undefined): Part {
   const k = c.kit();
-  k.box("black", [19, 13, 2.2], [0, 0, 0]).box("grey", [2.4, 1, 0.4], [-4, -5.4, 1.2]).box("grey", [2.4, 1, 0.4], [0, -5.4, 1.2]).box("grey", [2.4, 1, 0.4], [4, -5.4, 1.2]);
-  k.rod("cable", [0, -6, -0.6], [0, -Math.max(12, c.item.place.y - 0.5), -0.6], 0.35);
+  k.soft("black", [19, 13, 2.4], [0, 0, 0], [0, 0, 0], 1, 3).soft("lens", [17.2, 9.6, 0.3], [0, 0.8, 1.1], [0, 0, 0], 0.15);
+  for (const x of [-4, 0, 4]) k.soft("grey", [2.4, 0.8, 0.5], [x, -5.3, 1.2], [0, 0, 0], 0.25);
+  // Sockets along the lower edge, one with the cable to the outlets; the holder behind.
+  for (let i = 0; i < 5; i++) k.box("rubber", [1.5, 0.5, 1.2], [-6 + i * 3, -6.4, -0.1]);
+  k.soft("clear", [1.2, 1.6, 0.9], [0, -7, -0.1], [0, 0, 0], 0.2).rod("cable", [0, -7.6, -0.1], [0, -Math.max(12, c.item.place.y - 0.5), -0.1], 0.32, 0.32, 8);
+  k.soft("grey", [7, 7, 0.8], [0, 0.5, -1.5], [0, 0, 0], 0.3).box("steel", [3, 2, 1], [0, 1.5, -2]);
   const group = k.build(), s = screen(c, 16, 8.6);
-  s.mesh.position.set(0, 0.8, 1.15); group.add(s.mesh);
+  s.mesh.position.set(0, 0.8, 1.27); group.add(s.mesh);
   return {
     group, top: 10,
     set([d]) {
@@ -56,19 +62,26 @@ export function buildPanel(c: BuildCtx, climate: (slot: string) => Device | unde
   };
 }
 
+/** A socket in a face that looks along y (`up`) or z: the well, its two holes and the earth clips. */
+function socket(k: Kit, at: Vec, up: boolean): void {
+  const q = new Local(k, k.matrix(at, up ? [0, 0, 0] : [HALF, 0, 0]));
+  stand(q, "white", [[-0.1, 2.75], [0.22, 2.7], [0.3, 2.5], [0.22, 2.32], [0.04, 2.28]], 28); q.cyl("foil", 2.3, 2.3, 0.08, [0, 0.02, 0], [0, 0, 0], 28);
+  for (const s of [-1, 1]) q.cyl("black", 0.36, 0.36, 0.1, [s * 0.95, 0.06, 0], [0, 0, 0], 12).box("wire", [0.7, 0.2, 0.3], [0, 0.12, s * 2.1]);
+}
+
 export function buildStrip(c: BuildCtx): Part {
   const n = Math.max(1, Math.min(10, c.item.outlets ?? 5)), k = c.kit(), { len, wide } = outletSpot(1, n);
-  k.box("white", [len, 4.6, wide], [0, 2.3, 0]).box("black", [6.4, 0.5, wide - 2], [-len / 2 + 4.4, 4.7, 0]);
+  k.soft("white", [len, 4.6, wide], [0, 2.4, 0], [0, 0, 0], 1.2, 3).soft("lens", [6.4, 0.5, wide - 3.4], [-len / 2 + 5, 4.6, 0], [0, 0, 0], 0.2); seam(k, len, wide, 1.2, [0, 1.5, 0]);
+  for (const s of [-1, 1]) k.soft("white", [3, 0.7, Math.min(6, wide * 0.5)], [s * (len / 2 + 0.9), 0.5, s < 0 ? wide * 0.24 : 0], [0, 0, 0], 0.3).cyl("steel", 0.55, 0.55, 0.1, [s * (len / 2 + 1.4), 0.88, s < 0 ? wide * 0.24 : 0], [0, 0, 0], 12);
   const lamps: THREE.MeshStandardMaterial[] = [];
   for (let i = 0; i < n; i++) {
     const { x, z } = outletSpot(i + 1, n);
     const m = c.M.own({ color: 0x23282e, emissive: 0x35c8ff, emissiveIntensity: 0, roughness: 0.4 });
     lamps.push(m);
-    k.cyl("foil", 2.7, 2.7, 0.5, [x, 4.8, z], [0, 0, 0], 20);
-    for (const q of [-0.9, 0.9]) k.cyl("black", 0.4, 0.4, 0.1, [x + q, 5.12, z], [0, 0, 0], 8);
-    k.ball(m, 0.6, [x + 3.2, 5, z + 2.8], 1, 8, 6);
+    socket(k, [x, 4.7, z], true);
+    k.cyl("grey", 0.62, 0.7, 0.24, [x + 3.2, 4.72, z + 2.8], [0, 0, 0], 14).ball(m, 0.46, [x + 3.2, 4.86, z + 2.8], [1, 0.6, 1], 10, 6);
   }
-  k.tube("cable", [[-len / 2, 2, 0], [-len / 2 - 2.5, 1.2, 0], [-len / 2 - 5, 0.5, 0], [-len / 2 - 16, 0.5, 0]], 0.5, 14, 6);
+  k.tube("cable", [[-len / 2, 2, 0], [-len / 2 - 2.5, 1.2, 0], [-len / 2 - 5, 0.5, 0], [-len / 2 - 16, 0.5, 0]], 0.5, 18, 8).cyl("rubber", 0.6, 1, 2.4, [-len / 2 - 0.9, 1.9, 0], [0, 0, HALF - 0.25], 12);
   const group = k.build();
   return {
     group, top: 12,
@@ -78,10 +91,11 @@ export function buildStrip(c: BuildCtx): Part {
 
 export function buildStation(c: BuildCtx): Part {
   const lamp = c.M.own({ color: 0x23282e, emissive: 0x35c8ff, emissiveIntensity: 0, roughness: 0.4 });
-  const k = c.kit().box("white", [9, 14, 6], [0, 7, 0]).cyl("foil", 3, 3, 0.4, [0, 4.6, 3.1], [HALF, 0, 0], 20).ring(lamp, 3.2, 0.25, [0, 4.6, 3.2], [0, 0, 0], 24);
-  k.tube("cable", [[0, 3, -3], [0, 1.4, -4.6], [0, 0.5, -7], [0, 0.5, -11]], 0.45, 12, 6);
+  const k = c.kit().soft("white", [9, 14, 6], [0, 7, 0], [0, 0, 0], 1.6, 3).soft("lens", [7.4, 4.8, 0.3], [0, 11, 2.95], [0, 0, 0], 0.15).ring(lamp, 3.1, 0.18, [0, 4.6, 3.05], [0, 0, 0], 32);
+  socket(k, [0, 4.6, 3], false);
+  k.tube("cable", [[0, 3, -3], [0, 1.4, -4.6], [0, 0.5, -7], [0, 0.5, -11]], 0.45, 16, 8).cyl("rubber", 0.9, 0.6, 1.8, [0, 2.7, -3.4], [-HALF - 0.5, 0, 0], 12);
   const group = k.build(), s = screen(c, 6.4, 4);
-  s.mesh.position.set(0, 11, 3.06); group.add(s.mesh);
+  s.mesh.position.set(0, 11, 3.12); group.add(s.mesh);
   return {
     group, top: 19,
     set([d]) {
@@ -96,10 +110,13 @@ export function buildStation(c: BuildCtx): Part {
 export function buildSensor(c: BuildCtx): Part {
   const ppfd = c.item.kind === "ppfd", k = c.kit(), T = c.T;
   const lamp = c.M.own({ color: 0x1c2126, emissive: 0x39d98a, emissiveIntensity: 0, roughness: 0.4 });
-  if (ppfd) k.cyl("black", 3.4, 3.2, 2.2, [0, 0, 0], [0, 0, 0], 24).ball("white", 2.2, [0, 1, 0], [1, 0.55, 1], 18, 10).ball(lamp, 0.4, [0, 0.2, 3.3], 1, 8, 6);
-  else {
-    k.box("white", [6.4, 9.4, 3], [0, 0, 0]).ball(lamp, 0.5, [0, 3.6, 1.5], 1, 8, 6);
-    for (let i = 0; i < 6; i++) k.box("grey", [4.6, 0.35, 0.3], [0, -3.4 + i * 0.95, 1.5]);
+  if (ppfd) {
+    stand(k, "black", [[-1.2, 0], [-1.2, 3], [-0.8, 3.4], [0.6, 3.4], [1, 3.1], [1.1, 2.5], [1.1, 0]], 32); stand(k, "wire", [[1, 2.5], [1.35, 2.5], [1.35, 2.15], [1, 2.15]], 28);
+    k.ball("white", 2.15, [0, 1.1, 0], [1, 0.6, 1], 24, 12).ball(lamp, 0.35, [0, 0.1, 3.35], 1, 10, 6).cyl("rubber", 0.5, 0.35, 1.6, [3.3, 0.9, 0], [0, 0, 0], 10);
+  } else {
+    k.soft("white", [6.4, 9.4, 3], [0, 0, 0], [0, 0, 0], 1.1, 3).ball(lamp, 0.42, [0, 3.5, 1.42], 1, 10, 6); seam(new Local(k, k.matrix([0, 0, -0.3], [HALF, 0, 0])), 6.4, 9.4, 1.1, [0, 0, 0], "grey");
+    for (let i = 0; i < 7; i++) k.soft("rubber", [4.4, 0.34, 0.3], [0, -3.5 + i * 0.86, 1.45], [0, 0, 0], 0.14);
+    k.ring("grey", 0.7, 0.18, [0, 5, 0], [0, 0, 0], 16);
   }
   const group = k.build(), cable = new T.Mesh(new T.CylinderGeometry(0.22, 0.22, 1, 6), c.M.get("cable"));
   group.add(cable);
@@ -107,18 +124,23 @@ export function buildSensor(c: BuildCtx): Part {
     group, top: 8,
     set([d]) { lamp.emissiveIntensity = d && !d.offline ? 1.2 : 0; },
     moved(p) {
-      const y0 = ppfd ? 1.8 : 4.7, len = Math.max(1, c.tent.h - 3 - p.y - y0);
-      cable.scale.y = len; cable.position.set(ppfd ? 3 : 0, y0 + len / 2, 0);
+      const y0 = ppfd ? 1.7 : 5.6, len = Math.max(1, c.tent.h - 3 - p.y - y0);
+      cable.scale.y = len; cable.position.set(ppfd ? 3.3 : 0, y0 + len / 2, 0);
     },
   };
 }
 
 export function buildCamera(c: BuildCtx): Part {
   const rec = c.M.own({ color: 0x2a1c1c, emissive: 0xff3b30, emissiveIntensity: 0, roughness: 0.4 });
-  const tilt = new c.T.Group(), group = new c.T.Group();
-  c.kit().cyl("white", 3, 2.7, 9, [0, 0, 0], [HALF, 0, 0], 22).cyl("black", 2.7, 2.7, 0.5, [0, 0, 4.6], [HALF, 0, 0], 22).ball("lens", 1.7, [0, 0, 4.6], [1, 1, 0.5], 16, 10).ball(rec, 0.45, [0, 2, 4.7], 1, 8, 6).build(tilt);
+  const tilt = new c.T.Group(), group = new c.T.Group(), k = c.kit(), b = c.kit();
+  round(k, "white", [[-4.6, 0], [-4.6, 1.9], [-4.2, 2.6], [-3, 2.95], [3.6, 3.05], [4.4, 3.05], [4.6, 2.9]], 32); round(k, "black", [[4.2, 0], [4.2, 2.85], [4.7, 2.85], [4.8, 2.7], [4.5, 2.2], [4.5, 0]], 32);
+  round(k, "steel", [[4.4, 1.75], [5.1, 1.75], [5.1, 1.5], [4.7, 1.35]], 28); k.ball("lens", 1.5, [0, 0, 4.5], [1, 1, 0.5], 20, 12).ball(rec, 0.3, [0, 2.3, 4.7], 1, 8, 6);
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + 0.52; if (i !== 1) k.cyl("#5a1f1f", 0.24, 0.24, 0.1, [Math.cos(a) * 2.25, Math.sin(a) * 2.25, 4.62], [HALF, 0, 0], 8); }
+  // Visor over the lens.
+  k.add("white", new c.T.CylinderGeometry(3.25, 3.25, 8.4, 28, 1, true, Math.PI - 1.15, 2.3), k.matrix([0, 0, 1.6], [HALF, 0, 0])); k.build(tilt);
   tilt.rotation.x = 0.55; group.add(tilt);
-  c.kit().rod("grey", [0, 0, -2], [0, 5, -4], 0.8, 0.8, 8).box("grey", [5, 1, 5], [0, 5.4, -4]).build(group);
+  b.rod("white", [0, 1.6, -2.6], [0, 5, -4], 0.75, 0.75, 12).ball("grey", 1.15, [0, 1.8, -2.7], 1, 14, 10); stand(b, "white", [[4.6, 0], [4.6, 2.2], [5, 2.7], [5.9, 2.7], [5.9, 0]], 26, [0, 0, -4]);
+  b.tube("cable", [[0, 0, -4.4], [0, 1, -6.4], [0, 4, -7.2], [0, 5.8, -6.4]], 0.25, 14, 6).build(group);
   let on = false;
   return {
     group, top: 9,

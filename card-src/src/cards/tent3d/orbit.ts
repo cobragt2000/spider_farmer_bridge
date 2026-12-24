@@ -19,6 +19,11 @@ export function framed(spec: Spec, mode: ViewMode): Vec3[] {
   const duct = spec.items.some((i) => i.kind === "blower") ? 14 : 0;
   for (const x of [-w / 2, w / 2]) for (const z of [-d / 2, d / 2]) for (const y of [0, mode === "top" ? 0 : top + duct]) pts.push([x / 100, y / 100, z / 100]);
   for (const it of spec.items) {
+    // The end of a duct, unless it is where it always is: just above the roof.
+    if (it.kind === "duct" && !it.tied) {
+      const { x, y, z } = it.place, near = (v: number, half: number): number => Math.max(-half - 120, Math.min(half + 120, v));
+      pts.push([near(x, w / 2) / 100, mode === "top" ? 0 : y / 100, near(z, d / 2) / 100]);
+    }
     const r: [number, number] | undefined = it.decor ? [Math.max(it.decor.w, it.decor.d) / 2, it.decor.h] : REACH[it.kind];
     if (!r) continue;
     const { x, y, z } = it.place;

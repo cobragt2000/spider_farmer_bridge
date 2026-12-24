@@ -149,6 +149,7 @@ equipment.ts     which devices exist, their state, alerts and rows (states only,
                  `absent`: the controller has the port but nothing hangs on it
 guess.ts         what an outlet feeds, from its name (six languages)
 layout.ts        pure: Spec = every item with its place, size and links; free floor, light and filter size
+duct.ts          pure: the way of the exhaust duct from its fan to the end the user placed, and its tube
 routes.ts        pure: the way of every hose, pipe and cable: right angles, in lanes, along walls and aisles
 decor.ts         pure: holidays, which one a date and a country call for, size of their floor pieces
 orbit.ts         framing; the camera maths, gestures and full screen are the PPFD card's modules
@@ -158,10 +159,15 @@ kit.ts           shared materials + textures, primitives merged into one mesh pe
 part.ts          the contract of a model: group, set(devices), tick(frame), busy()
 labels.ts        pure placement (never overlapping) + leader lines + the HTML layer
 settings-tab.ts  the Settings tab;  card.ts the element (tabs, details, arranging, saving)
-models/          tent, plants, light, air (fans, exhaust), devices, control (panel, strips, sensors),
+models/          shapes (turned parts, wires, guards, propellers, louvres: what the others are made of), tent,
+                 plants, pots, light, fans, air (exhaust, duct), devices, control (panel, strips, sensors),
                  water (tank, all lines), hydro (buckets, cups, channels, flood table, raft, mist box),
                  flow (the shader of running water), decor + festive (holiday decorations)
 ```
+
+The end of an exhaust duct is an item of its own (`duct:<fan>`, `Item.of`, `tied` while it still goes along
+with its fan); its part gets `follow(place)` whenever the fan moves. Clip fans look for the nearest pole
+(`poleNear`) and lights for the bars above them (`hooksOn`) each time they are placed.
 
 Growing systems (`plants.system`): `pots` and `valve` stand on their own, `dwc` / `rdwc` are buckets,
 `nft`, `flood`, `raft` and `aero` add one item "bed" that the plants share. `layout.ts` decides the
@@ -178,7 +184,8 @@ model (`Item.build` decides). Geometry is centimetres (`root` scales to metres),
 and converted once (`srgb()`). Everything built is disposed; each attach gets a new canvas because a
 given-back WebGL context cannot be used again.
 
-Tests: `test/unit/tent3d/` (settings, discovery, layout, routes), `test/component/tent3d/` with the real
+Tests: `test/unit/tent3d/` (settings, discovery, layout, routes, duct, and `fans`: every model is finite,
+faces outwards and is not too heavy), `test/component/tent3d/` with the real
 three.min.js and a renderer that draws nothing (`test/harness/real-three.ts` counts what is not
 disposed): `card` (life cycle, saving, arranging), `tab` (inside the tent card), `hostile` (damaged
 states, older Home Assistant), `decor` (every holiday on every installation) and `drift` (after a

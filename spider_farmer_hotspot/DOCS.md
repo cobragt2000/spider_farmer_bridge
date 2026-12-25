@@ -131,6 +131,10 @@ sidebar panel). It shows the AP settings, the DNS redirect target, whether the
 Spider Farmer Bridge proxy is **listening on :8883**, and a live table of the
 **Wi-Fi clients** currently joined to the hotspot (name / IP / MAC / lease).
 
+Below it, **Offline devices** lists every device that has dropped off, the most recent
+first, with when it was last here and its last signal and IP address. A weak last signal
+points to range as the cause. The table is hidden while everything is connected.
+
 Use it to debug a device that won't come online:
 
 1. **Is the device listed as a client?** No -> it didn't join the hotspot or get

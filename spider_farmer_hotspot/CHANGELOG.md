@@ -4,6 +4,17 @@ All notable changes to the **Spider Farmer Hotspot** add-on. The Supervisor
 offers an update whenever the `version` in `config.yaml` increases; the notes
 below are shown on the add-on's Changelog tab.
 
+## 0.8.13
+
+- **The status page now lists offline devices.** Below the connected clients, an
+  **Offline devices** table shows every device that has dropped off the hotspot,
+  the most recent first, with when it was last here and its last signal and IP
+  address. The times survive a restart. Devices the integration knows but that
+  have never joined this hotspot (for example, because they use your own Wi-Fi)
+  are marked as such and not counted as offline.
+- **Connected clients** now counts and lists only the devices that are connected
+  right now.
+
 ## 0.8.12
 
 - **Fixed the DOCKER-USER watchdog storm (false "rules missing" every ~20 s).**

@@ -2,7 +2,8 @@
 """Tiny status page for the Spider Farmer Hotspot add-on (served via HA ingress).
 
 Shows the AP settings, the DNS redirect target, whether the integration's proxy
-is listening on :8883, and the list of connected Wi-Fi clients (DHCP leases).
+is listening on :8883, the connected Wi-Fi clients, and the devices that have
+dropped off.
 """
 import html
 import json
@@ -10,11 +11,16 @@ import os
 import re
 import socket
 import subprocess
+import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 OPTIONS = "/data/options.json"
 LEASES = "/data/dnsmasq.leases"
+# When each device was last on the hotspot; survives add-on and host restarts.
+LAST_SEEN = "/data/last_seen.json"
+SAMPLE_SEC = 30
+SAVE_SEC = 600          # an SD card should not be written every sample
 # The Spider Farmer Bridge integration writes this map (mac -> friendly name)
 # into HA's config dir, which this add-on mounts read-write. With the modern
 # `homeassistant_config` map it mounts at /homeassistant (was /config under the
@@ -142,6 +148,144 @@ def leases():
     return rows
 
 
+def mac_key(mac):
+    return re.sub(r"[^0-9a-f]", "", str(mac).lower())
+
+
+class Seen:
+    """When each device was last on the hotspot, and with which address and signal."""
+
+    def __init__(self, path=LAST_SEEN):
+        self.path = path
+        self.lock = threading.Lock()
+        self.saved_at = 0.0
+        self.online = None
+        try:
+            with open(path) as f:
+                raw = json.load(f)
+            self.data = {k: v for k, v in raw.items()
+                         if isinstance(v, dict) and isinstance(v.get("at"), (int, float))}
+        except Exception:
+            self.data = {}
+
+    def update(self, sta, rows, names, now):
+        """Note who is on the hotspot. Written when that changes, else every SAVE_SEC."""
+        leased = {mac_key(r[0]): r for r in rows}
+        with self.lock:
+            for mac, st in sta.items():
+                key = mac_key(mac)
+                old = self.data.get(key, {})
+                lease = leased.get(key)
+                self.data[key] = {"at": int(now), "mac": mac,
+                                  "ip": lease[1] if lease else old.get("ip"),
+                                  "signal": st.get("signal", old.get("signal"))}
+            if names:       # forget phones and laptops once their lease is gone
+                self.data = {k: v for k, v in self.data.items() if k in names or k in leased}
+            online = {mac_key(m) for m in sta}
+            if online == self.online and now - self.saved_at < SAVE_SEC:
+                return
+            self.online, self.saved_at = online, now
+            try:
+                with open(self.path + ".tmp", "w") as f:
+                    json.dump(self.data, f)
+                os.replace(self.path + ".tmp", self.path)
+            except OSError:
+                pass
+
+    def get(self, key):
+        with self.lock:
+            return dict(self.data.get(key, {}))
+
+
+SEEN = Seen()
+
+
+def watch():
+    while True:
+        try:
+            SEEN.update(stations(), leases(), device_names(), time.time())
+        except Exception as err:
+            print(f"last-seen check failed: {err}", flush=True)
+        time.sleep(SAMPLE_SEC)
+
+
+def fmt_since(sec):
+    """Seconds -> how long ago, for a device that is gone."""
+    if sec < 90:
+        return "a minute ago"
+    if sec < 5400:
+        return f"{int(sec // 60)} min ago"
+    if sec < 172800:
+        return f"{int(sec // 3600)} h ago"
+    return f"{int(sec // 86400)} days ago"
+
+
+def client_name(key, hostname, names):
+    """The integration's friendly name, else the DHCP hostname, else "(unknown)"."""
+    if names.get(key):
+        return html.escape(names[key])
+    if hostname and hostname != "*":
+        return html.escape(hostname)
+    return "<span style='opacity:.55'>(unknown)</span>"
+
+
+def signal_html(dbm):
+    label, colour = signal_quality(dbm)
+    txt = label + (f" ({dbm} dBm)" if dbm is not None else "")
+    return f"<span style='color:{colour}'>{txt}</span>"
+
+
+DASH = "<span style='opacity:.4'>—</span>"
+
+
+def connected_rows(sta, rows, names, now):
+    """One table row per client that is on the hotspot right now."""
+    leased = {mac_key(r[0]): r for r in rows}
+    out = []
+    for mac, st in sta.items():
+        key = mac_key(mac)
+        _, ip, hostname, exp = leased.get(key, (mac, "", "", ""))
+        try:
+            left = int(exp) - int(now)
+            lease = f"{left // 60} min" if left > 0 else "expired"
+        except ValueError:
+            lease = html.escape(exp) or DASH
+        ago = fmt_ago(st.get("inactive"))
+        status = ("<span style='color:#3fb950'>Online</span>"
+                  + (f" <span style='opacity:.55'>· {ago}</span>" if ago else ""))
+        tx = st.get("tx")
+        link = f"{tx:g} Mbit/s" if tx is not None else DASH
+        nm = client_name(key, hostname, names)
+        out.append((nm.lower(), f"<tr><td>{nm}</td><td>{status}</td>"
+                    f"<td>{signal_html(st.get('signal'))}</td><td>{link}</td>"
+                    f"<td>{html.escape(ip) or DASH}</td><td>{html.escape(mac)}</td>"
+                    f"<td>{lease}</td></tr>"))
+    return [row for _, row in sorted(out)]
+
+
+def offline_rows(sta, rows, names, seen, now):
+    """(rows of devices that dropped off, rows of known devices never seen here)."""
+    online = {mac_key(m) for m in sta}
+    leased = {mac_key(r[0]): r for r in rows}
+    gone, never = [], []
+    for key in (set(names) | set(leased)) - online:
+        last = seen.get(key)
+        lease = leased.get(key)
+        mac = last.get("mac") or (lease[0] if lease else ":".join(re.findall("..", key)))
+        ip = last.get("ip") or (lease[1] if lease else "")
+        nm = client_name(key, lease[2] if lease else "", names)
+        here = bool(last or lease)
+        when = fmt_since(max(0, now - last["at"])) if last else DASH
+        status = ("<span style='color:#f85149'>Offline</span>" if here
+                  else "<span style='color:#8b98a5'>Not seen on this hotspot yet</span>")
+        row = (f"<tr><td>{nm}</td><td>{status}</td><td>{when}</td>"
+               f"<td>{signal_html(last.get('signal'))}</td>"
+               f"<td>{html.escape(ip) or DASH}</td><td>{html.escape(mac)}</td></tr>")
+        # Most recently lost first, then by name.
+        (gone if here else never).append((-last.get("at", 0), nm.lower(), row))
+    return [r[2] for r in sorted(gone)], [r[2] for r in sorted(never)]
+
+
 def redirect_hits():
     """Packets that hit the nft 8883 -> proxy redirect rule (None if none)."""
     try:
@@ -194,46 +338,19 @@ def page():
         hits_html = ""
     names = device_names()
     sta = stations()
-    trs = ""
-    for mac, ip, name, exp in rows:
-        try:
-            left = int(exp) - int(time.time())
-            lease = f"{left // 60} min" if left > 0 else "expired"
-        except Exception:
-            lease = html.escape(exp)
-        # Prefer the integration's friendly name; fall back to the DHCP
-        # hostname, then "(unknown)".
-        mackey = re.sub(r"[^0-9a-f]", "", mac.lower())
-        friendly = names.get(mackey)
-        if friendly:
-            nm = html.escape(friendly)
-        elif name not in ("*", ""):
-            nm = html.escape(name)
-        else:
-            nm = "<span style='opacity:.55'>(unknown)</span>"
-        st = sta.get(mac.lower())
-        online = st is not None
-        # Status (online + last-seen, from the AP association table).
-        if online:
-            ago = fmt_ago(st.get("inactive"))
-            status_html = ("<span style='color:#3fb950'>Online</span>"
-                           + (f" <span style='opacity:.55'>· {ago}</span>" if ago else ""))
-        else:
-            status_html = "<span style='color:#8b98a5'>Offline</span>"
-        # Signal.
-        dbm = st.get("signal") if online else None
-        label, colour = signal_quality(dbm)
-        sig_txt = f"{label}" + (f" ({dbm} dBm)" if dbm is not None else "")
-        sig_html = f"<span style='color:{colour}'>{sig_txt}</span>"
-        # Link speed (tx bitrate).
-        tx = st.get("tx") if online else None
-        link_html = (f"{tx:g} Mbit/s" if tx is not None
-                     else "<span style='opacity:.4'>—</span>")
-        trs += (f"<tr><td>{nm}</td><td>{status_html}</td><td>{sig_html}</td>"
-                f"<td>{link_html}</td><td>{html.escape(ip)}</td>"
-                f"<td>{html.escape(mac)}</td><td>{lease}</td></tr>")
-    if not trs:
-        trs = "<tr><td colspan=7 style='opacity:.55'>No clients connected yet</td></tr>"
+    now = time.time()
+    SEEN.update(sta, rows, names, now)
+    on = connected_rows(sta, rows, names, now)
+    trs = "".join(on) or ("<tr><td colspan=7 style='opacity:.55'>No clients connected yet"
+                          "</td></tr>")
+    gone, never = offline_rows(sta, rows, names, SEEN, now)
+    offline_html = ""
+    if gone or never:
+        colour = "#f85149" if gone else "#8b98a5"
+        offline_html = (
+            f"<div class=card><h3 style='color:{colour}'>Offline devices ({len(gone)})</h3>"
+            "<table><tr><th>Name</th><th>Status</th><th>Last here</th><th>Last signal</th>"
+            f"<th>Last IP</th><th>MAC</th></tr>{''.join(gone + never)}</table></div>")
     e = lambda v: html.escape(str(v))
     return f"""<!doctype html><html><head><meta charset=utf-8>
 <meta http-equiv=refresh content=10>
@@ -259,9 +376,10 @@ th{{color:#9aa;font-weight:400}}
   {hits_html}
 </div>
 <div class=card>
-  <h3>Connected clients ({len(rows)})</h3>
+  <h3>Connected clients ({len(on)})</h3>
   <table><tr><th>Name</th><th>Status</th><th>Signal</th><th>Link</th><th>IP</th><th>MAC</th><th>Lease left</th></tr>{trs}</table>
 </div>
+{offline_html}
 <p style='opacity:.5;font-size:12px'>Auto-refreshes every 10s. Grow gear should
 appear here within a minute of joining the hotspot. If a device is listed here
 but still offline in the app, the proxy/redirect is the next thing to check.</p>
@@ -282,4 +400,5 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    threading.Thread(target=watch, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()

@@ -3,7 +3,7 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
-## Unreleased
+## 4.5.1 — Dashboards pick up new cards by themselves
 
 ### Fixed
 - **"Custom element not found" and missing settings after an update.** A dashboard that had stayed open,
@@ -15,6 +15,8 @@ Each section below is ready to paste into the matching GitHub release.
   - Nothing runs in between: one short question to Home Assistant when a page opens and when its
     connection comes back, no timers and no polling.
   - A page that was left open with version 4.5.0 or older cannot do this yet. Refresh it one last time.
+
+The fix is the work of @peterwiki13 (#51), after a report by mr2mk15 on Discord. Thank you both!
 
 ## 4.5.0 — Your whole tent in 3D
 

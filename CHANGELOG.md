@@ -3,6 +3,19 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## Unreleased
+
+### Fixed
+- **"Custom element not found" and missing settings after an update.** A dashboard that had stayed open,
+  or that the companion app had kept, went on with the cards of the old version, and it took clearing the
+  app's cache to get rid of them. Now the cards notice that another version is installed and reload the
+  page by themselves, once, as soon as Home Assistant serves the new ones.
+  - They wait while you are at it: changes you have not applied yet, an open dialog, a text field you are
+    in, the dashboard editor, full screen.
+  - Nothing runs in between: one short question to Home Assistant when a page opens and when its
+    connection comes back, no timers and no polling.
+  - A page that was left open with version 4.5.0 or older cannot do this yet. Refresh it one last time.
+
 ## 4.5.0 — Your whole tent in 3D
 
 ### Added

@@ -19,6 +19,7 @@ npm run build       # -> ../custom_components/sf/cards/spider-farmer-card.js (+ 
 src/
   index.ts              defines the 12 elements (guarded), customCards entries, self-heal
   self-heal.ts          cold-load "Configuration error" recovery (baseline behaviour)
+  stay-current.ts       reloads a page that still runs the cards of an older version
   core/                 no UI
     hass.ts             typed hass, HassReader (tracked reads -> render skipping)
     ids.ts              THE ONLY place that builds entity ids (sfId, ids.*)

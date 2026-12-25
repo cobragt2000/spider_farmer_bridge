@@ -13,7 +13,7 @@ interface Pending { message: string; ok: string; danger: boolean; resolve: (v: b
 type Host = ReactiveControllerHost & { renderRoot?: ParentNode };
 
 /** The focused element, looking into shadow roots. */
-function deepActive(): HTMLElement | null {
+export function deepActive(): HTMLElement | null {
   let a = document.activeElement as HTMLElement | null;
   while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement as HTMLElement;
   return a;

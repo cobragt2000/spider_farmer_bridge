@@ -1,7 +1,7 @@
 // Bundle entry: defines every card and editor element (guarded, so a second
 // load does not throw), registers the card-picker entries (de-duplicated by
-// type) and runs the cold-load self-heal. Tags and picker entries are the
-// external contract; a variant build appends its
+// type), runs the cold-load self-heal and brings an outdated page up to date.
+// Tags and picker entries are the external contract; a variant build appends its
 // suffix to every tag (core/variant.ts).
 import { loc, setLanguage } from "./core/i18n";
 import { PICKER_LABEL, tag } from "./core/variant";
@@ -18,6 +18,7 @@ import { SpiderAiStatsCardEditor } from "./cards/ai/editor";
 import { SpiderTent3dCard } from "./cards/tent3d/card";
 import { SpiderTent3dCardEditor } from "./cards/tent3d/editor";
 import { selfHeal } from "./self-heal";
+import { stayCurrent } from "./stay-current";
 
 // Replaced with package.json's version by the build (rollup replace).
 const CARD_VERSION = "__CARD_VERSION__";
@@ -63,6 +64,8 @@ export const PICKER: PickerEntry[] = [
 
 const w = window as unknown as { customCards?: PickerEntry[] };
 const cards: PickerEntry[] = (w.customCards = w.customCards || []);
+/** Is this the first copy of the cards on the page? If not, the elements in use are the first one's. */
+const first = !cards.some((c) => c && c.type === PICKER[0].type);
 // Picker names/descriptions in the frontend's language (HA sets <html lang>).
 setLanguage({ language: (typeof document !== "undefined" && document.documentElement.lang) || "en" });
 for (const def of PICKER) {
@@ -78,3 +81,4 @@ console.info(
 );
 
 selfHeal(defineAll);
+stayCurrent(import.meta.url, first);

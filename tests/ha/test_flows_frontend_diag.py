@@ -5,6 +5,7 @@ import json
 import re
 from pathlib import Path
 
+from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL, UrlManager
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import entity_registry as er
@@ -142,10 +143,15 @@ async def test_card_registration_purges_legacy_and_versions(hass: HomeAssistant,
 
     res = Res()
     hass.data["lovelace"] = {"resources": res}
+    # The module addresses in Home Assistant's page: an outdated page looks for its new cards there
+    # (card-src/src/stay-current.ts).
+    page = hass.data[DATA_EXTRA_MODULE_URL] = UrlManager(
+        lambda *_: None, ["/sf_bridge_frontend/spider-farmer-card.js?v=0", "/local/other.js"])
     hass.data["sf_card_static_registered"] = True
     hass.http = object()  # type: ignore[assignment]
     await frontend.async_register_card(hass, "9.9.9", bundle_dir=str(tmp_path))
     assert [x["url"] for x in res.items] == ["/sf_bridge_frontend/spider-farmer-card.js?v=9.9.9"]
+    assert page.urls == {"/sf_bridge_frontend/spider-farmer-card.js?v=9.9.9", "/local/other.js"}
 
 
 async def test_diag_log_lines_feed_the_corpus_importer(hass: HomeAssistant) -> None:

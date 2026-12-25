@@ -3,7 +3,8 @@
 ``/sf_bridge_frontend`` serves ``custom_components/sf/cards/`` (the card bundle and three.js). The
 bundle is registered as a Lovelace module resource and as an extra JS URL, both with
 ``?v=<manifest version>``; a stale ``ppfd-3d-card.js`` from old installs is purged. The static route
-is registered once per HA process from ``async_setup``.
+is registered once per HA process from ``async_setup``. The cards of a page that is still open look
+for the extra JS URL of the new version before they reload it (card-src/src/stay-current.ts).
 """
 from __future__ import annotations
 

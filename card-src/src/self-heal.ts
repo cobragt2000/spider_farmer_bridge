@@ -6,17 +6,18 @@
 // The element list now includes spider-ppfd-card-editor.
 import { tag } from "./core/variant";
 
-const OUR_TAGS = ["spider-farmer-card", "spider-light-card", "ppfd-3d-card", "spider-timelapse-card", "spider-ai-card", "spider-tent-3d-card"].map(tag);
+export const OUR_TAGS = ["spider-farmer-card", "spider-light-card", "ppfd-3d-card", "spider-timelapse-card", "spider-ai-card", "spider-tent-3d-card"].map(tag);
 const OUR_TYPES = new Set([...OUR_TAGS, ...OUR_TAGS.map((t) => `custom:${t}`)]);
 
-function findErrorCards(): Element[] {
+/** Every element that matches, looking into shadow roots. */
+export function findAll(selector: string): Element[] {
   const found: Element[] = [];
   const seen = new Set<Document | ShadowRoot>();
   const rec = (root: Document | ShadowRoot) => {
     if (!root || seen.has(root)) return;
     seen.add(root);
     try {
-      root.querySelectorAll("hui-error-card").forEach((n) => found.push(n));
+      root.querySelectorAll(selector).forEach((n) => found.push(n));
       root.querySelectorAll("*").forEach((el) => {
         const sr = (el as Element & { shadowRoot?: ShadowRoot | null }).shadowRoot;
         if (sr) rec(sr);
@@ -31,7 +32,7 @@ function findErrorCards(): Element[] {
 
 function heal(): number {
   let healed = 0;
-  for (const node of findErrorCards()) {
+  for (const node of findAll("hui-error-card")) {
     const cfg = (node as Element & { _config?: { type?: string; origConfig?: { type?: string } } })._config || {};
     const type = (cfg.origConfig && cfg.origConfig.type) || cfg.type || "";
     if (OUR_TYPES.has(type)) {

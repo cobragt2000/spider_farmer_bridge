@@ -994,8 +994,11 @@ HA-native add-on many people already run.
 couldn't load the card's JavaScript. In order of likelihood:
 
 1. **Hard-refresh the browser** (Ctrl/Cmd-Shift-R; in the companion app:
-   Settings → Companion app → Reset frontend cache). The card is served with a
+   Settings → Companion app → Reset frontend cache; on Android, if that is not
+   enough, clear the app's cache in the phone's settings). The card is served with a
    `?v=` version query, and a stale cached page can still reference an old one.
+   After an update the cards reload such a page by themselves; only a page that was
+   left open with version 4.5.0 or older still needs this once.
 2. **Check the integration actually loaded.** The cards are served by the
    integration, so if setup failed the URL 404s and the element never
    registers. The usual cause is the proxy's **listen port being taken** (port

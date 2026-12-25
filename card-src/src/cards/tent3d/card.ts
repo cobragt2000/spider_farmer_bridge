@@ -9,8 +9,10 @@ import { EntityIndex } from "../../core/discovery";
 import { HassReader, toNum, type HassEntity, type HomeAssistant } from "../../core/hass";
 import { loc, setLanguage } from "../../core/i18n";
 import { notifyFrom, ServiceClient } from "../../core/services";
+import { ids } from "../../core/ids";
 import { notLoadedText } from "../../core/settings/store";
 import { tag } from "../../core/variant";
+import { bluetoothMark } from "../../ui/bluetooth";
 import { RangeGuard } from "../../ui/range-guard";
 import { VisibilityController } from "../../ui/visibility";
 import type { ViewMode } from "../ppfd/camera";
@@ -383,9 +385,10 @@ export class SpiderTent3dCard extends LitElement {
     const tab = (t: Tab, label: string) => html`<button class="tab ${this.tab === t ? "on" : ""}" role="tab" aria-selected=${this.tab === t ? "true" : "false"}
       @click=${() => this.pickTab(t)}>${label}</button>`;
     const h = Number(this.config.height), height = Number.isFinite(h) && h >= 180 ? `height:${Math.min(2000, h)}px` : "height:clamp(320px, 62vw, 560px)";
+    const slot = this.persist.panelSlot();
     const under = this.narrow && !this.fs.on;
     return html`<div class="card">
-      <div class="top"><div class="title">${this.config.title || loc("Tent in 3D")}</div>
+      <div class="top"><div class="title">${this.config.title || loc("Tent in 3D")}</div>${bluetoothMark(slot ? this.get(ids.alarmSettings(slot)) : undefined)}
         <div class="tabs" role="tablist">${tab("view", loc("View"))}${tab("set", loc("Settings"))}</div></div>
       <div class="stage ${this.dark() ? "" : "light"} ${this.fs.mode === "fallback" ? "fs" : ""} ${this.tab === "set" ? "mini" : ""}" style=${this.tab === "view" ? height : ""} @keydown=${this.onKey}>
         <div class="cv"></div>

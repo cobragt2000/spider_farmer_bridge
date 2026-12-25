@@ -14,6 +14,7 @@ export const tent3dStyles = css`
   :host([fill]) .set { flex: 1 1 0; min-height: 0; max-height: none; }
   .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px 8px; }
   .title { font-size: 16px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bt-mark { margin-right: auto; }
   .tabs { display: flex; gap: 4px; }
   button { font: inherit; color: inherit; }
   .tab { border: 0; background: none; padding: 6px 12px; border-radius: 8px; font-size: 13px; cursor: pointer; color: var(--secondary-text-color, #9aa0a6); }

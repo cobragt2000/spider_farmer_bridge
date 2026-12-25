@@ -13,6 +13,7 @@ import { arcPath, polar } from "../../core/util";
 import { commitBar } from "../../ui/commit-bar";
 import { SLIDER_BUBBLE_CSS } from "../../ui/slider";
 import { rangeField, renderSchedule, seIds, type ScheduleHost, type SePeriod } from "./schedule";
+import { bluetoothMark } from "../../ui/bluetooth";
 import { lightA11yCss, lightCss } from "./styles";
 import { tag } from "../../core/variant";
 
@@ -195,6 +196,7 @@ export class SpiderLightCard extends LitElement implements ScheduleHost {
         <div class="header">
           <span class="title">${this._config.title || loc("Spider Light")}</span>
           ${devName ? html`<span class="device">${devName}</span>` : nothing}
+          ${bluetoothMark(light)}
         </div>
 
         <div class="gauge">

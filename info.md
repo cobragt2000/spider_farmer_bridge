@@ -1,8 +1,9 @@
 # Spider Farmer Bridge
 
 Native Home Assistant control and monitoring for **Spider Farmer GGS**
-devices — Display Paneles, AC5/AC10 power strips, light controllers, climate
-gear, and 3-in-1 soil probes — with **no cloud API and no MQTT broker**.
+devices — Display Panels, AC5/AC10 power strips, the S-Station metered plug, light
+controllers, SE-series lights, climate gear, and 3-in-1 soil probes — with **no account and no MQTT broker**
+needed.
 
 A transparent TLS proxy sits between your devices and the Spider Farmer
 cloud: the app keeps working normally, while every status update becomes a
@@ -26,6 +27,7 @@ live HA entity and (optionally) HA can send commands back.
   preservation across reinstall, and a diagnostic log with novel-field
   detection
 - **Read-only by default** — device control is opt-in
+- **Ready-made automations** — blueprints for grow alerts and smart irrigation
 - **Six languages** — the integration and all cards follow your Home Assistant
   language (English, German, Spanish, French, Italian, Polish)
 - **Adaptive-climate learning** (opt-in, observe-only) — learns how your
@@ -39,9 +41,15 @@ live HA entity and (optionally) HA can send commands back.
 
 1. Install and restart Home Assistant
 2. Add the **Spider Farmer Bridge** integration
-3. Redirect the GGS devices' `TCP 8883` traffic to your HA host at your
-   router/firewall (e.g. a pfSense port-forward)
-4. Power cycle SF devices  
+3. Bring the devices to Home Assistant, one way or the other:
+   - the **Spider Farmer Hotspot** add-on from the same repository: Home Assistant
+     becomes a Wi-Fi access point that the devices join, with no router setup, or
+   - a redirect of the devices' `TCP 8883` traffic to your HA host at your
+     router/firewall (e.g. a pfSense port-forward)
+4. Power cycle the devices
+
+Optional: with a Bluetooth adapter in range, Home Assistant can add devices without the
+Spider Farmer app and keep them connected while their Wi-Fi is down.
 
 See the full README for architecture, network setup, and the entity-ID
 scheme.

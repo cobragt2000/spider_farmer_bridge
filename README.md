@@ -234,7 +234,7 @@ decorations) and [all accessories in pictures](https://github.com/cobragt2000/sp
 
 `custom:spider-light-card` mirrors the SF app's light screen for an SE-series
 light: a circular brightness dial with an on/off toggle, a brightness slider, a
-Manual / Automatic mode selector, and — in Automatic — a full multi-period,
+Manual / Automatic / Linked mode selector, and — in Automatic — a full multi-period,
 weekday-aware **schedule editor**. Add or remove time periods; each has a per-day
 picker, start/stop times, brightness, and sunrise/sunset fade. Changes are staged
 and written together with **Save** (or **Discard**).
@@ -554,16 +554,17 @@ accordingly.
 
 | Group | Entities |
 |---|---|
-| Air sensors | Temperature, Humidity, CO2, VPD, PPFD (per-field, 2-decimal display) |
+| Air sensors | Temperature, Humidity, CO2, VPD, PPFD (per-field, 2-decimal display); **Leaf VPD** calculated from a day/night leaf offset, with a target range |
+| Planting plan | The controller's running plan, and a switch to turn it on or off |
 | Outlets | Switch per reported outlet (power strips only) |
 | Lights | Light 1 / Light 2 with brightness + brightness sensors |
 | Fan | Fan (10 gears, working oscillation), **Fan Speed** slider (0–100 %, 10 % steps) + speed sensor, Oscillation slider, Natural Wind, Mode |
 | Blower | Blower (on/off + speed, 25 % floor), **Blower Speed** slider (0 = Off, 25–100 %) + speed sensor, Mode |
-| SE Lights | Standalone SE-series (SE4500 etc.): dimmable light, Manual/Automatic mode, schedule start/end, schedule brightness, sunrise/sunset fade (0-30 min, one setting drives both ends of the schedule), plus Brightness/Mode/Active sensors |
+| SE Lights | Standalone SE-series (SE4500 etc.): dimmable light, Manual/Automatic/Linked mode, schedule start/end, schedule brightness, sunrise/sunset fade (0-30 min, one setting drives both ends of the schedule), plus Brightness/Mode/Active sensors |
 | Climate | Humidifier / Dehumidifier / Heater: manual On/Off switch, Level control (heater 1-10, humidifier 1-4, dehumidifier Low/High), Active, Level, Mode, Tank / Status |
 | Power | Power (W), Voltage (V), Current (A), Energy (kWh) — on metered plugs (the S-Station), matching the SF app's Energy Usage |
 | Controls | **Reboot** button (Diagnostic) per controller; **Display Off** auto-screen-off timer (minutes, 0 = off) on devices with a screen |
-| Diagnostics | **Firmware Version** + **Hardware Version** per controller (including the AC5 / AC10 power strips); Uptime, Wi-Fi / Ethernet link on controllers that report it |
+| Diagnostics | **Firmware Version** + **Hardware Version** per controller (including the AC5 / AC10 power strips); Uptime, Wi-Fi / Ethernet link on controllers that report it; **Firmware** update entity while signed in to a Spider Farmer account |
 | Soil probes | Temperature, Moisture, EC per probe (auto-discovered), plus per-device **Soil Avg** Temperature / Moisture / EC across a controller's probes |
 | AI learning | **AI Confidence** (0–100 %) per panel that reports humidity — opt-in, observe-only adaptive-climate learning that powers the AI Climate Stats card |
 
@@ -583,8 +584,8 @@ Swaps and renames apply instantly via a collision-safe two-phase reconcile.
 *Devices:* Configure → Migrate device — pick old and new (same type
 enforced); entity IDs, history, automations, and the logical slot transfer to
 the replacement; the old device is removed.
-*Soil probes:* in Device mappings, give the new serial the dead probe's slot
-and blank the old serial (blank = retire). One submit.
+*Soil probes:* Configure → Replace soil probe — the new probe takes over the old
+one's slot, entity IDs and history.
 
 **Deleting devices.** Delete works from HA's device page. A connected device
 is *reset* (session severed, entities rebuilt fresh on reconnect); power a
@@ -597,7 +598,8 @@ entity renames, icons, areas, and hidden/disabled flags to
 survives a full reinstall and restores automatically. Uncheck it for a clean
 removal that also purges the integration's recorder history and statistics.
 
-**Diagnostic log.** Options-toggled, daily-rotating (1–30 day retention),
+**Diagnostic log.** Options-toggled, a new file at each restart and each day
+(1–30 day retention) in `config/sf/logs/`,
 written off the event loop, separate from HA's log. Includes a
 **novel-field detector**: any field the controllers send that the integration
 doesn't consume is flagged once — a literal to-do list for feature additions
@@ -664,7 +666,7 @@ Home Assistant:
   dashboard card (Outlets tab → custom names), which stores them with the
   integration.
   > **Cloud sign-in is for Spider Farmer accounts only** (the ones that log in
-  > with an email address + a one-time login code). Accounts that use **"Sign in
+  > with an email address and a password or a one-time login code). Accounts that use **"Sign in
   > with Google"** (or other social logins) are **not supported** — that sign-in
   > is tied to the Spider Farmer app itself and can't be performed from Home
   > Assistant. The cloud features (outlet-name pull and firmware-update checks)
@@ -680,7 +682,7 @@ Home Assistant:
 
 ## Requirements
 
-- Home Assistant 2024.x or newer
+- Home Assistant 2025.1 or newer
 - **One way to get the devices' cloud traffic to the HA host** (see
   [Connecting the devices](#connecting-the-devices)) — either a router/firewall
   that can NAT-redirect the devices' outbound `TCP 8883` (pfSense, OPNsense,
@@ -822,7 +824,8 @@ Spider Farmer app (hold the controller's mode button ~5 s to enter pairing).
 Full steps in [`spider_farmer_hotspot/DOCS.md`](spider_farmer_hotspot/DOCS.md).
 
 The add-on's status page lists every connected controller with its signal, link
-speed, and lease — so you can confirm the gear joined the AP at a glance.
+speed, and lease — so you can confirm the gear joined the AP at a glance. Devices
+that have dropped off are listed below it, with when they were last there.
 
 **Firmware updates on the hotspot.** Controllers can download their own firmware
 updates while joined to the AP — the add-on gives them a normal path to the
@@ -972,19 +975,85 @@ HA-native add-on many people already run.
 > `8883`, it suits setups **without** the Mosquitto broker add-on; if you run
 > Mosquitto, prefer Option A (hotspot) or a port-redirect option.
 
+### Option E — Bluetooth only (no Wi-Fi)
+
+Home Assistant can use a controller over Bluetooth alone, like the Spider Farmer app does: no Wi-Fi, no
+router changes, no internet. Press **Add** on the controller under **Discovered** (or open **Configure →
+Add a device over Bluetooth**) and switch on **Bluetooth only, without Wi-Fi**. Good to know:
+
+- An adapter or a Bluetooth proxy that allows connections has to stay within range of the device.
+- One adapter or proxy can only hold a few devices at a time, so prefer Wi-Fi for a larger setup.
+- The Spider Farmer app cannot use Bluetooth with the device while Home Assistant is connected to it.
+- To change to Wi-Fi later, open the same form again and enter the Wi-Fi.
+
+What you need and how to set it up: [Bluetooth in the wiki](https://github.com/cobragt2000/spider_farmer_bridge/wiki/Bluetooth).
+
+## Bluetooth (optional)
+
+The controllers also speak Bluetooth, and Home Assistant can use it in three ways. All need Home
+Assistant's **Bluetooth** integration with something that can connect to devices, within range of your
+gear: a built-in or USB adapter, or a Bluetooth proxy that allows active connections. The bridge shares it
+with everything else in Home Assistant. Without Bluetooth, nothing changes.
+
+**Backup connection.** Turn on **Configure → Settings → Use Bluetooth when Wi-Fi is down** (off by
+default). A device that has been without its Wi-Fi connection for a minute (after a restart of Home Assistant: about
+four minutes) is connected over Bluetooth and
+keeps reporting and taking commands. When its Wi-Fi is back, it changes over by itself. Meanwhile the cards
+show a blue Bluetooth sign in their header; with the connection info on, the tent card also shows blue signal bars.
+
+**The only connection.** A device can also be used without any Wi-Fi, see
+[Option E](#option-e--bluetooth-only-no-wi-fi).
+
+**Add a device without the app.** Open **Configure → Add a device over Bluetooth**, pick the controller,
+and enter the name and password of the Wi-Fi that leads to the bridge (2.4 GHz). The form tells you
+whether the device joined and reached the bridge. The password goes to the device only and is not saved. If
+a device does not join although the details are right, restart it and try again.
+
+A controller that is new to Home Assistant and has no Wi-Fi also shows up by itself under **Discovered** on
+**Settings → Devices & services**, within a minute or two. **Add** opens the same form; **Ignore** hides a
+device that is not yours. Devices that are online on another Wi-Fi are not shown there.
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center" valign="top"><a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Bluetooth_01.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Bluetooth_01.png" width="250"></a><br><sub><b>Discovered</b> — a controller that is new to Home Assistant</sub></td>
+<td align="center" valign="top"><a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Bluetooth_02.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Bluetooth_02.png" width="330"></a><br><sub><b>Add</b> — enter your Wi-Fi, or choose Bluetooth only</sub></td>
+</tr>
+</table>
+
+</div>
+
+Every step in pictures: [Bluetooth in the wiki](https://github.com/cobragt2000/spider_farmer_bridge/wiki/Bluetooth).
+
+- A device accepts **one Bluetooth connection at a time**: close the Spider Farmer app if a device is not
+  found, and expect the app not to reach a device over Bluetooth while the backup connection is in use.
+- **⚠️ Home Assistant in a virtual machine with a USB Bluetooth stick?** On one VMware system the stick shared a
+  virtual USB 1.1 controller with a Zigbee stick and a UPS. It stopped responding each time a device was
+  connected: all Zigbee devices dropped out, and once the whole virtual machine crashed. Use a **Bluetooth
+  proxy** there instead of the stick, or leave Bluetooth connections off. Adding a device and Bluetooth only
+  use the stick as well, not just the backup connection.
+- Tried on real devices so far: the display panel (firmware 3.23) was added this way, and moved to the backup
+  connection and back to Wi-Fi by itself. Reports from other devices, and from brand-new ones that were never in the Spider Farmer app, are welcome.
+
 ## Configuration (gear icon → Configure)
 
-- **Settings** — listen port, upstream host/port, **Allow device control**
-  (live toggle), **Preserve customizations & history on removal**, diagnostic
-  log toggle/path/retention
+- **Settings** — listen port, upstream host/port, Bluetooth when Wi-Fi is down,
+  **Allow device control** (live toggle), **Preserve customizations & history on
+  removal**, diagnostic log toggle/path/retention
+- **Add a device over Bluetooth** — give a controller its Wi-Fi without the
+  Spider Farmer app (see [Bluetooth](#bluetooth-optional))
 - **Device mappings** — view/edit every device's and soil probe's logical
   slot; entity IDs re-align on submit
+- **Device accessories** — hide a Light 1, Light 2 or Fan that isn't really there
 - **Migrate device** — hardware replacement with identity transfer
-- **Adaptive climate (AI)** — turn learning on and, optionally, pick **which
-  panels** learn (per-panel opt-in; leave it empty and every controller that
-  reports humidity is learned). Observe-only — it never actuates anything.
-- **Climate zones** — group a panel with **external Home Assistant devices**
-  (third-party smart plugs running a heater, humidifier, dehumidifier, cooler,
+- **Replace soil probe** — the new probe takes over the old one's slot, entity IDs and history
+- **Spider Farmer account** — sign in, create an account, change or reset the password
+- **Adaptive climate panels** — pick **which panels** learn (leave it empty and
+  every controller that reports humidity is learned). Learning itself is switched
+  on under **Settings**. Observe-only — it never actuates anything.
+- **Adaptive climate zones** — group a panel with devices of **other controllers**
+  and with **external Home Assistant devices** (third-party smart plugs running a heater, humidifier, dehumidifier, cooler,
   fan or light) and give each one a **role**, so the adaptive-climate model can
   learn from climate gear outside the Spider Farmer ecosystem.
 
@@ -1029,8 +1098,7 @@ of the TypeScript source in [`card-src/`](card-src/). To rebuild it:
 ```sh
 cd card-src
 npm install        # pinned versions from package-lock.json
-npm run build      # -> dist/spider-farmer-card.js
-cp dist/spider-farmer-card.js ../custom_components/sf/cards/spider-farmer-card.js
+npm run build      # also copies the card into custom_components/sf/cards/
 ```
 
 A clean install + build from the committed lock file reproduces the shipped file
@@ -1042,6 +1110,8 @@ byte-for-byte. See [`card-src/README.md`](card-src/README.md) for details.
 sensor.sf_dp1_temperature          Display Panel 1 air temperature
 switch.sf_ac10_outlet_3            AC10 strip, outlet 3
 light.sf_dp2_light_1               Display Panel 2, light port 1
+switch.sf_st1_outlet_1             S-Station
+light.sf_se1_light                 SE-series light
 fan.sf_dp1_blower                  exhaust blower
 sensor.sf_dp1_soil2_ec             probe 2 on Display Panel 1
 sensor.sf_ac5_soil1_moisture       probe 1 on the AC5 strip
@@ -1055,9 +1125,8 @@ identity or history.
 
 - Entity IDs from any earlier version rename in place automatically on first
   boot (history follows the rename)
-- The `logs/` folder inside `custom_components/sf/` is lost if you delete the
-  folder before extracting an update; extract over it, or move the log path
-  in Settings
+- Diagnostic logs and preserved customizations live in `config/sf/`,
+  outside the integration folder, so replacing `custom_components/sf/` keeps them
 
 ## Credits
 

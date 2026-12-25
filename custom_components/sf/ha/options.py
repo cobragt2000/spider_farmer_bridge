@@ -23,6 +23,7 @@ from .cloud_names import apply_cloud_outlet_names
 from ..const import (
     CONF_ALLOW_CONTROL,
     CONF_BLOCK_CLOUD,
+    CONF_BLUETOOTH,
     CONF_CLOUD_OUTLET_NAMES,
     CONF_CLOUD_TOKEN,
     CONF_CARD_OPTIONS,
@@ -120,6 +121,8 @@ async def async_options_updated(hass: HomeAssistant, entry: ConfigEntry) -> None
         await rt.diag.async_apply(cfg)
     if changed & {CONF_ALLOW_CONTROL, CONF_BLOCK_CLOUD, CONF_OFFLINE_TIMEOUT}:
         rt.apply_hub_settings(cfg)
+    if CONF_BLUETOOTH in changed:
+        await rt.bluetooth.async_apply(cfg)
     if CONF_KEEP_OFFLINE in changed:
         keep = bool(cfg.get(CONF_KEEP_OFFLINE, True))
         if keep != rt.keep_offline:

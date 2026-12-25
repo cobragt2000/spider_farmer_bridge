@@ -3,6 +3,49 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## 4.6.0 — Bluetooth as a second connection
+
+### Added
+- **Bluetooth as a second connection.** A device that loses its Wi-Fi is connected over Bluetooth after a
+  minute and keeps reporting and taking commands; when its Wi-Fi is back, it changes over by itself. Off by
+  default: **Settings → Devices & services → Spider Farmer Bridge → Configure → Settings → Use Bluetooth
+  when Wi-Fi is down**.
+  - It uses Home Assistant's own Bluetooth, shared with everything else there: a built-in or USB adapter,
+    or a Bluetooth proxy that allows connections. Without one the switch cannot be turned on and nothing
+    else changes.
+  - A device takes one Bluetooth connection at a time, so the Spider Farmer app cannot use Bluetooth with
+    it meanwhile.
+  - **Virtual machines:** on one VMware system a USB Bluetooth stick stopped responding while a device was
+    connected. It took the Zigbee stick on the same virtual USB controller with it, and once crashed the
+    whole virtual machine. Use a Bluetooth proxy there instead of a stick.
+  - The cards show a blue Bluetooth sign in their header while a device is connected this way: the tent
+    card, the 3D tent, the AI card and the SE light card. With the connection info switched on, the tent
+    card says Online and also shows blue bars: the Bluetooth signal when the device connected.
+- **Bluetooth only, without Wi-Fi.** A controller can be used over Bluetooth alone, new ones included: no
+  Wi-Fi, no router changes, no internet. Switch on **Bluetooth only, without Wi-Fi** when you add it. It
+  is connected again by itself after a restart, and can get a Wi-Fi later in the same form.
+- **Add a device without the Spider Farmer app.** **Configure → Add a device over Bluetooth** finds the
+  controllers nearby, gives the chosen one the name and password of your Wi-Fi, and tells you whether it
+  joined and reached the bridge. The password goes to the device only and is not saved.
+- **New devices under "Discovered".** A controller nearby that is not in Home Assistant yet and has no Wi-Fi
+  shows up on the integrations page like any other new device: **Add** opens the same form, **Ignore** hides
+  it for good. Devices that already work on another Wi-Fi, such as a neighbour's, are left alone.
+- **Hotspot add-on 0.8.13: offline devices at a glance.** Its status page lists the devices that have
+  dropped off below the connected ones, with when they were last there and their last signal.
+
+### Changed
+- **The security policy is up to date.** `SECURITY.md` now names the supported versions, what is stored when
+  you sign in to a Spider Farmer account, and what to know about Bluetooth.
+- **The documentation matches the integration again.** The [entity reference](docs/ENTITIES.md) lists every
+  entity with its real ID, adds the ones that were missing (leaf VPD, planting plan, sensor cleaning, power,
+  firmware updates) and describes every service; a test now keeps it that way. The README, the add-on's
+  documentation and the contributor notes were corrected too, including the minimum Home Assistant version (2025.1).
+
+### Fixed
+- **Wi-Fi names and passwords no longer appear in the diagnostic log.** When the app changed a device's
+  Wi-Fi through the bridge, the log recorded both as they were. Logs written by earlier versions can still
+  contain them: check before you share one.
+
 ## 4.5.1 — Dashboards pick up new cards by themselves
 
 ### Fixed

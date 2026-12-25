@@ -10,6 +10,7 @@ export const lightCss = css`
     }
     .header .title { font-size: 18px; font-weight: 500; }
     .header .device { font-size: 12px; color: var(--secondary-text-color); }
+    .header .bt-mark { margin-left: auto; align-self: center; }
     .empty { color: var(--secondary-text-color); font-size: 14px; padding: 16px 4px; }
     .gauge { position: relative; width: 100%; max-width: 300px; margin: 0 auto; }
     .gauge svg { width: 100%; height: auto; display: block; }

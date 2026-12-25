@@ -422,6 +422,8 @@ const table: Record<string, string> = {
   "Power strips nested under this panel. Standalone strips are controlled from their own card.": "Multiprises rattachées à ce panneau. Les multiprises autonomes se pilotent depuis leur propre carte.",
   "Online": "En ligne",
   "Wired (Ethernet)": "Filaire (Ethernet)",
+  "Connected over Bluetooth, no Wi-Fi": "Connecté en Bluetooth, sans Wi-Fi",
+  "Connected over Bluetooth, no Wi-Fi (signal when it connected: {rssi} dBm)": "Connecté en Bluetooth, sans Wi-Fi (signal à la connexion : {rssi} dBm)",
   "signal": "signal",
   "S-Station": "S-Station",
   "{slot} Power Strip": "Multiprise {slot}",

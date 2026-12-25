@@ -13,7 +13,7 @@ body:
     attributes:
       label: Integration version
       description: From the integration page or manifest.json
-      placeholder: "4.0.0"
+      placeholder: "4.6.0"
     validations:
       required: true
   - type: input
@@ -29,11 +29,15 @@ body:
       label: Device(s) involved
       multiple: true
       options:
-        - Control Box
+        - Display Panel / Control Box
         - Power Strip AC5
         - Power Strip AC10
+        - S-Station
+        - SE-series light
         - Light Controller
         - Soil probe
+        - Hotspot add-on
+        - Dashboard card
         - Other / not sure
     validations:
       required: true

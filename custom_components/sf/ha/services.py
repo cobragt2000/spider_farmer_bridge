@@ -163,7 +163,7 @@ TL_CONFIGURE_SCHEMA = vol.Schema({
 
 def loaded_runtime(hass: HomeAssistant, entry_id: str | None = None) -> SfRuntime | None:
     """The runtime of ``entry_id``, else of the (single) loaded entry."""
-    entries = hass.config_entries.async_entries(DOMAIN)
+    entries = hass.config_entries.async_entries(DOMAIN, include_ignore=False)
     if entry_id:
         entries = sorted(entries, key=lambda e: e.entry_id != entry_id)
     for entry in entries:

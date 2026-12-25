@@ -12,10 +12,38 @@
           "keep_offline_entities": "Conserver les appareils hors ligne (ne pas supprimer les entités des équipements qui ne remontent plus de données ; décocher pour supprimer les fantômes)",
           "environment_entities": "Créer les entités de réglages d'environnement (par Display Panel : cibles de température, d'humidité et de CO2)"
         }
+      },
+      "bluetooth_add": {
+        "title": "Ajouter un appareil en Bluetooth",
+        "description": "**{name}** est à proximité et n'a pas de connexion Wi-Fi. Saisissez le nom et le mot de passe du Wi-Fi qui mène à ce pont, par exemple celui du module complémentaire Spider Farmer Hotspot ; l'application Spider Farmer n'est pas nécessaire. Les contrôleurs ne prennent en charge que le 2,4 GHz. Votre mot de passe est envoyé à l'appareil et n'est pas enregistré. Si ce n'est pas votre appareil, fermez cette fenêtre et choisissez Ignorer.",
+        "data": {
+          "ssid": "Nom du Wi-Fi",
+          "password": "Mot de passe du Wi-Fi (vide pour un réseau ouvert)",
+          "no_wifi": "Bluetooth uniquement, sans Wi-Fi"
+        },
+        "data_description": {
+          "no_wifi": "Aucune information Wi-Fi n'est nécessaire. Home Assistant reste connecté à l'appareil en Bluetooth : un adaptateur ou un proxy doit donc rester à portée. Pendant ce temps, l'application Spider Farmer ne peut pas utiliser le Bluetooth avec lui."
+        }
       }
     },
     "abort": {
-      "already_configured": "Spider Farmer Bridge est déjà configuré."
+      "already_configured": "Spider Farmer Bridge est déjà configuré.",
+      "no_bluetooth": "Home Assistant n'a aucun adaptateur ou proxy Bluetooth capable de se connecter à des appareils. Configurez d'abord le Bluetooth dans Home Assistant.",
+      "bluetooth_added": "L'appareil a rejoint le Wi-Fi et est connecté au pont. Ses entités apparaissent d'ici une minute.",
+      "bluetooth_joined": "L'appareil a rejoint le Wi-Fi mais n'a pas encore atteint le pont. S'il n'apparaît pas d'ici quelques minutes, vérifiez que ce Wi-Fi redirige les appareils vers le pont.",
+      "bluetooth_only_added": "L'appareil est connecté en Bluetooth et le restera. Ses entités apparaissent en moins d'une minute."
+    },
+    "error": {
+      "bad_ssid": "Un nom de Wi-Fi comporte de 1 à 32 caractères.",
+      "bad_password": "Un mot de passe Wi-Fi comporte de 8 à 63 caractères.",
+      "ble_no_connection": "Impossible de se connecter à l'appareil en Bluetooth. Fermez l'application Spider Farmer, rapprochez l'adaptateur ou réessayez.",
+      "ble_no_answer": "L'appareil est connecté mais ne répond pas. Redémarrez-le et réessayez.",
+      "ble_rejected": "L'appareil a refusé les réglages Wi-Fi.",
+      "ble_not_joined": "L'appareil n'a pas pu rejoindre ce Wi-Fi. Vérifiez le nom et le mot de passe, et qu'il s'agit d'un réseau 2,4 GHz. S'ils sont corrects, redémarrez l'appareil et réessayez."
+    },
+    "progress": {
+      "bluetooth_joining": "Connexion en Bluetooth et accès au Wi-Fi. Cela peut prendre jusqu'à trois minutes.",
+      "bluetooth_connecting": "Connexion en Bluetooth. Cela peut prendre une à deux minutes."
     }
   },
   "options": {
@@ -29,7 +57,8 @@
           "ai_zones": "Zones de climat adaptatif (regrouper les contrôleurs d'une même culture)",
           "ai_panels": "Panneaux de climat adaptatif (choisir les contrôleurs appris par l'IA)",
           "migrate": "Migrer un appareil (remplacer le matériel, conserver l'historique)",
-          "replace_soil": "Remplacer une sonde de sol (changer le matériel, conserver l'historique)"
+          "replace_soil": "Remplacer une sonde de sol (changer le matériel, conserver l'historique)",
+          "bluetooth_add": "Ajouter un appareil en Bluetooth (sans l'application)"
         }
       },
       "settings": {
@@ -50,6 +79,7 @@
           "ai_learn": "Activer le climat adaptatif (IA) — apprendre comment vos appareils font évoluer le climat",
           "ai_store": "Tenir une base d'entraînement IA dédiée (indépendante de l'enregistreur)",
           "ai_retention_days": "Conservation de la base IA (jours) — 0 = tout conserver",
+          "bluetooth_backup": "Utiliser le Bluetooth quand le Wi-Fi est coupé — les appareils sans Wi-Fi restent connectés via le Bluetooth de Home Assistant (nécessite un adaptateur ou proxy Bluetooth à portée)",
           "offline_timeout": "Délai hors ligne des appareils (secondes) — passer un contrôleur à « indisponible » après cette durée sans données ; 0 = désactivé"
         },
         "data_description": {
@@ -179,9 +209,23 @@
           "code": "Code de réinitialisation",
           "new_password": "Nouveau mot de passe"
         }
+      },
+      "bluetooth_add": {
+        "title": "Ajouter un appareil en Bluetooth",
+        "description": "Indique à un contrôleur Spider Farmer le Wi-Fi à utiliser, sans l'application Spider Farmer. Utilisez le Wi-Fi qui mène à ce pont, par exemple celui du module complémentaire Spider Farmer Hotspot. Les contrôleurs ne prennent en charge que le 2,4 GHz. Votre mot de passe est envoyé à l'appareil et n'est pas enregistré. Si l'appareil n'apparaît pas, fermez l'application Spider Farmer sur votre téléphone : un appareil n'accepte qu'une connexion Bluetooth à la fois.",
+        "data": {
+          "device": "Appareil",
+          "ssid": "Nom du Wi-Fi",
+          "password": "Mot de passe du Wi-Fi (vide pour un réseau ouvert)",
+          "no_wifi": "Bluetooth uniquement, sans Wi-Fi"
+        },
+        "data_description": {
+          "no_wifi": "Aucune information Wi-Fi n'est nécessaire. Home Assistant reste connecté à l'appareil en Bluetooth : un adaptateur ou un proxy doit donc rester à portée. Pendant ce temps, l'application Spider Farmer ne peut pas utiliser le Bluetooth avec lui."
+        }
       }
     },
     "error": {
+      "no_bluetooth": "Home Assistant n'a aucun adaptateur ou proxy Bluetooth capable de se connecter à des appareils. Configurez d'abord le Bluetooth dans Home Assistant.",
       "same_device": "La source et la cible doivent être des appareils différents.",
       "migration_failed": "Échec de la migration — consultez le journal pour plus de détails. Aucun appareil n'a été supprimé.",
       "nothing_to_migrate": "Aucune entité à migrer n'a été trouvée sur l'ancien appareil sélectionné.",
@@ -204,14 +248,29 @@
       "account_password_required": "Saisissez un mot de passe.",
       "account_create_failed": "Impossible de créer le compte. Le code est peut-être incorrect ou expiré, ou l'e-mail est déjà enregistré.",
       "account_password_failed": "Impossible de changer le mot de passe. Vérifiez l'e-mail et le mot de passe actuel.",
-      "account_reset_failed": "Impossible de réinitialiser le mot de passe. Le code est peut-être incorrect ou expiré."
+      "account_reset_failed": "Impossible de réinitialiser le mot de passe. Le code est peut-être incorrect ou expiré.",
+      "bad_ssid": "Un nom de Wi-Fi comporte de 1 à 32 caractères.",
+      "bad_password": "Un mot de passe Wi-Fi comporte de 8 à 63 caractères.",
+      "ble_no_connection": "Impossible de se connecter à l'appareil en Bluetooth. Fermez l'application Spider Farmer, rapprochez l'adaptateur ou réessayez.",
+      "ble_no_answer": "L'appareil est connecté mais ne répond pas. Redémarrez-le et réessayez.",
+      "ble_rejected": "L'appareil a refusé les réglages Wi-Fi.",
+      "ble_not_joined": "L'appareil n'a pas pu rejoindre ce Wi-Fi. Vérifiez le nom et le mot de passe, et qu'il s'agit d'un réseau 2,4 GHz. S'ils sont corrects, redémarrez l'appareil et réessayez."
     },
     "abort": {
       "no_devices": "Aucun emplacement n'a encore été attribué à un appareil — connectez d'abord un appareil.",
       "need_two_probes": "Au moins deux sondes de sol sont nécessaires pour effectuer un remplacement.",
       "no_components": "Aucun appareil avec lampe 2 ou ventilateur désactivable n'a encore été trouvé — connectez d'abord l'appareil.",
       "account_created": "Compte Spider Farmer créé. Connectez-vous avec sous « Compte Spider Farmer » et ajoutez des appareils dans l'application Spider Farmer.",
-      "account_password_changed": "Mot de passe changé. Utilisez le nouveau mot de passe lors de votre prochaine connexion."
+      "account_password_changed": "Mot de passe changé. Utilisez le nouveau mot de passe lors de votre prochaine connexion.",
+      "no_bluetooth": "Home Assistant n'a aucun adaptateur ou proxy Bluetooth capable de se connecter à des appareils. Configurez d'abord le Bluetooth dans Home Assistant.",
+      "bluetooth_none_found": "Aucun appareil sans connexion trouvé à proximité. Les appareils déjà connectés ne sont pas affichés. Fermez l'application Spider Farmer sur votre téléphone, rapprochez l'adaptateur et réessayez.",
+      "bluetooth_added": "L'appareil a rejoint le Wi-Fi et est connecté au pont. Ses entités apparaissent d'ici une minute.",
+      "bluetooth_joined": "L'appareil a rejoint le Wi-Fi mais n'a pas encore atteint le pont. S'il n'apparaît pas d'ici quelques minutes, vérifiez que ce Wi-Fi redirige les appareils vers le pont.",
+      "bluetooth_only_added": "L'appareil est connecté en Bluetooth et le restera. Ses entités apparaissent en moins d'une minute."
+    },
+    "progress": {
+      "bluetooth_joining": "Connexion en Bluetooth et accès au Wi-Fi. Cela peut prendre jusqu'à trois minutes.",
+      "bluetooth_connecting": "Connexion en Bluetooth. Cela peut prendre une à deux minutes."
     }
   },
   "entity": {

@@ -8,9 +8,11 @@
 // The tent card embeds this card on its "Climate AI" tab (tent/tabs/embedded.ts).
 
 import { LitElement, html, nothing, type PropertyValues } from "lit";
-import type { HomeAssistant } from "../../core/hass";
+import type { HassEntity, HomeAssistant } from "../../core/hass";
 import { loc, setLanguage } from "../../core/i18n";
+import { ids } from "../../core/ids";
 import { onKeyActivate } from "../../ui/a11y";
+import { bluetoothMark, overBluetooth } from "../../ui/bluetooth";
 import { tabBar } from "../../ui/tabs";
 import { AI_ACCENT, AiContext, type AiConfig, type AiTab } from "./context";
 import { renderControl } from "./control";
@@ -71,11 +73,17 @@ export class SpiderAiStatsCard extends LitElement {
     if (!oldH || !this.hass) return true;
     if (this.panelsKey() !== this.renderedPanels) return true;
     if (this.ctx.options.signature() !== this.renderedOpts) return true;
+    if (overBluetooth(this.linkState(oldH)) !== overBluetooth(this.linkState())) return true;
     return this.ctx.r.touched(oldH, this.hass);
   }
 
   protected override willUpdate(): void {
     if (this.hass) this.ctx.syncPanel();
+  }
+
+  /** Read past the reader: the sensor changes for reasons this card does not show. */
+  private linkState(hass = this.hass): HassEntity | undefined {
+    return this.ctx.panel ? hass?.states[ids.alarmSettings(this.ctx.panel)] : undefined;
   }
 
   private panelsKey(): string {
@@ -109,6 +117,7 @@ export class SpiderAiStatsCard extends LitElement {
         <span class="title" style="cursor:pointer" title=${hasTabs ? loc("Hide the tabs") : loc("Show the tabs")}
           role="button" tabindex="0" aria-expanded=${hasTabs ? "true" : "false"}
           @click=${toggleTabs} @keydown=${onKeyActivate(toggleTabs)}><ha-icon icon="mdi:brain"></ha-icon>${title}</span>
+        ${bluetoothMark(this.linkState())}
       </div>
       ${hasTabs ? tabBar<AiTab>([
         { id: "overview", label: loc("Overview") },

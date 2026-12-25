@@ -307,6 +307,9 @@ class SfAlarmSettingsSensor(SfSensor):
             attrs["wifi_online"] = conn == "ON"
         if (eth := cached(mac, "eth_connected")) is not None:
             attrs["eth_online"] = eth == "ON"
+        attrs["bluetooth_online"] = self.rt.adapter.over_bluetooth(mac)
+        if (heard := self.rt.bluetooth.rssi(mac)) is not None:
+            attrs["bluetooth_rssi"] = heard
         return attrs
 
 

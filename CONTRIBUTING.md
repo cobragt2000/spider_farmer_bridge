@@ -66,11 +66,10 @@ If your change touches the dashboard card, edit the TypeScript source under
 cd card-src
 npm ci
 npm run build
-cp dist/spider-farmer-card.js ../custom_components/sf/cards/spider-farmer-card.js
 ```
 
-Keep the `version` in `custom_components/sf/cards/card-version.json` equal to
-the one in `card-src/package.json` (details in [`card-src/README.md`](card-src/README.md)).
+The build copies the card into `custom_components/sf/cards/` and writes the `version` from
+`card-src/package.json` to `card-version.json` next to it (details in [`card-src/README.md`](card-src/README.md)).
 
 ## Coding guidelines
 

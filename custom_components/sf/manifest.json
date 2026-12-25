@@ -2,6 +2,7 @@
   "domain": "sf",
   "name": "Spider Farmer Bridge",
   "after_dependencies": [
+    "bluetooth_adapters",
     "http",
     "frontend",
     "lovelace",
@@ -23,5 +24,5 @@
   "requirements": [
     "numpy"
   ],
-  "version": "4.5.1"
+  "version": "4.6.0"
 }

@@ -36,6 +36,7 @@ from .features.outlet_env import OutletEnv
 from .features.plan import PlanProjection
 from .features.smart_control.loop import ControlLoop
 from .ha.adapter import SfAdapter
+from .ha.bluetooth import BluetoothBackup
 from .ha.cloud import CloudFirmware
 from .ha.descriptions import TOGGLEABLE_BLOCKS
 from .ha.diag import DiagLog
@@ -94,6 +95,7 @@ class SfRuntime:
         self.control = ControlLoop(hass, self)
         self.gate = CommandGate(self)
         self.cloud_fw = CloudFirmware(hass, self)
+        self.bluetooth = BluetoothBackup(hass, self)
 
     @staticmethod
     def ai_settings(cfg: dict[str, Any]) -> tuple[bool, bool, float, list[Any]]:
@@ -149,6 +151,7 @@ class SfRuntime:
                     await feature.async_unload()
                 except Exception:
                     _LOGGER.exception("feature unload failed")
+        await self.bluetooth.async_stop()
         if self.transport is not None:
             await self.transport.stop()
         if self.hub is not None:

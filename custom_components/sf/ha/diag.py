@@ -49,9 +49,23 @@ def per_boot_path(path: str, version: str) -> str:
     return f"{root}-{ver}-{BOOT_STAMP}{ext or '.log'}"
 
 
+# The app's setWifi command crosses the bridge with the network name and password as plain text; the
+# log is made to be shared, so they are never written to it.
+_SECRET = frozenset({"ssid", "pass", "passwd", "password", "pswd", "pwd", "psw", "psk", "token"})
+
+
+def _hide(obj: Any) -> Any:
+    """``obj`` with the value of every secret field replaced; empty values stay, they tell enough."""
+    if isinstance(obj, dict):
+        return {k: "***" if v and str(k).lower() in _SECRET else _hide(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_hide(v) for v in obj]
+    return obj
+
+
 def _j(obj: Any) -> str:
     try:
-        return json.dumps(obj, separators=(",", ":"), default=str)
+        return json.dumps(_hide(obj), separators=(",", ":"), default=str)
     except (TypeError, ValueError):
         return repr(obj)
 

@@ -23,6 +23,7 @@ from .const import (
     CONF_AI_ZONES,
     CONF_ALLOW_CONTROL,
     CONF_BLOCK_CLOUD,
+    CONF_BLUETOOTH,
     CONF_CLOUD_DEVICES,
     CONF_CLOUD_EMAIL,
     CONF_CLOUD_MQTT_PWD,
@@ -58,6 +59,9 @@ from .const import (
     TITLE,
 )
 from .ha import flow_helpers as fh
+from .ha.bluetooth import available as bluetooth_available
+from .ha.bluetooth import controller_name
+from .ha.bluetooth_flow import BluetoothAddSteps
 from .ha.countdown import countdown_image, seconds_left
 from .ha.descriptions import COMPONENT_LABELS
 from .ha.slots import reconcile_registry
@@ -98,15 +102,17 @@ def _upstream_fields(current: dict[str, Any]) -> dict[Any, Any]:
                 CONF_UPSTREAM_TLS_NAME, DEFAULT_UPSTREAM_TLS_NAME)): str}
 
 
-def _base_schema(current: dict[str, Any], include_ai: bool = False) -> vol.Schema:
-    """Fields shared by setup and the settings step."""
+def _base_schema(current: dict[str, Any], settings: bool = False) -> vol.Schema:
+    """Fields shared by setup and the settings step, which has more of them."""
     fields: dict[Any, Any] = {
         vol.Required(CONF_LISTEN_PORT, default=current.get(CONF_LISTEN_PORT, DEFAULT_LISTEN_PORT)):
             vol.All(int, vol.Range(min=1, max=65535)),
         **_upstream_fields(current),
-        vol.Required(CONF_ALLOW_CONTROL, default=current.get(CONF_ALLOW_CONTROL, False)): bool,
     }
-    if include_ai:
+    if settings:
+        fields[vol.Required(CONF_BLUETOOTH, default=current.get(CONF_BLUETOOTH, False))] = bool
+    fields[vol.Required(CONF_ALLOW_CONTROL, default=current.get(CONF_ALLOW_CONTROL, False))] = bool
+    if settings:
         fields[vol.Required(CONF_AI_LEARN, default=bool(current.get(CONF_AI_LEARN,
                                                                    DEFAULT_AI_LEARN)))] = bool
         fields[vol.Required(CONF_AI_STORE, default=bool(current.get(CONF_AI_STORE,
@@ -120,7 +126,7 @@ def _base_schema(current: dict[str, Any], include_ai: bool = False) -> vol.Schem
     return vol.Schema(fields)
 
 
-class SfBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+class SfBridgeConfigFlow(BluetoothAddSteps, config_entries.ConfigFlow, domain=DOMAIN):
     """Single step; the certificates are bundled."""
 
     VERSION = 1
@@ -134,6 +140,21 @@ class SfBridgeConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_show_form(step_id="user", data_schema=_base_schema({}),
                                     description_placeholders={"port": str(DEFAULT_LISTEN_PORT)})
 
+    async def async_step_integration_discovery(self, info: dict[str, Any]
+                                               ) -> config_entries.ConfigFlowResult:
+        """A controller nearby that is not set up yet (ha/bluetooth.py): offer to give it its Wi-Fi.
+
+        Ends without an entry of its own, the device joins the bridge's; "ignore" keeps one, which
+        Home Assistant uses to not offer the device again.
+        """
+        mac = str(info["mac"])
+        await self.async_set_unique_id(mac)
+        self._abort_if_unique_id_configured()
+        self.ble_only = mac
+        name = controller_name(mac, int(info["product"]))
+        self.context["title_placeholders"] = {"name": name}
+        return await self.async_step_bluetooth_add()
+
     @staticmethod
     @callback
     def async_get_options_flow(config_entry: ConfigEntry) -> SfBridgeOptionsFlow:
@@ -145,7 +166,7 @@ _CLOUD_KEYS = (CONF_CLOUD_TOKEN, CONF_CLOUD_USER_ID, CONF_CLOUD_MQTT_USER,
                CONF_CLOUD_OUTLET_NAMES)
 
 
-class SfBridgeOptionsFlow(config_entries.OptionsFlow):
+class SfBridgeOptionsFlow(BluetoothAddSteps, config_entries.OptionsFlow):
     def __init__(self, config_entry: ConfigEntry) -> None:
         self._entry = config_entry
         self._zone_edit_id: str | None = None
@@ -185,6 +206,7 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
                 "ai_panels": "Adaptive climate panels (choose which controllers the AI learns)",
                 "migrate": "Migrate device (replace hardware, keep history)",
                 "replace_soil": "Replace soil probe (swap hardware, keep history)",
+                "bluetooth_add": "Add a device over Bluetooth (without the app)",
             }))
 
     # ── settings ───────────────────────────────────────────────────────────
@@ -192,11 +214,16 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
     async def async_step_settings(self, user_input: dict[str, Any] | None = None
                                   ) -> config_entries.ConfigFlowResult:
         current = {**self._entry.data, **(self._entry.options or {})}
-        if user_input is not None:
+        errors: dict[str, str] = {}
+        if user_input is not None and user_input.get(CONF_BLUETOOTH) and not (
+                current.get(CONF_BLUETOOTH) or bluetooth_available(self.hass)):
+            errors[CONF_BLUETOOTH] = "no_bluetooth"      # switched on, but nothing to connect with
+            current = {**current, **user_input}
+        elif user_input is not None:
             # Merge: other steps own keys in the same options.
             return self.async_create_entry(title="", data={**(self._entry.options or {}),
                                                            **user_input})
-        schema = _base_schema(current, include_ai=True).extend({
+        schema = _base_schema(current, settings=True).extend({
             vol.Required(CONF_BLOCK_CLOUD, default=current.get(CONF_BLOCK_CLOUD, False)): bool,
             vol.Required(CONF_PRESERVE_ON_REMOVE,
                          default=current.get(CONF_PRESERVE_ON_REMOVE, True)): bool,
@@ -211,7 +238,7 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
                     min=0, max=600, step=5, unit_of_measurement="s",
                     mode=selector.NumberSelectorMode.BOX)),
         })
-        return self.async_show_form(step_id="settings", data_schema=schema, errors={})
+        return self.async_show_form(step_id="settings", data_schema=schema, errors=errors)
 
     # ── adaptive-climate zones ────────────────────
 

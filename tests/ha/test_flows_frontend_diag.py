@@ -13,7 +13,7 @@ from homeassistant.helpers import entity_registry as er
 from custom_components.sf import config_flow
 from custom_components.sf.core.wire import mqtt
 from custom_components.sf.ha import frontend
-from custom_components.sf.ha.diag import BOOT_STAMP, per_boot_path
+from custom_components.sf.ha.diag import BOOT_STAMP, _j, per_boot_path
 from tests.core.hubkit import FakeLink
 
 from .kit import CB, CB_FRAME, CB_LC, device, frame, quiet, setup_entry, unload
@@ -214,3 +214,13 @@ async def test_ai_zone_accepts_a_power_sensor_as_external_input(hass: HomeAssist
         "external": [{"entity_id": "switch.mister", "role": "humidifier"},
                      {"entity_id": "sensor.heater_power", "role": "heater"}]}]
     await unload(hass, entry)
+
+
+def test_diagnostic_log_never_holds_wifi_details() -> None:
+    """The app's setWifi crosses the bridge as plain text; the log is made to be shared."""
+    line = _j({"method": "setWifi", "params": {"ssid": "My home", "pass": "hunter2-hunter2"},
+               "data": [{"Password": "hunter2-hunter2", "wifi": {"rssi": -50, "ssid": ""}}]})
+    assert "hunter2" not in line and "My home" not in line
+    assert json.loads(line) == {
+        "method": "setWifi", "params": {"ssid": "***", "pass": "***"},
+        "data": [{"Password": "***", "wifi": {"rssi": -50, "ssid": ""}}]}

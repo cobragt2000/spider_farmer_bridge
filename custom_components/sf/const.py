@@ -45,6 +45,8 @@ DEFAULT_DIAG_PATH: Final = variant.DIAG_PATH   # relative to /config
 CONF_DIAG_DAYS: Final = "diagnostic_log_days"
 DEFAULT_DIAG_DAYS: Final = 7
 CONF_OFFLINE_TIMEOUT: Final = "offline_timeout"
+CONF_BLUETOOTH: Final = "bluetooth_backup"      # connect over Bluetooth while Wi-Fi is down
+CONF_BLUETOOTH_ONLY: Final = "bluetooth_only"  # MACs that are used without Wi-Fi
 DEFAULT_OFFLINE_TIMEOUT: Final = 30
 
 # ── Runtime maps kept in entry.options ─────────────────────

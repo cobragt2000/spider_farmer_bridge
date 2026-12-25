@@ -80,6 +80,11 @@ class SfSeLight(SfLight):
     def state_keys(self) -> Sequence[str]:
         return ("se_active", "se_brightness")
 
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        return {**(self._attr_extra_state_attributes or {}),
+                "bluetooth_online": self.rt.adapter.over_bluetooth(self.d.mac)}
+
     @callback
     def _handle(self, key: str, value: str) -> None:
         if key == "se_active":

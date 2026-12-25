@@ -81,6 +81,8 @@ export default {
  // header, outlet names
   "Online": "Online",
   "Wired (Ethernet)": "Przewodowo (Ethernet)",
+  "Connected over Bluetooth, no Wi-Fi": "Połączono przez Bluetooth, brak Wi-Fi",
+  "Connected over Bluetooth, no Wi-Fi (signal when it connected: {rssi} dBm)": "Połączono przez Bluetooth, brak Wi-Fi (sygnał przy połączeniu: {rssi} dBm)",
   "signal": "sygnał",
   "S-Station": "S-Station",
   "{slot} Power Strip": "Listwa zasilająca {slot}",

@@ -20,8 +20,9 @@ Assistant 2026.11). Install both (see below).
 ```
   GGS controller --Wi-Fi-->  AP interface (this add-on)
                                 |  dnsmasq: sf.mqtt.spider-farmer.com -> 192.168.10.1:8883
+                                |  redirect: 8883 -> `proxy_port`
                                 v
-                       Spider Farmer Bridge proxy (the integration, :8883)
+                       Spider Farmer Bridge proxy (the integration, `proxy_port`, 8000)
                                 |  relays over the wired uplink
                                 v
                        real Spider Farmer cloud  (phone app still works)
@@ -47,7 +48,7 @@ URL in two places:
   Wi-Fi client. A Raspberry Pi 4/5 (Ethernet + built-in Wi-Fi) works, or add a
   USB Wi-Fi dongle that supports AP mode.
 - The **Spider Farmer Bridge** integration installed and running (its proxy must
-  be listening on `:8883`).
+  be listening on the port set as `proxy_port`, `8000` by default).
 
 ## AP backends
 
@@ -96,6 +97,8 @@ explicitly to choose which one runs the AP.
 | `proxy_port` | `8000` | The port the Spider Farmer Bridge integration listens on (its default is `8000` — not `8883`, which the MQTT broker add-on binds). The add-on redirects the hotspot's inbound `8883` to this port. Match it to the integration's listen port. |
 | `country_code` | `US` | Regulatory domain for the radio. |
 | `unmanage_via_nmcli` | `false` | hostapd backend only: run `nmcli dev set <iface> managed no` on start so hostapd can claim the radio. |
+| `dns_logging` | `false` | Write every DNS query of the devices to the add-on log, for troubleshooting. |
+| `block_updates` | `false` | Hold the controllers on their current firmware: blocks only the firmware-download host. Control and time sync keep working. |
 
 ## Wi-Fi adapter compatibility
 
@@ -128,7 +131,7 @@ SSID/password here.
 
 The add-on has a Web UI (the **Open Web UI** button on the add-on page, or its
 sidebar panel). It shows the AP settings, the DNS redirect target, whether the
-Spider Farmer Bridge proxy is **listening on :8883**, and a live table of the
+Spider Farmer Bridge proxy is **listening** on `proxy_port`, and a live table of the
 **Wi-Fi clients** currently joined to the hotspot (name / IP / MAC / lease).
 
 Below it, **Offline devices** lists every device that has dropped off, the most recent
@@ -139,9 +142,9 @@ Use it to debug a device that won't come online:
 
 1. **Is the device listed as a client?** No -> it didn't join the hotspot or get
    a DHCP lease (check password/pairing; the add-on log shows DHCP handshakes).
-2. **Is ":8883" shown as listening?** No -> the integration isn't running or its
+2. **Is the proxy port (e.g. ":8000") shown as listening?** No -> the integration isn't running or its
    proxy isn't reachable at the DNS target; start it / fix the redirect target.
-3. **Device listed and :8883 listening, but still offline in the app?** Turn on
+3. **Device listed and the proxy listening, but still offline in the app?** Turn on
    the `dns_logging` option and watch the add-on log for the device querying
    `sf.mqtt.spider-farmer.com` — that confirms the redirect is being used. If the
    query resolves to the DNS target but the app stays offline, the proxy relay to
@@ -154,7 +157,8 @@ Use it to debug a device that won't come online:
    until it advertises for setup.
 3. In the **Spider Farmer phone app**, add/pair the device and, when it asks
    which Wi-Fi network the controller should join, choose the **`SF-Bridge`**
-   hotspot (enter the password you set).
+   hotspot (enter the password you set). Without the app: **Configure → Add a device over
+   Bluetooth** in the Spider Farmer Bridge integration (needs a Bluetooth adapter in range).
 4. The controller joins the hotspot, resolves the cloud endpoint to your local
    proxy, and the integration's entities come to life. The app keeps working
    because the proxy relays upstream.
@@ -196,6 +200,6 @@ Use it to debug a device that won't come online:
 
 If you would rather not run a hotspot, redirect the controller's cloud traffic
 at your router: DNAT outbound TCP `:8883` for `sf.mqtt.spider-farmer.com` to the
-HA host. That is the "advanced / firewall" method and needs a router that
+HA host, on the integration's listen port (`8000` by default). That is the "advanced / firewall" method and needs a router that
 supports NAT/DNS overrides (pfSense, OPNsense, OpenWrt, etc.). The hotspot
 add-on exists because most consumer routers do not.

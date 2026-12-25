@@ -156,7 +156,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: SfConfigEntry) -> bool:
     hub = Hub(rt.adapter, rt.hub_settings(cfg), timezone=_timezone)
     rt.hub = hub
     server_ssl, upstream_ssl = await hass.async_add_executor_job(_ssl_contexts)
-    transport = TransportServer(DiagLinkHandler(hub, rt.diag), transport_config(cfg),
+    links = DiagLinkHandler(hub, rt.diag)
+    transport = TransportServer(links, transport_config(cfg),
                                 server_ssl, upstream_ssl)
     hub.attach_transport(transport)
     await frontend.async_register_card(hass, version)
@@ -175,6 +176,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: SfConfigEntry) -> bool:
             raise ConfigEntryNotReady(f"cannot bind port {transport_port(cfg)}: {err}") from err
         rt.transport = transport
         await _setup_after_bind(hass, entry, rt, version, known)
+        await rt.bluetooth.async_start(links, cfg)
     except BaseException:
         # Stop everything started so far: the port, the hub, every timer and the diagnostic
         # log; otherwise each retry fails to bind.
@@ -258,6 +260,8 @@ async def async_remove_config_entry_device(hass: HomeAssistant, entry: SfConfigE
             continue
         mac = ident[4:].split("_", 1)[0]
         severed = rt.hub.close_session(mac) if rt.hub is not None else False
+        if ident == f"ggs_{mac}":
+            rt.bluetooth.forget(mac)
         rt.entities.forget_device(mac)
         if not severed:
             rt.entities.purge_device_options({mac})

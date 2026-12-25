@@ -41,6 +41,7 @@ class SfAdapter:
         self.states: dict[tuple[str, str], str] = {}
         self.available = True                     # bridge status
         self.device_available: dict[str, bool] = {}
+        self._over_bluetooth: set[str] = set()
         self.grace_over = False
         self._listeners: dict[str, dict[str, list[StateCallback]]] = defaultdict(
             lambda: defaultdict(list))
@@ -140,6 +141,7 @@ class SfAdapter:
         for key in [k for k in self.states if k[0] == mac]:
             self.states.pop(key, None)
         self.device_available.pop(mac, None)
+        self._over_bluetooth.discard(mac)
 
     # ── availability ───────────────────────────────────────────────────────
 
@@ -150,10 +152,18 @@ class SfAdapter:
         return not self.grace_over
 
     def set_device_online(self, mac: str, online: bool) -> None:
-        before = self.device_online(mac)
+        before = self.device_online(mac), mac in self._over_bluetooth
         self.device_available[mac] = online
-        if before != online:
+        if online and self.rt.bluetooth.serves(mac):
+            self._over_bluetooth.add(mac)
+        else:
+            self._over_bluetooth.discard(mac)
+        if before != (online, mac in self._over_bluetooth):   # Bluetooth to Wi-Fi may be seamless
             self.notify_device(mac)
+
+    def over_bluetooth(self, mac: str) -> bool:
+        """Connected over Bluetooth instead of Wi-Fi; the cards show it."""
+        return mac in self._over_bluetooth
 
     def set_bridge_online(self, online: bool) -> None:
         if online != self.available:

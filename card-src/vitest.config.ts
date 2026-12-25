@@ -16,5 +16,6 @@ export default defineConfig({
     env: { TZ: "UTC" },
     sequence: { concurrent: false },
     isolate: true,
+    testTimeout: 30_000,   // the 3D tests try thousands of layouts: over the default 5 s on a busy machine
   },
 });

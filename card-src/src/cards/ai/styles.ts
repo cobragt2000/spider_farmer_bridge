@@ -5,7 +5,7 @@ import { CONFIRM_CSS } from "../../ui/confirm";
 
 export const baseStyles = css`
     ha-card { padding: 12px 14px 16px; --sf-ai-accent: #7c5cff; }
-    .header { margin-bottom: 8px; }
+    .header { margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .title { font-size: 18px; font-weight: 500; display: inline-flex; align-items: center; gap: 7px; }
     .title ha-icon { color: var(--sf-ai-accent); }
     .follow-v { font-weight: 600; white-space: nowrap; }

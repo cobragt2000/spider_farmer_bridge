@@ -693,6 +693,8 @@ export default {
   "Wiped — learning fresh from live capture. Saved profiles kept.": "Gelöscht – es wird neu aus der Live-Erfassung gelernt. Gespeicherte Profile bleiben erhalten.",
   "Wiping — starting over (profiles kept)…": "Lösche – beginne neu (Profile bleiben) …",
   "Wired (Ethernet)": "Kabel (Ethernet)",
+  "Connected over Bluetooth, no Wi-Fi": "Über Bluetooth verbunden, kein WLAN",
+  "Connected over Bluetooth, no Wi-Fi (signal when it connected: {rssi} dBm)": "Über Bluetooth verbunden, kein WLAN (Signal beim Verbinden: {rssi} dBm)",
   "Zone": "Zone",
   "above max": "über max",
   "air": "Luft",

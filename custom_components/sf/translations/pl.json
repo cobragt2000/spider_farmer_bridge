@@ -12,10 +12,38 @@
           "keep_offline_entities": "Zachowaj urządzenia offline (nie usuwaj encji sprzętu, który przestał się zgłaszać; odznacz, aby usunąć fantomy)",
           "environment_entities": "Utwórz encje ustawień środowiska (dla każdego panelu: cele temperatury, wilgotności i CO2)"
         }
+      },
+      "bluetooth_add": {
+        "title": "Dodaj urządzenie przez Bluetooth",
+        "description": "**{name}** jest w pobliżu i nie ma połączenia Wi-Fi. Podaj nazwę i hasło sieci Wi-Fi prowadzącej do tego mostka, na przykład sieci dodatku Spider Farmer Hotspot; aplikacja Spider Farmer nie jest potrzebna. Sterowniki obsługują tylko 2,4 GHz. Hasło jest wysyłane do urządzenia i nie jest zapisywane. Jeśli to nie twoje urządzenie, zamknij to okno i wybierz Ignoruj.",
+        "data": {
+          "ssid": "Nazwa sieci Wi-Fi",
+          "password": "Hasło Wi-Fi (puste dla sieci otwartej)",
+          "no_wifi": "Tylko Bluetooth, bez Wi-Fi"
+        },
+        "data_description": {
+          "no_wifi": "Dane Wi-Fi nie są potrzebne. Home Assistant pozostaje połączony z urządzeniem przez Bluetooth, dlatego adapter lub proxy musi być stale w zasięgu. W tym czasie aplikacja Spider Farmer nie może używać Bluetooth z tym urządzeniem."
+        }
       }
     },
     "abort": {
-      "already_configured": "Spider Farmer Bridge jest już skonfigurowany."
+      "already_configured": "Spider Farmer Bridge jest już skonfigurowany.",
+      "no_bluetooth": "Home Assistant nie ma adaptera ani proxy Bluetooth, który może łączyć się z urządzeniami. Najpierw skonfiguruj Bluetooth w Home Assistant.",
+      "bluetooth_added": "Urządzenie dołączyło do sieci Wi-Fi i jest połączone z mostkiem. Jego encje pojawią się w ciągu minuty.",
+      "bluetooth_joined": "Urządzenie dołączyło do sieci Wi-Fi, ale nie dotarło jeszcze do mostka. Jeśli nie pojawi się w ciągu kilku minut, sprawdź, czy ta sieć Wi-Fi przekierowuje urządzenia do mostka.",
+      "bluetooth_only_added": "Urządzenie jest połączone przez Bluetooth i tak pozostanie. Jego encje pojawią się w ciągu minuty."
+    },
+    "error": {
+      "bad_ssid": "Nazwa sieci Wi-Fi ma od 1 do 32 znaków.",
+      "bad_password": "Hasło Wi-Fi ma od 8 do 63 znaków.",
+      "ble_no_connection": "Nie udało się połączyć z urządzeniem przez Bluetooth. Zamknij aplikację Spider Farmer, przysuń adapter bliżej lub spróbuj ponownie.",
+      "ble_no_answer": "Urządzenie jest połączone, ale nie odpowiada. Uruchom je ponownie i spróbuj jeszcze raz.",
+      "ble_rejected": "Urządzenie odrzuciło ustawienia Wi-Fi.",
+      "ble_not_joined": "Urządzenie nie mogło dołączyć do tej sieci Wi-Fi. Sprawdź nazwę i hasło oraz czy jest to sieć 2,4 GHz. Jeśli są poprawne, uruchom urządzenie ponownie i spróbuj jeszcze raz."
+    },
+    "progress": {
+      "bluetooth_joining": "Łączenie przez Bluetooth i dołączanie do sieci Wi-Fi. Może to potrwać do trzech minut.",
+      "bluetooth_connecting": "Łączenie przez Bluetooth. Może to potrwać minutę lub dwie."
     }
   },
   "options": {
@@ -29,7 +57,8 @@
           "ai_zones": "Strefy klimatu adaptacyjnego (grupowanie kontrolerów jednej uprawy)",
           "ai_panels": "Panele klimatu adaptacyjnego (wybierz, których kontrolerów uczy się AI)",
           "migrate": "Migracja urządzenia (wymiana sprzętu z zachowaniem historii)",
-          "replace_soil": "Wymiana sondy glebowej (wymiana sprzętu z zachowaniem historii)"
+          "replace_soil": "Wymiana sondy glebowej (wymiana sprzętu z zachowaniem historii)",
+          "bluetooth_add": "Dodaj urządzenie przez Bluetooth (bez aplikacji)"
         }
       },
       "settings": {
@@ -50,6 +79,7 @@
           "ai_learn": "Włącz klimat adaptacyjny (AI) — ucz się, jak urządzenia wpływają na klimat",
           "ai_store": "Prowadź osobny magazyn trwały danych treningowych AI (niezależny od rejestratora)",
           "ai_retention_days": "Przechowywanie danych w magazynie AI (dni) — 0 = zachowaj wszystko",
+          "bluetooth_backup": "Użyj Bluetooth, gdy Wi-Fi nie działa — urządzenia bez Wi-Fi pozostają połączone przez Bluetooth Home Assistanta (wymaga adaptera lub proxy Bluetooth w zasięgu)",
           "offline_timeout": "Limit czasu offline (sekundy) — oznacz kontroler jako niedostępny po tak długim czasie bez danych; 0 = wyłączone"
         },
         "data_description": {
@@ -179,9 +209,23 @@
           "code": "Kod resetujący",
           "new_password": "Nowe hasło"
         }
+      },
+      "bluetooth_add": {
+        "title": "Dodaj urządzenie przez Bluetooth",
+        "description": "Przekazuje sterownikowi Spider Farmer sieć Wi-Fi, której ma używać, bez aplikacji Spider Farmer. Użyj sieci Wi-Fi prowadzącej do tego mostka, na przykład sieci dodatku Spider Farmer Hotspot. Sterowniki obsługują tylko 2,4 GHz. Hasło jest wysyłane do urządzenia i nie jest zapisywane. Jeśli urządzenia nie ma na liście, zamknij aplikację Spider Farmer w telefonie: urządzenie przyjmuje tylko jedno połączenie Bluetooth naraz.",
+        "data": {
+          "device": "Urządzenie",
+          "ssid": "Nazwa sieci Wi-Fi",
+          "password": "Hasło Wi-Fi (puste dla sieci otwartej)",
+          "no_wifi": "Tylko Bluetooth, bez Wi-Fi"
+        },
+        "data_description": {
+          "no_wifi": "Dane Wi-Fi nie są potrzebne. Home Assistant pozostaje połączony z urządzeniem przez Bluetooth, dlatego adapter lub proxy musi być stale w zasięgu. W tym czasie aplikacja Spider Farmer nie może używać Bluetooth z tym urządzeniem."
+        }
       }
     },
     "error": {
+      "no_bluetooth": "Home Assistant nie ma adaptera ani proxy Bluetooth, który może łączyć się z urządzeniami. Najpierw skonfiguruj Bluetooth w Home Assistant.",
       "same_device": "Źródło i cel muszą być różnymi urządzeniami.",
       "migration_failed": "Migracja nie powiodła się — szczegóły w dzienniku. Żadne urządzenie nie zostało usunięte.",
       "nothing_to_migrate": "Nie znaleziono encji do migracji z wybranego starego urządzenia.",
@@ -204,14 +248,29 @@
       "account_password_required": "Podaj hasło.",
       "account_create_failed": "Nie udało się utworzyć konta. Kod może być błędny lub wygasł, albo e-mail jest już zarejestrowany.",
       "account_password_failed": "Nie udało się zmienić hasła. Sprawdź e-mail i obecne hasło.",
-      "account_reset_failed": "Nie udało się zresetować hasła. Kod może być błędny lub wygasł."
+      "account_reset_failed": "Nie udało się zresetować hasła. Kod może być błędny lub wygasł.",
+      "bad_ssid": "Nazwa sieci Wi-Fi ma od 1 do 32 znaków.",
+      "bad_password": "Hasło Wi-Fi ma od 8 do 63 znaków.",
+      "ble_no_connection": "Nie udało się połączyć z urządzeniem przez Bluetooth. Zamknij aplikację Spider Farmer, przysuń adapter bliżej lub spróbuj ponownie.",
+      "ble_no_answer": "Urządzenie jest połączone, ale nie odpowiada. Uruchom je ponownie i spróbuj jeszcze raz.",
+      "ble_rejected": "Urządzenie odrzuciło ustawienia Wi-Fi.",
+      "ble_not_joined": "Urządzenie nie mogło dołączyć do tej sieci Wi-Fi. Sprawdź nazwę i hasło oraz czy jest to sieć 2,4 GHz. Jeśli są poprawne, uruchom urządzenie ponownie i spróbuj jeszcze raz."
     },
     "abort": {
       "no_devices": "Żadne urządzenie nie ma jeszcze przypisanego slotu — najpierw podłącz urządzenie.",
       "need_two_probes": "Do wymiany potrzebne są co najmniej dwie sondy glebowe.",
       "no_components": "Nie znaleziono jeszcze urządzeń z wyłączalną Lampą 2 lub Wentylatorem — najpierw podłącz urządzenie.",
       "account_created": "Konto Spider Farmer utworzone. Zaloguj się nim w „Konto Spider Farmer” i dodaj urządzenia w aplikacji Spider Farmer.",
-      "account_password_changed": "Hasło zmienione. Użyj nowego hasła przy następnym logowaniu."
+      "account_password_changed": "Hasło zmienione. Użyj nowego hasła przy następnym logowaniu.",
+      "no_bluetooth": "Home Assistant nie ma adaptera ani proxy Bluetooth, który może łączyć się z urządzeniami. Najpierw skonfiguruj Bluetooth w Home Assistant.",
+      "bluetooth_none_found": "Nie znaleziono w pobliżu urządzenia bez połączenia. Urządzenia już połączone nie są wyświetlane. Zamknij aplikację Spider Farmer w telefonie, przysuń adapter bliżej i spróbuj ponownie.",
+      "bluetooth_added": "Urządzenie dołączyło do sieci Wi-Fi i jest połączone z mostkiem. Jego encje pojawią się w ciągu minuty.",
+      "bluetooth_joined": "Urządzenie dołączyło do sieci Wi-Fi, ale nie dotarło jeszcze do mostka. Jeśli nie pojawi się w ciągu kilku minut, sprawdź, czy ta sieć Wi-Fi przekierowuje urządzenia do mostka.",
+      "bluetooth_only_added": "Urządzenie jest połączone przez Bluetooth i tak pozostanie. Jego encje pojawią się w ciągu minuty."
+    },
+    "progress": {
+      "bluetooth_joining": "Łączenie przez Bluetooth i dołączanie do sieci Wi-Fi. Może to potrwać do trzech minut.",
+      "bluetooth_connecting": "Łączenie przez Bluetooth. Może to potrwać minutę lub dwie."
     }
   },
   "entity": {

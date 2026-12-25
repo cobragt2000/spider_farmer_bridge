@@ -446,6 +446,8 @@ const table: Record<string, string> = {
  // cards/tent/header.ts
   "Online": "En línea",
   "Wired (Ethernet)": "Por cable (Ethernet)",
+  "Connected over Bluetooth, no Wi-Fi": "Conectado por Bluetooth, sin Wi-Fi",
+  "Connected over Bluetooth, no Wi-Fi (signal when it connected: {rssi} dBm)": "Conectado por Bluetooth, sin Wi-Fi (señal al conectarse: {rssi} dBm)",
   "signal": "señal",
  // cards/tent/outlet-names.ts
   "S-Station": "S-Station",

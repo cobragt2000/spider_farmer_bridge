@@ -3,6 +3,7 @@
 // card options by sf.set_strip_sensor / sf.set_smart_control.
 
 import { html, nothing } from "lit";
+import { live } from "lit/directives/live.js";
 import { ids } from "../../../../core/ids";
 import { loc } from "../../../../core/i18n";
 import { locHtml } from "../../../../ui/i18n-html";
@@ -27,7 +28,7 @@ export function tempSourceSection(sv: SettingsView, open: boolean, onToggle: () 
     return html`
       <div class="toggle-row" style="margin-top:8px">
         <span id=${lid}>${loc(label)}</span>
-        <select style="max-width:60%" aria-labelledby=${lid}
+        <select style="max-width:60%" aria-labelledby=${lid} .value=${live(val || "")}
           @change=${(e: Event) => sv.stage({ [key]: (e.target as HTMLSelectElement).value } as Draft)}>
           <option value="" ?selected=${!val}>${loc("— choose —")}</option>
           ${opts.map((o) => html`<option value=${o.id} ?selected=${o.id === val}>${o.name}</option>`)}
@@ -92,7 +93,7 @@ export function smartSection(sv: SettingsView, open: boolean, onToggle: () => vo
       ${enabled ? html`
         <div class="toggle-row" style="margin-top:8px">
           <span id="sf-sc-h">${loc("Humidity sensor")}</span>
-          <select style="max-width:60%" aria-labelledby="sf-sc-h"
+          <select style="max-width:60%" aria-labelledby="sf-sc-h" .value=${live(humidity || "")}
             @change=${(e: Event) => scStage({ humidity: (e.target as HTMLSelectElement).value })}>
             <option value="" ?selected=${!humidity}>${loc("Strip sensor (default)")}</option>
             ${humOpts.map((o) => html`<option value=${o.id} ?selected=${o.id === humidity}>${o.name}</option>`)}

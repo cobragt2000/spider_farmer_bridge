@@ -399,8 +399,9 @@ def _outlet_blocks(host: IngestHost, s: DeviceSession, d: Mapping[str, Any]) -> 
 def _outlet_block(host: IngestHost, owner: DeviceSession, blk: Mapping[str, Any]) -> None:
     """Announce the outlet modes first (env adoption), then their states."""
     reports = tuple(
-        OutletModeReport(int(str(k)[1:]), o.get("modeType"), o.get("tempAdd"), o.get("humiAdd"))
+        OutletModeReport(int(str(k)[1:]), o.get("modeType"), o.get("tempAdd"), o.get("humiAdd"),
+                         outlet.mode_label(o.get("modeType"), o.get("devType")))
         for k, o in blk.items()
         if str(k).startswith("O") and str(k)[1:].isdigit() and isinstance(o, dict))
     host.emit(OutletModesReported(owner.mac, owner.device_type, reports))
-    emit_states(host, owner, outlet.decode_config(blk), Origin.CONFIG)
+    emit_states(host, owner, outlet.decode_config(blk, host.unit), Origin.CONFIG)

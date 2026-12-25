@@ -136,7 +136,7 @@
       },
       "account_code": {
         "title": "Saisir le code de connexion",
-        "description": "Saisissez le code à usage unique que Spider Farmer vient de vous envoyer par e-mail.",
+        "description": "Saisissez le code à usage unique que Spider Farmer vient de vous envoyer par e-mail. Le code est valable 60 secondes. Quand le compte à rebours atteint 0, fermez cette fenêtre et demandez-en un nouveau.\n\n{timer}",
         "data": {
           "code": "Code de connexion"
         }
@@ -151,7 +151,7 @@
       },
       "account_create_code": {
         "title": "Saisir le code de vérification",
-        "description": "Saisissez le code de vérification que Spider Farmer vient de vous envoyer par e-mail pour terminer la création du compte.",
+        "description": "Saisissez le code de vérification que Spider Farmer vient de vous envoyer par e-mail pour terminer la création du compte. Le code est valable 60 secondes. Quand le compte à rebours atteint 0, fermez cette fenêtre et demandez-en un nouveau.\n\n{timer}",
         "data": {
           "code": "Code de vérification"
         }
@@ -174,7 +174,7 @@
       },
       "account_reset_code": {
         "title": "Saisir le code de réinitialisation",
-        "description": "Saisissez le code de réinitialisation que Spider Farmer vient de vous envoyer par e-mail et choisissez un nouveau mot de passe.",
+        "description": "Saisissez le code de réinitialisation que Spider Farmer vient de vous envoyer par e-mail et choisissez un nouveau mot de passe. Le code est valable 60 secondes. Quand le compte à rebours atteint 0, fermez cette fenêtre et demandez-en un nouveau.\n\n{timer}",
         "data": {
           "code": "Code de réinitialisation",
           "new_password": "Nouveau mot de passe"
@@ -383,8 +383,17 @@
       "outlet_n_execution_times": {
         "name": "Nombre d'exécutions de la prise {n}"
       },
+      "outlet_n_heating_target": {
+        "name": "Consigne de chauffage de la prise {n}"
+      },
+      "outlet_n_heating_trigger": {
+        "name": "Seuil de chauffage de la prise {n}"
+      },
       "outlet_n_off_duration_min": {
         "name": "Durée d'arrêt de la prise {n} (min)"
+      },
+      "outlet_n_refill_max_duration": {
+        "name": "Durée max. de remplissage de la prise {n}"
       },
       "outlet_n_run_duration_min": {
         "name": "Durée de marche de la prise {n} (min)"
@@ -1232,6 +1241,16 @@
           "description": "L'ID du profil à supprimer (au lieu du nom)."
         }
       }
+    }
+  },
+  "issues": {
+    "cloud_signin": {
+      "title": "Reconnectez-vous à votre compte Spider Farmer",
+      "description": "Le compte Spider Farmer configuré dans cette intégration n'est plus connecté. Cela peut arriver quand le même compte se connecte ailleurs, par exemple dans l'application Spider Farmer.\n\nTant que vous ne vous reconnectez pas, les nouveaux firmwares ne sont plus recherchés et les modèles de culture de votre compte ne peuvent pas être chargés. Vos appareils continuent de fonctionner et Home Assistant les commande toujours.\n\nOuvrez la page de l'intégration, puis choisissez ⚙ → Compte Spider Farmer → Se connecter. Cet avis disparaît tout seul dès que vous êtes reconnecté, ou déconnecté si vous ne voulez plus utiliser le compte."
+    },
+    "firmware_update": {
+      "title": "Le micrologiciel {latest} est disponible pour {name}",
+      "description": "{name} utilise le micrologiciel {installed}. Spider Farmer propose maintenant {latest}.\n\nHome Assistant ne peut pas l'installer : mettez l'appareil à jour dans l'application Spider Farmer. Vérifiez d'abord sur la page liée si {latest} a été testé avec cette intégration. L'appareil redémarre pendant la mise à jour, ce qu'il contrôle peut donc s'arrêter brièvement.\n\nCet avis disparaît de lui-même dès que l'appareil signale le nouveau micrologiciel. Si vous l'ignorez, vous ne serez averti de nouveau qu'à la sortie d'une version plus récente."
     }
   }
 }

@@ -3,6 +3,7 @@
 // control stages into the options draft and commits on one Apply/Discard bar;
 // the panel picker and the actions act at once.
 import { html, nothing } from "lit";
+import { live } from "lit/directives/live.js";
 import { loc } from "../../core/i18n";
 import { commitBar } from "../../ui/commit-bar";
 import { locHtml } from "../../ui/i18n-html";
@@ -76,7 +77,7 @@ function settingsBody(ctx: AiContext): unknown {
       ${msg ? html`<div class="msg" role="status">${msg}</div>` : nothing}
       <div class="toggle-row"><span>${loc("Learning speed")}
         <small>${loc("— how quickly the model adapts to changes")}</small></span>
-        <select aria-label=${loc("Learning speed")}
+        <select aria-label=${loc("Learning speed")} .value=${live(level)}
           @change=${(e: Event) => o.stage({ learnLevel: (e.target as HTMLSelectElement).value as LearnLevel })}>
           ${levels().map(([v, l]) => html`<option value=${v} ?selected=${v === level}>${l}</option>`)}
         </select>

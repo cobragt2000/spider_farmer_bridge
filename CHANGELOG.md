@@ -3,7 +3,7 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
-## Unreleased — Your whole tent in 3D
+## 4.5.0 — Your whole tent in 3D
 
 ### Added
 - **Tent in 3D.** A new card, `custom:spider-tent-3d-card`, draws your own installation live in 3D:
@@ -45,6 +45,249 @@ Each section below is ready to paste into the matching GitHub release.
     Assistant.
   - Draws only while visible and moving, and lowers its detail on slow devices.
   - In all six languages; metric and imperial.
+- **The new outlet types of firmware 3.23 (AC5 / AC10) and 1.13 (S-Station).**
+  - **Substrate Heating** (*Heating Pad* on the S-Station): turns on below one temperature and off at
+    another, following your soil sensor.
+  - **Fan** on the S-Station: temperature or humidity priority, temperature only, humidity only, or both.
+  - **Auto Refill** set up in the Spider Farmer app is shown, and its time limit can be changed. Home
+    Assistant never starts it itself, because it needs the water-level sensor chosen in the app.
+  - Set them on the card's **Outlets** tab or with the outlet's own entities.
+  - Devices on older firmware keep working; the types they don't know are just not offered.
+- **A countdown when a login code is e-mailed.** The code works for 60 seconds; the form shows how many
+  are left.
+- **A notice under Settings when your Spider Farmer account is signed out.** It appears within about an
+  hour, or right after a restart, and goes away once you sign in again. Before, only the log said so, and
+  firmware checks stopped unnoticed.
+- **Save a planting template to your Spider Farmer account.** *Save to account* in the card's template
+  picker copies one of *My templates* there, so the app can use it too. A template with several stages
+  becomes several templates in the account; existing ones are never replaced.
+
+### Changed
+- **A template from your Spider Farmer account opens in the editor first**, like the other templates, and
+  can be added as a stage. Before, *Use* replaced the controller's whole plan at once and turned it off.
+- Spider Farmer's own templates are listed in your language instead of Chinese, and the list is refreshed
+  every time the picker opens.
+- **The dashboard card catches up with the adaptive-climate updates since 4.4.5.** The Control tab shows
+  the temperature and humidity range it follows from your panel, and Live state says what each suggested
+  device is for, for example *Lower humidity* or *Hold temperature*. Still observe-only.
+
+### Fixed
+- A command from Home Assistant no longer undoes what was changed on the controller's own screen or in
+  the SF app shortly before (level, on/off, mode and the schedule that came with it).
+- A light that was taken out of a running plan and switched off comes on again at the same brightness.
+- A PPFD dimming maximum below the minimum no longer means 100 %.
+- Smart Control's Low and High now set the gear the dehumidifier really runs at.
+- A dehumidifier on Low stays on Low when the gear of its Humidity mode is changed.
+- After Apply, the S-Station's Device Type picker on the card could show the old choice although the new
+  one was saved.
+- A login code the Spider Farmer account refuses is reported as wrong or expired, instead of as a
+  connection problem.
+
+The 3D tent and these fixes are the work of @peterwiki13 (#46, #47, #49). Thank you!
+
+## 4.4.10 - Firmware updates show up under Settings
+
+### Added
+- **A notice on Home Assistant's Settings page when a device has newer firmware**, no automation needed.
+  It names the device and both versions, links to the list of tested firmware, and goes away by itself
+  once the device is updated. Ignoring it hides that version only. The update itself is still done in the
+  Spider Farmer app. Needs a Spider Farmer account signed in under the integration options, like the
+  firmware update entity it is based on.
+
+### Documentation
+- Firmware **3.23** (display controllers, AC5 and AC10) and **1.13** (S-Station) are now listed as tested,
+  and 3.12 as an older known version for the AC5 and AC10.
+- The **GGS Pro** is listed as not tested, with what owners can share to help add support (#39).
+
+## 4.4.9 - Adaptive climate: suggestions back off at the target
+
+Still observe-only: nothing here switches a device.
+
+### Fixed
+- **The plan kept suggesting a drying blower when the air was already dry enough**, and even more of it
+  the drier the air got. The model had learned a strong "humidity always rises" from a tent whose blower
+  hardly ever stops, and that outweighed the distance from the target. A device is now suggested only on
+  the side of the target where it helps: nothing at the target, then more the further away it is, and the
+  next device joins when the first is at its limit. This applies to every device and to temperature too.
+
+## 4.4.8 - Adaptive climate: far less CPU, follows your Environment settings
+
+Still observe-only: nothing here switches a device.
+
+### Fixed
+- **High CPU after a restart and at every hourly refit.** The heat model's many small calculations
+  were spread over all CPU cores without getting any faster, which could keep a small machine near
+  100% for minutes. A learning pass now stays on one core, and between full fits the heat model is
+  refreshed from the last one instead of being worked out from scratch.
+- **The Live state no longer shows old values for minutes after a restart.** The models and the live
+  plan are shown first, the heat model follows.
+- **Locked gains now work before the model is confident**, as the card says. Below the confidence
+  limit the plan uses only the gains you locked.
+
+### Changed
+- **The Control tab follows your panel instead of keeping its own numbers.** The humidity range and
+  the temperature range come from the running grow plan stage, or from the Environment targets and
+  deadbands, by day and night. The separate humidity limits are used only on a panel without a
+  humidity target.
+- **A blank leaf offset uses the leaf offset of the Calibration tab** (day and night), so the measured
+  VPD is the leaf VPD. An offset can point either way: warmer or cooler than the air.
+- **The heat model follows the learning speed again**, as before 4.4.6.
+
+## 4.4.7 - Adaptive climate: devices work as a team
+
+Still observe-only: nothing here switches a device.
+
+### Added
+- **Devices share a job.** The shadow plan used to name one device per reading. Now the strongest
+  device goes first, and when it is at its limit the next one joins (for example the blower at 100%
+  plus the dehumidifier on low). If all of them together are not enough, the plan says so.
+- **One plan for temperature and humidity.** What a device does on the side counts: a blower that
+  dries the tent also cools it, so the plan can add the heater to hold the temperature. The heat of
+  the lights is taken into account as well.
+
+### Fixed
+- **A blank temperature target now really follows the grow plan.** It took the present temperature
+  as the target, so temperature never needed anything. It now uses the running plan stage's day or
+  night target and dead zone, or the panel's Environment target when no plan is running. A
+  temperature typed on the Control tab still wins.
+
+## 4.4.6 - Adaptive climate: steadier heat model, gain overrides for outlets
+
+Still observe-only: nothing here switches a device.
+
+### Fixed
+- **Gain overrides on power-strip outlets were ignored.** An override saved for an outlet
+  (for example AC10 outlet 3) was read under the wrong name and never reached the controller.
+  Built-in devices were not affected.
+- **The heat model shrank to one day on "I want it now".** It followed the learning speed, and a
+  day is too short to tell the devices and the heat loss apart. It now always uses the last 10
+  days. It is refitted hourly and reused in between, so the 5-minute refits do not get heavier.
+- **The heat model could show the blower warming the tent while the intake air was cooler.**
+  Ventilation cannot do that. When the data gives that answer the blower now shows no value
+  instead of a wrong one. The forecasts are unchanged.
+- **The `sf.ai_learn` action did nothing within an hour of the last pass** (since 4.4.3). It
+  refits right away again.
+- **A changed learning speed now takes effect within about 5 minutes** instead of waiting for the
+  next hourly pass.
+- **The blower suggestion reads in whole percent** ("38%", not "37.7651%").
+
+## 4.4.5 - Adaptive climate: real-time Live state
+
+Still observe-only - the controller never actuates a device; it only shows what it would do.
+
+### Added
+- **The adaptive-climate Live state now updates in real time.** Until now the measured VPD,
+  setpoint and "would run" plan only refreshed on a model refit (every ~5 min on "I want it
+  now", hourly otherwise). The shadow plan is now recomputed from the current tent readings
+  (plus the latest learned model and live intake) on a fast ~2 s tick, independent of the model
+  refit, so the Control tab tracks conditions live. Your tent reports a fresh reading about every
+  5 s, so the plan now keeps pace with it instead of lagging minutes behind. The refit itself is
+  unchanged, and the live refresh writes nothing extra to the recorder (the control attributes
+  are already excluded from it).
+- **The VPD error (measured minus target) is shown in the Live state** as a Delta next to the
+  measured/target VPD - no extra sensor, since VPD is already a measured sensor.
+- **The "would run" commands now read in each device's own units on the card** - the dehumidifier
+  as low/high, the humidifier and heater as their level, the blower as a percent - matching the
+  native shadow output added in 4.4.3 (the card previously still showed a bare percent).
+
+## 4.4.4 - Fix: adaptive-climate temperature lever scaling for Fahrenheit users
+
+Still observe-only - the controller never actuates a device; it only shows what it would do.
+
+### Fixed
+- **The recommended heater / cooler / blower output was mis-scaled for Fahrenheit users.** The
+  temperature control math mixed units: it compared the tent temperature in Celsius (the wire
+  unit) against a learned response whose gains were in the display unit (Fahrenheit), so the
+  suggested output came out a factor of 1.8 off. The controller now does the temperature-lever
+  math entirely in Celsius - the same canonical unit already used for the measured VPD, the
+  setpoint and the heat model - so the recommended output is correct whichever unit you display.
+  Celsius users were unaffected, and humidity (always a percentage) was never involved. This is
+  observe-only, so only the shown recommendation changes, but it had to be right before active
+  control is ever enabled.
+
+## 4.4.3 - Adaptive climate: ambient-aware blower + faster adaptation
+
+Still observe-only - the controller never actuates a device; it only shows what it would do.
+
+### Added
+- **The exhaust/intake blower is now a control lever.** Unlike the humidifier or heater, the
+  blower is not a fixed role: by coupling the tent to the lung room it can raise OR lower both
+  temperature and humidity, depending on the intake conditions. The controller now learns this
+  from your data (the ventilation gains) and reads your ambient temperature/humidity sensors, so
+  each tick it works out which way the blower would move the tent right now and uses it only when
+  that helps. If the lung room is cooler than the tent it is treated as a way to cool; if warmer,
+  it is not. The blower is one fan, so it is assigned to whichever metric is furthest out of band,
+  and its knock-on effect on the other metric is flagged as a pre-trigger note. Its command
+  respects the 25% minimum running speed (off, or 25-100%, never in between).
+- **Shadow commands now read in each device's own units.** The dehumidifier shows low/high, the
+  humidifier and heater show their native level (0-4 / 0-10), and the blower stays a percentage,
+  instead of every device reporting a bare percent.
+
+### Changed
+- **The "I want it now" learn level now refits every ~5 minutes.** On that level the model keeps
+  up with fast changes instead of waiting for the hourly pass; every other learn level (fast,
+  medium, slow) still refits hourly, which is cheaper and steadier. The sensor's `refit_s` now
+  reflects each panel's active cadence.
+
+## 4.4.2 - Fix: adaptive-climate VPD readings and built-in actuators
+
+### Fixed
+- **Measured VPD and the setpoint temperature were wrong for Fahrenheit users.** The observe-only
+  controller treated the sensor's wire Celsius reading as if it were Fahrenheit and converted it a
+  second time, so the Live state showed a bogus low VPD (0.2 instead of ~1.2 kPa) and an impossible
+  setpoint (24.9F). The controller now reads temperature in its native unit; the Live state shows
+  the correct VPD and setpoint.
+- **The built-in humidifier, dehumidifier and heater are now recognised as control levers.** The
+  controller previously only planned with outlets you had assigned a role to, so a built-in
+  dehumidifier was ignored and the Live state reported "no usable actuator to lower it." The
+  built-in accessories (the typical Spider Farmer setup) now count.
+
+## 4.4.1 - Fix: adaptive-climate Live state never appeared
+
+### Fixed
+- **The VPD control plan now shows up on the adaptive-climate sensor (and the card Control tab).**
+  The observe-only controller was computing the plan correctly and publishing it, but the AI
+  Confidence sensor built its attributes from a fixed list that left the control block out - so
+  the plan was produced but never exposed, and the Control tab always read "No live state yet."
+  The sensor now carries the control block; with a VPD mode set, the Live state populates on the
+  next learning pass.
+
+## 4.4.0 — Adaptive VPD climate control (observe-only backend)
+
+### Added
+- **VPD-based adaptive climate control — the engine.** On every learning pass the integration
+  now works out what it *would* do to hold a target vapour-pressure deficit (VPD): it resolves
+  your VPD target into temperature and humidity setpoints and the device moves that would get
+  there, then publishes that plan on the adaptive-climate sensor. It is **observe-only** — a
+  shadow plan that is never sent to a device — so you can watch what the controller intends
+  before anything is ever allowed to act.
+  - **Two modes:** *temperature-priority* (hold your temperature, trim humidity to reach the
+    VPD target) and *joint* (move both together).
+  - **Tunable per panel:** target VPD, leaf-temperature offset, relative-humidity bounds, a
+    confidence gate (it holds and falls back when the model isn't sure), and per-device gain
+    overrides you can set and lock.
+  - **Safe:** nothing actuates — allow-to-act stays off.
+
+  The dashboard controls for this arrive in a following card update; this release lands the
+  backend so the engine is running and observable.
+
+### Fixed
+- **The adaptive-climate sensor now refreshes the moment the control plan changes.** Enabling or
+  disabling VPD control, or a change in what the controller would dispatch, now republishes the
+  sensor immediately instead of waiting for an unrelated model change — so the control readout
+  appears as soon as you turn it on. Live VPD/setpoint telemetry is still debounced, so routine
+  readings don't churn the sensor.
+
+## 4.3.1 — Soil-calibration preview double-count fix
+
+### Fixed
+- **The calibration tab no longer counts your offset twice.** The controller already applies a
+  stored calibration offset to the value it reports, so the live reading in the Calibration tab
+  already includes it. The preview was then adding the offset again (e.g. a 73° reading with a +1
+  offset showed 74 + 1 = 75). The preview now strips the applied offset first and shows
+  `raw + offset = result`, so a +1 calibration on a 73° probe correctly previews 73 + 1 = 74. This
+  is a display-only fix — the offset written to the controller was always correct. Affects the air
+  and soil calibration rows (dashboard card **1.2.1**).
 
 ## 4.3.0 — Manage your Spider Farmer account from Home Assistant
 

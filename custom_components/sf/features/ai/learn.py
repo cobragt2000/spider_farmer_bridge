@@ -273,12 +273,13 @@ THERMAL_MAX_DAYS = 10.0
 
 def thermal_result(temp_c: Series, outputs: Mapping[str, Series], classified: Mapping[str, Any],
                    *, ambient_c: Series | None, ambient_id: str | None, t0: float, t1: float,
-                   unit: Any, now: float | None = None, jackknife: bool = True
-                   ) -> dict[str, Any]:
+                   unit: Any, now: float | None = None, jackknife: bool = True,
+                   keep: dict[str, Any] | None = None) -> dict[str, Any]:
     """The heat model's published summary (thermal.py) in the tent sensor's display unit.
 
     ``temp_c``/``ambient_c`` in °C; ``outputs`` are the device efforts 0..100 (W for power
-    inputs) as the rate models get them."""
+    inputs) as the rate models get them. ``keep`` holds ``carry`` between calls: when it is there
+    the last full fit is refreshed instead of repeated (thermal.Carry); a full fit fills it."""
     t0 = max(t0, t1 - THERMAL_MAX_DAYS * 86400.0)
     units, kinds = thermal_kinds(classified)
     outs = {d: s for d, s in outputs.items() if d in units}
@@ -289,8 +290,11 @@ def thermal_result(temp_c: Series, outputs: Mapping[str, Series], classified: Ma
         if grid is None:
             data: dict[str, Any] = {"status": "pending", "reason": "no_data"}
         else:
-            data = TH.summarize(grid, ambient_id=ambient_id, now=now,
-                                jackknife_on=jackknife).data
+            summ = TH.summarize(grid, ambient_id=ambient_id, now=now, jackknife_on=jackknife,
+                                prev=(keep or {}).get("carry"))
+            data = summ.data
+            if keep is not None:
+                keep["carry"] = summ.carry
         out: dict[str, Any] = _finite(TH.to_display(data, str(unit or "")))
     if out.get("status") != "ok":
         out.setdefault("confidence", 0.0)

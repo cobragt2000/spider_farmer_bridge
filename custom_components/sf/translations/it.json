@@ -136,7 +136,7 @@
       },
       "account_code": {
         "title": "Inserisci il codice di accesso",
-        "description": "Inserisci il codice monouso che Spider Farmer ti ha appena inviato via e-mail.",
+        "description": "Inserisci il codice monouso che Spider Farmer ti ha appena inviato via e-mail. Il codice vale 60 secondi. Quando il conto alla rovescia arriva a 0, chiudi questa finestra e richiedine uno nuovo.\n\n{timer}",
         "data": {
           "code": "Codice di accesso"
         }
@@ -151,7 +151,7 @@
       },
       "account_create_code": {
         "title": "Inserisci il codice di verifica",
-        "description": "Inserisci il codice di verifica che Spider Farmer ti ha appena inviato via e-mail per completare la creazione dell'account.",
+        "description": "Inserisci il codice di verifica che Spider Farmer ti ha appena inviato via e-mail per completare la creazione dell'account. Il codice vale 60 secondi. Quando il conto alla rovescia arriva a 0, chiudi questa finestra e richiedine uno nuovo.\n\n{timer}",
         "data": {
           "code": "Codice di verifica"
         }
@@ -174,7 +174,7 @@
       },
       "account_reset_code": {
         "title": "Inserisci il codice di reimpostazione",
-        "description": "Inserisci il codice di reimpostazione che Spider Farmer ti ha appena inviato via e-mail e scegli una nuova password.",
+        "description": "Inserisci il codice di reimpostazione che Spider Farmer ti ha appena inviato via e-mail e scegli una nuova password. Il codice vale 60 secondi. Quando il conto alla rovescia arriva a 0, chiudi questa finestra e richiedine uno nuovo.\n\n{timer}",
         "data": {
           "code": "Codice di reimpostazione",
           "new_password": "Nuova password"
@@ -383,8 +383,17 @@
       "outlet_n_execution_times": {
         "name": "Ripetizioni presa {n}"
       },
+      "outlet_n_heating_target": {
+        "name": "Obiettivo riscaldamento presa {n}"
+      },
+      "outlet_n_heating_trigger": {
+        "name": "Soglia riscaldamento presa {n}"
+      },
       "outlet_n_off_duration_min": {
         "name": "Durata pausa presa {n} (min)"
+      },
+      "outlet_n_refill_max_duration": {
+        "name": "Durata max riempimento presa {n}"
       },
       "outlet_n_run_duration_min": {
         "name": "Durata accensione presa {n} (min)"
@@ -1232,6 +1241,16 @@
           "description": "L'ID del profilo da eliminare (in alternativa al nome)."
         }
       }
+    }
+  },
+  "issues": {
+    "cloud_signin": {
+      "title": "Accedi di nuovo al tuo account Spider Farmer",
+      "description": "L'account Spider Farmer configurato in questa integrazione non è più connesso. Può succedere quando lo stesso account accede altrove, ad esempio nell'app Spider Farmer.\n\nFinché non accedi di nuovo, non vengono cercati nuovi firmware e i modelli di coltivazione del tuo account non possono essere caricati. I tuoi dispositivi continuano a funzionare e Home Assistant li controlla ancora.\n\nApri la pagina dell'integrazione e scegli ⚙ → Account Spider Farmer → Accedi. Questo avviso scompare da solo quando hai effettuato l'accesso, o la disconnessione se non vuoi più usare l'account."
+    },
+    "firmware_update": {
+      "title": "Il firmware {latest} è disponibile per {name}",
+      "description": "{name} usa il firmware {installed}. Spider Farmer ora offre {latest}.\n\nHome Assistant non può installarlo: aggiorna il dispositivo nell'app Spider Farmer. Prima controlla nella pagina collegata se {latest} è stato provato con questa integrazione. Il dispositivo si riavvia durante l'aggiornamento, quindi ciò che controlla può fermarsi brevemente.\n\nQuesto avviso scompare da solo quando il dispositivo segnala il nuovo firmware. Se lo ignori, verrai avvisato di nuovo solo quando esce una versione più recente."
     }
   }
 }

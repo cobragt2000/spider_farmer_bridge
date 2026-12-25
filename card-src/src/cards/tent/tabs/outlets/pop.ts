@@ -10,7 +10,7 @@ import { ids } from "../../../../core/ids";
 import { loc } from "../../../../core/i18n";
 import { onKeyActivate } from "../../../../ui/a11y";
 import { saveBar, stagedCtl } from "../../controls";
-import { renderLightEnvConfig, renderModeConfig, renderSchedule } from "./config";
+import { heatingValues, renderLightEnvConfig, renderModeConfig, renderSchedule } from "./config";
 import { renderCopyFromPanel, renderCopyToPanel } from "./copy";
 import { isEnvOutletMode, outletKey, splitOutletKey } from "./detail";
 import type { OutletState } from "./state";
@@ -89,10 +89,12 @@ function stripOutletEditor(st: OutletState, slot: string, n: number): unknown {
   const modeFields = OUTLET_MODE_FIELDS[mode] ?? [];
  // The staged mode's config entities that exist (only after the device is in
  // that mode); the multi-slot editor replaces the single-slot ts_* controls.
-  const extras = st.fieldEntities(slot, n, modeFields.filter((f) => !(useTs && TS_SINGLE.has(f))));
+  const heating = mode === "Substrate Heating";
+  const extras = st.fieldEntities(slot, n, heating ? [] : modeFields.filter((f) => !(useTs && TS_SINGLE.has(f))));
  // A mode picked but not on the device yet: local config rows, committed with
  // the mode by sf.set_outlet_config (so the mode never lands with defaults).
-  const stagedNewMode = mode !== deviceMode && mode !== "Manual" && !useTs
+ // Heating always goes that way: both temperatures in one write, target above trigger.
+  const stagedNewMode = heating ? mode !== deviceMode || key in st.cfg : mode !== deviceMode && mode !== "Manual" && !useTs
     && modeFields.length > 0 && extras.length === 0;
   const applyIds = [
     ...(stagedNewMode ? [] : [modeId]),
@@ -105,9 +107,11 @@ function stripOutletEditor(st: OutletState, slot: string, n: number): unknown {
   const dirty = !!st.sched[key] || st.nameDirty(slot, n) || stagedNewMode || lightDirty
     || applyIds.some((id) => staging.has(id));
 
+  const heatOk = !heating || heatingValues(st, slot, n).ok;
   const apply = () => {
  // The direction is read before the staged selects are committed (and cleared).
-    const c = st.cfg[key] ?? {};
+    const heat = heating ? heatingValues(st, slot, n) : null;
+    const c = heat ? { heat_target: heat.target, heat_trigger: heat.trigger } as Record<string, string> : st.cfg[key] ?? {};
     const dir = mode === "Light Env" ? (c.light_device || st.lightDir(key) || "Day")
       : mode === "Humidity" ? (c.humidity_device || staging.val(ids.outletField("select", slot, n, "humidity_device")) || "Humidifying")
       : (c.temp_device || staging.val(ids.outletField("select", slot, n, "temp_device")) || "Cooling");
@@ -161,9 +165,11 @@ function stripOutletEditor(st: OutletState, slot: string, n: number): unknown {
   return html`
       ${stagedCtl(ctx, modeId, "Mode")}
       ${baseE && !stagedNewMode && mode !== "Light Env" ? stagedCtl(ctx, base, "Power") : nothing}
-      ${stagedNewMode ? renderModeConfig(st, slot, n, mode) : nothing}
+      ${stagedNewMode || heating ? renderModeConfig(st, slot, n, mode) : nothing}
       ${mode === "Light Env" ? renderLightEnvConfig(st, slot, n) : nothing}
       ${mode === "Light Env" ? nothing : extras.map((eid) => stagedCtl(ctx, eid))}
+      ${mode === "Auto Refill" || mode === "Drip Irrigation" ? html`<div class="set-note" style="margin-top:8px">
+          ${loc("Set up in the Spider Farmer app, where its sensor is chosen.")}</div>` : nothing}
       ${useTs ? renderSchedule(st, slot, n) : nothing}
-      ${saveBar(ctx, dirty, apply, discard, "apply-bar")}`;
+      ${saveBar(ctx, dirty && heatOk, apply, discard, "apply-bar")}`;
 }

@@ -5,10 +5,52 @@
 // - the multi-slot, weekday-aware Time Slot editor (sf.set_outlet_schedule).
 
 import { html, nothing } from "lit";
+import { live } from "lit/directives/live.js";
+import { ids } from "../../../../core/ids";
 import { loc } from "../../../../core/i18n";
 import { dayLetters } from "../../../../core/util";
+import { tempUnit } from "../alerts/model";
 import { outletKey } from "./detail";
 import type { OutletState } from "./state";
+
+/** Heating temperatures shown: the draft over the device's own over its defaults (22/18 °C). */
+export function heatingValues(st: OutletState, slot: string, n: number): { target: string; trigger: string; ok: boolean } {
+  const d = st.cfg[outletKey(slot, n)] ?? {};
+  const c = tempUnit(st.ctx.hass).includes("C");
+  const val = (f: string, def: number) => {
+    const live = Number(st.ctx.r.get(ids.outletField("number", slot, n, f))?.state || NaN);
+    return d[f] ?? String(Number.isFinite(live) ? Math.round(live) : def);
+  };
+  const target = val("heat_target", c ? 22 : 72), trigger = val("heat_trigger", c ? 18 : 64);
+  const [lo, hi] = heatRange(c), inside = (v: string) => v !== "" && Number(v) >= lo && Number(v) <= hi;
+  return { target, trigger, ok: inside(target) && inside(trigger) && Number(target) > Number(trigger) };
+}
+/** The app's own limits. */
+const heatRange = (celsius: boolean): [number, number] => (celsius ? [2, 43] : [36, 109]);
+
+function renderHeating(st: OutletState, slot: string, n: number): unknown {
+  const k = outletKey(slot, n);
+  const d = st.cfg[k] ?? {};
+  const v = heatingValues(st, slot, n);
+  const unit = tempUnit(st.ctx.hass);
+  const [lo, hi] = heatRange(unit.includes("C"));
+  const row = (label: string, field: string, value: string) => html`
+      <div class="dev-row ${field in d ? "staged" : ""}">
+        <span class="dev-lbl">${loc(label)}</span>
+        <span class="num-box">
+          <input type="number" min=${lo} max=${hi} step="1" aria-label=${loc(label)} .value=${value}
+            @change=${(e: Event) => st.setCfg(k, { [field]: (e.target as HTMLInputElement).value })} />
+          <span class="unit">${unit}</span>
+        </span>
+      </div>`;
+  return html`
+      ${row("Turns on below", "heat_trigger", v.trigger)}
+      ${row("Turns off at", "heat_target", v.target)}
+      <div class="set-note ${v.ok ? "" : "warn"}" style="margin-top:8px" role=${v.ok ? "note" : "alert"}>
+        ${v.ok ? loc("Follows the substrate temperature. Choose which soil sensor it uses in the Spider Farmer app.")
+          : loc("The off temperature must be above the on temperature, and both between {lo} and {hi}.", { lo: `${lo}${unit}`, hi: `${hi}${unit}` })}
+      </div>`;
+}
 
 /** Local config controls for a freshly picked mode (defaults mirror the device). */
 export function renderModeConfig(st: OutletState, slot: string, n: number, mode: string): unknown {
@@ -36,7 +78,7 @@ export function renderModeConfig(st: OutletState, slot: string, n: number, mode:
       <div class="dev-row ${field in d ? "staged" : ""}">
         <span class="dev-lbl">${loc(label)}</span>
         <span class="ctl-input">
-          <select aria-label=${loc(label)} @change=${(e: Event) => set(field, (e.target as HTMLSelectElement).value)}>
+          <select aria-label=${loc(label)} .value=${live(d[field] ?? opts[0])} @change=${(e: Event) => set(field, (e.target as HTMLSelectElement).value)}>
             ${opts.map((o) => html`<option value=${o}
               ?selected=${(d[field] ?? opts[0]) === o}>${loc(o)}</option>`)}
           </select>
@@ -50,6 +92,7 @@ export function renderModeConfig(st: OutletState, slot: string, n: number, mode:
         ${numRow("Execution Times", "cycle_times", 1, "")}`;
     case "Temperature": return selRow("Device", "temp_device", ["Heating", "Cooling"]);
     case "Humidity": return selRow("Device", "humidity_device", ["Humidifying", "Dehumidifying"]);
+    case "Substrate Heating": return renderHeating(st, slot, n);
     case "CO2": return selRow("Device", "co2_device", ["Aeration", "Exhaust"]);
     default: return nothing;
   }
@@ -69,7 +112,7 @@ export function renderLightEnvConfig(st: OutletState, slot: string, n: number): 
       <div class="dev-row ${staged ? "staged" : ""}">
         <span class="dev-lbl">${loc("Follows")}</span>
         <span class="ctl-input">
-          <select aria-label=${loc("Follows")}
+          <select aria-label=${loc("Follows")} .value=${live(cur)}
             @change=${(e: Event) => st.setCfg(k, { light_device: (e.target as HTMLSelectElement).value })}>
             ${["Day", "Night"].map((o) => html`<option value=${o} ?selected=${cur === o}>${loc(o)}</option>`)}
           </select>

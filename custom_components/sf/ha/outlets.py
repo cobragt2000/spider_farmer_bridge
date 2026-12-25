@@ -74,13 +74,14 @@ class OutletManager:
             self._sync(mac, n, self.mode(mac, n), dtype)
 
     def set_mode_from_device(self, mac: str, n: int, mode_type: object,
-                             dtype: str | None) -> None:
-        """The device reported an outlet's modeType."""
-        try:
-            mode = desc.OUTLET_TYPE_TO_MODE.get(mode_type)  # type: ignore[call-overload]
-        except TypeError:
-            mode = None
-        if mode is None or self.modes.get((mac, n)) == mode:
+                             dtype: str | None, mode: str | None = None) -> None:
+        """The device reported an outlet's modeType (and, with ``devType``, its mode name)."""
+        if mode is None:
+            try:
+                mode = desc.OUTLET_TYPE_TO_MODE.get(mode_type)  # type: ignore[call-overload]
+            except TypeError:
+                mode = None
+        if mode not in desc.outlet_modes(dtype) or self.modes.get((mac, n)) == mode:
             return
         self._sync(mac, n, mode, dtype)
 
@@ -99,9 +100,9 @@ class OutletManager:
         ref = DeviceRef.of(mac, dtype, self.rt.slots.get_slot(mac, dtype))
         options = self.rt.slots.soil_options()
         if prev and prev != mode:
-            for d in desc.outlet_mode_config(ref, n, prev, options):
+            for d in desc.outlet_mode_config(ref, n, prev, options, self.rt.unit):
                 self.rt.entities.remove(d.platform, d.unique_id)
-        new = desc.outlet_mode_config(ref, n, mode, options)
+        new = desc.outlet_mode_config(ref, n, mode, options, self.rt.unit)
         if new:
             self.rt.entities.add(new)
         self.rt.diag.bus_event(f"outlet_mode {mac}_{n} -> {mode}")

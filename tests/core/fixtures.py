@@ -114,5 +114,5 @@ def context(cs: st.ConfigStore | None = None, *, unit: TempUnit = TempUnit.FAHRE
         live.views[module] = copy.deepcopy(blk)
     return BuildContext(store=cs, live=live, unit=unit, device_type=device_type,
                         plan_active=plan_active, plan_stage_id=12,
-                        outlet_route=OutletRoute(route_block, cs),
+                        outlet_route=OutletRoute(route_block, cs), new_outlet_modes=True,
                         new_stage_id=lambda i: 1_000_000 + i)

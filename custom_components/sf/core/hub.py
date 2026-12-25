@@ -41,7 +41,7 @@ from .api import (
     WriteSeSchedule,
     canonical_mac,
 )
-from .devices import system
+from .devices import outlet, system
 from .ingest import ingest
 from .protocol import envelope
 from .protocol.envelope import MsgIdGenerator, Topic, parse_message
@@ -410,6 +410,8 @@ class Hub:
             store=s.store.config, live=s.store.live, unit=self.unit, device_type=s.device_type,
             plan_active=s.plan.active, plan_stage_id=s.plan.stage_id,
             outlet_route=cm.OutletRoute(route[1], route[0].store.config) if route else None,
+            new_outlet_modes=outlet.knows_new_modes(
+                s.device_type.value if s.device_type else None, s.published.get("fw_version")),
             new_stage_id=lambda i: int(wall() * 1000) % 2_000_000_000 + i)
 
     async def execute(self, request: Request) -> CommandResult:

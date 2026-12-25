@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Any
 
 from custom_components.sf.features.ai.classify import Ref
+from custom_components.sf.features.ai.targets import Follow
 
 
 class FakeView:
@@ -17,6 +18,7 @@ class FakeView:
         self.foreign_states = foreign or {}
         self.co = card_options or {}
         self.unit = unit
+        self.targets: dict[str, Follow] = {}
 
     def refresh(self) -> None:
         pass
@@ -49,6 +51,9 @@ class FakeView:
 
     def card_options(self, slot: str) -> dict[str, Any]:
         return self.co.get(slot, {})
+
+    def follow(self, slot: str) -> Follow:
+        return self.targets.get(slot, Follow())
 
     def display_unit(self, _ref: Any) -> str:
         return self.unit

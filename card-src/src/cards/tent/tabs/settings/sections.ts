@@ -1,6 +1,7 @@
 // Settings sections: cooldown, Overview, Tile extras, Header, VPD, Devices,
 // Outlets, Layout, Soil.
 import { html, nothing } from "lit";
+import { live } from "lit/directives/live.js";
 import { loc } from "../../../../core/i18n";
 import { locHtml } from "../../../../ui/i18n-html";
 import { sectionHeader } from "../../../../ui/section";
@@ -79,7 +80,7 @@ export function headerSection(sv: SettingsView, open: boolean, onToggle: () => v
         ${connCustom ? html`
           <div class="toggle-row" style="margin-top:6px">
             <span id="sf-sig-l">${loc("Signal entity")}</span>
-            <select style="max-width:60%" aria-labelledby="sf-sig-l"
+            <select style="max-width:60%" aria-labelledby="sf-sig-l" .value=${live(String(connSignal || ""))}
               @change=${(e: Event) => sv.stage({ connSignal: (e.target as HTMLSelectElement).value })}>
               <option value="" ?selected=${!connSignal}>${loc("— none —")}</option>
               ${sv.ctx.model.signalEntityOptions().map((o) => html`

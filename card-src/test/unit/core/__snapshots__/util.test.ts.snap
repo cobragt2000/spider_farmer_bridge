@@ -1117,6 +1117,9 @@ exports[`geometry and time helpers > stepDecimals 7`] = `0`;
 
 exports[`geometry and time helpers > tables 1`] = `
 {
+  "Auto Refill": [
+    "refill_max",
+  ],
   "CO2": [
     "co2_device",
   ],
@@ -1134,6 +1137,10 @@ exports[`geometry and time helpers > tables 1`] = `
     "humidity_device",
   ],
   "Manual": [],
+  "Substrate Heating": [
+    "heat_target",
+    "heat_trigger",
+  ],
   "Temperature": [
     "temp_device",
   ],
@@ -1222,6 +1229,20 @@ exports[`geometry and time helpers > tables 2`] = `
     },
     "label": "Exhaust fan",
     "mode": "CO2",
+  },
+  {
+    "cfg": {
+      "dev_type": "12",
+    },
+    "label": "Fan",
+    "mode": "Fan (Temperature Priority)",
+  },
+  {
+    "cfg": {
+      "dev_type": "14",
+    },
+    "label": "Heating Pad",
+    "mode": "Substrate Heating",
   },
   {
     "cfg": {},

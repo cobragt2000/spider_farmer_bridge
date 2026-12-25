@@ -29,7 +29,7 @@ from homeassistant.helpers.event import async_call_later, async_track_time_inter
 from homeassistant.util import dt as dt_util
 
 from ...const import AI_STORE_FILE, DOMAIN, SF_DIR
-from .passes import CAPTURE_POLL_S, REFIT_S, Learner
+from .passes import CAPTURE_POLL_S, FAST_REFIT_S, Learner
 from .source import HubView
 from .store import AiStore
 
@@ -38,7 +38,10 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 
-LIVE_S = REFIT_S        # refit period (original: 15 s)
+LIVE_S = FAST_REFIT_S   # tick period; per-panel refit cadence (hourly, or ~5 min on the
+#                         "I want it now" learn level) is gated inside Learner.learn_all
+CONTROL_POLL_S = 2.0    # observe-only shadow-plan recompute cadence (live Control refresh),
+#                         decoupled from the model refit and from the 5-s store capture
 FIRST_PASS_S = 20.0     #
 FIRST_PURGE_S = 10.0    #
 PURGE_EVERY = timedelta(hours=24)
@@ -99,6 +102,13 @@ class AdaptiveClimate:
         self._unsubs.append(async_call_later(self.hass, FIRST_PASS_S, _tick))
         self._unsubs.append(async_track_time_interval(self.hass, _tick,
                                                       timedelta(seconds=LIVE_S)))
+
+        @callback
+        def _control(_now: Any = None) -> None:
+            self._spawn(self.learner.control_live(), "sf-ai-control")
+
+        self._unsubs.append(async_track_time_interval(self.hass, _control,
+                                                      timedelta(seconds=CONTROL_POLL_S)))
         if self.store is None:
             return
 
@@ -145,7 +155,8 @@ class AdaptiveClimate:
 
     async def async_learn(self, days: float | None) -> None:
         """Fire and forget, so the card's button never hangs."""
-        self._spawn(self.learner.learn_all(float(days or 0) or None), "sf-ai-learn-service")
+        self._spawn(self.learner.learn_all(float(days or 0) or None, now=True),
+                    "sf-ai-learn-service")
 
     async def async_reseed(self, days: float | None) -> None:
         """Wipe every panel's samples; profiles are kept.

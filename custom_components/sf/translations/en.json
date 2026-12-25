@@ -136,7 +136,7 @@
       },
       "account_code": {
         "title": "Enter login code",
-        "description": "Enter the one-time code that Spider Farmer just emailed you.",
+        "description": "Enter the one-time code that Spider Farmer just emailed you. The code works for 60 seconds. When the countdown reaches 0, close this window and request a new one.\n\n{timer}",
         "data": {
           "code": "Login code"
         }
@@ -151,7 +151,7 @@
       },
       "account_create_code": {
         "title": "Enter verification code",
-        "description": "Enter the verification code that Spider Farmer just emailed you to finish creating the account.",
+        "description": "Enter the verification code that Spider Farmer just emailed you to finish creating the account. The code works for 60 seconds. When the countdown reaches 0, close this window and request a new one.\n\n{timer}",
         "data": {
           "code": "Verification code"
         }
@@ -174,7 +174,7 @@
       },
       "account_reset_code": {
         "title": "Enter reset code",
-        "description": "Enter the reset code that Spider Farmer just emailed you and choose a new password.",
+        "description": "Enter the reset code that Spider Farmer just emailed you and choose a new password. The code works for 60 seconds. When the countdown reaches 0, close this window and request a new one.\n\n{timer}",
         "data": {
           "code": "Reset code",
           "new_password": "New password"
@@ -383,8 +383,17 @@
       "outlet_n_execution_times": {
         "name": "Outlet {n} Execution Times"
       },
+      "outlet_n_heating_target": {
+        "name": "Outlet {n} Heating Target"
+      },
+      "outlet_n_heating_trigger": {
+        "name": "Outlet {n} Heating Trigger"
+      },
       "outlet_n_off_duration_min": {
         "name": "Outlet {n} Off Duration Min"
+      },
+      "outlet_n_refill_max_duration": {
+        "name": "Outlet {n} Refill Max Duration"
       },
       "outlet_n_run_duration_min": {
         "name": "Outlet {n} Run Duration Min"
@@ -1232,6 +1241,16 @@
           "description": "The profile id to delete (alternative to name)."
         }
       }
+    }
+  },
+  "issues": {
+    "cloud_signin": {
+      "title": "Sign in to your Spider Farmer account again",
+      "description": "The Spider Farmer account set up in this integration is no longer signed in. This can happen when the same account signs in somewhere else, such as the Spider Farmer app.\n\nUntil you sign in again, there are no firmware checks and the planting templates of your account can't be loaded. Your devices keep working and Home Assistant still controls them.\n\nOpen the integration's page, then choose ⚙ → Spider Farmer account → Sign in. This notice goes away by itself once you have signed in, or signed out if you no longer want to use the account."
+    },
+    "firmware_update": {
+      "title": "Firmware {latest} is available for {name}",
+      "description": "{name} is running firmware {installed}. Spider Farmer now offers {latest}.\n\nHome Assistant can't install it: update the device in the Spider Farmer app. First check the linked page to see whether {latest} has been tested with this integration. The device restarts during the update, so whatever it controls can stop briefly.\n\nThis notice goes away by itself once the device reports the new firmware. If you ignore it, you are told again only when a newer version comes out."
     }
   }
 }

@@ -32,7 +32,11 @@ export interface DraftStage {
   co2_dz: PlanVal;
   light1: PlanLight | null;
   light2: PlanLight | null;
+  /** The climate's day ("08:00"–"20:00") of an app template; not edited here, only kept. */
+  day?: PlanDay;
 }
+
+export interface PlanDay { start: string; end: string }
 
 /** Which plan parts this controller has (sensor / light entity exists). */
 export interface PlanCaps {
@@ -207,6 +211,7 @@ export function draftFromStages(stages: Record<string, unknown>[], isF: boolean)
     humi_day: pv(s.humi_day), humi_night: pv(s.humi_night), humi_dz: pv(s.humi_dz),
     co2_day: pv(s.co2_day), co2_night: pv(s.co2_night), co2_dz: pv(s.co2_dz),
     light1: lite(s.light1) ?? defaultPlanLight(), light2: lite(s.light2),
+    ...(s.day ? { day: s.day as PlanDay } : {}),
   }));
 }
 
@@ -256,7 +261,7 @@ export function stagesForSave(draft: DraftStage[], isF: boolean, has: PlanCaps):
     put("temp", orDef(toC(s.temp_day), has.temp, 25), orDef(toC(s.temp_night), has.temp, 20), orDef(dzC(s.temp_dz), has.temp, 2));
     put("humi", orDef(num(s.humi_day), has.humi, 60), orDef(num(s.humi_night), has.humi, 55), orDef(num(s.humi_dz), has.humi, 5));
     put("co2", orDef(num(s.co2_day), has.co2, 500), orDef(num(s.co2_night), has.co2, 500), orDef(num(s.co2_dz), has.co2, 100));
-    const out: Record<string, unknown> = { stageId: s.stageId, label: s.label, start, end, alarm, target: t };
+    const out: Record<string, unknown> = { stageId: s.stageId, label: s.label, start, end, alarm, target: s.day ? { ...t, day: s.day } : t };
     out.light1 = light(has.light1 ? (s.light1 ?? defaultPlanLight()) : offPlanLight());
     out.light2 = light(has.light2 ? (s.light2 ?? defaultPlanLight()) : offPlanLight());
     return out;
@@ -277,6 +282,30 @@ export const PLAN_PRESETS: readonly PlanPreset[] = [
   { key: "dry", label: "Dry", emoji: "🍂",
     tC: 15.56, tCn: 15.56, tDz: 1.67, hd: 55, hn: 55, hDz: 5, ppfd: 0 },
 ];
+
+/** Spider Farmer's own presets arrive with Chinese names, whatever language is asked for. */
+const CLOUD_PRESET_KEYS: Record<string, string> = {
+  "种子育苗": "seedling", "克隆育苗": "clone", "营养生长": "veg", "花期": "flower", "干燥": "dry",
+};
+
+/** English name (a loc() key) of a Spider Farmer preset, or the name as it came. */
+export function cloudPresetLabel(name: string): string {
+  const key = CLOUD_PRESET_KEYS[name.trim()];
+  return PLAN_PRESETS.find((p) => p.key === key)?.label ?? name;
+}
+
+/** The account's name for each stage of a template (an account template is one stage). */
+export function cloudNames(t: PlanTemplate): string[] {
+  const stages = Array.isArray(t.stages) ? t.stages : [];
+  if (stages.length < 2) return stages.map(() => t.name);
+  const seen = new Set<string>();
+  return stages.map((s, i) => {
+    let name = `${t.name} - ${s.label || i + 1}`;
+    if (seen.has(name)) name += ` (${i + 1})`;
+    seen.add(name);
+    return name;
+  });
+}
 
 /** A draft stage from a built-in template, temperatures in the display unit. */
 export function presetDraftStage(p: PlanPreset, isF: boolean): DraftStage {

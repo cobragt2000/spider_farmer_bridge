@@ -3,7 +3,8 @@
 Installed version comes from the controller itself (fw_version from getSysSta);
 the latest version comes from the Spider Farmer cloud and is known only while an account
 is signed in (see ha/cloud.py). Report only — flashing is left to the vendor app, so
-no INSTALL feature is offered.
+no INSTALL feature is offered. HA therefore leaves the entity off its Settings page; a Repairs
+notice (ha/firmware_notice.py) shows an available update there instead.
 """
 from __future__ import annotations
 
@@ -14,8 +15,11 @@ from homeassistant.components.update import (
     UpdateEntity,
     UpdateEntityFeature,
 )
+from homeassistant.const import STATE_OFF, STATE_ON
 from homeassistant.core import State, callback
+from homeassistant.helpers import entity_registry as er
 
+from .. import firmware_notice
 from ..cloud import MISSING
 from ..entity import SfEntity
 
@@ -59,6 +63,29 @@ class SfFirmwareUpdate(SfEntity, UpdateEntity):
             self._attr_latest_version = result.version or None
             summary = (result.info or "").strip()
             self._attr_release_summary = summary[:255] or None
+
+    @callback
+    def _async_write_ha_state(self) -> None:
+        """Every state write, HA's own "Skip" included, also brings the Settings notice in line."""
+        super()._async_write_ha_state()
+        self._sync_notice()
+
+    def _sync_notice(self) -> None:
+        installed, latest = self._attr_installed_version, self._attr_latest_version
+        if self.state == STATE_ON and installed and latest:
+            dev = self.device_entry
+            name = (dev.name_by_user or dev.name) if dev is not None else None
+            firmware_notice.show(self.hass, self.d.mac, name or self.d.device.name,
+                                 installed, latest)
+        elif self.state == STATE_OFF or not self.rt.cloud_fw.configured:
+            firmware_notice.clear(self.hass, self.d.mac)
+        # Otherwise not known yet (just started): an existing notice is left as it is.
+
+    async def async_will_remove_from_hass(self) -> None:
+        await super().async_will_remove_from_hass()
+        reg = er.async_get(self.hass).async_get(self.entity_id)
+        if reg is None or reg.disabled_by or self.rt.entry.disabled_by:
+            firmware_notice.clear(self.hass, self.d.mac)    # a plain reload keeps it
 
     @callback
     def _cloud_changed(self) -> None:

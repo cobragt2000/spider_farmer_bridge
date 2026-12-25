@@ -116,6 +116,7 @@ class BuildContext:
     plan_active: bool = False
     plan_stage_id: Any = None
     outlet_route: OutletRoute | None = None
+    new_outlet_modes: bool = False       # the strip's firmware has outlet.NEW_MODES
     new_stage_id: Callable[[int], int] = field(default=lambda i: i)
 
 
@@ -465,6 +466,22 @@ def _outlet_write(route: OutletRoute, n: int, obj: JsonDict,
                  outlet_fold=(route.store_key, ok, obj), optimistic=optimistic)
 
 
+def _outlet_mode_refused(stored: JsonDict, mode: str, ctx: BuildContext) -> Refuse | None:
+    """Modes that must not be started from here."""
+    if mode not in outlet.NEW_MODES:
+        return None
+    if not ctx.new_outlet_modes:
+        return Refuse(RefusalReason.UNSUPPORTED,
+                      f"{mode} needs newer device firmware (AC5/AC10 3.23, S-Station 1.13)")
+    if mode in outlet.FAN_MODE_TO_TYPE and ctx.device_type is not DeviceType.ST:
+        return Refuse(RefusalReason.UNSUPPORTED, f"{mode} exists on the S-Station only")
+    if mode == outlet.AUTO_REFILL and stored.get("modeType") != 15:
+        # The app insists on a bottom water sensor; a pump without one would never stop early.
+        return Refuse(RefusalReason.UNSUPPORTED,
+                      "set up Auto Refill and its water sensor in the Spider Farmer app first")
+    return None
+
+
 def _outlet(n: int, sub: str | None, value: str, ctx: BuildContext) -> BuildResult:
     found = _outlet_object(ctx, n)
     if not isinstance(found, tuple):
@@ -473,16 +490,22 @@ def _outlet(n: int, sub: str | None, value: str, ctx: BuildContext) -> BuildResu
     if sub is None:
         return _outlet_write(route, n, outlet.apply_power(stored, value))
     if sub == "mode":
-        obj = outlet.apply_mode(stored, value)
+        refused = _outlet_mode_refused(stored, value, ctx)
+        if refused is not None:
+            return refused
+        obj = outlet.apply_mode(stored, value, ctx.device_type is DeviceType.ST)
         if obj is None:
             return _invalid(f"unknown outlet mode {value!r}")
         # Show the picked mode right away; the confirm read corrects it (v3.19.320).
         return _outlet_write(route, n, obj, optimistic=((f"outlet_{n}_mode", value),) if value else ())
     obj = outlet.complete(stored)
-    if outlet.apply_subfield(obj, sub, value):
+    if outlet.apply_subfield(obj, sub, value, ctx.unit):
+        if sub in ("heat_target", "heat_trigger") and not outlet.heating_ok(obj):
+            return _invalid("the heating target must be above the trigger temperature")
         return _outlet_write(route, n, obj)
     if sub in ("dev_type", "temp_device", "humidity_device", "co2_device", "cycle_start",
-               "cycle_run", "cycle_off", "cycle_times", "ts_start", "ts_stop", "ts_type"):
+               "cycle_run", "cycle_off", "cycle_times", "ts_start", "ts_stop", "ts_type",
+               "heat_target", "heat_trigger", "refill_max"):
         return _invalid(f"outlet {sub}={value!r}")
     # Drip advanced settings are not modelled on the wire (original: "stored in HA only").
     return Refuse(RefusalReason.UNSUPPORTED, f"outlet_{n}_{sub} is not a device setting")
@@ -508,9 +531,15 @@ def build_outlet_config(n: int, mode: str, config: Mapping[str, Any],
     if not isinstance(found, tuple):
         return found
     route, stored = found
-    obj = outlet.build_config(stored, mode, dict(config or {}))
+    refused = _outlet_mode_refused(stored, mode, ctx)
+    if refused is not None:
+        return refused
+    obj = outlet.build_config(stored, mode, dict(config or {}), ctx.unit,
+                              ctx.device_type is DeviceType.ST)
     if obj is None:
         return _invalid(f"unknown outlet mode {mode!r}")
+    if mode == outlet.SUBSTRATE_HEATING and not outlet.heating_ok(obj):
+        return _invalid("the heating target must be above the trigger temperature")
     return _outlet_write(route, n, obj)
 
 

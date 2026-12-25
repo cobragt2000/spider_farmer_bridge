@@ -9,6 +9,7 @@ from homeassistant.components.number import NumberEntity, NumberMode
 from homeassistant.components.select import SelectEntity
 from homeassistant.core import State, callback
 
+from ..descriptions import offered_outlet_modes
 from ..entity import SfEntity
 
 _MODES = {"box": NumberMode.BOX, "auto": NumberMode.AUTO, "slider": NumberMode.SLIDER}
@@ -186,6 +187,15 @@ class SfSelect(SfEntity, SelectEntity):
             self._attr_current_option = rt.outlets.mode(d.mac, self._outlet_n)
 
     @property
+    def options(self) -> list[str]:
+        """An outlet's mode list follows the strip's firmware."""
+        if self._outlet_n is None:
+            return self._attr_options
+        return offered_outlet_modes(self.d.device.dtype,
+                                    self.rt.adapter.cached(self.d.mac, "fw_version"),
+                                    self._attr_current_option)
+
+    @property
     def state_keys(self) -> Sequence[str]:
         """Own field first; ``*_mode_set`` selects never fall back to the coarse ``*_mode``
         sensor field, which made them flap (v3.19.391), except the SE light's."""
@@ -194,10 +204,14 @@ class SfSelect(SfEntity, SelectEntity):
         if stripped != self.d.key and (not self.d.key.endswith("_mode_set")
                                        or self.d.key == "se_mode_set"):
             keys.append(stripped)
+        if self._outlet_n is not None:
+            keys.append("fw_version")           # decides which modes are offered
         return keys
 
     @callback
     def _handle(self, key: str, value: str) -> None:
+        if key == "fw_version":
+            return
         payload = (value or "").strip()
         if payload in self._attr_options:
             self._attr_current_option = payload

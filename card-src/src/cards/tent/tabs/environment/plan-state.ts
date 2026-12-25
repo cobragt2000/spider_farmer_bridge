@@ -6,10 +6,11 @@
 // the action showed optimistically (pending label, mode picks, cleared draft).
 
 import { ids } from "../../../../core/ids";
+import { errorText } from "../../../../core/services";
 import type { TentContext } from "../../context";
 import {
-  LEGACY_TEMPLATES_KEY, TEMPLATES_KEY, blankStage, cloneStages, defaultPlanLight, draftFromStages, parseTemplates,
-  presetDraftStage, stagesForSave, type DraftStage, type PlanCaps, type PlanPreset, type PlanTemplate,
+  LEGACY_TEMPLATES_KEY, TEMPLATES_KEY, blankStage, cloneStages, cloudNames, cloudPresetLabel, defaultPlanLight,
+  draftFromStages, parseTemplates, presetDraftStage, stagesForSave, type DraftStage, type PlanCaps, type PlanPreset, type PlanTemplate,
 } from "./plan-codec";
 
 export type SubView = "env" | "plan";
@@ -49,7 +50,8 @@ export class PlanState {
   /** Cloud profiles: null until first load; [] = none / no account / not admin. */
   private cloudProfiles: CloudProfile[] | null = null;
   private cloudLoading = false;
-  private cloudTried = false;
+  /** What is being fetched ("use:<id>") or saved ("save:<name>") in the account. */
+  cloudBusy = "";
   private legacy?: PlanTemplate[];
 
   constructor(private readonly ctx: TentContext) {}
@@ -138,34 +140,78 @@ export class PlanState {
     return { rows: this.cloudProfiles ?? [], loading: this.cloudLoading };
   }
 
-  /** Fetch the account's profiles once (admin only); failure => section stays hidden. */
+  /** Fetch the account's profiles each time the picker opens (admin only); failure => section stays hidden. */
   async loadCloudProfiles(): Promise<void> {
-    if (this.cloudLoading || this.cloudTried) return;
-    if (!this.isAdmin()) { this.cloudTried = true; return; }
+    if (this.cloudLoading || !this.isAdmin()) return;
     this.cloudLoading = true;
     this.update();
     try {
       const resp = (await this.ctx.services.callWithResponse("sf", "list_cloud_profiles", {})) as
         { saved?: { id: number; name: string }[]; presets?: { id: number; name: string }[] } | null;
       const rows: CloudProfile[] = [];
-      for (const p of resp?.presets ?? []) rows.push({ id: p.id, name: p.name, source: "preset" });
+      for (const p of resp?.presets ?? []) rows.push({ id: p.id, name: cloudPresetLabel(p.name), source: "preset" });
       for (const p of resp?.saved ?? []) rows.push({ id: p.id, name: p.name, source: "saved" });
       this.cloudProfiles = rows;
     } catch {
       this.cloudProfiles = [];
     } finally {
       this.cloudLoading = false;
-      this.cloudTried = true;
       this.update();
     }
   }
 
-  /** Import a cloud profile straight to the controller as a disabled plan. */
-  useCloudProfile(id: number): void {
-    void this.ctx.services.call("sf", "import_cloud_profile",
-      { entity_id: ids.plan(this.ctx.panel), template_ids: [id] });
-    this.templateMode = null;
+  /** Open a cloud profile in the editor, like every other template; nothing is written yet. */
+  async useCloudProfile(p: CloudProfile, append: boolean): Promise<void> {
+    if (this.cloudBusy) return;
+    this.cloudBusy = `use:${p.id}`;
     this.update();
+    try {
+      const resp = (await this.ctx.services.callWithResponse("sf", "get_cloud_profile", { template_id: p.id })) as
+        { stage?: Record<string, unknown> } | null;
+      // The picker was closed meanwhile: leave whatever is open now alone.
+      if (resp?.stage && this.templateMode !== null) {
+        this.openInEditor({ ...draftFromStages([resp.stage], this.isF())[0], stageId: null, label: p.name }, append);
+      }
+    } catch (e) {
+      this.ctx.services.toast(errorText(e));
+    } finally {
+      this.cloudBusy = "";
+      this.update();
+    }
+  }
+
+  /** Is this "My template" in the account already? Null while the account isn't there to ask. */
+  inCloud(t: PlanTemplate): boolean | null {
+    if (!this.isAdmin() || !this.cloudProfiles?.length) return null;
+    const saved = new Set(this.cloudProfiles.filter((p) => p.source === "saved").map((p) => p.name));
+    return cloudNames(t).every((n) => saved.has(n));
+  }
+
+  /** Save a "My template" to the Spider Farmer account, one account template per stage. */
+  async saveToCloud(t: PlanTemplate): Promise<void> {
+    if (this.cloudBusy) return;
+    this.cloudBusy = `save:${t.name}`;
+    this.update();
+    const saved = new Set((this.cloudProfiles ?? []).filter((p) => p.source === "saved").map((p) => p.name));
+    const names = cloudNames(t);
+    // The account serves any controller, and the app's templates know no "off": a light this
+    // controller lacks gets the other one's settings (a plan writes it as Manual, off).
+    const caps = this.caps();
+    const both = t.stages.map((s) => ({
+      ...s, light1: caps.light1 ? s.light1 : (s.light2 ?? s.light1), light2: caps.light2 ? s.light2 : (s.light1 ?? s.light2),
+    }));
+    const stages = stagesForSave(both, this.isF(), { ...caps, light1: true, light2: true });
+    try {
+      for (let i = 0; i < names.length; i++) {
+        if (saved.has(names[i])) continue;
+        await this.ctx.services.callWithResponse("sf", "save_cloud_profile", { name: names[i], stage: stages[i] });
+      }
+    } catch (e) {
+      this.ctx.services.toast(errorText(e));
+    } finally {
+      this.cloudBusy = "";
+      await this.loadCloudProfiles();
+    }
   }
   setDelArm(on: boolean): void {
     this.delArm = on;
@@ -342,7 +388,11 @@ export class PlanState {
   }
 
   usePreset(p: PlanPreset, append: boolean): void {
-    const stage = presetDraftStage(p, this.isF());
+    this.openInEditor(presetDraftStage(p, this.isF()), append);
+  }
+
+  /** One stage into the editor: added to the plan, or as a new plan. */
+  private openInEditor(stage: DraftStage, append: boolean): void {
     const base = this.appendBase(append);
     if (base) {
       this.draft = [...base, stage];

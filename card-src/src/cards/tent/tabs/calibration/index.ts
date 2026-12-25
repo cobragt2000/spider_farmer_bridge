@@ -37,20 +37,28 @@ function decimalsOf(s: string): number {
 }
 const fmtNum = (n: number, dec: number): string => (Number.isFinite(n) ? n.toFixed(dec) : "—");
 
-/** One calibration control: the live BASE reading, the staged offset and the resulting ACTUAL
+/** One calibration control: the raw BASE reading, the staged offset and the resulting ACTUAL
  * (base + calibration) shown above the staged offset dropdown. The actual updates as the offset
  * changes (a live preview) and is coloured by its alarm band. `sensorId` is the live reading entity;
- * returns nothing when the panel has no such offset entity. */
+ * returns nothing when the panel has no such offset entity.
+ *
+ * The controller applies the stored offset to the value it reports, so the live sensor already
+ * includes the current calibration. We strip that applied offset to recover the raw reading, then
+ * preview raw + staged = the value the controller will report — otherwise a non-zero offset would
+ * be counted twice (base already shifted, then the offset added again). */
 function calCtl(ctx: TentContext, calId: string, sensorId: string, label: string, alarmKey: string): unknown {
-  if (!ctx.r.get(calId)) return nothing;
+  const calE = ctx.r.get(calId);
+  if (!calE) return nothing;
   const e = ctx.r.get(sensorId);
   const off = !e || isUnavailable(e);
   let body: unknown = html`<span class="cl-dim">—</span>`;
   if (e && !off) {
     const unit = String(e.attributes.unit_of_measurement || "");
-    const base = Number(e.state);
+    const reading = Number(e.state);
+    const applied = Number(calE.state);
     const offset = Number(ctx.staging.val(calId));
     const dec = decimalsOf(displayValue(ctx, e, unit));
+    const base = Number.isFinite(reading) && Number.isFinite(applied) ? reading - applied : reading;
     const actual = Number.isFinite(base) && Number.isFinite(offset) ? base + offset : base;
     const rc = ctx.targets.readingColor(alarmKey, String(actual));
     const sign = offset < 0 ? "−" : "+";

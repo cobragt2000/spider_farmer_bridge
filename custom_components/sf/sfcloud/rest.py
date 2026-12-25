@@ -239,6 +239,10 @@ class SpiderFarmerApi:
         )
         return PlantingTemplate.from_api(data) if isinstance(data, dict) else None
 
+    async def add_template(self, record: dict[str, str]) -> None:
+        """Save a new planting profile (stageName + the three stringified-JSON blocks)."""
+        await self.call("userPlanting/addOrEditTemplate/v2", record)
+
     async def get_plant_system_list(self) -> list[PlantingTemplate]:
         """Spider Farmer's built-in preset profiles (full detail)."""
         data = await self.call("psd/getPlantSysTemList/v2", {})

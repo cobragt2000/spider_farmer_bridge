@@ -223,7 +223,7 @@ appears **only** while the outlet is in that mode.
 | Entity | Suffix | Domain | Description |
 |---|---|---|---|
 | Outlet N | `outlet_1` … `outlet_10` | switch | Outlet on/off. |
-| Outlet N Mode | `outlet_1_mode` … | select | Manual / Time Slot / Cycle / Temperature / Humidity / CO2 / Drip Irrigation. |
+| Outlet N Mode | `outlet_1_mode` … | select | Manual / Time Slot / Cycle / Temperature / Humidity / CO2 / Drip Irrigation / Substrate Heating / Auto Refill. An S-Station also has the Blower and Fan modes. Substrate Heating, Auto Refill and Fan need firmware 3.23 (AC5 / AC10) or 1.13 (S-Station) and are left out on older firmware. Auto Refill is only listed on an outlet the Spider Farmer app has set up for it. |
 | Outlet N Week | `outlet_N_ts_type` | select | *(Time Slot)* Daily / Custom. |
 | Outlet N Start / Stop | `outlet_N_ts_start` / `_ts_stop` | text | *(Time Slot)* window. |
 | Outlet N Schedule | `outlet_N_ts_schedule` | sensor | *(Time Slot)* full multi-slot schedule (`periods` attribute; edited via `sf.set_outlet_schedule`). |
@@ -232,6 +232,8 @@ appears **only** while the outlet is in that mode.
 | Outlet N Execution Times | `outlet_N_cycle_times` | number | *(Cycle)* repeat count. |
 | Outlet N Device Type | `outlet_N_temp_device` / `_humidity_device` / `_co2_device` | select | *(Temperature/Humidity/CO2)* Cooling/Heating, Dehumidifying/Humidifying, Aeration/Exhaust. |
 | Outlet N Sensor / Average Target | `outlet_N_drip_soil` / `_drip_avg` | select / number | *(Drip Irrigation)* soil-probe source and moisture target. |
+| Outlet N Heating Target / Trigger | `outlet_N_heat_target` / `_heat_trigger` | number | *(Substrate Heating)* turns off at the target, on below the trigger (36 to 109 °F). |
+| Outlet N Refill Max Duration | `outlet_N_refill_max` | number | *(Auto Refill)* longest run in minutes (1 to 60). |
 
 ## Soil probes
 

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import time
 from typing import Any
 
 import voluptuous as vol
@@ -57,6 +58,7 @@ from .const import (
     TITLE,
 )
 from .ha import flow_helpers as fh
+from .ha.countdown import countdown_image, seconds_left
 from .ha.descriptions import COMPONENT_LABELS
 from .ha.slots import reconcile_registry
 from .variant import UPSTREAM_EDITABLE
@@ -149,6 +151,7 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
         self._zone_edit_id: str | None = None
         self._zone_pending: dict[str, Any] | None = None
         self._account_email: str | None = None
+        self._code_sent_at: float | None = None
         self._account_password: str | None = None
 
     async def _texts(self, category: str, prefix: str, english: dict[str, str]
@@ -278,6 +281,7 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
                     errors["base"] = "account_cannot_connect"
                 else:
                     self._account_email = email
+                    self._code_sent_at = time.monotonic()
                     return await self.async_step_account_code()
         who = opts.get(CONF_CLOUD_EMAIL) or opts.get(CONF_CLOUD_NICK)
         fields: dict[Any, Any] = {
@@ -292,6 +296,10 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
                                     errors=errors,
                                     description_placeholders={"status": status})
 
+    def _code_timer(self) -> dict[str, str]:
+        """The countdown shown with every form that asks for an e-mailed code."""
+        return {"timer": countdown_image(seconds_left(self._code_sent_at))}
+
     async def async_step_account_code(self, user_input: dict[str, Any] | None = None
                                       ) -> config_entries.ConfigFlowResult:
         errors: dict[str, str] = {}
@@ -304,13 +312,13 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
                 try:
                     login = await api.login(self._account_email or "", code)
                     return await self._finish_login(api, login, self._account_email or "")
-                except AuthError:
+                except ApiError:   # the server answered: it refused the code
                     errors["base"] = "account_invalid_auth"
-                except (CannotConnect, ApiError):
+                except CannotConnect:
                     errors["base"] = "account_cannot_connect"
         return self.async_show_form(
             step_id="account_code", data_schema=vol.Schema({vol.Required("code"): str}),
-            errors=errors)
+            errors=errors, description_placeholders=self._code_timer())
 
     # ── create a new Spider Farmer account (same as the app's sign-up) ──
     async def async_step_account_create(self, user_input: dict[str, Any] | None = None
@@ -332,6 +340,7 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
                 else:
                     self._account_email = email
                     self._account_password = password
+                    self._code_sent_at = time.monotonic()
                     return await self.async_step_account_create_code()
         return self.async_show_form(
             step_id="account_create",
@@ -362,7 +371,7 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
         return self.async_show_form(
             step_id="account_create_code",
             data_schema=vol.Schema({vol.Required("code"): str}),
-            errors=errors)
+            errors=errors, description_placeholders=self._code_timer())
 
     # ── change an account's password (same as the app) ──
     async def async_step_account_password(self, user_input: dict[str, Any] | None = None
@@ -410,6 +419,7 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
                     errors["base"] = "account_cannot_connect"
                 else:
                     self._account_email = email
+                    self._code_sent_at = time.monotonic()
                     return await self.async_step_account_reset_code()
         return self.async_show_form(
             step_id="account_reset",
@@ -442,7 +452,7 @@ class SfBridgeOptionsFlow(config_entries.OptionsFlow):
             data_schema=vol.Schema({
                 vol.Required("code"): str,
                 vol.Required("new_password"): str}),
-            errors=errors)
+            errors=errors, description_placeholders=self._code_timer())
 
     async def _pull_names(self, api: SpiderFarmerApi, devices: list[Any]
                           ) -> dict[str, dict[str, str]]:

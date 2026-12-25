@@ -280,6 +280,10 @@ def build(stored: JsonDict | None, stages: Sequence[Mapping[str, Any]], enabled:
                 if m.get(k_in) is not None:
                     blk[k_out] = m[k_in]
             tgt[metric] = blk
+        day = as_dict(it.get("day"))        # the climate's day, kept from an app template
+        day_start, day_end = _sec(day.get("start")), _sec(day.get("end"))
+        if day_start is not None and day_end is not None:
+            tgt["dayTime"] = {"startTime": day_start, "endTime": day_end}
         base["target"] = tgt
         for key in ("light1", "light2"):
             if isinstance(st.get(key), dict):
@@ -431,3 +435,63 @@ def template_to_write_stage(record: Mapping[str, Any]) -> JsonDict | None:
         "light1": plan_light(light1),
         "light2": plan_light(light2 if light2 is not None else light1),
     }
+
+
+#: Filled in when a stage leaves them out: the app's template always carries every value.
+_TEMPLATE_DEFAULTS = {"temp": {"deadband": 2}, "humi": {"deadband": 5},
+                      "co2": {"targetDay": 500, "targetNight": 500, "deadband": 100}}
+
+
+def template_day(environment_json: object) -> dict[str, str] | None:
+    """The climate day of a template (``dayTime``) as ``{"start": "08:00", "end": "20:00"}``."""
+    try:
+        day = as_dict(json.loads(str(environment_json))).get("dayTime")
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(day, dict) or day.get("startTime") is None or day.get("endTime") is None:
+        return None
+    return {"start": _hhmm(day["startTime"]), "end": _hhmm(day["endTime"])}
+
+
+def stage_to_template(name: str, stage: Mapping[str, Any]) -> dict[str, str]:
+    """A stage in :func:`build`'s shape -> a cloud planting template (the reverse of
+    :func:`template_to_stage`), as ``userPlanting/addOrEditTemplate`` takes it.
+
+    Raises ValueError when a temperature or humidity target is missing.
+    """
+    built = build(None, [stage], 0, lambda _i: 0)["stage"]
+    device = built[0] if built else {}
+    target = as_dict(device.get("target"))
+    env: JsonDict = {}
+    for metric, defaults in _TEMPLATE_DEFAULTS.items():
+        blk = {**defaults, **as_dict(target.get(metric))}
+        missing = [k for k in ("targetDay", "targetNight") if blk.get(k) is None]
+        if missing:
+            raise ValueError(metric)
+        env[metric] = {k: float(blk[k]) for k in ("targetDay", "targetNight", "deadband")}
+    light1 = as_dict(device.get("light1")) or apply_plan_light(None, {"mode": "Manual"})
+    light2 = as_dict(device.get("light2")) or copy.deepcopy(light1)
+    for light in (light1, light2):
+        light.setdefault("modeType", 0)
+        light.setdefault("darkTemp", 0)
+        light.setdefault("offTemp", 0)
+        light.setdefault("mOnOff", 0)
+        light.setdefault("mLevel", PPFD_DIM_MIN)
+        light.setdefault("ppfdMinBrightness", PPFD_DIM_MIN)
+        light.setdefault("ppfdMaxBrightness", 100)
+        for key in ("timePeriod", "ppfdPeriod"):
+            for period in light[key]:
+                for field in ("startTime", "endTime", "brightness", "fadeTime"):
+                    period.setdefault(field, 0)
+    # Without a day of its own, it is the time the light is on (as in the app's own presets).
+    on = next((p for lt in (light1, light2) for k in ("ppfdPeriod", "timePeriod") for p in lt[k]
+               if p.get("enabled") and p["startTime"] != p["endTime"]),
+              {"startTime": 5 * 3600, "endTime": 23 * 3600})
+    env = {"dayTime": target.get("dayTime")
+           or {"startTime": on["startTime"], "endTime": on["endTime"]}, **env}
+
+    def dump(v: JsonDict) -> str:
+        return json.dumps(v, separators=(",", ":"))
+
+    return {"stageName": name, "stageLightJson": dump(light1), "stageLightJson2": dump(light2),
+            "stageEnvironmentJson": dump(env)}

@@ -9,9 +9,17 @@ from typing import Any
 
 from ...const import OBJECT_PREFIX
 from ...core.api import TempUnit
+from ...core.devices.outlet import (
+    AUTO_REFILL,
+    HEAT_MAX_F,
+    HEAT_MIN_F,
+    REFILL_MAX,
+    REFILL_MIN,
+    SUBSTRATE_HEATING,
+)
 from ...core.devices.units import abs_bound
 from .. import naming
-from .base import OUTLET_MODE_NAMES, SUBSTRATE_OPTIONS, DeviceRef, SfEntityDescription
+from .base import SUBSTRATE_OPTIONS, DeviceRef, SfEntityDescription, outlet_modes
 from .device import delta_bound
 
 SOIL_READING_SPECS = (
@@ -90,11 +98,12 @@ def soil_calibration_entities(device: DeviceRef, sensor_id: str, soil_slot: str 
 
 def outlet_mode_select(device: DeviceRef, n: int) -> SfEntityDescription:
     return SfEntityDescription(platform="select", key=f"outlet_{n}_mode", name=f"Outlet {n} Mode",
-                               device=device, options=OUTLET_MODE_NAMES, icon="mdi:tune-variant")
+                               device=device, options=outlet_modes(device.dtype), icon="mdi:tune-variant")
 
 
 def outlet_mode_config(device: DeviceRef, n: int, mode: str,
-                       soil_options: Sequence[str] | None = None) -> list[SfEntityDescription]:
+                       soil_options: Sequence[str] | None = None,
+                       unit: TempUnit = TempUnit.FAHRENHEIT) -> list[SfEntityDescription]:
     """Per-mode config entities of one outlet."""
     slot = device.slot
 
@@ -138,6 +147,17 @@ def outlet_mode_config(device: DeviceRef, n: int, mode: str,
             e("number", "drip_avg", "Average Target", unit="%", min_value=0, max_value=100,
               icon="mdi:water-percent"),
         ]
+    if mode == SUBSTRATE_HEATING:
+        lo, hi = abs_bound(HEAT_MIN_F, unit), abs_bound(HEAT_MAX_F, unit)
+        return [
+            e("number", "heat_target", "Heating Target", unit=unit.value, min_value=lo,
+              max_value=hi, icon="mdi:thermometer-high"),
+            e("number", "heat_trigger", "Heating Trigger", unit=unit.value, min_value=lo,
+              max_value=hi, icon="mdi:thermometer-low"),
+        ]
+    if mode == AUTO_REFILL:
+        return [e("number", "refill_max", "Refill Max Duration", unit="min",
+                  min_value=REFILL_MIN, max_value=REFILL_MAX, icon="mdi:timer-sand")]
     return []
 
 

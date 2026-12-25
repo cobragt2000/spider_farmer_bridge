@@ -177,7 +177,9 @@ describe("spider-ai-card", () => {
     expect(d.hass.calls[0][2]).toMatchObject({ key: "ai_closed_models", value: "{\"temperature\":true}" });
     expect(d.root.querySelector(".reg.on")!.getAttribute("aria-pressed")).toBe("true");
 
-    key(list, "ArrowRight");
+    key(list, "ArrowRight");   // Overview -> Control
+    await d.settle();
+    key(list, "ArrowRight");   // Control -> Settings
     await d.settle();
     expect(d.texts(".tab.active")).toEqual(["Settings"]);
     const roles = d.find(".set-collapse-h", "Device roles");
@@ -208,7 +210,7 @@ describe("spider-ai-card", () => {
   it("speaks German, with whole sentences around the bold words", async () => {
     const d = await mount("spider-ai-card", cfg, aiHass({}, { language: "de" }));
     expect(d.texts(".countdown")).toEqual(["Aktualisiert live"]);
-    await d.click(d.all(".tab")[1]);
+    await d.click(d.all(".tab")[2]);   // Overview, Control, Settings
     expect(d.texts(".note").join(" ")).toContain("Mittel ≈ 7 Tage, Schnell ≈ 3 Tage, Sofort ≈ 1 Tag. Wähle nach");
   });
 });

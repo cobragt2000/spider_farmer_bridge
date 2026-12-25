@@ -29,7 +29,7 @@ export interface AiConfig {
   title?: string;
 }
 
-export type AiTab = "overview" | "settings";
+export type AiTab = "overview" | "settings" | "control";
 
 export interface AiHost extends ReactiveControllerHost, HTMLElement {
   hass?: HomeAssistant;

@@ -13,6 +13,7 @@
  "settings": {
   "tabs": [
    "Overview",
+   "Control",
    "Settings"
   ],
   "secs": [

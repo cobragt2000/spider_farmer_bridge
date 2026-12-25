@@ -31,10 +31,12 @@ function storeFor(h: { current: FakeHass }): AiStore {
 }
 
 describe("AI card_options registry", () => {
-  it("has exactly the eight AI keys", () => {
+  it("has exactly the AI keys (settings + VPD control)", () => {
     expect(Object.values(AI_OPTIONS).map((s) => s.key).sort()).toEqual([
       "ai_ambient_humidity", "ai_ambient_temp", "ai_closed_models", "ai_days", "ai_hide_tabs",
       "ai_learn_level", "ai_outlet_roles", "ai_time_12h",
+      "ai_vpd_allow", "ai_vpd_confidence", "ai_vpd_gains", "ai_vpd_leaf_offset", "ai_vpd_mode",
+      "ai_vpd_rh_max", "ai_vpd_rh_min", "ai_vpd_shadow", "ai_vpd_target", "ai_vpd_temp_target",
     ]);
   });
 
@@ -83,6 +85,16 @@ describe("AI card_options registry", () => {
       ambientHumidity: ["", "sensor.room_humidity"],
       learnLevel: ["slow", "medium", "fast", "now"],
       closedModels: [{}, { temperature: true }, { humidity: false, vpd: true }],
+      vpdMode: ["off", "temp_priority", "joint"],
+      vpdTarget: [1.2, 1.3, 0.8],
+      vpdLeafOffset: ["", "0", "-1.5"],
+      vpdRhMin: [0, 40],
+      vpdRhMax: [100, 85],
+      vpdConfidence: [0.5, 0.25],
+      vpdTempTarget: ["", "26"],
+      vpdShadow: [true, false],
+      vpdAllow: [true, false],
+      vpdGains: [{}, { "hum:humidity": { value: 0.02, locked: true } }],
     };
     for (const name of Object.keys(cases) as Name[]) {
       const codec = AI_OPTIONS[name].codec as { parse(r: string): unknown; serialize(v: unknown): string };

@@ -23,6 +23,7 @@ export interface QuickSnap {
 export interface StationDraft {
   type?: string;
   blower?: string;
+  fan?: string;
   light?: string;
 }
 

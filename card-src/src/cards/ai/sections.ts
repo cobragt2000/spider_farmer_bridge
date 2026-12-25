@@ -1,6 +1,7 @@
 // Settings sections: device roles, intake air, learning profiles
 //. Roles and intake sensors stage into the draft.
 import { html, nothing } from "lit";
+import { live } from "lit/directives/live.js";
 import { loc } from "../../core/i18n";
 import { onKeyActivate } from "../../ui/a11y";
 import { locHtml } from "../../ui/i18n-html";
@@ -46,7 +47,7 @@ export function deviceRolesSection(ctx: AiContext): unknown {
           <div class="toggle-row"><span>${label}</span>
             ${o.env
               ? html`<span class="auto-badge" title=${loc("Learned automatically from its SF {mode} mode", { mode: loc(o.mode) })}>${loc("Auto")} · ${loc(o.mode)}</span>`
-              : html`<select aria-label=${label} @change=${(e: Event) =>
+              : html`<select aria-label=${label} .value=${live(roles[o.key] || "")} @change=${(e: Event) =>
                   stageOutletRole(ctx, o.key, (e.target as HTMLSelectElement).value)}>
                   <option value="" ?selected=${!roles[o.key]}>${loc("None")}</option>
                   ${AI_OUTLET_ROLES.map((r) => html`<option value=${r} ?selected=${roles[o.key] === r}>${loc(capitalize(r))}</option>`)}

@@ -31,6 +31,9 @@ class _FakeApi:
     async def get_socket_names(self, serial: str, device_type: int) -> dict:
         return {"chap1": "Fan", "chap3": "Light"}
 
+    async def get_template_list(self) -> list:
+        return []      # the session check after signing in
+
     async def get_device_upgrade_info(self, serial: str) -> None:
         # the post-login firmware poll runs through the fake, not the network
         return None

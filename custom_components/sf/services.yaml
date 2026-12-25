@@ -66,14 +66,17 @@ set_outlet_config:
     mode:
       name: Mode
       description: >-
-        Outlet mode: Manual, Time Slot, Cycle, Temperature, Humidity, CO2.
+        Outlet mode: Manual, Time Slot, Cycle, Temperature, Humidity, CO2,
+        Drip Irrigation or Substrate Heating; on an S-Station also the Blower
+        and Fan modes. The outlet's mode select lists what the device supports.
       required: true
       example: Cycle
     config:
       name: Config
       description: >-
         Mapping of the mode's config subfields to values, e.g. for Cycle:
-        {"cycle_start": "12:00", "cycle_run": 5, "cycle_off": 7, "cycle_times": 3}.
+        {"cycle_start": "12:00", "cycle_run": 5, "cycle_off": 7, "cycle_times": 3},
+        or for Substrate Heating: {"heat_target": 75, "heat_trigger": 67}.
       required: false
       example: '{"cycle_run": 5, "cycle_off": 7, "cycle_times": 3}'
       selector:

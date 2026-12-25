@@ -221,7 +221,7 @@ const scenarios: Scenario[] = [
     name: "ai-settings-german",
     tag: AI, config: cfg, hass: () => aiHass({}, { language: "de" }),
     run: async (d) => {
-      await d.click(d.all(".tab")[1]);
+      await d.click(d.all(".tab")[2]);   // Übersicht, Steuerung, Einstellungen
       await d.click(d.all(".set-collapse-h")[0]);
     },
     result: (d) => ({ notes: d.texts(".note") }),

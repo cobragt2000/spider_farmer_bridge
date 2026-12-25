@@ -183,7 +183,7 @@ _AI_KEYS = ("models", "samples", "day", "night", "history_days", "store_enabled"
             "store_recent", "store_recent_s", "store_days", "store_bytes", "store_first",
             "store_last", "device_meta", "steps", "zone", "last_fit", "profiles",
             # added by this build ("Adaptive climate: heat model")
-            "thermal", "confidence_parts", "refit_s")
+            "thermal", "confidence_parts", "refit_s", "control")
 
 
 class SfAiSensor(SfSensor):
@@ -219,7 +219,7 @@ class SfAiSensor(SfSensor):
             "zone": data.get("zone"), "last_fit": data.get("last_fit"),
             "profiles": data.get("profiles", []),
             "thermal": data.get("thermal"), "confidence_parts": data.get("confidence_parts", {}),
-            "refit_s": data.get("refit_s"),
+            "refit_s": data.get("refit_s"), "control": data.get("control"),
         }
 
 

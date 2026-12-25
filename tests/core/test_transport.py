@@ -28,6 +28,18 @@ from custom_components.sf.core.wire import mqtt
 ROOT = Path(__file__).resolve().parents[2]
 CERTS = ROOT / "custom_components/sf/certs"
 UPSTREAM_CA = ROOT / "custom_components/sf/upstream_ca/upstream_ca.pem"
+
+
+async def _wait_for(cond, timeout: float = 5.0, step: float = 0.01) -> None:
+    """Poll until ``cond()`` is truthy. Robust under parallel CPU load, where a fixed
+    ``asyncio.sleep`` can elapse before the async flow has settled (flaky assertions)."""
+    loop = asyncio.get_event_loop()
+    deadline = loop.time() + timeout
+    while loop.time() < deadline:
+        if cond():
+            return
+        await asyncio.sleep(step)
+    raise AssertionError(f"condition not met within {timeout:.1f}s")
 @pytest.fixture(autouse=True)
 def _sockets(socket_enabled: None) -> None:
     """The HA test plugin blocks sockets; these tests need loopback sockets."""
@@ -462,7 +474,7 @@ async def test_upstream_redirected_back_to_the_bridge_on_another_port_is_served_
     w.write(connect_frame("0A1B2C3D4E01"))
     (connack,) = await read_frames(r, 1)
     assert connack.raw == mqtt.encode_connack()
-    await asyncio.sleep(0.2)
+    await _wait_for(lambda: len(handler.opened) >= 1)
     assert len(handler.opened) == 1 and handler.opened[0].mode is Mode.LOCAL
     assert fwd.count == 1, "the loop was not cut at the first hop"
     w.close()

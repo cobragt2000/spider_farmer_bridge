@@ -5,7 +5,7 @@ from typing import Any
 
 from custom_components.sf.const import CONF_CLOUD_TOKEN, CONF_CLOUD_USER_ID
 from custom_components.sf.ha import cloud as cloud_mod
-from custom_components.sf.sfcloud.models import FirmwareUpdate
+from custom_components.sf.sfcloud.models import FirmwareUpdate, PlantingTemplate
 from tests.ha import kit
 
 
@@ -15,8 +15,11 @@ class _FakeApi:
     offers: dict[str, FirmwareUpdate | None] = {}
     calls: list[str] = []
 
-    def __init__(self, *_a: Any, **_k: Any) -> None:
-        pass
+    def __init__(self, *_a: Any, token: str | None = None, **_k: Any) -> None:
+        self.token = token
+
+    async def get_template_list(self) -> list[PlantingTemplate]:
+        return []
 
     async def get_device_upgrade_info(self, serial: str) -> FirmwareUpdate | None:
         _FakeApi.calls.append(serial)

@@ -6,7 +6,10 @@ Config read: getConfigField keyPath ["device", <block>] -> data.<block>.O{n} = f
 Writes MUST send the FULL object (read-modify-write) — the app always does.
 
 ## modeType
-Manual 0 | Time Slot 1 | Cycle 2 | Temperature 3 | Humidity 4 | CO2 5 | Drip Irrigation 14
+Manual 0 | Time Slot 1 | Cycle 2 | Temperature 3 | Humidity 4 | CO2 5 | Temperature priority 7 | Humidity priority 8 |
+Temperature & humidity 13 | Drip Irrigation 14 | Auto Refill 15 | Substrate Heating 16 | VPD 17 (not supported)
+
+15 and 16 (and the S-Station's Fan) need firmware 3.23 on PS5/PS10 and 1.13 on the S-Station.
 
 ## Device-type dropdowns (value 1 / 2)
 tempAdd (Temperature): 1 Heating, 2 Cooling
@@ -23,6 +26,20 @@ weekmask: Daily=127; Custom=subset (e.g. 85 = 0b1010101).
 ## Cycle (2)
 cycleTime {startTime, openDur(run s), closeDur(off s), times, weekmask}.
 startTime 43200=12:00. weekmask Daily=127/Custom.
+
+## Substrate Heating (16) — capture 2026-12-24
+heatingSoil {target, trigger} in °C with four decimals (75 °F = 23.8889); tempAdd 1. Off at target, on below trigger.
+Which soil sensor it follows is chosen in the app.
+
+## Auto Refill (15)
+addWater {time: max run in s}. Needs a water-level sensor, bound in the app. The bridge reads it and changes the
+time limit, but never starts the mode itself: a pump without its sensor would not stop.
+
+## S-Station devType (capture 2026-12-24)
+0 General | 1 Timer period | 2 Timer loop | 3 Blower | 4 Humidification | 5 Dehumidification | 6 Heater | 7 Cooler |
+8 CO2 | 9 Exhaust fan | 10 Drip | 12 Fan | 13 Auto Refill | 14 Heating Pad.
+Only the S-Station has it; AC5/AC10 outlets carry no devType. It must agree with modeType.
+Fan = devType 12 with tempAdd 2, humiAdd 2 and modeType 7, 8, 3, 4 or 13. Heating Pad = devType 14 with modeType 16.
 
 ## Drip Irrigation (14) — advanced parts still layout-only
 bind: {"bindType":1,"id":"<probe serial>"} for a specific probe; Average = default (bindType 0).

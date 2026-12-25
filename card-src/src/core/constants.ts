@@ -77,6 +77,8 @@ export const OUTLET_MODE_FIELDS: Record<string, string[]> = {
   "Humidity": ["humidity_device"],
   "CO2": ["co2_device"],
   "Drip Irrigation": ["drip_soil", "drip_avg"],
+  "Substrate Heating": ["heat_target", "heat_trigger"],
+  "Auto Refill": ["refill_max"],
   "Manual": [],
 };
 
@@ -92,21 +94,35 @@ export const ST_DEVICE_TYPES: { label: string; mode: string; cfg: Record<string,
   { label: "Cooler", mode: "Temperature", cfg: { dev_type: "7", temp_device: "Cooling" } },
   { label: "CO2 Injection", mode: "CO2", cfg: { dev_type: "8", co2_device: "Aeration" } },
   { label: "Exhaust fan", mode: "CO2", cfg: { dev_type: "9", co2_device: "Exhaust" } },
+  { label: "Fan", mode: "Fan (Temperature Priority)", cfg: { dev_type: "12" } },
+  { label: "Heating Pad", mode: "Substrate Heating", cfg: { dev_type: "14" } },
   { label: "Light Env", mode: "Light Env", cfg: {} },
 ];
+/** Device types set up in the Spider Farmer app (they need a sensor chosen there): shown, never offered. */
+export const ST_APP_TYPES: Record<string, string> = { "Drip Irrigation": "Drip Irrigation", "Auto Refill": "Auto Refill" };
+/** Types only some firmware has: offered when the mode select lists their mode. */
+export const ST_NEW_TYPES = new Set(["Fan", "Heating Pad"]);
+export const ST_FAN_MODE: Record<string, string> = {
+  "Temperature Priority": "Fan (Temperature Priority)",
+  "Humidity Priority": "Fan (Humidity Priority)",
+  "Temperature Only": "Fan (Temperature Only)",
+  "Humidity Only": "Fan (Humidity Only)",
+  "Temperature & Humidity": "Fan (Temperature & Humidity)",
+};
 export const ST_BLOWER_MODE: Record<string, string> = {
   "Temperature Priority": "Blower (Temperature Priority)",
   "Humidity Priority": "Blower (Humidity Priority)",
 };
 export const ST_APPLIANCE_NOTE = new Set([
-  "Blower", "Humidification", "Dehumidification", "Heater", "Cooler", "CO2 Injection", "Exhaust fan",
+  "Blower", "Humidification", "Dehumidification", "Heater", "Cooler", "CO2 Injection", "Exhaust fan", "Fan",
 ]);
 
 /** Outlet mode -> colour group. */
 export const outletGroup = (mode: string): "manual" | "sched" | "env" | "drip" =>
   mode === "Time Slot" || mode === "Cycle" ? "sched"
-  : mode === "Temperature" || mode === "Humidity" || mode === "CO2" || mode === "Light Env" ? "env"
-  : mode === "Drip Irrigation" ? "drip"
+  : mode === "Temperature" || mode === "Humidity" || mode === "CO2" || mode === "Light Env"
+    || mode === "Substrate Heating" || mode.startsWith("Fan (") ? "env"
+  : mode === "Drip Irrigation" || mode === "Auto Refill" ? "drip"
   : "manual";
 
 export const DC_MANUAL = ACCENT_DEFAULT;

@@ -19,9 +19,11 @@ from typing import TYPE_CHECKING, Any
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
+from homeassistant.util import dt as dt_util
 
 from ...const import CONF_CARD_OPTIONS, DOMAIN
 from .classify import Ref
+from .targets import Follow, follow
 
 if TYPE_CHECKING:
     from ...runtime import SfRuntime
@@ -91,6 +93,16 @@ class HubView:
             return {}
         co = (self.rt.options.current().get(CONF_CARD_OPTIONS) or {}).get(mac)
         return co if isinstance(co, Mapping) else {}
+
+    def follow(self, slot: str) -> Follow:
+        """The Environment / plan targets and leaf offset in force on ``slot``."""
+        mac = self._mac_of.get(slot)
+        if mac is None:
+            return Follow()
+        now = dt_util.now()
+        return follow(lambda fld: self.rt.adapter.cached(mac, fld),
+                      fahrenheit=str(self.rt.unit).upper().endswith("F"),
+                      now_min=now.hour * 60 + now.minute)
 
     def display_unit(self, ref: Ref | None) -> str:
         """The unit HA shows our temperature in: the entity's unit override, else the system unit

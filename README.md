@@ -110,7 +110,7 @@ type: custom:spider-farmer-card
 panel: dp1                   # the display panel's slot (sf_dp1_*)
 outlets: [dp1, ac5, ac10]    # slots whose outlet modes to show on the Outlets tab (optional)
 title: Grow Tent             # optional
-default_tab: overview        # optional: "overview" (default), "environment", "outlets", "calibration", "alerts", or "log"
+default_tab: overview        # optional: "overview" (default), "environment", "outlets", "calibration", "alerts", "log", or "3d"
 ```
 
 Entities render only when they exist, so partial setups display cleanly: each
@@ -141,7 +141,9 @@ to a per-probe table.
 
 Power strips add outlet-focused perks: a **quick-toggle row** for fast on/off, a
 **Copy to…** button that clones one outlet's mode + config to others across any
-strip, and an **Outlets Log** tab with a 24h/7d on-off timeline per outlet.
+strip, and an **Outlets Log** tab with a 24h/7d on-off timeline per outlet. The outlet
+types of the newer firmware are there too: **Substrate Heating** on AC5 / AC10 (3.23), and
+**Heating Pad** and **Fan** on the S-Station (1.13).
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_06.png" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Spider_Card_06.png" width="245" alt="Overview — climate device controls (blower, heater, humidifier, dehumidifier)" /></a>
@@ -210,91 +212,23 @@ title: PPFD Visualizer   # optional
 
 ### Tent in 3D
 
-`custom:spider-tent-3d-card` draws your installation as it is and keeps it live. It finds
-everything the integration knows — display panels, light controllers, SE lights, AC5 / AC10
-strips and S-Stations — and shows one model for each thing that is really there:
+`custom:spider-tent-3d-card` draws your own tent in 3D and keeps it live: lights, fans, climate
+gear, CO₂, soil probes, strips, pumps and watering, soil or hydroponics. It finds your devices by
+itself, and you can drag everything to where it really stands. It only shows; it **never switches
+anything**.
 
-- **Lights** in their real size (all 22 fixtures) with a light cone that follows the brightness
-- **Fans and exhaust** turning at their speed, moving air you can see, and plants that sway in it.
-  Nine kinds of fans to choose from; clip fans take hold of the nearest tent pole by themselves
-- **The exhaust duct**, black, soundproof or silver: move its end to where yours goes and it stretches,
-  bends and leaves the tent there
-- **Heater, humidifier, dehumidifier** with their state and alerts (tank empty / full)
-- **Soil probes** in their pots, air and PPFD sensors with their readings, and the panel's own screen
-- **Whatever is plugged into your outlets**, recognised by the outlet's name and mode, or chosen by
-  you from 40 kinds of devices in about a hundred models: climate and air, water and hydroponics, fish
-  (aquaponics), living soil, seedlings, control and safety, harvest. A heater can be a ceramic one, an
-  oil radiator or a heat mat; an air conditioner a portable one, a split on the wall or one in a
-  window. The ends of the two ducts of a dehumidifier are dragged to where yours go
-- **The CO₂ supply**: one to four cylinders in their rack, regulator, valve and flow meter, and the
-  ring over the plants. The gas flows while the valve is open, the card tells how long it lasts, and
-  warns when the tent holds too much
-- **Plants that look like yours**: six varieties of the flowering plant (hybrid, indica, sativa,
-  purple, white, autoflowering), free-growing or topped under a net, and seventeen others, from
-  tomatoes, peppers and strawberries to basil, orchids and mushrooms. Single pots can hold a plant of
-  their own
-- **Watering**: the tank, each pump and the hoses to the plants it waters; water runs while the pump does
-- **Hydroponics too**: bubble buckets (DWC), connected buckets (RDWC), channels (NFT), flood tables,
-  floating rafts, mist boxes (aeroponics) and self-filling pots — with their pipes, air lines, roots,
-  and bubbles that rise while the air pump runs
-- **Your water's pH, EC, temperature and level**, from any sensor in Home Assistant, plus water chillers
-  and dosing pumps
+Turn it on as a tab of the main card under **Settings → Devices → Show 3D tab**, or add the
+*Spider Tent 3D Card* as a card of its own.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_09.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_09.jpg" width="400" alt="Tent in 3D — models of heaters, humidifiers, dehumidifiers, air conditioners, air purifiers and exhaust fans" /></a>
-  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_10.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_10.jpg" width="260" alt="Tent in 3D — the plants: six varieties of the flowering plant and seventeen others" /></a>
+  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_02.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_02.jpg" width="600" alt="Tent in 3D — two lights, climate devices, an AC10 strip and an S-Station" /></a>
 </p>
 
-**Two ways to use it.** As a tab of the main card: **Settings → Devices → Show 3D tab**. Or as a
-card of its own: add the *Spider Tent 3D Card* (no YAML needed).
+**More in the wiki:** [Tent in 3D](https://github.com/cobragt2000/spider_farmer_bridge/wiki/Tent-in-3D) (setup, growing systems, plants, holiday
+decorations) and [all accessories in pictures](https://github.com/cobragt2000/spider_farmer_bridge/wiki/Tent-in-3D-Accessories), about a hundred models of
+40 kinds of devices.
 
-**Make it yours** on its *Settings* tab: tent size (presets from 60 × 60 to 300 × 300 cm, or any
-size), growing system, number, kind and variety of plants, pots (fabric ones in black, beige or
-white), tray or table, net, which of the found devices are shown (ports with nothing plugged in are
-left out by themselves) and which model each of them is, light model and height, what each outlet
-feeds, which plants a pump waters, the CO₂ supply, the water tank and its readings, and devices that
-are not from Spider Farmer (link any Home Assistant entity). With **Arrange** you drag every item to
-where it really stands. If you already use the PPFD card, its tent size and light are taken over.
-Settings are saved in the integration, so every phone and computer shows the same tent.
-
-**Holiday decorations**, if you like (off by default): *Settings → Holiday decorations*. Choose
-New Year, Lunar New Year, Valentine's Day, St. Patrick's Day, Easter, Eid al-Fitr, Halloween, Day of
-the Dead, Diwali or Christmas, or *Automatic*, which decorates the tent when the day comes, going by
-the date and the country Home Assistant is set to.
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_08.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_08.jpg" width="500" alt="Tent in 3D — decorated for Christmas, Easter, Halloween and the Day of the Dead" /></a>
-</p>
-
-Tap an item for its values and to open it in Home Assistant. The card only looks: it **never
-switches anything**.
-
-It is made to be light on phones and tablets: it draws only while it is on screen and something
-moves, plants are drawn in full detail only when you zoom in, and *Quality: Automatic* lowers the
-detail by itself on a slow device. Scrolling the settings with a finger never moves a slider by
-accident.
-
-```yaml
-type: custom:spider-tent-3d-card
-panel: dp1               # only this panel and its strips (optional; default: everything)
-title: My tent           # optional
-height: 480              # px (optional)
-unit_system: auto        # auto | metric | imperial (optional)
-```
-
-<p align="center">
-  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_01.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_01.jpg" width="330" alt="Tent in 3D — a panel, an AC5 strip and four watered pots" /></a>
-  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_02.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_02.jpg" width="330" alt="Tent in 3D — two lights, climate devices, an AC10 strip and an S-Station" /></a>
-</p>
-<p align="center">
-  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_06.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_06.jpg" width="330" alt="Tent in 3D — connected buckets (RDWC) with a tank, a chiller and the water's readings" /></a>
-  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_07.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_07.jpg" width="330" alt="Tent in 3D — lettuce in channels (NFT) with a dosing pump" /></a>
-</p>
-<p align="center">
-  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_03.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_03.jpg" width="245" alt="Tent in 3D — settings" /></a>
-  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_04.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_04.jpg" width="245" alt="Tent in 3D — large room" /></a>
-  <a href="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_05.jpg" target="_blank" rel="noopener"><img src="https://raw.githubusercontent.com/cobragt2000/spider_farmer_bridge/main/docs/images/Tent_3D_05.jpg" width="245" alt="Tent in 3D — the tab of the main card" /></a>
-</p>
+*The 3D tent is the work of [peterwiki13](https://github.com/peterwiki13) (PRs #46 and #49).*
 
 ### SE-series light card
 
@@ -736,11 +670,13 @@ Home Assistant:
   > Assistant. The cloud features (outlet-name pull and firmware-update checks)
   > need a Spider Farmer account; if you use a Google account, move your devices
   > to an email/password Spider Farmer account to use them.
-- **SF cloud planting plans / templates** ("My templates" and cloud-saved plans)
-  don't show. The controller only holds the single active plan, which the card
-  reads and edits.
-- Any **planting-plan templates saved from the card are stored locally in Home
-  Assistant** and are not visible in the Spider Farmer app.
+- **Planting templates saved in your Spider Farmer account** show in the card's plan
+  template picker once you sign in to that account (administrators only). **Use** opens one in
+  the editor; the controller's plan changes only when you save it.
+- **Planting-plan templates saved from the card are stored in Home Assistant.** **Save to
+  account** in the template picker copies one to your Spider Farmer account, so the app can use
+  it too. The app's templates hold one stage, so a template with several stages is saved as
+  several; templates already in the account are never replaced.
 
 ## Requirements
 
@@ -766,11 +702,12 @@ About** screen.
 
 | Device | Hardware rev | Current firmware | Older known firmware |
 | --- | :---: | :---: | :---: |
-| Display controller (DP-series, e.g. the panel controllers) | 2.x | **3.20** | 3.14 |
-| Power Strip **AC5** | S-ZC5 | **3.14** | — |
-| Power Strip **AC10** | S-ZC10 | **3.14** | — |
+| Display controller (DP-series, e.g. the panel controllers) | 2.x | **3.23** | 3.20, 3.14 |
+| Power Strip **AC5** | S-ZC5 | **3.23** | 3.14, 3.12 |
+| Power Strip **AC10** | S-ZC10 | **3.23** | 3.14, 3.12 |
 | **SE-series** light (SE 4500) | S-TG-A | **1.7** | — |
-| **S-Station** (single outlet) | US-110 | **1.12** | 1.9 |
+| **S-Station** (single outlet) | US-110 | **1.13** | 1.12, 1.9 |
+| **GGS Pro** controller | ICB | Not tested ([testers wanted](#ggs-pro-testers-wanted)) | — |
 
 > ⚠️ **Be cautious about updating firmware.** The bridge is validated against the
 > versions in the table above. Device firmware updates can change the protocol in ways
@@ -787,6 +724,36 @@ About** screen.
 If a device on a firmware **not** in the table misbehaves, please
 [open an issue](https://github.com/cobragt2000/spider_farmer_bridge/issues) with the
 device model and its firmware version so the list can be kept current.
+
+#### GGS Pro: testers wanted
+
+The GGS Pro is a different controller from the GGS and isn't supported yet: it connects
+to the bridge and sends data, but no entities are created for it. Adding it needs help
+from people who own one. If that's you, please share:
+
+- **Screen recordings of the Spider Farmer app** (much better than screenshots).
+  Ideally, go through every menu and change and save each setting in it, one at a time,
+  while recording. Keep the phone's clock visible, and set things back afterwards.
+- **The Spider Farmer Bridge diagnostic log from the same time.** Before you record,
+  turn on **Create diagnostic log** under **Configure → Settings** and restart Home
+  Assistant. Each saved change can then be matched to what the controller sent, which is
+  what it takes to map the Pro fully.
+- **Your setup:** firmware version, number of zones and what is connected.
+
+Post in [issue #39](https://github.com/cobragt2000/spider_farmer_bridge/issues/39), or
+on [Discord](https://discord.gg/YZCcdwXTCp), which is easier for large files. Logs
+contain your devices' MAC addresses, account ID and time zone, so remove those before
+posting publicly.
+
+#### Update notices
+
+While a Spider Farmer account is signed in, a notice appears on Home
+Assistant's **Settings** page when a device has newer firmware, with no automation needed,
+and goes away once the device is updated. The update itself is done in the Spider Farmer app.
+
+Another notice appears there when the account is no longer signed in, for example because the same
+account signed in somewhere else. Firmware checks and loading your cloud templates wait until you sign
+in again; your devices and their control are not affected.
 
 ## Installation
 

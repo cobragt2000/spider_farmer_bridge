@@ -136,7 +136,7 @@
       },
       "account_code": {
         "title": "Anmeldecode eingeben",
-        "description": "Gib den Einmalcode ein, den Spider Farmer dir gerade per E-Mail geschickt hat.",
+        "description": "Gib den Einmalcode ein, den Spider Farmer dir gerade per E-Mail geschickt hat. Der Code gilt 60 Sekunden. Steht der Countdown auf 0, schließe dieses Fenster und fordere einen neuen an.\n\n{timer}",
         "data": {
           "code": "Anmeldecode"
         }
@@ -151,7 +151,7 @@
       },
       "account_create_code": {
         "title": "Bestätigungscode eingeben",
-        "description": "Gib den Bestätigungscode ein, den Spider Farmer dir gerade per E-Mail geschickt hat, um das Konto fertig zu erstellen.",
+        "description": "Gib den Bestätigungscode ein, den Spider Farmer dir gerade per E-Mail geschickt hat, um das Konto fertig zu erstellen. Der Code gilt 60 Sekunden. Steht der Countdown auf 0, schließe dieses Fenster und fordere einen neuen an.\n\n{timer}",
         "data": {
           "code": "Bestätigungscode"
         }
@@ -174,7 +174,7 @@
       },
       "account_reset_code": {
         "title": "Zurücksetz-Code eingeben",
-        "description": "Gib den Zurücksetz-Code ein, den Spider Farmer dir gerade per E-Mail geschickt hat, und wähle ein neues Passwort.",
+        "description": "Gib den Zurücksetz-Code ein, den Spider Farmer dir gerade per E-Mail geschickt hat, und wähle ein neues Passwort. Der Code gilt 60 Sekunden. Steht der Countdown auf 0, schließe dieses Fenster und fordere einen neuen an.\n\n{timer}",
         "data": {
           "code": "Zurücksetz-Code",
           "new_password": "Neues Passwort"
@@ -383,8 +383,17 @@
       "outlet_n_execution_times": {
         "name": "Steckdose {n} Ausführungen"
       },
+      "outlet_n_heating_target": {
+        "name": "Steckdose {n} Heizziel"
+      },
+      "outlet_n_heating_trigger": {
+        "name": "Steckdose {n} Heizauslöser"
+      },
       "outlet_n_off_duration_min": {
         "name": "Steckdose {n} Pausendauer (min)"
+      },
+      "outlet_n_refill_max_duration": {
+        "name": "Steckdose {n} Max. Nachfülldauer"
       },
       "outlet_n_run_duration_min": {
         "name": "Steckdose {n} Laufdauer (min)"
@@ -1232,6 +1241,16 @@
           "description": "Die ID des zu löschenden Profils (statt des Namens)."
         }
       }
+    }
+  },
+  "issues": {
+    "cloud_signin": {
+      "title": "Melde dich wieder bei deinem Spider-Farmer-Konto an",
+      "description": "Das in dieser Integration eingerichtete Spider-Farmer-Konto ist nicht mehr angemeldet. Das kann passieren, wenn sich dasselbe Konto an anderer Stelle anmeldet, zum Beispiel in der Spider-Farmer-App.\n\nBis du dich wieder anmeldest, wird nicht nach neuer Firmware gesucht und die Pflanzvorlagen deines Kontos können nicht geladen werden. Deine Geräte laufen weiter und Home Assistant steuert sie weiterhin.\n\nÖffne die Seite der Integration und wähle ⚙ → Spider-Farmer-Konto → Anmelden. Dieser Hinweis verschwindet von selbst, sobald du dich angemeldet hast oder dich abmeldest, weil du das Konto nicht mehr nutzen möchtest."
+    },
+    "firmware_update": {
+      "title": "Firmware {latest} ist für {name} verfügbar",
+      "description": "{name} läuft mit Firmware {installed}. Spider Farmer bietet jetzt {latest} an.\n\nHome Assistant kann sie nicht installieren: Aktualisiere das Gerät in der Spider-Farmer-App. Prüfe vorher auf der verlinkten Seite, ob {latest} mit dieser Integration getestet wurde. Das Gerät startet beim Update neu, daher kann alles, was es steuert, kurz ausfallen.\n\nDieser Hinweis verschwindet von selbst, sobald das Gerät die neue Firmware meldet. Wenn du ihn ignorierst, wirst du erst bei einer neueren Version wieder informiert."
     }
   }
 }

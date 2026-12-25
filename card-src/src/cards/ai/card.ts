@@ -13,6 +13,7 @@ import { loc, setLanguage } from "../../core/i18n";
 import { onKeyActivate } from "../../ui/a11y";
 import { tabBar } from "../../ui/tabs";
 import { AI_ACCENT, AiContext, type AiConfig, type AiTab } from "./context";
+import { renderControl } from "./control";
 import { renderOverview } from "./overview";
 import { renderSettings } from "./settings";
 import { aiStyles } from "./styles";
@@ -111,9 +112,12 @@ export class SpiderAiStatsCard extends LitElement {
       </div>
       ${hasTabs ? tabBar<AiTab>([
         { id: "overview", label: loc("Overview") },
+        { id: "control", label: loc("Control") },
         { id: "settings", label: loc("Settings") },
       ], ctx.tab, AI_ACCENT, (id) => this.selectTab(id), loc("Tabs")) : nothing}
-      <div role="tabpanel">${ctx.tab === "overview" ? renderOverview(ctx) : renderSettings(ctx)}</div>
+      <div role="tabpanel">${ctx.tab === "overview" ? renderOverview(ctx)
+        : ctx.tab === "control" ? renderControl(ctx)
+        : renderSettings(ctx)}</div>
       ${ctx.confirm.render()}
     </ha-card>`;
   }

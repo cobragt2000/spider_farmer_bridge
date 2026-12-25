@@ -8,6 +8,8 @@ export const baseStyles = css`
     .header { margin-bottom: 8px; }
     .title { font-size: 18px; font-weight: 500; display: inline-flex; align-items: center; gap: 7px; }
     .title ha-icon { color: var(--sf-ai-accent); }
+    .follow-v { font-weight: 600; white-space: nowrap; }
+    .gain-wrong { color: var(--warning-color, #ffa600); }
     .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--divider-color, #333); margin-bottom: 12px; }
     .tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--secondary-text-color);
       padding: 7px 12px; font: inherit; cursor: pointer; }

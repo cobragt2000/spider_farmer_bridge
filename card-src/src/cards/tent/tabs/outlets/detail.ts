@@ -95,6 +95,15 @@ export function outletModeDetail(
     if (a && b) return { text: `${clock(a)}–${clock(b)}`, cls: "od-sched" };
     return null;
   }
+  if (mode === "Substrate Heating") {
+    const on = g("number", "heat_trigger");
+    const to = g("number", "heat_target");
+    return on && to ? { text: `${Math.round(Number(on))}° → ${Math.round(Number(to))}°`, cls: "od-heat" } : null;
+  }
+  if (mode === "Auto Refill") {
+    const m = g("number", "refill_max");
+    return m ? { text: loc("max {n} min", { n: Math.round(Number(m)) }), cls: "od-hum" } : null;
+  }
   if (mode === "Cycle") {
     const mins = (v: string) => {
       const x = Number(v);
@@ -117,6 +126,9 @@ export function outletModeDetail(
 export function stationDeviceType(mode: string, dir: (field: string) => string): string {
   if (mode === "Light Env") return "Light Env";
   if (mode.startsWith("Blower")) return "Blower";
+  if (mode.startsWith("Fan (")) return "Fan";
+  if (mode === "Substrate Heating") return "Heating Pad";
+  if (mode === "Drip Irrigation" || mode === "Auto Refill") return mode;
   if (mode === "Time Slot") return "Timer period";
   if (mode === "Cycle") return "Timer loop";
   if (mode === "Temperature") return dir("temp_device") === "Cooling" ? "Cooler" : "Heater";
@@ -124,6 +136,10 @@ export function stationDeviceType(mode: string, dir: (field: string) => string):
   if (mode === "CO2") return dir("co2_device") === "Exhaust" ? "Exhaust fan" : "CO2 Injection";
   return "General device";
 }
+
+/** S-Station fan sub-mode (key of ST_FAN_MODE) from the outlet mode. */
+export const stationFanMode = (mode: string): string =>
+  /^Fan \((.+)\)$/.exec(mode)?.[1] ?? "Temperature Priority";
 
 /** S-Station blower sub-mode (key of ST_BLOWER_MODE) from the outlet mode. */
 export const stationBlowerMode = (mode: string): string =>

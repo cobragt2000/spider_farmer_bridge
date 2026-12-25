@@ -44,12 +44,15 @@ describe("Calibration tab", () => {
     ]);
   });
 
-  it("adds the calibration offset to the base reading", async () => {
+  it("strips the already-applied offset so the preview isn't double-counted", async () => {
+    // The controller bakes the stored 0.5 offset into the 21.2 reading it reports. The preview must
+    // therefore recover the RAW reading (21.2 − 0.5 = 20.7) and show raw + offset = the value the
+    // controller actually reports (21.2) — NOT 21.2 + 0.5 = 21.7, which double-counts the offset.
     const d = await mount(TENT, cfg, panelHass().with({
       "number.sf_dp1_soil1_cal_temp": st("number.sf_dp1_soil1_cal_temp", "0.5",
         { min: -5, max: 5, step: 0.1, unit_of_measurement: "°C", friendly_name: "SF Display Panel 4E01 Front Left Temp Calibration" }),
     }));
-    expect(d.texts(".cali-soil-grid .cali-live")[0]).toBe("21.2 + 0.5 = 21.7°C");
+    expect(d.texts(".cali-soil-grid .cali-live")[0]).toBe("20.7 + 0.5 = 21.2°C");
   });
 
   it("marks the picked calibrator target and labels the offset inputs", async () => {

@@ -353,12 +353,16 @@ class AlarmSettingsReported:
 
 @dataclass(frozen=True, slots=True)
 class OutletModeReport:
-    """One outlet's configured mode as the device reports it (``modeType``, ``tempAdd``, ``humiAdd``)."""
+    """One outlet's configured mode as the device reports it (``modeType``, ``tempAdd``, ``humiAdd``).
+
+    ``mode`` is its name, which also depends on the S-Station's ``devType``.
+    """
 
     number: int
     mode_type: Any
     temp_add: Any
     humi_add: Any
+    mode: str | None = None
 
 
 @dataclass(frozen=True, slots=True)

@@ -435,12 +435,13 @@ export class EquipmentReader {
     const role = this.aiRole(slot, n);
     if (role) return role;
     const mode = this.get(ids.outletMode(slot, n))?.state;
-    if (mode === "Drip Irrigation") return "pump";
+    if (mode === "Drip Irrigation" || mode === "Auto Refill") return "pump";
     const by = guessLoad(name);
     if (by) return by;
     const dev = (f: string) => this.get(ids.outletField("select", slot, n, f))?.state;
     if (mode === "Temperature") return dev("temp_device") === "Heating" ? "heater" : dev("temp_device") === "Cooling" ? "ac" : null;
     if (mode === "Humidity") return dev("humidity_device") === "Dehumidifying" ? "dehumidifier" : dev("humidity_device") === "Humidifying" ? "humidifier" : null;
+    if (mode?.startsWith("Fan (")) return "fan";
     if (mode === "CO2") return dev("co2_device") === "Aeration" ? "co2" : dev("co2_device") === "Exhaust" ? "exhaust" : null;
     return null;
   }

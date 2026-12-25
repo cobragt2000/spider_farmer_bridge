@@ -14,6 +14,13 @@ from dataclasses import dataclass, field, replace
 from typing import Any
 
 from ...core.api import TempUnit, canonical_mac
+from ...core.devices.outlet import (
+    AUTO_REFILL,
+    FAN_MODE_TO_TYPE,
+    NEW_MODES,
+    SUBSTRATE_HEATING,
+    knows_new_modes,
+)
 from .. import naming
 
 # Display labels (device model) per wire type. The keep-offline
@@ -43,12 +50,28 @@ SUBSTRATE_OPTIONS = ("Clay soil", "Coco coir", "Peat soil")
 # Outlet modes. "Light Env" is virtual (driven by HA).
 OUTLET_MODES: tuple[tuple[str, int], ...] = (
     ("Manual", 0), ("Time Slot", 1), ("Cycle", 2), ("Temperature", 3), ("Humidity", 4),
-    ("CO2", 5), ("Drip Irrigation", 14),
+    ("CO2", 5), ("Drip Irrigation", 14), (AUTO_REFILL, 15), (SUBSTRATE_HEATING, 16),
 )
 OUTLET_MODE_TO_TYPE: Mapping[str, int] = dict(OUTLET_MODES)
 OUTLET_TYPE_TO_MODE: Mapping[int, str] = {mt: name for name, mt in OUTLET_MODES}
 OUTLET_VIRTUAL_MODES = ("Light Env",)
 OUTLET_MODE_NAMES = tuple(name for name, _ in OUTLET_MODES) + OUTLET_VIRTUAL_MODES
+# The S-Station's two extra device types with their own run modes.
+STATION_MODES = ("Blower (Temperature Priority)", "Blower (Humidity Priority)", *FAN_MODE_TO_TYPE)
+
+
+def outlet_modes(dtype: str | None) -> tuple[str, ...]:
+    """Every mode an outlet of this strip type can be in."""
+    return OUTLET_MODE_NAMES + (STATION_MODES if (dtype or "").lower() == "st" else ())
+
+
+def offered_outlet_modes(dtype: str | None, firmware: str | None,
+                         current: str | None) -> list[str]:
+    """What the mode select lists: only what this device can be switched to, plus its current
+    mode. Auto Refill needs a water sensor chosen in the app, so it is never offered."""
+    new = knows_new_modes(dtype, firmware)
+    return [m for m in outlet_modes(dtype)
+            if m == current or (m != AUTO_REFILL and (new or m not in NEW_MODES))]
 
 # Accessories a user can hide per device.
 TOGGLEABLE_BLOCKS = ("light", "light2", "fan")

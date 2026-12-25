@@ -4,6 +4,9 @@ Active only while a Spider Farmer account is signed in (CONF_CLOUD_TOKEN in the 
 It periodically asks the cloud whether newer firmware is offered for each known controller and
 exposes the answer to the update entities. Report only: the integration never downloads or flashes
 firmware (the vendor app does that).
+
+It also checks every hour that the sign-in still works, and shows a notice on the Settings page when
+the cloud no longer accepts it (the same account signing in elsewhere ends it).
 """
 from __future__ import annotations
 
@@ -20,6 +23,7 @@ from ..const import CONF_CLOUD_TOKEN
 from ..sfcloud.exceptions import ApiError, AuthError, CannotConnect
 from ..sfcloud.models import FirmwareUpdate
 from ..sfcloud.rest import SpiderFarmerApi
+from . import signin_notice
 
 if TYPE_CHECKING:
     from ..runtime import SfRuntime
@@ -27,6 +31,7 @@ if TYPE_CHECKING:
 _LOGGER = logging.getLogger(__name__)
 
 POLL_INTERVAL = timedelta(hours=12)
+SESSION_INTERVAL = timedelta(hours=1)
 
 
 class _Missing:
@@ -44,7 +49,7 @@ class CloudFirmware:
         self.rt = rt
         self._data: dict[str, FirmwareUpdate | None] = {}
         self._subs: set[Callable[[], None]] = set()
-        self._unsub_timer: Callable[[], None] | None = None
+        self._unsub_timers: list[Callable[[], None]] = []
         self._auth_failed = False
         self._refreshing = False
         self._again = False
@@ -71,19 +76,21 @@ class CloudFirmware:
 
     @callback
     def start(self) -> None:
-        if self._unsub_timer is None:
-            self._unsub_timer = async_track_time_interval(
-                self.hass, self._scheduled_refresh, POLL_INTERVAL)
+        if not self._unsub_timers:
+            self._unsub_timers = [
+                async_track_time_interval(self.hass, self._scheduled_refresh, POLL_INTERVAL),
+                async_track_time_interval(self.hass, self._scheduled_check, SESSION_INTERVAL)]
         self._schedule_refresh("sf-cloud-fw-initial")
 
     def stop(self) -> None:
-        if self._unsub_timer is not None:
-            self._unsub_timer()
-            self._unsub_timer = None
+        for unsub in self._unsub_timers:
+            unsub()
+        self._unsub_timers = []
 
     @callback
     def account_changed(self) -> None:
         self._auth_failed = False
+        signin_notice.clear(self.hass)
         if self.configured:
             self._schedule_refresh("sf-cloud-fw-login")
         elif self._data:
@@ -96,6 +103,39 @@ class CloudFirmware:
 
     async def _scheduled_refresh(self, _now: Any) -> None:
         await self.async_refresh()
+
+    async def _scheduled_check(self, _now: Any) -> None:
+        await self.async_check_session()
+
+    @callback
+    def session_expired(self, token: str | None) -> None:
+        """The cloud refused ``token``: stop asking and tell the user, unless it was replaced."""
+        if self._auth_failed or not token \
+                or token != self.rt.options.current().get(CONF_CLOUD_TOKEN):
+            return
+        self._auth_failed = True
+        _LOGGER.warning(
+            "Spider Farmer cloud session is no longer valid; sign in again under "
+            "the integration options to resume firmware checks")
+        signin_notice.show(self.hass)
+
+    def _api(self) -> SpiderFarmerApi:
+        return SpiderFarmerApi(
+            async_get_clientsession(self.hass),
+            token=str(self.rt.options.current().get(CONF_CLOUD_TOKEN) or ""),
+            timezone=str(self.hass.config.time_zone or "UTC"))
+
+    async def async_check_session(self) -> None:
+        """Ask the cloud for something small to learn whether the sign-in still works."""
+        if not self.configured or self._auth_failed:
+            return
+        api = self._api()
+        try:
+            await api.get_template_list()
+        except AuthError:
+            self.session_expired(api.token)
+        except (ApiError, CannotConnect) as err:
+            _LOGGER.debug("session check failed: %s", err)
 
     async def async_refresh(self) -> None:
         if not self.configured or self._auth_failed:
@@ -114,22 +154,17 @@ class CloudFirmware:
             self._refreshing = False
 
     async def _do_refresh(self) -> None:
-        opts = self.rt.options.current()
-        token = str(opts.get(CONF_CLOUD_TOKEN) or "")
+        await self.async_check_session()
         macs = self.rt.entities.registry_macs()
-        if not token or not macs:
+        if not self.configured or self._auth_failed or not macs:
             return
-        tz = str(self.hass.config.time_zone or "UTC")
-        api = SpiderFarmerApi(async_get_clientsession(self.hass), token=token, timezone=tz)
+        api = self._api()
         changed = False
         for mac in sorted(macs):
             try:
                 info = await api.get_device_upgrade_info(mac.upper())
             except AuthError:
-                self._auth_failed = True
-                _LOGGER.warning(
-                    "Spider Farmer cloud session is no longer valid; sign in again under "
-                    "the integration options to resume firmware checks")
+                self.session_expired(api.token)
                 break
             except (ApiError, CannotConnect) as err:
                 _LOGGER.debug("firmware check failed for %s: %s", mac, err)

@@ -250,8 +250,10 @@ class SfAdapter:
         rt = self.rt
         for r in ev.outlets:
             if r.mode_type is not None:
-                rt.outlet_env.maybe_adopt(ev.mac, r.number, r.mode_type, r.temp_add, r.humi_add)
+                rt.outlet_env.maybe_adopt(ev.mac, r.number, r.mode_type, r.temp_add, r.humi_add,
+                                          r.mode)
         dtype = ev.device_type.value if ev.device_type is not None else None
         for r in ev.outlets:
             mt = rt.outlet_env.modetype_override(ev.mac, r.number, r.mode_type)
-            rt.outlets.set_mode_from_device(ev.mac, r.number, mt, dtype)
+            rt.outlets.set_mode_from_device(ev.mac, r.number, mt, dtype,
+                                            r.mode if mt == r.mode_type else None)

@@ -136,7 +136,7 @@
       },
       "account_code": {
         "title": "Wpisz kod logowania",
-        "description": "Wpisz jednorazowy kod, który Spider Farmer właśnie wysłał e-mailem.",
+        "description": "Wpisz jednorazowy kod, który Spider Farmer właśnie wysłał e-mailem. Kod jest ważny przez 60 sekund. Gdy odliczanie dojdzie do 0, zamknij to okno i poproś o nowy.\n\n{timer}",
         "data": {
           "code": "Kod logowania"
         }
@@ -151,7 +151,7 @@
       },
       "account_create_code": {
         "title": "Wpisz kod weryfikacyjny",
-        "description": "Wpisz kod weryfikacyjny, który Spider Farmer właśnie wysłał e-mailem, aby dokończyć tworzenie konta.",
+        "description": "Wpisz kod weryfikacyjny, który Spider Farmer właśnie wysłał e-mailem, aby dokończyć tworzenie konta. Kod jest ważny przez 60 sekund. Gdy odliczanie dojdzie do 0, zamknij to okno i poproś o nowy.\n\n{timer}",
         "data": {
           "code": "Kod weryfikacyjny"
         }
@@ -174,7 +174,7 @@
       },
       "account_reset_code": {
         "title": "Wpisz kod resetujący",
-        "description": "Wpisz kod resetujący, który Spider Farmer właśnie wysłał e-mailem, i wybierz nowe hasło.",
+        "description": "Wpisz kod resetujący, który Spider Farmer właśnie wysłał e-mailem, i wybierz nowe hasło. Kod jest ważny przez 60 sekund. Gdy odliczanie dojdzie do 0, zamknij to okno i poproś o nowy.\n\n{timer}",
         "data": {
           "code": "Kod resetujący",
           "new_password": "Nowe hasło"
@@ -383,8 +383,17 @@
       "outlet_n_execution_times": {
         "name": "Liczba wykonań gniazda {n}"
       },
+      "outlet_n_heating_target": {
+        "name": "Cel ogrzewania gniazda {n}"
+      },
+      "outlet_n_heating_trigger": {
+        "name": "Próg ogrzewania gniazda {n}"
+      },
       "outlet_n_off_duration_min": {
         "name": "Czas przerwy gniazda {n} (min)"
+      },
+      "outlet_n_refill_max_duration": {
+        "name": "Maks. czas napełniania gniazda {n}"
       },
       "outlet_n_run_duration_min": {
         "name": "Czas pracy gniazda {n} (min)"
@@ -1232,6 +1241,16 @@
           "description": "Identyfikator profilu do usunięcia (zamiast nazwy)."
         }
       }
+    }
+  },
+  "issues": {
+    "cloud_signin": {
+      "title": "Zaloguj się ponownie na konto Spider Farmer",
+      "description": "Konto Spider Farmer ustawione w tej integracji nie jest już zalogowane. Może się tak stać, gdy to samo konto zaloguje się gdzie indziej, na przykład w aplikacji Spider Farmer.\n\nDopóki nie zalogujesz się ponownie, nowe oprogramowanie nie jest sprawdzane, a szablonów uprawy z konta nie można wczytać. Urządzenia działają dalej, a Home Assistant nadal nimi steruje.\n\nOtwórz stronę integracji i wybierz ⚙ → Konto Spider Farmer → Zaloguj się. To powiadomienie zniknie samo po zalogowaniu albo po wylogowaniu, jeśli nie chcesz już używać konta."
+    },
+    "firmware_update": {
+      "title": "Oprogramowanie {latest} jest dostępne dla {name}",
+      "description": "{name} działa na oprogramowaniu {installed}. Spider Farmer oferuje teraz {latest}.\n\nHome Assistant nie może go zainstalować: zaktualizuj urządzenie w aplikacji Spider Farmer. Najpierw sprawdź na podlinkowanej stronie, czy {latest} przetestowano z tą integracją. Urządzenie uruchamia się ponownie podczas aktualizacji, więc to, czym steruje, może się na chwilę zatrzymać.\n\nTo powiadomienie zniknie samo, gdy urządzenie zgłosi nowe oprogramowanie. Jeśli je zignorujesz, dostaniesz kolejne dopiero po wydaniu nowszej wersji."
     }
   }
 }

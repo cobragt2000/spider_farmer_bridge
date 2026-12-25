@@ -48,7 +48,15 @@ from .core.transport import tls
 from .core.transport.server import TransportConfig, TransportServer
 from .features import async_load_feature
 from .features.blueprints import install_bundled_blueprints
-from .ha import frontend, migrations, preserve, services, timelapse_api
+from .ha import (
+    firmware_notice,
+    frontend,
+    migrations,
+    preserve,
+    services,
+    signin_notice,
+    timelapse_api,
+)
 from .ha.diag import DiagLinkHandler
 from .ha.options import async_options_updated, effective
 from .runtime import SfConfigEntry, SfRuntime
@@ -235,6 +243,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: SfConfigEntry) -> bool:
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Keep or clean up customisations and recorder data."""
+    firmware_notice.clear(hass)
+    signin_notice.clear(hass)
     await preserve.async_handle_removal(hass, bool(effective(entry).get(CONF_PRESERVE_ON_REMOVE,
                                                                         True)))
 

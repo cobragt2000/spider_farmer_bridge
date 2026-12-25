@@ -393,7 +393,7 @@ async def test_ai_sensor_carries_the_new_attributes_and_keeps_the_old_ones(
     await unload(hass, entry)
 
 
-async def test_learning_pass_runs_hourly_and_capture_keeps_its_cadence(hass, config_dir, freezer):
+async def test_learning_pass_ticks_fast_and_capture_keeps_its_cadence(hass, config_dir, freezer):
     rt = _runtime(hass, {"ai_learn": True, "ai_store": True})
     feature = await F.async_create(hass, rt)
     passes, captures = [], []
@@ -407,17 +407,18 @@ async def test_learning_pass_runs_hourly_and_capture_keeps_its_cadence(hass, con
     feature.learner.learn_all = fake_learn       # type: ignore[method-assign]
     feature.learner.capture = fake_capture       # type: ignore[method-assign]
     try:
-        for step in (25, 15, 15, 300, 3600 - 355 + 5):
+        for step in (25, 300, 300):
             freezer.tick(step)
             async_fire_time_changed(hass, dt_util.utcnow())
             await hass.async_block_till_done(wait_background_tasks=True)
             if step == 25:
                 assert len(passes) == 1                     # first pass 20 s after setup
-            if step == 300:
-                assert len(passes) == 1                     # this build: no 15-s refits any more
-        assert len(passes) == 2                             # hourly
-        assert len(captures) == 5                           # the 5-s capture timer fired each time
-        assert P.REFIT_S == F.LIVE_S == 3600.0
+        # the feature tick now fires every ~5 min (FAST_REFIT_S); the per-panel hourly-vs-fast
+        # cadence is gated inside learn_all (faked out here), so each due tick is one pass
+        assert len(passes) == 3
+        assert len(captures) == 3                           # the 5-s capture timer fired each step
+        assert F.LIVE_S == P.FAST_REFIT_S == 300.0
+        assert P.REFIT_S == 3600.0
     finally:
         await feature.async_unload()
 

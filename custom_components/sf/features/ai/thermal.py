@@ -707,6 +707,7 @@ def _shift(md: Modes, delta: np.ndarray, h: int) -> float:
 class Summary:
     data: dict[str, Any]
     skill: dict[int, float | None] = field(default_factory=dict)
+    carry: Carry | None = None
 
     @property
     def score(self) -> float:
@@ -770,9 +771,11 @@ def _skill(g: Grid, inputs: Sequence[Input], valid: np.ndarray, span: float
     return skill, mae, mae_p
 
 
-def _effects(g: Grid, f: Fit, inputs: Sequence[Input], gap_now: float, jackknife_on: bool
-             ) -> dict[str, Any]:
-    """Steady-state effect of every input, the heaters and the loss in W/K, with their SEs."""
+def _effects(g: Grid, f: Fit, inputs: Sequence[Input], gap_now: float, jackknife_on: bool,
+             known: Mapping[str, float | None] | None = None
+             ) -> tuple[dict[str, Any], dict[str, float | None]]:
+    """Steady-state effect of every input, the heaters and the loss in W/K, with their SEs. The
+    SEs are the ``known`` ones (of the last full fit) or a jackknife; they are returned too."""
 
     def rise_of(fx: Fit, inp: Input) -> float:
         level = inp.level * (gap_now if inp.kind == "vent" else 1.0)
@@ -785,7 +788,8 @@ def _effects(g: Grid, f: Fit, inputs: Sequence[Input], gap_now: float, jackknife
     cal = max(metered, key=lambda i: rises[i.key]) if metered else None
     if cal is not None:
         fns["_loss_w"] = lambda fx: fx.loss_rate() / fx.gain(cal.key)
-    ses = jackknife(g, f, fns) if jackknife_on else {}
+    ses: dict[str, float | None] = (dict(known) if known is not None
+                                    else jackknife(g, f, fns) if jackknife_on else {})
     per_input: dict[str, dict[str, Any]] = {}
     for inp in inputs:
         row: dict[str, Any] = {"members": inp.members, "unit": inp.unit,
@@ -793,6 +797,12 @@ def _effects(g: Grid, f: Fit, inputs: Sequence[Input], gap_now: float, jackknife
         if inp.active:
             se = ses.get(inp.key)
             row.update(rise=rises[inp.key], rise_se=se, status=_status(rises[inp.key], se))
+            if inp.kind == "vent" and g.amb is not None and f.gain(inp.key) < 0:
+                # Ventilation can only pull the tent TOWARDS the intake air. A negative exchange
+                # says the opposite: the fit uses the blower as a stand-in for something it does
+                # not see (it runs hard when the tent is warm). The term stays in the model - the
+                # forecasts are better with it - but it is not an effect of the blower.
+                row.update(rise=None, rise_se=None, status="uncertain")
         else:
             row.update(rise=None, rise_se=None, status="inactive")
         per_input[inp.key] = row
@@ -802,9 +812,11 @@ def _effects(g: Grid, f: Fit, inputs: Sequence[Input], gap_now: float, jackknife
                    and per_input[i.key]["status"] == "significant"
                    and rises[i.key] >= HEATER_MIN_RISE_K]
     heater_se = ses.get(heaters[0]) if len(heaters) == 1 else None
-    if len(heaters) > 1 and jackknife_on:
-        heater_se = jackknife(g, f, {"h": lambda fx: sum(
-            rise_of(fx, i) for i in fx.active if i.key in heaters)})["h"]
+    if len(heaters) > 1:
+        if known is None and jackknife_on:
+            ses["_heaters"] = jackknife(g, f, {"h": lambda fx: sum(
+                rise_of(fx, i) for i in fx.active if i.key in heaters)})["h"]
+        heater_se = ses.get("_heaters")
     loss_w = loss_se = None
     if cal is not None and per_input[cal.key]["status"] == "significant":
         loss_w = f.loss_rate() / f.gain(cal.key)
@@ -812,23 +824,48 @@ def _effects(g: Grid, f: Fit, inputs: Sequence[Input], gap_now: float, jackknife
     return {"loss_w_per_k": loss_w, "loss_w_per_k_se": loss_se, "inputs": per_input,
             "heaters": heaters,
             "heater_rise": sum(rises[h] for h in heaters) if heaters else None,
-            "heater_rise_se": heater_se}
+            "heater_rise_se": heater_se}, ses
+
+
+REFRESH_ITERS = 6                       # fit steps of a refresh (starts at the last full fit)
+
+
+@dataclass(frozen=True)
+class Carry:
+    """What a refresh takes over from the last full fit. Finding the rate constants from several
+    starts, the held-out skill and the error bars are 97 % of the work and hardly move within
+    hours on a 10-day window."""
+
+    active: tuple[str, ...]
+    lk: np.ndarray
+    skill: dict[int, float | None]
+    mae: dict[int, float | None]
+    mae_p: dict[int, float | None]
+    ses: dict[str, float | None]
 
 
 def summarize(g: Grid, *, ambient_id: str | None = None, now: float | None = None,
-              jackknife_on: bool = True) -> Summary:
-    """Fit, validate and describe the heat model of one tent (values in °C / K)."""
+              jackknife_on: bool = True, prev: Carry | None = None) -> Summary:
+    """Fit, validate and describe the heat model of one tent (values in °C / K). With ``prev`` and
+    the same usable devices this is a refresh, see :class:`Carry`."""
     valid = np.flatnonzero(~np.isnan(g.temp))
     if not len(valid):
         return Summary({"status": "pending", "reason": "no_data"})
     span = float(g.t[valid[-1]] - g.t[valid[0]] + g.step)
     inputs = select_inputs(g)
-    f = fit(g, inputs) if span >= MIN_SPAN_S else None
+    active = tuple(i.key for i in inputs if i.active)
+    if prev is not None and prev.active != active:
+        prev = None
+    f = None
+    if span >= MIN_SPAN_S:
+        f = (fit(g, inputs) if prev is None
+             else fit(g, inputs, start=prev.lk, iters=REFRESH_ITERS))
     if f is None:
         return Summary({"status": "pending", "reason": "short", "days": round(span / DAY_S, 2)})
-    skill, mae, mae_p = _skill(g, inputs, valid, span)
+    skill, mae, mae_p = (_skill(g, inputs, valid, span) if prev is None
+                         else (prev.skill, prev.mae, prev.mae_p))
     gap_now = float(g.amb[-1] - g.temp[valid[-1]]) if g.amb is not None else 1.0
-    effects = _effects(g, f, inputs, gap_now, jackknife_on)
+    effects, ses = _effects(g, f, inputs, gap_now, jackknife_on, prev.ses if prev else None)
     pred = predict(f, g, effects["heaters"])
     tau_f, tau_s = f.taus()
     data: dict[str, Any] = {
@@ -842,7 +879,7 @@ def summarize(g: Grid, *, ambient_id: str | None = None, now: float | None = Non
         "mae_persistence": {str(h): mae_p[h] for h in HORIZONS_MIN},
         "rmse": f.rmse, "anomalies": lamp_anomalies(f, g),
     }
-    summ = Summary(data, skill)
+    summ = Summary(data, skill, prev or Carry(active, f.lk, skill, mae, mae_p, ses))
     data["confidence"] = round(100.0 * summ.score, 1)
     if now is not None:
         data["fitted_at"] = now

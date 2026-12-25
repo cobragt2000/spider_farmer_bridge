@@ -144,7 +144,8 @@ class OutletEnv:
             self.release(mac, n)
             self._persist(mac, n, None)
 
-    def maybe_adopt(self, mac: str, n: int, mode_type: Any, temp_add: Any, humi_add: Any) -> None:
+    def maybe_adopt(self, mac: str, n: int, mode_type: Any, temp_add: Any, humi_add: Any,
+                    mode: str | None = None) -> None:
         """Adopt an env-mode outlet on an external-sensor strip."""
         if mac not in self.rt.mirror.ext_air:
             return
@@ -152,13 +153,14 @@ class OutletEnv:
             mt = int(mode_type)
         except (ValueError, TypeError):
             return
-        if mt == 3:
+        fan = (mode or "").startswith("Fan (")      # S-Station fan: shares modeType 3/4
+        if mt == 3 and not fan:
             cfg = {"enabled": True, "mode": "Temperature", "_auto": True,
                    "dir": "Heating" if temp_add == 1 else "Cooling"}
-        elif mt == 4:
+        elif mt == 4 and not fan:
             cfg = {"enabled": True, "mode": "Humidity", "_auto": True,
                    "dir": "Humidifying" if humi_add == 1 else "Dehumidifying"}
-        elif mt in (1, 2, 5, 7, 8, 14):
+        elif fan or mt in (1, 2, 5, 7, 8, 13, 14, 15, 16):
             if n in self.outlets.get(mac, {}):
                 self.release(mac, n)
             self._persist(mac, n, None)

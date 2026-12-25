@@ -144,6 +144,48 @@ export interface AiThermal {
 }
 
 /** Attributes of sensor.sf_<panel>_ai_confidence (state = overall confidence 0…100). */
+/** One command the shadow controller would issue (features/ai/controller.plan_summary). */
+export interface AiControlCommand {
+  key: string; metric: string; output: number; display?: string; reason: string;
+  /** +1 raises the metric, -1 lowers it. */
+  need?: number;
+  /** main: strongest device / assist: joins it / hold: keeps the metric in its band. */
+  why?: "main" | "assist" | "hold" | string;
+}
+/** The resolved setpoint of the VPD controller. */
+export interface AiControlSetpoint {
+  rh: number; temp_c: number; achievable_vpd: number; clamped: boolean;
+  /** Where the temperature target comes from. */
+  source?: "manual" | "plan" | "current" | string;
+}
+/** VPD-control state published on the ai_confidence sensor (res["control"]). */
+/** What the controller works with now: the panel's own Environment / plan and calibration values. */
+export interface AiControlLimits {
+  rh_min: number; rh_max: number;
+  /** "manual": the panel has no humidity target, the card's own bounds are used. */
+  rh_source: "plan" | "environment" | "manual" | string;
+  temp_dead: number;
+  /** K below the air. */
+  leaf_offset: number;
+  leaf_source: "calibration" | "manual" | "none" | string;
+}
+export interface AiControl {
+  limits?: AiControlLimits;
+  mode: string;
+  enabled: boolean;
+  shadow: boolean;
+  allow: boolean;
+  target_vpd: number;
+  leaf_offset: number;
+  measured_vpd?: number;
+  /** measured_vpd - target_vpd (kPa); shown as Delta, no sensor. */
+  vpd_error?: number;
+  setpoint?: AiControlSetpoint;
+  dispatch?: boolean;
+  commands?: AiControlCommand[];
+  notes?: string[];
+}
+
 export interface AiAttributes {
   models?: Record<string, AiModel>;
   samples?: number;
@@ -168,6 +210,8 @@ export interface AiAttributes {
   refit_s?: number;
   /** Per metric 0…1 scores the overall state is the mean of. */
   confidence_parts?: Record<string, { score: number; source: "thermal" | "rate" | string }>;
+  /** VPD shadow-control state (features/ai/controller.plan_summary). */
+  control?: AiControl | null;
 }
 
 export type Regime = "all" | "day" | "night";

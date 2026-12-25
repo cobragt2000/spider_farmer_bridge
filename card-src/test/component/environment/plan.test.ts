@@ -187,3 +187,69 @@ describe("Environment tab: German", () => {
     expect(d.texts(".pe-lbl")).toEqual(["Temp °C", "Luftfeuchte", "CO₂"]);
   });
 });
+
+describe("Environment tab: templates in the Spider Farmer account", () => {
+  const LIGHT = { mode: "PPFD", go_dark: 0, turn_off: 0, ts_start: "00:00", ts_stop: "00:00", ts_bri: 0, ts_fade: 0,
+    ppfd_target: 300, ppfd_start: "05:00", ppfd_stop: "23:00", ppfd_fade: 30, ppfd_min: 11, ppfd_max: 100 };
+  const STAGE = { stageId: null, label: "种子育苗", temp_day: 25, temp_night: 20, temp_dz: 2, humi_day: 70, humi_night: 65,
+    humi_dz: 5, co2_day: 600, co2_night: 400, co2_dz: 100, light1: LIGHT, light2: LIGHT,
+    day: { start: "08:00", end: "20:00" } };
+  /** A signed-in account holding `saved`; save_cloud_profile adds to it. */
+  function account(hass: ReturnType<typeof planHass>, saved: string[] = [], fail = false) {
+    const plain = hass.callService.bind(hass);
+    const got: Record<string, unknown>[] = [];
+    hass.callService = ((dom: string, svc: string, data: Record<string, unknown> = {}, ...rest: unknown[]) => {
+      if (svc === "list_cloud_profiles") return Promise.resolve({ response: {
+        saved: saved.map((name, i) => ({ id: i + 1, name })), presets: [{ id: 541, name: "种子育苗" }] } });
+      if (svc === "get_cloud_profile") return Promise.resolve({ response: { stage: STAGE } });
+      if (svc === "save_cloud_profile") {
+        if (fail) return Promise.reject(new Error("nope"));
+        got.push(data); saved.push(String(data.name));
+        return Promise.resolve({ response: {} });
+      }
+      return (plain as (...a: unknown[]) => unknown)(dom, svc, data, ...rest);
+    }) as typeof hass.callService;
+    return got;
+  }
+
+  it("Use opens a preset in the editor under a readable name and writes nothing", async () => {
+    const hass = planHass();
+    account(hass);
+    const d = await mount(TENT, cfg, hass);
+    await d.tab("Environment");
+    await btn(d, "+ From template");
+    await d.settle?.();
+    await useTemplate(d, "☁️ Seedling cultivation");
+    expect(d.hass.calls.filter(([, s]) => s === "set_plan" || s === "import_cloud_profile")).toEqual([]);
+    expect((d.root.querySelector(".pe-name") as HTMLInputElement).value).toBe("Seedling cultivation");
+    await btn(d, "Save & activate");
+    expect(setPlanStages(d).map((s) => s.label)).toEqual(["Seedling", "Veg", "Flower", "Seedling cultivation"]);
+    expect((setPlanStages(d)[3] as unknown as { target: { day: unknown } }).target.day).toEqual({ start: "08:00", end: "20:00" });
+  });
+
+  it("saves a My template to the account, one per stage, and then says it is there", async () => {
+    const two = JSON.parse(storedTemplates() as string) as { name: string; stages: { label: string }[] }[];
+    const hass = planHass({ cardOptions: { plan_templates: storedTemplates() } });
+    const got = account(hass);
+    const d = await mount(TENT, cfg, hass);
+    await d.tab("Environment");
+    await btn(d, "+ From template");
+    await useTemplate(d, "💾 Quick", "Save to account");
+    expect(got.map((g) => g.name)).toEqual(["Quick"]);
+    expect(Object.keys(got[0].stage as object)).toContain("target");
+    const row = d.all("div").reverse().find((e) => norm(e.querySelector("span")) === "💾 Quick" && e.querySelector("button"));
+    expect(norm(row)).toContain("In your account");
+    const multi = two.find((t) => t.stages.length > 1);
+    if (multi) {
+      await useTemplate(d, `💾 ${multi.name}`, "Save to account");
+      expect(got.slice(1).map((g) => g.name)).toEqual(multi.stages.map((s) => `${multi.name} - ${s.label}`));
+    }
+  });
+
+  it("no Save to account without an account", async () => {
+    const d = await mount(TENT, cfg, planHass({ cardOptions: { plan_templates: storedTemplates() } }));
+    await d.tab("Environment");
+    await btn(d, "+ From template");
+    expect(d.texts("button")).not.toContain("Save to account");
+  });
+});

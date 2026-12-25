@@ -136,7 +136,7 @@
       },
       "account_code": {
         "title": "Introduce el código de acceso",
-        "description": "Introduce el código de un solo uso que Spider Farmer acaba de enviarte por correo.",
+        "description": "Introduce el código de un solo uso que Spider Farmer acaba de enviarte por correo. El código es válido durante 60 segundos. Cuando la cuenta atrás llegue a 0, cierra esta ventana y solicita uno nuevo.\n\n{timer}",
         "data": {
           "code": "Código de acceso"
         }
@@ -151,7 +151,7 @@
       },
       "account_create_code": {
         "title": "Introduce el código de verificación",
-        "description": "Introduce el código de verificación que Spider Farmer acaba de enviarte por correo para terminar de crear la cuenta.",
+        "description": "Introduce el código de verificación que Spider Farmer acaba de enviarte por correo para terminar de crear la cuenta. El código es válido durante 60 segundos. Cuando la cuenta atrás llegue a 0, cierra esta ventana y solicita uno nuevo.\n\n{timer}",
         "data": {
           "code": "Código de verificación"
         }
@@ -174,7 +174,7 @@
       },
       "account_reset_code": {
         "title": "Introduce el código de restablecimiento",
-        "description": "Introduce el código de restablecimiento que Spider Farmer acaba de enviarte por correo y elige una nueva contraseña.",
+        "description": "Introduce el código de restablecimiento que Spider Farmer acaba de enviarte por correo y elige una nueva contraseña. El código es válido durante 60 segundos. Cuando la cuenta atrás llegue a 0, cierra esta ventana y solicita uno nuevo.\n\n{timer}",
         "data": {
           "code": "Código de restablecimiento",
           "new_password": "Nueva contraseña"
@@ -383,8 +383,17 @@
       "outlet_n_execution_times": {
         "name": "Enchufe {n} número de ejecuciones"
       },
+      "outlet_n_heating_target": {
+        "name": "Enchufe {n} Objetivo de calefacción"
+      },
+      "outlet_n_heating_trigger": {
+        "name": "Enchufe {n} Umbral de calefacción"
+      },
       "outlet_n_off_duration_min": {
         "name": "Enchufe {n} minutos apagado"
+      },
+      "outlet_n_refill_max_duration": {
+        "name": "Enchufe {n} Duración máx. de llenado"
       },
       "outlet_n_run_duration_min": {
         "name": "Enchufe {n} minutos encendido"
@@ -1232,6 +1241,16 @@
           "description": "El id del perfil a borrar (en lugar del nombre)."
         }
       }
+    }
+  },
+  "issues": {
+    "cloud_signin": {
+      "title": "Vuelve a iniciar sesión en tu cuenta de Spider Farmer",
+      "description": "La cuenta de Spider Farmer configurada en esta integración ya no tiene la sesión iniciada. Puede ocurrir cuando la misma cuenta inicia sesión en otro sitio, como la aplicación Spider Farmer.\n\nHasta que vuelvas a iniciar sesión, no se busca firmware nuevo ni se pueden cargar las plantillas de cultivo de tu cuenta. Tus dispositivos siguen funcionando y Home Assistant los sigue controlando.\n\nAbre la página de la integración y elige ⚙ → Cuenta de Spider Farmer → Iniciar sesión. Este aviso desaparece solo cuando inicias sesión, o cuando la cierras si ya no quieres usar la cuenta."
+    },
+    "firmware_update": {
+      "title": "El firmware {latest} está disponible para {name}",
+      "description": "{name} usa el firmware {installed}. Spider Farmer ofrece ahora {latest}.\n\nHome Assistant no puede instalarlo: actualiza el dispositivo en la app de Spider Farmer. Antes, comprueba en la página enlazada si {latest} se ha probado con esta integración. El dispositivo se reinicia durante la actualización, así que lo que controla puede detenerse brevemente.\n\nEste aviso desaparece solo cuando el dispositivo informa del nuevo firmware. Si lo ignoras, solo se te volverá a avisar cuando salga una versión más nueva."
     }
   }
 }

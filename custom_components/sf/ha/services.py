@@ -9,11 +9,12 @@ maps targets to devices. Time-lapse and AI services delegate to the features.
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import math
 import re
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import TYPE_CHECKING, Any
 
 import voluptuous as vol
@@ -21,7 +22,7 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant, ServiceCall, ServiceResponse, SupportsResponse
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers import entity_registry as er
-from homeassistant.exceptions import HomeAssistantError, Unauthorized
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError, Unauthorized
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.service import async_register_admin_service
 
@@ -44,7 +45,12 @@ from ..core.api import (
     WritePlan,
     WriteSeSchedule,
 )
-from ..core.devices.plan import template_to_write_stage
+from ..core.devices.plan import (
+    stage_to_template,
+    template_day,
+    template_to_stage,
+    template_to_write_stage,
+)
 from ..sfcloud.exceptions import ApiError, AuthError, CannotConnect
 from ..sfcloud.rest import SpiderFarmerApi
 from .gate import gate_error
@@ -80,6 +86,10 @@ LIST_PROFILES_SCHEMA = vol.Schema({vol.Optional("include_presets", default=True)
 IMPORT_PROFILE_SCHEMA = vol.Schema({vol.Required("entity_id"): cv.entity_ids,
                                     vol.Required("template_ids"): [vol.Coerce(int)],
                                     vol.Optional("enabled", default=False): vol.Any(bool, int)})
+GET_PROFILE_SCHEMA = vol.Schema({vol.Required("template_id"): vol.Coerce(int)})
+SAVE_PROFILE_SCHEMA = vol.Schema({
+    vol.Required("name"): vol.All(cv.string, vol.Strip, vol.Length(min=1)),
+    vol.Required("stage"): dict})
 STRIP_SENSOR_SCHEMA = vol.Schema({vol.Required("entity_id"): cv.entity_ids,
                                   vol.Required("source"): vol.In(["sf", "external"]),
                                   vol.Optional("temp_entity", default=""): cv.string,
@@ -345,6 +355,7 @@ async def _list_cloud_profiles(hass: HomeAssistant, call: ServiceCall) -> Servic
         presets = (await api.get_plant_system_list()
                    if call.data.get("include_presets", True) else [])
     except AuthError as err:
+        rt.cloud_fw.session_expired(api.token)
         raise HomeAssistantError("Spider Farmer session expired; sign in again.") from err
     except (ApiError, CannotConnect) as err:
         raise HomeAssistantError(f"Spider Farmer cloud request failed: {err}") from err
@@ -353,6 +364,57 @@ async def _list_cloud_profiles(hass: HomeAssistant, call: ServiceCall) -> Servic
         return {"id": t.id, "name": t.name, "is_industry": bool(t.is_industry)}
 
     return {"saved": [row(t) for t in saved], "presets": [row(t) for t in presets]}
+
+
+@contextlib.asynccontextmanager
+async def _cloud_request(hass: HomeAssistant) -> AsyncIterator[SpiderFarmerApi]:
+    """The signed-in account's client, with its errors turned into messages for the user."""
+    rt = loaded_runtime(hass)
+    if rt is None:
+        raise gate_error("proxy_not_running")
+    api = _cloud_api(hass, rt)
+    try:
+        yield api
+    except AuthError as err:
+        rt.cloud_fw.session_expired(api.token)
+        raise HomeAssistantError("Spider Farmer session expired; sign in again.") from err
+    except (ApiError, CannotConnect) as err:
+        raise HomeAssistantError(f"Spider Farmer cloud request failed: {err}") from err
+
+
+async def _get_cloud_profile(hass: HomeAssistant, call: ServiceCall) -> ServiceResponse:
+    """One cloud profile as a stage in the plan sensor's shape. Nothing is written."""
+    tid = call.data["template_id"]
+    async with _cloud_request(hass) as api:
+        found = next((t for t in await api.get_plant_system_list() if t.id == tid), None)
+        if found is None:
+            found = await api.get_template_info(tid)
+    stage = None if found is None else template_to_stage({
+        "stageName": found.name, "stageEnvironmentJson": found.environment_json,
+        "stageLightJson": found.light_json, "stageLightJson2": found.light2_json})
+    if found is None or stage is None:
+        raise HomeAssistantError("This profile is no longer in the Spider Farmer account.")
+    return {"stage": {**stage, "day": template_day(found.environment_json)}}
+
+
+async def _save_cloud_profile(hass: HomeAssistant, call: ServiceCall) -> ServiceResponse:
+    """Save one plan stage to the account as a new profile. Existing ones are never replaced."""
+    name = call.data["name"]
+    try:
+        record = stage_to_template(name, call.data["stage"])
+    except (TypeError, ValueError) as err:
+        raise ServiceValidationError(
+            f"{name}: set the day and night temperature and humidity first.") from err
+    async with _cloud_request(hass) as api:
+        before = {t.id for t in await api.get_template_list() if t.name == name}
+        if before:
+            raise ServiceValidationError(
+                f"Your Spider Farmer account already has a template named {name}.")
+        await api.add_template(record)
+        saved = next((t for t in await api.get_template_list() if t.name == name), None)
+    if saved is None:
+        raise HomeAssistantError(f"Spider Farmer did not keep the template {name}.")
+    return {"id": saved.id, "name": saved.name}
 
 
 async def _import_cloud_profile(hass: HomeAssistant, call: ServiceCall) -> None:
@@ -371,6 +433,7 @@ async def _import_cloud_profile(hass: HomeAssistant, call: ServiceCall) -> None:
                 if info is not None:
                     by_id[tid] = info
     except AuthError as err:
+        targets[0][0].cloud_fw.session_expired(api.token)
         raise HomeAssistantError("Spider Farmer session expired; sign in again.") from err
     except (ApiError, CannotConnect) as err:
         raise HomeAssistantError(f"Spider Farmer cloud request failed: {err}") from err
@@ -487,6 +550,9 @@ SERVICES: dict[str, tuple[Handler, vol.Schema, bool]] = {
     "timelapse_remove": (_tl_remove, TL_REMOVE_SCHEMA, True),
     "list_cloud_profiles": (_list_cloud_profiles, LIST_PROFILES_SCHEMA, True,
                             SupportsResponse.ONLY),
+    "get_cloud_profile": (_get_cloud_profile, GET_PROFILE_SCHEMA, True, SupportsResponse.ONLY),
+    "save_cloud_profile": (_save_cloud_profile, SAVE_PROFILE_SCHEMA, True,
+                           SupportsResponse.OPTIONAL),
     "import_cloud_profile": (_import_cloud_profile, IMPORT_PROFILE_SCHEMA, True),
 }
 

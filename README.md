@@ -475,10 +475,12 @@ Optional **tank recirculation** runs a stirring / recirc pump before each pulse 
 few seconds before the watering pump draws). **Safety first:** a pulse cap, a "no response"
 stop (empty tank, a blocked line, or a probe outside the wet zone), a cool-down after a stop,
 no watering on an unavailable / stale / out-of-range probe (checked again right before the
-first pulse), a **stuck-pump guard** that switches the pump off if it is ever left running
-outside a watering (e.g. the automation was reloaded or edited mid-pulse), and every pump forced
-**off** when Home Assistant starts. Notify on **start**, **finished** and **problems** by the same channels
-as the Alerts blueprint.
+first pulse), a **stuck-pump guard** that switches the pump off if it ever runs for longer than a
+pulse (e.g. switched on by hand and forgotten, or the automation was reloaded or edited mid-pulse), and
+every pump forced **off** when Home Assistant starts. A switch-off that gets lost (the strip is still
+connecting after a restart, or its connection drops mid-pulse) is repeated until the pump reports that it
+is off, and you are told if that takes over an hour. Notify on **start**, **finished** and **problems** by
+the same channels as the Alerts blueprint.
 
 **It installs itself**, the same way — the integration copies it into
 `config/blueprints/automation/spider_farmer/` on startup (never clobbering your edits). Or

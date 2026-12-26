@@ -6,7 +6,9 @@ switch-on / switch-off is visible as a state change. Notifications are observed 
 blueprint's "Extra actions" slot (an event carrying irr_event / irr_title / irr_message).
 
 Covered here: the stuck-pump guard, the light-schedule window for long photoperiods and 24/0,
-the mode-aware (Time Slot / PPFD) schedule, and the last probe check before the first pulse.
+the mode-aware (Time Slot / PPFD) schedule, the last probe check before the first pulse, and the
+switch-off that is repeated until the pump says it is off (refused after a start, lost with the link).
+The pump of those last tests is an outlet of a small simulated strip.
 """
 
 from __future__ import annotations
@@ -21,14 +23,19 @@ from pathlib import Path
 import pytest
 from homeassistant.components import automation
 from homeassistant.components.automation.helpers import async_get_blueprints
+from homeassistant.core import CoreState, callback
+from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from homeassistant.setup import async_setup_component
 from homeassistant.util import dt as dt_util
 from homeassistant.util.yaml import load_yaml
 
 try:  # Home Assistant 2026.11+
-    from pytest_homeassistant.common import async_fire_time_changed
+    from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 except ImportError:  # older cores: community plugin
     from pytest_homeassistant_custom_component.common import (  # type: ignore[no-redef]
+        MockConfigEntry,
         async_fire_time_changed,
     )
 
@@ -98,12 +105,14 @@ class Rec:
     def _m(self) -> float:
         return round((dt_util.utcnow() - self.t0).total_seconds() / 60, 2)
 
+    @callback
     def _state(self, ev) -> None:
         if ev.data["entity_id"] == PUMP and ev.data.get("new_state") is not None:
             old = ev.data.get("old_state")
             if old is None or old.state != ev.data["new_state"].state:
                 self.pump.append((self._m(), ev.data["new_state"].state))
 
+    @callback
     def _note(self, ev) -> None:
         self.notes.append((self._m(), ev.data["e"], ev.data["t"], ev.data["m"]))
 
@@ -146,7 +155,7 @@ async def _set(hass, entity_id: str, state: str, attrs: dict | None = None) -> N
 
 
 async def _setup(hass, freezer, inputs: dict, states: dict | None = None,
-                 at: str = "2026-12-03 12:00:00") -> Rec:
+                 at: str = "2026-12-03 12:00:00", strip: dict | None = None) -> Rec:
     await hass.config.async_set_time_zone("UTC")
     freezer.move_to(datetime.fromisoformat(at).replace(tzinfo=dt_util.UTC))
     await _install_blueprint(hass)
@@ -156,6 +165,9 @@ async def _setup(hass, freezer, inputs: dict, states: dict | None = None,
     for eid, st in {PROBE: "60", **(states or {})}.items():
         hass.states.async_set(eid, st)
     rec = Rec(hass)
+    if strip is not None:                                    # the pump is an outlet of a Strip
+        rec.strip = Strip(hass, **strip)
+        inputs = {"pump": STRIP, **inputs}
     cfg = {"id": "irr", "alias": "irr",
            "use_blueprint": {"path": BP_PATH, "input": {**BASE, **inputs}}}
     assert await async_setup_component(hass, automation.DOMAIN, {automation.DOMAIN: cfg})
@@ -224,7 +236,7 @@ async def test_pump_left_on_by_a_cancelled_run_is_switched_off(hass, freezer, ca
 
 
 async def test_guard_never_cuts_its_own_pulse(hass, freezer):
-    """A long fixed run is not cut by the guard (mode: single drops the guard while it runs)."""
+    """A long fixed run is not cut by the guard: it only acts after the whole run time."""
     rec = await _setup(hass, freezer, {"water_mode": "fixed", "run_time": _d(5),
                                        "settle_time": _d(30)})
     await _dry(hass, freezer, rec, 2.2)
@@ -251,6 +263,224 @@ async def test_pump_switched_on_by_hand_and_forgotten(hass, freezer):
     await _run(hass, freezer, 2, step=30)
     assert hass.states.get(PUMP).state == "off"
     assert rec.events() == ["problem"]
+
+
+def _runs(hass) -> int:
+    return hass.states.get(AUTOMATION).attributes["current"]
+
+
+@pytest.mark.parametrize(("inputs", "minutes"), [
+    pytest.param({"confirm_for": _d(15)}, 1, id="confirming"),
+    pytest.param({"window_mode": "fixed", "fixed_start": "06:00:00", "fixed_end": "07:00:00"}, 3,
+                 id="waiting for the window"),
+    pytest.param({"soak_time": _d(10)}, 3, id="soaking"),
+    pytest.param({"max_pulses": 1, "soak_time": _d(0.5)}, 4, id="cooling down"),
+    pytest.param({"water_mode": "fixed", "run_time": _d(0.5)}, 4, id="settling"),
+])
+async def test_guard_also_works_while_the_automation_is_busy(hass, freezer, inputs, minutes):
+    """Switched on by hand and forgotten. The guard was off duty while the automation was busy with
+    anything: for the whole cool-down, or all night while it waited for the window to open."""
+    rec = await _setup(hass, freezer, inputs)
+    await _dry(hass, freezer, rec, minutes)
+    assert _runs(hass) == 1 and hass.states.get(PUMP).state == "off"
+    await hass.services.async_call("input_boolean", "turn_on", {"entity_id": PUMP}, blocking=True)
+    await _dry(hass, freezer, rec, 1.2)
+    assert hass.states.get(PUMP).state == "on"               # not before pulse + margin
+    await _dry(hass, freezer, rec, 1.6)
+    assert hass.states.get(PUMP).state == "off"
+    assert rec.notes[-1][1] == "problem" and "switched off" in rec.notes[-1][3]
+    assert _runs(hass) == 1                                  # the automation goes on where it was
+
+
+async def test_one_watering_at_a_time(hass, freezer):
+    """Two triggers in the same second, a probe that jumps around the start level all the time, and
+    "Run actions" by hand in the middle: still one watering, with its own pulses."""
+    rec = await _setup(hass, freezer, {"soak_time": _d(4)}, at="2026-12-03 12:04:50")
+    hass.states.async_set(PROBE, "30")                       # dry and the 5-minute check, together
+    await _tick(hass, freezer, 10)
+    assert _runs(hass) == 1
+    for n in range(13 * 6):
+        await _set(hass, PROBE, "36" if n % 3 == 1 else "30")
+        if n % 9 == 4:
+            await hass.services.async_call("automation", "trigger", {"entity_id": AUTOMATION}, blocking=True)
+        await _tick(hass, freezer, 10)
+        assert _runs(hass) <= 1
+    first = rec.ons()[0]
+    assert [round(m - first, 1) for m in rec.ons()] == [0, 4.5, 9]
+    assert rec.events().count("start") == 1
+
+
+# ---------------------------------------------------------------------------
+# 1b — a switch-off that gets lost is repeated
+# ---------------------------------------------------------------------------
+
+STRIP = "switch.strip_outlet_2"
+
+
+class Strip:
+    """A pump on a strip whose link comes and goes. ``on`` is the pump itself: without a link it goes
+    on as it was. Home Assistant shows the last state it knew until the strip reports (``say``)."""
+
+    def __init__(self, hass, *, on: bool = False, remembered: str | None = None) -> None:
+        self.hass, self.on, self.known = hass, on, remembered or "off"
+        self.starting = remembered is not None           # not connected since the start: refused
+        self.linked = not self.starting
+        self.lost_at_on = False                          # the next switch-on is the last thing it gets
+        self.t0, self.log, self.refused = dt_util.utcnow(), [], 0
+        hass.services.async_register("switch", "turn_on", self._cmd)
+        hass.services.async_register("switch", "turn_off", self._cmd)
+        entry = MockConfigEntry(domain="test")
+        entry.add_to_hass(hass)
+        device = dr.async_get(hass).async_get_or_create(
+            config_entry_id=entry.entry_id, identifiers={("test", "strip")})
+        er.async_get(hass).async_get_or_create(
+            "switch", "test", "o2", suggested_object_id=STRIP.split(".")[1], device_id=device.id)
+        self.show(self.known)
+
+    def show(self, state: str) -> None:
+        self.hass.states.async_set(STRIP, state)
+
+    def say(self) -> None:
+        self.known = "on" if self.on else "off"
+        self.show(self.known)
+
+    def gone(self) -> None:
+        self.linked = False
+        self.show("unavailable")
+
+    def back(self) -> None:
+        self.linked, self.starting = True, False
+        self.show(self.known)
+
+    async def _cmd(self, call) -> None:
+        if self.starting:
+            self.refused += 1
+            raise HomeAssistantError("The device is not connected to the bridge")
+        if not self.linked:
+            return                                       # lost
+        self.on = call.service == "turn_on"
+        self.log.append((round((dt_util.utcnow() - self.t0).total_seconds()), self.on))
+        if self.on and self.lost_at_on:
+            self.linked = self.lost_at_on = False        # Home Assistant has not noticed: still "off"
+        else:
+            self.say()
+
+
+async def _start(hass, freezer, inputs: dict, strip: dict, probe: str) -> Strip:
+    """Home Assistant starts with the automation loaded and the strip not connected yet."""
+    hass.set_state(CoreState.not_running)
+    rec = await _setup(hass, freezer, inputs, {PROBE: probe}, at="2026-12-03 12:03:30", strip=strip)
+    await hass.async_start()
+    await _spin(hass)
+    return rec.strip
+
+
+@pytest.mark.parametrize("probe", ["30", "45"])
+@pytest.mark.parametrize("guard", [1, 0])
+async def test_pump_on_at_start_is_off_once_the_strip_connects(hass, freezer, probe, guard):
+    """The switch-off at start is refused while the strip is not connected. It used to be sent once:
+    the pump went on until the guard, for a whole confirmation if a watering came first, or for
+    good with the guard off."""
+    strip = await _start(hass, freezer, {"confirm_for": _d(15), "stuck_pump_margin": _d(guard)},
+                         {"on": True, "remembered": "on"}, probe)
+    assert strip.refused == 1 and strip.on
+    await _run(hass, freezer, 0.2, step=1)
+    assert strip.refused > 1 and strip.on                    # still trying
+    strip.back()
+    await _run(hass, freezer, 0.1, step=1)
+    assert not strip.on and len(strip.log) == 1
+
+
+@pytest.mark.parametrize("silent", [0.2, 1.8])
+async def test_off_remembered_at_start_is_not_believed(hass, freezer, silent):
+    """After a power cut Home Assistant remembers "off" and the pump is on. A watering used to start
+    on that "off" (the 5-minute check) and kept the guard waiting for its whole confirmation."""
+    strip = await _start(hass, freezer, {"confirm_for": _d(15)}, {"on": True, "remembered": "off"}, "30")
+    await _run(hass, freezer, silent, step=1)
+    strip.back()
+    await _run(hass, freezer, 0.1, step=1)
+    strip.say()
+    await _run(hass, freezer, 0.1, step=1)
+    assert not strip.on
+
+
+async def test_nothing_is_sent_at_start_to_a_pump_that_is_off(hass, freezer):
+    strip = await _start(hass, freezer, {}, {"remembered": "off"}, "60")
+    strip.back()
+    await _run(hass, freezer, 3)
+    assert strip.log == []
+    assert hass.states.get(AUTOMATION).attributes["current"] == 0
+
+
+async def test_start_leaves_the_recirculation_of_another_strip_alone(hass, freezer):
+    """This pot's strip is out of reach after the start; another pot runs the shared recirculation."""
+    strip = await _start(hass, freezer, {"recirc_pump": RECIRC}, {"remembered": "off"}, "60")
+    strip.gone()
+    await _run(hass, freezer, 3)
+    await hass.services.async_call("input_boolean", "turn_on", {"entity_id": RECIRC}, blocking=True)
+    await _run(hass, freezer, 5)
+    assert hass.states.get(RECIRC).state == "on"
+
+
+@pytest.mark.parametrize("minutes", [0.5, 5, 40, 150])
+async def test_link_lost_mid_pulse(hass, freezer, minutes):
+    """The switch-off at the end of the pulse is lost. It used to be repeated once, 2 s later, and
+    then the pump ran for the whole soak time. Said once if it takes over an hour."""
+    rec = await _setup(hass, freezer, {"soak_time": _d(15)}, strip={})
+    strip = rec.strip
+    await _dry(hass, freezer, rec, 2.2)
+    assert strip.on                                          # first pulse running
+    strip.gone()
+    await _run(hass, freezer, minutes)
+    assert strip.on                                          # nobody can reach it
+    strip.back()
+    await _run(hass, freezer, 0.2, step=1)
+    assert not strip.on
+    assert rec.events().count("problem") == (minutes > 60)
+    pulses = len(strip.log)
+    await _dry(hass, freezer, rec, 16)
+    assert len(strip.log) > pulses                           # and the pot does get its water
+
+
+@pytest.mark.parametrize("noticed", [False, True])
+async def test_link_lost_right_at_the_switch_on(hass, freezer, noticed):
+    """The pump starts but its "on" never arrives, so Home Assistant goes on showing the "off" from
+    before. That was believed, and the pump ran for the whole soak time."""
+    rec = await _setup(hass, freezer, {"soak_time": _d(15)}, strip={})
+    strip = rec.strip
+    strip.lost_at_on = True
+    await _dry(hass, freezer, rec, 2.8)
+    assert strip.on and hass.states.get(STRIP).state == "off"
+    if noticed:
+        strip.gone()
+        await _run(hass, freezer, 5)
+    strip.back()                                             # still shows "off"
+    await _run(hass, freezer, 0.1, step=1)
+    strip.say()
+    await _run(hass, freezer, 0.1, step=1)
+    assert not strip.on
+
+
+async def test_guard_does_not_claim_what_it_does_not_know(hass, freezer):
+    """A pump that does not obey: the notification said "It has been switched off" anyway."""
+    rec = await _setup(hass, freezer, {}, strip={"on": True, "remembered": "on"})
+    await _run(hass, freezer, 3)
+    assert rec.strip.on and "does not say that it is off" in rec.notes[-1][3]
+    rec.strip.back()
+    await _run(hass, freezer, 1.5)
+    assert not rec.strip.on and "has been switched off" in rec.notes[-1][3]
+
+
+async def test_dry_pot_does_not_block_the_guard(hass, freezer):
+    """A pump left ON with the pot dry: the 5-minute check used to start a watering whose
+    confirmation kept the guard out. Now the guard comes first and the watering after it."""
+    rec = await _setup(hass, freezer, {"confirm_for": _d(15)}, {PROBE: "60"},
+                       at="2026-12-03 12:04:30")
+    await hass.services.async_call("input_boolean", "turn_on", {"entity_id": PUMP}, blocking=True)
+    await _dry(hass, freezer, rec, 3.5)
+    assert hass.states.get(PUMP).state == "off"
+    await _dry(hass, freezer, rec, 21)
+    assert len(rec.ons()) >= 2                               # and the pot does get its water
 
 
 # ---------------------------------------------------------------------------

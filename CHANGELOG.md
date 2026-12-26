@@ -3,6 +3,34 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
+## Unreleased
+
+### Fixed
+- **Smart Irrigation: a pump could stay on when its switch-off got lost.** The blueprint now repeats the
+  switch-off every 2 seconds until the pump reports that it is off, and waits for a strip that is out of
+  reach.
+  - **After a Home Assistant restart** the strip needs a few seconds to connect, and the switch-off sent at
+    start was refused. A pump that was on stayed on for about 2 minutes, until the stuck-pump guard; for the
+    whole confirmation time (about 16 minutes with the defaults) if the pot was dry and a watering started
+    first; and for good with the guard switched off.
+  - **When the connection dropped during a pulse** the pump went on for the whole soak time (15 minutes with
+    the defaults), even if the strip was back within seconds. Nothing can switch it off while the strip is out
+    of reach: after an hour you get a **problem** notification that the pump may still be on.
+  - Until a strip reports, Home Assistant shows the last state it knew. An "off" that may be out of date
+    (after a restart, or when the connection was lost right at the switch-on) is no longer taken for granted.
+  - A watering no longer starts while its pump is already on.
+- **Smart Irrigation: the stuck-pump guard now works all the time.** It was off duty while the automation
+  itself was busy: confirming that the pot is dry, waiting for the watering window, between pulses and
+  during the cool-down. A pump switched on by hand and forgotten could then run for 2 hours, or all night
+  until the window opened. Now it is switched off as at any other time: after the longest pulse plus the
+  guard's margin.
+  - If you water by hand for longer than that, raise the **Stuck-pump guard — margin** (0 = guard off).
+  - Its notification no longer says that the pump has been switched off when the pump does not confirm it.
+
+Normal waterings are the same as before. After the update, reload your automations once (**Developer tools
+→ YAML → Automations**, with no watering running) to be sure they use the new blueprint. A copy you edited
+yourself is left as it is.
+
 ## 4.6.0 — Bluetooth as a second connection
 
 ### Added

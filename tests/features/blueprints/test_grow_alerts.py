@@ -21,7 +21,7 @@ from unittest.mock import patch
 import pytest
 from homeassistant.components import automation
 from homeassistant.components.automation.helpers import async_get_blueprints
-from homeassistant.core import CoreState
+from homeassistant.core import CoreState, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.setup import async_setup_component
@@ -94,9 +94,9 @@ async def _setup(
     start = dt_util.utcnow()
     hass.bus.async_listen(
         "ga_alert",
-        lambda e: alerts.append(
+        callback(lambda e: alerts.append(                # in the event loop, not in a thread
             (round((dt_util.utcnow() - start).total_seconds() / 60, 1), e.data["t"], e.data["m"])
-        ),
+        )),
     )
     assert await async_setup_component(hass, "persistent_notification", {})
     inp = {**(BASE if base else {}), **({"extra_actions": EXTRA} if extra else {}), **inputs}

@@ -17,9 +17,11 @@ blueprint:
     "no response" stop (tank empty, ring or drip line blocked, probe outside the
     wet zone), a cool-down after a stop, no watering on an unavailable / stale /
     out-of-range probe (checked again right before the first pulse), a guard
-    that switches the pump off if it is ever left running (e.g. the automation
-    was reloaded mid-pulse), and every pump forced OFF when Home Assistant
-    starts.
+    that switches the pump off if it is ever left running (e.g. switched on by
+    hand and forgotten, or the automation was reloaded mid-pulse), and every
+    pump forced OFF when Home Assistant starts. A switch-off that gets lost (the
+    strip is still connecting after a restart, or its connection drops
+    mid-pulse) is repeated until the pump reports that it is off.
     One automation per pot; pick your pot's probe (e.g.
     sensor.sf_<panel>_soil1_moisture) and its pump (e.g. an outlet of the
     Spider Farmer power strip, switch.sf_<strip>_outlet_2).
@@ -326,10 +328,10 @@ blueprint:
           name: Stuck-pump guard — margin
           description: >
             If the pump is found ON for longer than the longest pulse (or the fixed
-            run time) plus this margin while no watering is running — e.g. the
-            automation was reloaded or edited mid-pulse, or the pump was switched on
-            by hand and forgotten — it is switched off and a problem is notified.
-            Checked every minute. 0 = guard off.
+            run time) plus this margin — e.g. the automation was reloaded or edited
+            mid-pulse, or the pump was switched on by hand and forgotten — it is
+            switched off and a problem is notified. Checked every minute, also while
+            a watering runs, waits or cools down. 0 = guard off.
           default: { hours: 0, minutes: 1, seconds: 0 }
           selector:
             duration: {}
@@ -378,8 +380,10 @@ blueprint:
             action: {}
 
 # One run = one watering (confirmation → wait for the window → pulses → stop).
-# Triggers while a run is busy are ignored: the run already handles it.
-mode: single
+# Triggers while a run is busy are ignored: the run already handles it. The second run is only for
+# the stuck-pump guard, so that it also works in the meantime.
+mode: parallel
+max: 2
 max_exceeded: silent
 
 triggers:
@@ -394,9 +398,9 @@ triggers:
   - trigger: homeassistant
     id: ha_start
     event: start
-  # Stuck-pump guard: a pump left ON outside a watering (a run cancelled mid-pulse by a
-  # reload / edit of the automation, or switched on by hand). While a watering runs,
-  # `mode: single` drops this trigger, so it never cuts a pulse of its own.
+  # Stuck-pump guard: a pump left ON (a run cancelled mid-pulse by a reload / edit of the
+  # automation, or switched on by hand and forgotten). It never cuts a pulse: it only acts on a
+  # pump that has been ON for longer than the longest one.
   - trigger: time_pattern
     id: guard
     minutes: /1
@@ -471,6 +475,8 @@ variables:
   guard_margin_secs: "{{ duration_secs[9] }}"
   # The longest pulse (used by the stuck-pump guard).
   longest_pulse: "{{ (pulse_seconds | float(15)) * ([long_factor | float(1), 1] | max if (long_first_pulses | int(0)) > 0 else 1) }}"
+  # What "Until it says off" below switches off: this pot's pump.
+  must_be_off: "{{ [pump] }}"
   # Longest time this automation itself keeps the pump ON in one go.
   pump_max_on: "{{ (run_secs | float(0)) if water_mode == 'fixed' else (longest_pulse | float(15)) }}"
   pump_stuck: >-
@@ -488,14 +494,23 @@ variables:
 # the window is always open. (Spider Farmer controllers run Time Slot schedules across
 # midnight.)
 conditions:
-  - alias: Probe dry right now (or HA is starting, or the stuck-pump guard has work)
+  # One watering at a time, and never on a pump that is already ON: the guard, or whoever
+  # switched it on, switches it off first; the 5-minute check then starts the watering.
+  - alias: Not busy, probe dry right now and pump off (or HA is starting, or the stuck-pump guard has work)
     condition: template
     value_template: >-
       {%- set v = states(probe) | float(none) -%}
       {%- if trigger.id == 'guard' -%}{{ pump_stuck }}
-      {%- else -%}{{ trigger.id == 'ha_start' or (v is not none and v < (start_below | float(0))) }}{%- endif -%}
+      {%- else -%}{{ this.attributes.current | int(0) == 0
+                     and (trigger.id == 'ha_start' or (v is not none and v < (start_below | float(0))
+                          and not ((guard_margin_secs | int(0)) > 0 and is_state(pump, 'on')))) }}{%- endif -%}
 
 actions:
+  - alias: One watering at a time ("Run actions" by hand skips the condition above)
+    if: "{{ trigger.id != 'guard' and state_attr(this.entity_id, 'current') | int(1) > 1 }}"
+    then:
+      - stop: Another run is busy
+
   - alias: Home Assistant start — every pump OFF (a pump can't be left running by a restart)
     if: "{{ trigger.id == 'ha_start' }}"
     then:
@@ -503,23 +518,60 @@ actions:
         continue_on_error: true
         target:
           entity_id: "{{ [pump] + ([recirc] if has_recirc else []) }}"
+      # The strip is not connected yet: that switch-off is refused, and for 2 minutes Home Assistant
+      # shows the state it remembers. An "off" can still turn out to be an "on".
+      # The recirculation is watched too if it is on the pump's own strip. Another one may be out of
+      # reach for good, or already be running for another pot when this pump comes back.
+      - variables:
+          must_be_off: "{{ [pump] + ([recirc] if has_recirc and device_id(recirc) == device_id(pump) else []) }}"
+      - wait_template: "{{ must_be_off | reject('is_state', 'off') | list | count > 0 }}"
+        timeout: { minutes: 2, seconds: 30 }
+        continue_on_timeout: true
+      - &until_off
+        alias: Until it says off — repeat the switch-off (every 2 s; an unreachable pump is waited for)
+        repeat:
+          while: >-
+            {{ must_be_off | reject('is_state', 'off') | list | count > 0
+               and repeat.index <= 450 and (repeat.first or wait.completed) }}
+          sequence:
+            - delay: { seconds: 2 }
+            # A pump that comes back shows the state Home Assistant remembers until its strip
+            # reports: an "off" counts once it has lasted 15 s.
+            - variables:
+                gone: "{{ must_be_off | reject('has_value') | list | count > 0 }}"
+            - wait_template: >-
+                {%- set on = must_be_off | reject('is_state', 'off') | list -%}
+                {{ on | select('has_value') | list | count > 0 or (on | count == 0 and (not gone
+                   or now() - expand(must_be_off) | map(attribute='last_changed') | max > timedelta(seconds=15))) }}
+              timeout: { hours: 1 }
+              continue_on_timeout: true
+            - action: homeassistant.turn_off
+              continue_on_error: true
+              target:
+                entity_id: "{{ must_be_off }}"
       - stop: Pumps off after start
 
-  - alias: Stuck-pump guard — the pump was left ON outside a watering
+  - alias: Stuck-pump guard — the pump has been ON for longer than any pulse
     if: "{{ trigger.id == 'guard' }}"
     then:
       - variables:
-          irr_event: problem
-          irr_title: "{{ pot_name }} — pump switched off"
-          irr_message: >-
-            {{ pot_name }}: the pump {{ state_attr(pump, 'friendly_name') or pump }} was ON for
-            {{ ((as_timestamp(now()) - as_timestamp(states[pump].last_changed)) / 60) | round(1) }} min
-            with no watering running (automation reloaded mid-pulse, or switched on by hand?).
-            It has been switched off.
+          on_min: "{{ ((as_timestamp(now()) - as_timestamp(states[pump].last_changed)) / 60) | round(1) }}"
       - action: homeassistant.turn_off
         continue_on_error: true
         target:
           entity_id: "{{ pump }}"
+      # Not longer than this: the next minute tries again.
+      - wait_template: "{{ is_state(pump, 'off') }}"
+        timeout: { seconds: 30 }
+        continue_on_timeout: true
+      - variables:
+          irr_event: problem
+          irr_title: "{{ pot_name }} — {{ 'pump switched off' if wait.completed else 'the pump may still be ON' }}"
+          irr_message: >-
+            {{ pot_name }}: the pump {{ state_attr(pump, 'friendly_name') or pump }} was ON for {{ on_min }} min,
+            longer than any pulse (switched on by hand, or the automation was reloaded mid-pulse?).
+            {{ 'It has been switched off.' if wait.completed
+               else 'It does not say that it is off: check it and its power strip.' }}
       - &notify
         alias: Notify
         if: "{{ irr_event in notify_on }}"
@@ -755,17 +807,41 @@ actions:
           target:
             entity_id: "{{ pump }}"
         - delay: { seconds: "{{ this_pulse }}" }
+        - variables:
+            said_on: "{{ is_state(pump, 'on') }}"
         - action: homeassistant.turn_off
+          continue_on_error: true
           target:
             entity_id: "{{ pump }}"
-        - alias: Make sure the pump is really off
+        - alias: It never said it was on — wait and see (a connection lost right then takes up to a minute to show)
+          if: "{{ not said_on and is_state(pump, 'off') }}"
+          then:
+            - wait_template: "{{ not is_state(pump, 'off') }}"
+              timeout: { minutes: 1 }
+              continue_on_timeout: true
+        - *until_off
+        - alias: Still not off (out of reach for an hour?) — say so, go on until it is, and end this watering
           if: "{{ not is_state(pump, 'off') }}"
           then:
-            - delay: { seconds: 2 }
-            - action: homeassistant.turn_off
+            - variables:
+                irr_event: problem
+                irr_title: "{{ pot_name }} — the pump may still be ON"
+                irr_message: >-
+                  {{ pot_name }}: the pump {{ state_attr(pump, 'friendly_name') or pump }} does not say that it
+                  is off after a pulse (it reads "{{ states(pump) }}"), so it may still be ON. Check it and its
+                  power strip. The switch-off is repeated until it says so.
+            - *notify
+            - repeat:
+                sequence:
+                  - *until_off
+                until: "{{ is_state(pump, 'off') }}"
+            - &everything_off
+              alias: Everything off
+              action: homeassistant.turn_off
               continue_on_error: true
               target:
-                entity_id: "{{ pump }}"
+                entity_id: "{{ [pump] + ([recirc] if has_recirc else []) }}"
+            - stop: Pump off at last — if the pot is still dry, the next check starts a new watering
         - alias: Soak (the recirculation runs in its last part) — skipped in fixed mode
           if: "{{ water_mode != 'fixed' and has_recirc and recirc_each_secs | int(0) > 0 }}"
           then:
@@ -787,11 +863,7 @@ actions:
                  and (level is none or level < (start_level | float(0)) + 2) -%}
             {{ water_mode == 'fixed' or level is none or level >= (target | float(100)) or no_response or repeat.index >= (max_pulses | int(9)) }}
 
-  - alias: Everything off
-    action: homeassistant.turn_off
-    continue_on_error: true
-    target:
-      entity_id: "{{ [pump] + ([recirc] if has_recirc else []) }}"
+  - *everything_off
   - variables:
       end_level: "{{ states(probe) | float(none) }}"
       reached: "{{ water_mode == 'fixed' or (end_level is not none and end_level >= (target | float(100))) }}"

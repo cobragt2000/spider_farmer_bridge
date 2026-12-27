@@ -114,7 +114,8 @@ class GainOverride:
 class MetricTarget:
     """One metric to control, its live value, setpoint and learned model.
 
-    lo/hi are the soft band used only for the cross-effect pre-trigger check.
+    lo/hi are the soft band used only for the cross-effect pre-trigger check. ``unit`` is what the
+    notes show; the numbers here are °C when ``fahrenheit`` says that the notes are to be in °F.
     """
 
     metric: str
@@ -126,6 +127,16 @@ class MetricTarget:
     lo: float = float("-inf")
     hi: float = float("inf")
     ambient_value: float | None = None   # intake/ambient reading for this metric (vent coupling)
+    unit: str = ""
+    fahrenheit: bool = False
+
+    def shown(self, value: float) -> float:
+        """A value of this metric in the unit of the notes."""
+        return value * 1.8 + 32.0 if self.fahrenheit else value
+
+    def shown_diff(self, diff: float) -> float:
+        """A difference (or a rate) in the unit of the notes."""
+        return diff * 1.8 if self.fahrenheit else diff
 
 
 @dataclass(frozen=True)
@@ -317,7 +328,7 @@ def _candidates(
             g = _coupled_gain(t, d, overrides)
             if g == 0.0 or (g > 0) != (d.direction > 0):
                 notes.append(
-                    f"{t.metric}: {d.key} gain {g:+.4f} unusable for direction {d.direction:+d} "
+                    f"{t.metric}: {d.key} gain {t.shown_diff(g):+.4f} unusable for direction {d.direction:+d} "
                     f"(override to teach it)"
                 )
                 continue
@@ -425,7 +436,7 @@ def decide(
         if short > TEAM_DONE_FRAC * abs(bare) and all(
                 effective_output(d, d.out_max) <= claimed.get(d.key, 0.0) for d, _g in found):
             notes.append(f"{t.metric}: every usable device is at its limit; "
-                         f"{short * t.horizon_min:.1f} short after {t.horizon_min:g} min")
+                         f"{t.shown_diff(short * t.horizon_min):.1f}{t.unit} short after {t.horizon_min:g} min")
 
     def urgency(t: MetricTarget) -> float:
         return abs(t.setpoint - t.value) / max(t.deadband, 1e-9)
@@ -495,5 +506,6 @@ def _pretrigger_notes(
         if predicted < other.lo or predicted > other.hi:
             notes.append(
                 f"pre-trigger: {d.key} at {out:.0f}% is predicted to push {other.metric} "
-                f"to {predicted:.2f} (band {other.lo:g}..{other.hi:g})"
+                f"to {other.shown(predicted):.2f}{other.unit} "
+                f"(band {other.shown(other.lo):g}..{other.shown(other.hi):g})"
             )

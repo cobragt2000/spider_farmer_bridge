@@ -97,14 +97,40 @@ export class Targets {
     return plan.stages.find((s) => s.stageId === id) || plan.stages[0];
   }
 
-  /** Unit of the temperature target numbers is Fahrenheit. */
+  /** The temperature targets are in Fahrenheit: their own unit, else Home Assistant's. */
   tempIsF(): boolean {
-    const u = this.get(sfId("number", this.p, "env_temp_day"))?.attributes?.unit_of_measurement;
+    const u = this.get(sfId("number", this.p, "env_temp_day"))?.attributes?.unit_of_measurement
+      ?? this.ctx.hass?.config?.unit_system?.temperature;
     return u === "°F" || u === "℉";
   }
 
-  /** Active (day/night, plan-aware) target + dead zone of a tile suffix. */
+  /** Targets and alarm limits are in Home Assistant's unit, but a sensor can be given its own unit
+   * in its settings there. 1: that sensor shows °F and they are °C, -1: the other way, 0: the same. */
+  private otherUnit(suffix: string): number {
+    const u = this.get(sfId("sensor", this.p, suffix))?.attributes?.unit_of_measurement;
+    if (u !== "°C" && u !== "°F") return 0;
+    return Number(u === "°F") - Number(this.tempIsF());
+  }
+  /** A target or limit in the unit of the tile's sensor. */
+  private shown(suffix: string, v: number): number {
+    const o = this.otherUnit(suffix);
+    return o ? Math.round((o > 0 ? (v * 9) / 5 + 32 : ((v - 32) * 5) / 9) * 10) / 10 : v;
+  }
+  /** The tile's reading in the unit of the alarm limits. */
+  toLimitUnit(suffix: string, v: number): number {
+    const o = this.otherUnit(suffix);
+    return o ? (o > 0 ? ((v - 32) * 5) / 9 : (v * 9) / 5 + 32) : v;
+  }
+
+  /** Active (day/night, plan-aware) target + dead zone of a tile suffix, in its sensor's unit. */
   targetInfo(suffix: string): { target: number; dead: number } | null {
+    const t = this.targetRaw(suffix), o = t ? this.otherUnit(suffix) : 0;
+    if (!t || !o) return t;
+    return { target: this.shown(suffix, t.target), dead: Math.round((o > 0 ? (t.dead * 9) / 5 : (t.dead * 5) / 9) * 10) / 10 };
+  }
+
+  /** The same in the unit of the target numbers. */
+  private targetRaw(suffix: string): { target: number; dead: number } | null {
     const metric = PARAM_ENV_TARGET[suffix];
     if (!metric) return null;
     const p = this.p;
@@ -155,13 +181,13 @@ export class Targets {
   /** Air VPD's healthy range from the active (plan-aware) temp + humidity targets. */
   airVpdRange(): { lo: number; hi: number } | null {
     const p = this.p;
-    const t = this.targetInfo("temperature");
-    const h = this.targetInfo("humidity");
+    const t = this.targetRaw("temperature");
+    const h = this.targetRaw("humidity");
     if (!t || !h) {
       const s = this.cycleIsDay() !== false ? "day" : "night";
       return this.vpdRangeNums(sfId("number", p, `env_temp_${s}`), sfId("number", p, `env_humi_${s}`));
     }
-    const isC = this.get(sfId("number", p, "env_temp_day"))?.attributes?.unit_of_measurement === "°C";
+    const isC = !this.tempIsF();
     const toC = (v: number) => (isC ? v : ((v - 32) * 5) / 9);
     const tC = toC(t.target);
     const tdC = isC ? t.dead : (t.dead * 5) / 9;
@@ -190,14 +216,14 @@ export class Targets {
     return null;
   }
 
-  /** Enabled alarm min/max of a tile suffix, or null. */
+  /** Enabled alarm min/max of a tile suffix in its sensor's unit, or null. */
   alarmRange(suffix: string): { lo: number; hi: number } | null {
     const key = PARAM_ALARM[suffix];
     if (!key) return null;
     const m = this.alarmMetric(key);
     if (!m || !m.enabled) return null;
     const lo = Number(m.min), hi = Number(m.max);
-    return Number.isFinite(lo) && Number.isFinite(hi) && hi > lo ? { lo, hi } : null;
+    return Number.isFinite(lo) && Number.isFinite(hi) && hi > lo ? { lo: this.shown(suffix, lo), hi: this.shown(suffix, hi) } : null;
   }
 
   /** The band compared/shown, following the colour source (Leaf VPD always its own). */

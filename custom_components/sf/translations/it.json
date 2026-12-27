@@ -951,7 +951,7 @@
         },
         "settings": {
           "name": "Impostazioni",
-          "description": "I gruppi di soglie decodificati (climate, substrate, other). Ogni misura è una mappatura con key, enabled (0/1) e max/min (temperature in °F)."
+          "description": "I gruppi di soglie decodificati (climate, substrate, other). Ogni misura è una mappatura con key, enabled (0/1) e max/min (temperature nell'unità di Home Assistant)."
         }
       }
     },
@@ -1140,7 +1140,7 @@
         },
         "overlay_labels": {
           "name": "Etichette in sovrimpressione",
-          "description": "Disattivato mostra solo i valori (ad es. 72°F) senza le etichette Temp./UR."
+          "description": "Disattivato mostra solo i valori senza le etichette Temp./UR."
         },
         "overlay_font": {
           "name": "Dimensione del testo in sovrimpressione",

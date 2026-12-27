@@ -739,7 +739,7 @@ const table: Record<string, string> = {
   "Read env from": "Lire le climat depuis",
   "Text size": "Taille du texte",
   "All together": "Tout ensemble",
-  "Off: show just the values (e.g. 72°F) without the Temp/RH labels": "Désactivé : afficher seulement les valeurs (par ex. 22 °C) sans les libellés Temp./HR",
+  "Off: show just the values without the Temp/RH labels": "Désactivé : afficher seulement les valeurs sans les libellés Temp./HR",
   "Show labels": "Afficher les libellés",
   "Layout": "Disposition",
   "Vertical": "Vertical",

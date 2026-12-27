@@ -951,7 +951,7 @@
         },
         "settings": {
           "name": "Settings",
-          "description": "The decoded threshold groups (climate, substrate, other). Each metric is a mapping with key, enabled (0/1), and max/min (temps in °F)."
+          "description": "The decoded threshold groups (climate, substrate, other). Each metric is a mapping with key, enabled (0/1), and max/min (temperatures in Home Assistant's unit)."
         }
       }
     },
@@ -1140,7 +1140,7 @@
         },
         "overlay_labels": {
           "name": "Overlay labels",
-          "description": "Off shows just values (e.g. 72°F) without the Temp/RH labels."
+          "description": "Off shows just the values, without the Temp/RH labels."
         },
         "overlay_font": {
           "name": "Overlay text size",

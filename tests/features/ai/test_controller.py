@@ -93,6 +93,21 @@ def test_clamp_note_when_target_unreachable():
     assert any("not reachable" in n for n in plan.notes)
 
 
+@pytest.mark.parametrize(("show", "at", "short"), [
+    ("\u00b0F", "70.3\u00b0F", 1.8), ("\u00b0C", "21.3\u00b0C", 1.0), (None, "21.3\u00b0C", 1.0)])
+def test_notes_follow_the_unit_of_home_assistant(show, at, short):
+    """The plan is made in \u00b0C; its notes said "20.5C" and "1.0 short" to a \u00b0F user as well."""
+    devs = devices_from_roles({"hum": "humidifier", "heater": "heater"})
+    # The humidity is solved at the edge of the dead zone (21.8 - 0.5);
+    # the heater gives 0.0002 x 100 x 15 min = 0.3 of the 1.3 degrees that are missing
+    plan = plan_panel(models=_models(temp_gain=0.0002), temp_display=20.5, rh_pct=50.0, temp_unit="\u00b0C",
+                      devices=devs, config=_cfg(rh_max=45.0, temp_target_c=21.8), show_unit=show)
+    notes = [*plan.notes, *plan.decision.notes]
+    assert any(f"not reachable at {at}; " in n for n in notes), notes
+    unit = at[-2:]
+    assert any(f"{short:.1f}{unit} short after 15 min" in n for n in notes), notes
+
+
 def test_temperature_loop_commands_heater():
     devs = devices_from_roles({"hum": "humidifier", "heater": "heater"})
     plan = plan_panel(models=_models(temp_gain=0.05), temp_display=26.0, rh_pct=61.0,

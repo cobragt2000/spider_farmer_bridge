@@ -438,6 +438,8 @@ If you'd rather import it by hand, use **Blueprints → Import blueprint** and p
 https://github.com/cobragt2000/spider_farmer_bridge/blob/main/custom_components/sf/blueprints/grow_alerts.yaml
 ```
 
+An imported copy (in `config/blueprints/automation/cobragt2000/`) is kept up to date too, unless you edit it.
+
 Then **Create automation → Use blueprint → Spider Farmer - Grow Alerts**, pick the sensors
 for the checks you want (all optional), set the thresholds, and choose how to be notified.
 Create one automation per tent if you run several.
@@ -489,6 +491,8 @@ import it by hand with **Blueprints → Import blueprint** and:
 ```
 https://github.com/cobragt2000/spider_farmer_bridge/blob/main/custom_components/sf/blueprints/smart_irrigation.yaml
 ```
+
+An imported copy is kept up to date too, unless you edit it.
 
 Then **Create automation → Use blueprint → Spider Farmer - Smart Irrigation**, pick the pot's
 probe (e.g. `sensor.sf_<panel>_soil1_moisture`) and its pump (an outlet of the Spider Farmer

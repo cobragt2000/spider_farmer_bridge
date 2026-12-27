@@ -14,7 +14,7 @@ from homeassistant.helpers import entity_registry as er
 
 from ..const import CONF_COMPONENTS, CONF_DEVICE_SLOTS, DOMAIN
 from .descriptions import TOGGLEABLE_BLOCKS
-from .entities import device_mac
+from .entities import device_mac, find_device
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -142,15 +142,15 @@ def migrate_device(hass: HomeAssistant, entry: ConfigEntry, old_device_id: str,
                                       prefix_new)
     # The Environment targets live on the sub-device ggs_<mac>_env (the original code left
     # them, with their history, on an orphaned sub-device under the old MAC).
-    old_env = dev_reg.async_get_device(identifiers={(DOMAIN, f"ggs_{old_mac}_env")})
+    old_env = find_device(dev_reg, f"ggs_{old_mac}_env", entry.entry_id)
     if old_env is not None:
-        new_env = dev_reg.async_get_device(identifiers={(DOMAIN, f"ggs_{new_mac}_env")})
+        new_env = find_device(dev_reg, f"ggs_{new_mac}_env", entry.entry_id)
         if new_env is None:
             new_env = dev_reg.async_get_or_create(
                 config_entry_id=entry.entry_id, identifiers={(DOMAIN, f"ggs_{new_mac}_env")},
                 manufacturer=old_env.manufacturer, model=old_env.model,
-                name=f"{new_dev.name or new_mac} Environment",
-                via_device=(DOMAIN, f"ggs_{new_mac}"))
+                name=f"{new_dev.name or new_mac} Environment")
+            dev_reg.async_update_device(new_env.id, via_device_id=new_device_id)
         moved, env_errors = _move_entities(ent_reg, old_env.id, new_env.id, prefix_old,
                                            prefix_new)
         migrated += moved

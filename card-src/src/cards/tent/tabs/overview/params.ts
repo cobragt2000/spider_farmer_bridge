@@ -99,7 +99,7 @@ function ppfdPlanTargetSub(ctx: TentContext): unknown {
 function tileHighlight(ctx: TentContext, suffix: string, v: number): Highlight | null {
   const tg = ctx.targets;
   const src = ctx.options.get("colorSource");
-  const alarmOor = src !== "targets" ? tg.outOfRange(PARAM_ALARM[suffix], v) : null;
+  const alarmOor = src !== "targets" ? tg.outOfRange(PARAM_ALARM[suffix], tg.toLimitUnit(suffix, v)) : null;
   const useTarget = src !== "alarms" || suffix === "leaf_vpd";
   const targetOor = useTarget ? tg.targetOutOfRange(suffix, v) : null;
   return tg.colorForOor(alarmOor ?? targetOor);

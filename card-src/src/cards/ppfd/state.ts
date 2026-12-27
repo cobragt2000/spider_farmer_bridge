@@ -18,6 +18,13 @@ import {
   type Placement, type PosList, type PpfdCalRef, type PlantPos,
 } from "./model";
 
+const IN_PER: Record<string, number> = { mm: 1 / 25.4, cm: 1 / 2.54, m: 100 / 2.54, ft: 12 };
+/** A length in the entity's own unit as inches, to 2 decimals; without a known unit it is inches. */
+export function toInches(v: number, unit: unknown): number {
+  const k = IN_PER[String(unit ?? "").trim()];
+  return k ? Math.round(v * k * 100) / 100 : v;
+}
+
 export interface PpfdState {
   /** Tent width / length / height in metres. */
   tW: number; tL: number; tH: number;
@@ -298,7 +305,7 @@ export class PpfdSettings {
       const st = get(e.height_inches);
       if (st) {
         const v = parseFloat(st.state);
-        if (!isNaN(v)) { const nh = Math.max(8, v); if (nh !== s.hin) { s.hin = nh; chg = true; } }
+        if (!isNaN(v)) { const nh = Math.max(8, toInches(v, st.attributes?.unit_of_measurement)); if (nh !== s.hin) { s.hin = nh; chg = true; } }
       }
     }
     if (this.auto && this.brightSrc) {

@@ -3,7 +3,7 @@
 All notable changes to the Spider Farmer Bridge integration.
 Each section below is ready to paste into the matching GitHub release.
 
-## Unreleased
+## 4.6.1 — Safer watering, and units that follow Home Assistant
 
 ### Fixed
 - **Smart Irrigation: a pump could stay on when its switch-off got lost.** The blueprint now repeats the
@@ -26,10 +26,27 @@ Each section below is ready to paste into the matching GitHub release.
   guard's margin.
   - If you water by hand for longer than that, raise the **Stuck-pump guard — margin** (0 = guard off).
   - Its notification no longer says that the pump has been switched off when the pump does not confirm it.
+  - **After the update, reload your automations once** (**Developer tools → YAML → Automations**, with no
+    watering running) to be sure they use the new blueprint. A copy you edited yourself is left as it is.
+    Normal waterings are the same as before.
+- **Blueprints you imported by hand get updates too.** An import has its own folder, which the integration never
+  looked at, and Home Assistant rewrites the file, so it looked like an edited one. Both blueprints now
+  follow each release wherever they are, this pump fix included. A copy you really edited is still never touched.
+- **Temperatures follow Home Assistant's unit everywhere.**
+  - **Climate AI, Live state:** the text below the suggestions said "not reachable at 20.5C" and "1.0 short"
+    (also °C, without saying so) to °F users as well.
+  - **Changing Home Assistant's unit system** now takes effect at once. Until a restart, the integration kept
+    the old unit while the cards already used the new one, so a target set in between was read in the wrong unit.
+  - **A temperature sensor with its own unit** (set in its settings in Home Assistant): the Overview tile
+    compared it with targets and alarm limits in the other unit, and the leaf calibration mixed the two.
+  - **Planting plan without environment targets:** it showed °C in a °F Home Assistant.
+  - **PPFD card:** a height entity in cm, mm, m or ft was read as inches.
+  - Dashboard card **1.4.1**.
 
-Normal waterings are the same as before. After the update, reload your automations once (**Developer tools
-→ YAML → Automations**, with no watering running) to be sure they use the new blueprint. A copy you edited
-yourself is left as it is.
+### Changed
+- **Ready for Home Assistant 2027.** Tested with the development version of Home Assistant 2027.1. Three calls
+  that Home Assistant removes between August 2027 and February 2028 are replaced: two behind **Migrate
+  device**, one behind the lights' brightness. Nothing changes for you.
 
 ## 4.6.0 — Bluetooth as a second connection
 

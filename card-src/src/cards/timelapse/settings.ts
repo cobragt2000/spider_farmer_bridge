@@ -232,7 +232,7 @@ export class TlSettings {
         <div class="tl-checks">
           <label class="tl-check"><input type="checkbox" .checked=${grouped}
             @change=${(e: Event) => set({ overlay_grouped: checked(e) })} />${loc("All together")}</label>
-          <label class="tl-check" title=${loc("Off: show just the values (e.g. 72°F) without the Temp/RH labels")}>
+          <label class="tl-check" title=${loc("Off: show just the values without the Temp/RH labels")}>
             <input type="checkbox" .checked=${c.overlay_labels !== false}
               @change=${(e: Event) => set({ overlay_labels: checked(e) })} />${loc("Show labels")}</label>
           ${grouped ? html`<span class="tl-inline"><span>${loc("Layout")}</span>

@@ -16,7 +16,7 @@ import shutil
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import EVENT_HOMEASSISTANT_STARTED
+from homeassistant.const import EVENT_CORE_CONFIG_UPDATE, EVENT_HOMEASSISTANT_STARTED
 from homeassistant.core import CoreState, Event, HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
@@ -41,7 +41,7 @@ from .const import (
     PLATFORMS,
     STARTUP_GRACE_SEC,
 )
-from .core.api import TimeZoneSpec
+from .core.api import TempUnit, TimeZoneSpec
 from .core.devices import system
 from .core.hub import Hub
 from .core.transport import tls
@@ -183,6 +183,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: SfConfigEntry) -> bool:
         await _abort_setup(hass, rt)
         raise
     entry.async_on_unload(entry.add_update_listener(async_options_updated))
+
+    @callback
+    def _unit_changed(_event: Event) -> None:
+        """Home Assistant was switched between °C and °F: the cards follow at once, so the number
+        limits, targets and the conversion of commands must too."""
+        if TempUnit.parse(hass.config.units.temperature_unit) is not rt.unit:
+            hass.config_entries.async_schedule_reload(entry.entry_id)
+
+    entry.async_on_unload(hass.bus.async_listen(EVENT_CORE_CONFIG_UPDATE, _unit_changed))
     return True
 
 

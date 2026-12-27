@@ -951,7 +951,7 @@
         },
         "settings": {
           "name": "Einstellungen",
-          "description": "Die entschlüsselten Grenzwert-Gruppen (climate, substrate, other). Jeder Messwert ist eine Zuordnung mit key, enabled (0/1) und max/min (Temperaturen in °F)."
+          "description": "Die entschlüsselten Grenzwert-Gruppen (climate, substrate, other). Jeder Messwert ist eine Zuordnung mit key, enabled (0/1) und max/min (Temperaturen in der Einheit von Home Assistant)."
         }
       }
     },
@@ -1140,7 +1140,7 @@
         },
         "overlay_labels": {
           "name": "Beschriftung der Einblendung",
-          "description": "Aus zeigt nur die Werte (z. B. 72°F) ohne die Beschriftungen Temp/RH."
+          "description": "Aus zeigt nur die Werte ohne die Beschriftungen Temp/RH."
         },
         "overlay_font": {
           "name": "Textgröße der Einblendung",

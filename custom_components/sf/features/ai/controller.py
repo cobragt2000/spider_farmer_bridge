@@ -213,13 +213,16 @@ def plan_panel(
     ambient: Mapping[str, float] | None = None,
     follow: Follow | None = None,
     outputs: Mapping[str, float | None] | None = None,
+    show_unit: Any = None,
 ) -> PanelPlan:
     """Resolve the VPD target to setpoints and decide the (shadow) commands for one panel.
 
     ``follow`` carries the panel's own settings: temperature target and dead zone, humidity range
     and leaf offset. A temperature target or leaf offset typed on the card wins over it; without
     either the present temperature is held and the leaf counts as air. The humidity bounds of the
-    card are used only when the panel has no humidity target."""
+    card are used only when the panel has no humidity target.
+
+    ``show_unit``: the temperature unit of the notes (default: ``temp_unit``)."""
     follow = follow or Follow()
     hum = follow.humidity
     if hum is not None:
@@ -255,10 +258,14 @@ def plan_panel(
     measured = vpd.vpd_kpa(air_c, float(rh_pct), leaf)
     amb = ambient or {}
 
+    in_f = _is_fahrenheit(temp_unit)
+    show_f = _is_fahrenheit(show_unit if show_unit is not None else temp_unit)
+    deg = "°F" if show_f else "°C"
     notes: list[str] = []
     if sp.clamped:
         notes.append(
-            f"VPD {config.target_vpd_kpa:g} kPa not reachable at {solve_c:.1f}C; "
+            f"VPD {config.target_vpd_kpa:g} kPa not reachable at "
+            f"{vpd.f_from_c(solve_c) if show_f else solve_c:.1f}{deg}; "
             f"best {sp.achievable_vpd_kpa:.2f} at RH {sp.rh_pct:.0f}%"
         )
 
@@ -275,6 +282,7 @@ def plan_panel(
                 lo=rh_min,
                 hi=rh_max,
                 ambient_value=amb.get("humidity"),
+                unit="%",
             )
         )
     if "temperature" in models:
@@ -288,6 +296,9 @@ def plan_panel(
                 deadband=dead_c * (1.8 if _is_fahrenheit(temp_unit) else 1.0),
                 horizon_min=HORIZON_MIN,
                 ambient_value=amb.get("temperature"),
+                # a caller that already works in °F needs no conversion
+                unit=deg if show_f or not in_f else "°F",
+                fahrenheit=show_f and not in_f,
             )
         )
 

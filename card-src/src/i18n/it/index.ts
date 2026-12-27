@@ -803,7 +803,7 @@ const table: Record<string, string> = {
   "Read env from": "Leggi i dati ambientali da",
   "Text size": "Dimensione testo",
   "All together": "Tutti insieme",
-  "Off: show just the values (e.g. 72°F) without the Temp/RH labels": "Disattivato: mostra solo i valori (ad es. 22 °C) senza le etichette Temp./UR",
+  "Off: show just the values without the Temp/RH labels": "Disattivato: mostra solo i valori senza le etichette Temp./UR",
   "Show labels": "Mostra etichette",
   "Layout": "Disposizione",
   "Vertical": "Verticale",

@@ -951,7 +951,7 @@
         },
         "settings": {
           "name": "Ustawienia",
-          "description": "Zdekodowane grupy progów (climate, substrate, other). Każda wielkość to mapowanie z kluczami key, enabled (0/1) i max/min (temperatury w °F)."
+          "description": "Zdekodowane grupy progów (climate, substrate, other). Każda wielkość to mapowanie z kluczami key, enabled (0/1) i max/min (temperatury w jednostce Home Assistant)."
         }
       }
     },
@@ -1140,7 +1140,7 @@
         },
         "overlay_labels": {
           "name": "Etykiety nakładki",
-          "description": "Wyłączone pokazuje tylko wartości (np. 72°F) bez etykiet Temp/RH."
+          "description": "Wyłączone pokazuje tylko wartości bez etykiet Temp/RH."
         },
         "overlay_font": {
           "name": "Rozmiar tekstu nakładki",

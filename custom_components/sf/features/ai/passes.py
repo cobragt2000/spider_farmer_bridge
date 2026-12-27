@@ -525,6 +525,7 @@ class Learner:
                 ambient=ambient,
                 follow=self.view.follow(panel),
                 outputs={k: snap.get(k) for k in specs},
+                show_unit=disp_unit,
             )
             self._control[panel] = plan
             res["control"] = Ctrl.plan_summary(plan, config)   # rides ai_confidence for the card

@@ -15,6 +15,9 @@ Changed ("Grow Alerts installer"):
 
 - Every version the original code ever shipped is recognised (``shipped.py``), so an unedited copy from
   3.20.52 or later is still updated when ``.installed.json`` is lost (the original code knew only 3.20.49-3.20.51).
+- A copy that Home Assistant itself rewrote (imported by hand, or saved over its websocket) is not taken for an
+  edited one: ``fingerprint.py`` compares what the blueprint says. Hand-imported copies live in their own folder,
+  ``blueprints/automation/cobragt2000/``; those that exist there are updated too, never created.
 - Opt-out: a file named ``grow_alerts.yaml.disabled`` next to the blueprint (for example the
   blueprint itself, renamed) stops the installer from writing or updating ``grow_alerts.yaml``. The original code reinstalled a deleted blueprint on every start, with no way to stop it. Deleting the file
   still means "give me the bundled one again" log message says.
@@ -34,7 +37,8 @@ import stat
 import tempfile
 from typing import Any, Final
 
-from .shipped import SHIPPED_IRRIGATION_SHA256, SHIPPED_SHA256
+from .fingerprint import fingerprint
+from .shipped import FINGERPRINTS, SHIPPED_IRRIGATION_SHA256, SHIPPED_SHA256
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -48,6 +52,7 @@ BLUEPRINTS: Final = (
 KNOWN_BY_SOURCE: Final = {
     "smart_irrigation.yaml": SHIPPED_IRRIGATION_SHA256,
 }
+IMPORT_FOLDER: Final = "cobragt2000"    # where Home Assistant puts a blueprint imported from our repository
 RECORD_NAME: Final = ".installed.json"
 OPT_OUT_SUFFIX: Final = ".disabled"
 
@@ -62,15 +67,35 @@ def install_bundled_blueprints(integration_dir: str, config_dir: str,
     """
     notes: list[str] = []
     for src_name, dst_parts in BLUEPRINTS:
-        try:
-            note = _install_one(integration_dir, config_dir, src_name, dst_parts,
-                                KNOWN_BY_SOURCE.get(src_name, known))
-        except Exception:  # best effort, never break setup
-            _LOGGER.debug("blueprint install failed for %s", src_name, exc_info=True)
-            continue
-        if note:
-            notes.append(note)
+        for step in (_install_one, _update_imported):
+            try:
+                note = step(integration_dir, config_dir, src_name, dst_parts,
+                            KNOWN_BY_SOURCE.get(src_name, known))
+            except Exception:  # best effort, never break setup
+                _LOGGER.debug("blueprint install failed for %s", src_name, exc_info=True)
+                continue
+            if note:
+                notes.append(note)
     return notes
+
+
+def _only_rewritten(src_name: str, text: str) -> bool:
+    """One of our versions, rewritten by Home Assistant but not edited."""
+    return fingerprint(text) in FINGERPRINTS.get(src_name, frozenset())
+
+
+def _update_imported(integration_dir: str, config_dir: str, src_name: str,
+                     dst_parts: tuple[str, ...], known: frozenset[str]) -> str | None:
+    """Update a copy the user imported by hand, unless it was edited."""
+    rel = os.path.join("blueprints", dst_parts[0], IMPORT_FOLDER, dst_parts[-1])
+    dst = os.path.join(config_dir, rel)
+    if not os.path.isfile(dst) or os.path.exists(dst + OPT_OUT_SUFFIX):
+        return None
+    content, existing = _read(os.path.join(integration_dir, "blueprints", src_name)), _read(dst)
+    if existing == content or not (sha256(existing) in known or _only_rewritten(src_name, existing)):
+        return None
+    _atomic_write(dst, content)
+    return f"updated {rel}"
 
 
 def _install_one(integration_dir: str, config_dir: str, src_name: str,
@@ -109,7 +134,8 @@ def _install_one(integration_dir: str, config_dir: str, src_name: str,
                 record[name] = {"sha256": shipped}
                 _save_record(record_path, record)
             return None
-        if current != entry.get("sha256") and current not in known:
+        if (current != entry.get("sha256") and current not in known
+                and not _only_rewritten(src_name, existing)):
             # Edited since we wrote it (or never ours): leave it alone and say so once per
             # bundled version.
             if entry.get("sha256") != shipped and entry.get("kept_for") != shipped:

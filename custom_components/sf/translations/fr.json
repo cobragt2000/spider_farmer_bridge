@@ -951,7 +951,7 @@
         },
         "settings": {
           "name": "Réglages",
-          "description": "Les groupes de seuils décodés (climate, substrate, other). Chaque mesure est un dictionnaire avec key, enabled (0/1) et max/min (températures en °F)."
+          "description": "Les groupes de seuils décodés (climate, substrate, other). Chaque mesure est un dictionnaire avec key, enabled (0/1) et max/min (températures dans l'unité de Home Assistant)."
         }
       }
     },
@@ -1140,7 +1140,7 @@
         },
         "overlay_labels": {
           "name": "Libellés de l'incrustation",
-          "description": "Désactivé : affiche uniquement les valeurs (par ex. 22 °C) sans les libellés Temp./HR."
+          "description": "Désactivé : affiche uniquement les valeurs sans les libellés Temp./HR."
         },
         "overlay_font": {
           "name": "Taille du texte incrusté",

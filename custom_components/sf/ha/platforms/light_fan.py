@@ -8,11 +8,12 @@ from collections.abc import Sequence
 from typing import Any
 
 from homeassistant.components.fan import FanEntity, FanEntityFeature
-from homeassistant.components.light import ATTR_BRIGHTNESS, ColorMode, LightEntity
+from homeassistant.components.light import ColorMode, LightEntity
 from homeassistant.core import State, callback
 
 from ..entity import SfEntity, on_off
 
+ATTR_BRIGHTNESS = "brightness"      # Home Assistant's own constant goes away in 2028.2
 _BLOWER_MIN_PCT = 25
 _FAN_GEARS = 10
 

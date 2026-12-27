@@ -20,6 +20,13 @@ export const offsetValue = (v: number): string => String(Math.round(v * 10) / 10
 /** "+1.2" / "-0.4". */
 const sign = (v: number): string => (v >= 0 ? "+" : "") + v.toFixed(1);
 
+/** The air temperature in the offset's unit (the sensor can be set to another one in HA). */
+export function inUnit(v: number, from: unknown, to: unknown): number {
+  if (from === "°C" && to === "°F") return (v * 9) / 5 + 32;
+  if (from === "°F" && to === "°C") return ((v - 32) * 5) / 9;
+  return v;
+}
+
 export class LeafCalibrator {
   /** The 5 measured leaf temperatures (seeded with the live air temperature). */
   spots: number[] = [];
@@ -44,7 +51,7 @@ export class LeafCalibrator {
     if (!off) return nothing; // panel has no air temp/humidity
     const unit = off.attributes.unit_of_measurement || "°";
     const temp = ctx.r.get(ids.temperature(p));
-    const air = temp && Number.isFinite(+temp.state) ? +temp.state : null;
+    const air = temp && Number.isFinite(+temp.state) ? inUnit(+temp.state, temp.attributes.unit_of_measurement, unit) : null;
     if (this.spots.length !== 5) {
       const seed = air ?? 0;
       this.spots = Array<number>(5).fill(Math.round(seed * 10) / 10);

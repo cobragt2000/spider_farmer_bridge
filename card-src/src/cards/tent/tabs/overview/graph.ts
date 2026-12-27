@@ -224,7 +224,7 @@ export class Graphs {
     const f = (n: number) => n.toFixed(sc.dec);
     const oor = plain ? null
       : suffix === "leaf_vpd" || o.get("colorSource") !== "alarms"
-        ? tg.targetOutOfRange(suffix, last) : tg.outOfRange(PARAM_ALARM[suffix], last);
+        ? tg.targetOutOfRange(suffix, last) : tg.outOfRange(PARAM_ALARM[suffix], tg.toLimitUnit(suffix, last));
     const colHi = o.get("colHi"), colLo = o.get("colLo"), colWarn = o.get("colWarn"), colIn = o.get("colIn");
     const nowCol = oor === "above" ? colHi : oor === "below" ? colLo
       : oor === "near" ? colWarn : "var(--primary-text-color)";

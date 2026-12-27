@@ -42,6 +42,14 @@ _MAC_OPTION_MAPS = (CONF_DEVICE_SLOTS, CONF_COMPONENTS, CONF_STRIP_SENSORS, CONF
                     CONF_OUTLET_ENV)
 
 
+def find_device(reg: dr.DeviceRegistry, ident: str, entry_id: str) -> dr.DeviceEntry | None:
+    """This entry's device; ``async_get_device`` goes away in Home Assistant 2027.9."""
+    fn = getattr(reg, "async_get_device_by_identifier", None)
+    if fn is not None:
+        return fn((DOMAIN, ident), entry_id)  # type: ignore[no-any-return]
+    return reg.async_get_device(identifiers={(DOMAIN, ident)})
+
+
 def device_mac(device: dr.DeviceEntry) -> str | None:
     """MAC of one of our controller devices (identifier ``ggs_{mac}``), None for sub-devices."""
     for dom, ident in device.identifiers:
@@ -94,11 +102,7 @@ class EntityManager:
 
     def dev_by_ident(self, ident: str) -> dr.DeviceEntry | None:
         """Entry-scoped lookup where the core has it."""
-        reg = dr.async_get(self.hass)
-        fn = getattr(reg, "async_get_device_by_identifier", None)
-        if fn is not None:
-            return fn((DOMAIN, ident), self.entry_id)  # type: ignore[no-any-return]
-        return reg.async_get_device(identifiers={(DOMAIN, ident)})
+        return find_device(dr.async_get(self.hass), ident, self.entry_id)
 
     def rename(self, current: str, wanted: str) -> bool:
         if current == wanted:

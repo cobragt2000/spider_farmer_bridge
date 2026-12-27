@@ -12,6 +12,15 @@ from homeassistant.core import State, callback
 from ..descriptions import offered_outlet_modes
 from ..entity import SfEntity
 
+_DEGREES = ("°C", "°F")
+
+
+def _other_degrees(last: State, unit: str | None) -> bool:
+    """The saved state is in the other temperature unit (Home Assistant's unit was changed)."""
+    saved = last.attributes.get("unit_of_measurement")
+    return saved in _DEGREES and unit in _DEGREES and saved != unit
+
+
 _MODES = {"box": NumberMode.BOX, "auto": NumberMode.AUTO, "slider": NumberMode.SLIDER}
 
 
@@ -50,6 +59,8 @@ class SfLevelNumber(SfEntity, NumberEntity):
 
     @callback
     def _restore(self, last: State) -> None:
+        if _other_degrees(last, self.native_unit_of_measurement):
+            return                              # unknown until the device reports
         self._handle("", last.state)
 
     async def async_set_native_value(self, value: float) -> None:
@@ -142,6 +153,15 @@ class SfLeafOffsetNumber(SfLocalNumber):
         units = getattr(self.hass.config, "units", None)
         self._attr_native_unit_of_measurement = getattr(units, "temperature_unit", "°F")
         await super().async_added_to_hass()
+
+    @callback
+    def _restore(self, last: State) -> None:
+        super()._restore(last)
+        if _other_degrees(last, self.native_unit_of_measurement):
+            with contextlib.suppress(ValueError, TypeError):
+                v = float(last.state)
+                v = v * 1.8 if self._attr_native_unit_of_measurement == "°F" else v / 1.8
+                self._attr_native_value = self._clamp(round(v, 1))
 
 
 class SfCalNumber(SfLevelNumber):

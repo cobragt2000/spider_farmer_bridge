@@ -629,6 +629,7 @@ def test_irrigation_edited_copy_is_kept(tmp_path):
 def test_shipped_lists_are_separate():
     """4.0.0's irrigation blueprint is known, and no hash is in both lists."""
     assert "bf106f68da850b8e19f874e9e19aa926b2a90ab88dc55cfdb0891b92166cd767" in SHIPPED_IRRIGATION_SHA256
+    assert hashlib.sha256(BLUEPRINT.read_bytes()).hexdigest() in SHIPPED_IRRIGATION_SHA256   # every change adds its own
     assert not SHIPPED_IRRIGATION_SHA256 & SHIPPED_SHA256
     assert len(SHIPPED_IRRIGATION) == len(SHIPPED_IRRIGATION_SHA256)
 

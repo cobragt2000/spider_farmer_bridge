@@ -404,7 +404,7 @@ export default {
   "Off Duration": "Pausendauer",
   "Off hides the Leaf VPD tile and its target settings.": "Aus blendet die Kachel Blatt-VPD und ihre Zieleinstellungen aus.",
   "Off · {ago}": "Aus · {ago}",
-  "Off: show just the values (e.g. 72°F) without the Temp/RH labels": "Aus: nur die Werte zeigen (z. B. 22 °C), ohne die Beschriftungen Temp/rF",
+  "Off: show just the values without the Temp/RH labels": "Aus: nur die Werte zeigen, ohne die Beschriftungen Temp/rF",
   "Offline": "Offline",
   "On": "An",
   "On device tile": "Auf der Gerätekachel",

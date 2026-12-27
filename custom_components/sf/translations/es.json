@@ -951,7 +951,7 @@
         },
         "settings": {
           "name": "Ajustes",
-          "description": "Los grupos de umbrales (clima, sustrato, otros). Cada magnitud lleva key, enabled (0/1) y max/min (temperaturas en °F)."
+          "description": "Los grupos de umbrales (clima, sustrato, otros). Cada magnitud lleva key, enabled (0/1) y max/min (temperaturas en la unidad de Home Assistant)."
         }
       }
     },
@@ -1140,7 +1140,7 @@
         },
         "overlay_labels": {
           "name": "Etiquetas de los datos",
-          "description": "Desactivado muestra solo los valores (p. ej. 22 °C) sin las etiquetas Temp/HR."
+          "description": "Desactivado muestra solo los valores sin las etiquetas Temp/HR."
         },
         "overlay_font": {
           "name": "Tamaño del texto",

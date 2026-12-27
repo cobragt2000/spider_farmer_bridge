@@ -63,7 +63,7 @@ export default {
   "Read env from": "Odczyt klimatu z",
   "Text size": "Rozmiar tekstu",
   "All together": "Wszystkie razem",
-  "Off: show just the values (e.g. 72°F) without the Temp/RH labels": "Wył.: tylko wartości (np. 22 °C) bez etykiet Temp./RH",
+  "Off: show just the values without the Temp/RH labels": "Wył.: tylko wartości bez etykiet Temp./RH",
   "Show labels": "Pokaż etykiety",
   "Layout": "Układ",
   "Vertical": "Pionowo",

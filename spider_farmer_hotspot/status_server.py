@@ -11,6 +11,7 @@ import os
 import re
 import socket
 import subprocess
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -33,6 +34,8 @@ DEVICE_MAP_CANDIDATES = [
     "/config/sf_hotspot_devices.json",
 ]
 PORT = int(os.environ.get("INGRESS_PORT", "8099"))
+DNS_PORT = int(os.environ.get("DNS_PORT", "53"))
+BRIDGE_NAME = "sf.mqtt.spider-farmer.com"
 
 
 def opts():
@@ -315,6 +318,29 @@ def proxy_listening(port=8883):
     return False
 
 
+def dns_works(ip, port, target, tries=3, timeout=1.0):
+    """True if the hotspot's own name service answers with the bridge's address."""
+    try:
+        want = socket.inet_aton(target)
+    except OSError:
+        return False
+    ask = (b"\x5f\x5f\x01\x00\x00\x01\x00\x00\x00\x00\x00\x00"
+           + b"".join(bytes([len(p)]) + p.encode() for p in BRIDGE_NAME.split("."))
+           + b"\x00\x00\x01\x00\x01")
+    for _ in range(tries):
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+            s.settimeout(timeout)
+            try:
+                s.connect((ip, port))
+                s.send(ask)
+                got = s.recv(512)
+            except OSError:
+                continue
+            if got[:2] == ask[:2] and got.endswith(want):
+                return True
+    return False
+
+
 def page():
     o = opts()
     hotspot_ip = o.get("hotspot_ip", "")
@@ -326,6 +352,12 @@ def page():
         f"<span style='color:#3fb950'>:{proxy_port} listening ✓</span>" if up
         else f"<span style='color:#f85149'>:{proxy_port} NOT listening ✗ — is the "
              "Spider Farmer Bridge integration running?</span>"
+    )
+    dns_html = (
+        "<span style='color:#3fb950'>answering ✓</span>"
+        if dns_works(hotspot_ip, DNS_PORT, dns_target, tries=1, timeout=0.4)
+        else "<span style='color:#f85149'>NOT answering ✗ — devices that reconnect cannot find "
+             "the bridge; the add-on restarts it within a minute</span>"
     )
     redirect_html = f" (device :8883 &rarr; proxy :{proxy_port})"
     hits = redirect_hits()
@@ -372,6 +404,7 @@ th{{color:#9aa;font-weight:400}}
        <span class=k>Interface:</span> {e(o.get('wifi_interface',''))}</div>
   <div style='margin-top:6px'><span class=k>DNS redirect:</span>
        sf.mqtt.spider-farmer.com &rarr; {e(dns_target)}:8883{redirect_html}</div>
+  <div style='margin-top:6px'><span class=k>Name lookups:</span> {dns_html}</div>
   <div style='margin-top:6px'><span class=k>Proxy:</span> {proxy_html}</div>
   {hits_html}
 </div>
@@ -400,5 +433,7 @@ class H(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--dns-check"]:
+        sys.exit(0 if dns_works(sys.argv[2], int(sys.argv[3]), sys.argv[4]) else 1)
     threading.Thread(target=watch, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", PORT), H).serve_forever()

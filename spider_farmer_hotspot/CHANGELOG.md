@@ -4,6 +4,20 @@ All notable changes to the **Spider Farmer Hotspot** add-on. The Supervisor
 offers an update whenever the `version` in `config.yaml` increases; the notes
 below are shown on the add-on's Changelog tab.
 
+## 0.8.14
+
+- **Fixed devices that stayed offline after a reload of the integration.** The
+  add-on answered name lookups on port 5353, which is also the port for network
+  discovery (mDNS). Another add-on that does discovery on the host network, such
+  as **ESPHome Device Builder**, took the lookups over when it started or noticed
+  the hotspot. Connected devices kept working, but once their connection dropped
+  they could no longer find the bridge and kept rejoining the Wi-Fi until this
+  add-on was restarted. It now uses port 15353.
+- **The name lookups are checked every minute.** If they get no answer, the add-on
+  starts its name service again and says so in the log.
+- The status page has a **Name lookups** line.
+- The log shows the right add-on version again (0.8.13 called itself 0.8.12).
+
 ## 0.8.13
 
 - **The status page now lists offline devices.** Below the connected clients, an

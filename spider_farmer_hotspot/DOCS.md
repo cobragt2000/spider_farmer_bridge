@@ -144,7 +144,9 @@ Use it to debug a device that won't come online:
    a DHCP lease (check password/pairing; the add-on log shows DHCP handshakes).
 2. **Is the proxy port (e.g. ":8000") shown as listening?** No -> the integration isn't running or its
    proxy isn't reachable at the DNS target; start it / fix the redirect target.
-3. **Device listed and the proxy listening, but still offline in the app?** Turn on
+3. **Do the name lookups answer?** If not, devices that reconnect cannot find the
+   bridge. The add-on restarts its name service by itself within a minute.
+4. **Device listed and the proxy listening, but still offline in the app?** Turn on
    the `dns_logging` option and watch the add-on log for the device querying
    `sf.mqtt.spider-farmer.com` — that confirms the redirect is being used. If the
    query resolves to the DNS target but the app stays offline, the proxy relay to
@@ -186,12 +188,15 @@ Use it to debug a device that won't come online:
   regulatory rules. Also confirm `country_code` matches your region.
 - **Runs alongside AdGuard Home / Pi-hole (port 53).** A host-wide DNS server that
   listens on `0.0.0.0:53` used to block the hotspot, because dnsmasq couldn't bind
-  the hotspot's `:53`. As of 0.8.8 the add-on runs its DNS on `:5353` and adds an
+  the hotspot's `:53`. The add-on runs its DNS on `:15353` and adds an
   nftables redirect of the hotspot interface's `:53` to it, so the two coexist with
   no changes on either side — the AP clients still use `:53`, the host's own `:53`
   is untouched. If you still see `dnsmasq failed to start`, nftables wasn't available
   for the redirect; either enable it on the host, or set AdGuard/Pi-hole to listen on
   a specific interface (not "all interfaces") so it leaves the hotspot IP's `:53` free.
+- **Devices stay offline after a reload of the integration** - versions up to 0.8.13
+  used port 5353 for their DNS, which discovery programs on the host (for example the
+  ESPHome add-on) also open. Update to 0.8.14; on an older version, restart this add-on.
 - **Device connects but no entities** - confirm the Spider Farmer Bridge
   integration is running and its proxy is reachable at the hotspot IP on the
   configured `proxy_port`.

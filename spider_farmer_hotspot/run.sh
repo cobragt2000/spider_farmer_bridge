@@ -13,7 +13,7 @@
 #   auto    - nmcli if a running NetworkManager is reachable, else hostapd.
 set -uo pipefail
 
-ADDON_VERSION="0.8.12"
+ADDON_VERSION="0.8.14"
 OPTIONS=/data/options.json
 NM_CON="SF-Bridge-Hotspot"
 DNSMASQ_PID=""
@@ -60,7 +60,12 @@ INTERNET_ACCESS="true"
 # redirect of the AP's :53 to it (the AP clients still point at :53; they never
 # notice). This pre-empts the host DNS for the hotspot subnet only and leaves the
 # host's own :53 untouched. Falls back to binding :53 directly if nft is absent.
-if command -v nft >/dev/null 2>&1; then DNS_PORT=5353; else DNS_PORT=53; fi
+#
+# The port must not be 5353: that is the mDNS port. A program on the host that does
+# network discovery there (e.g. the ESPHome add-on) opens <hotspot IP>:5353 as well,
+# Linux then hands it every lookup, and the devices can no longer find the bridge
+# once their connection drops, until this add-on restarts. (v0.8.14)
+if command -v nft >/dev/null 2>&1; then DNS_PORT=15353; else DNS_PORT=53; fi
 
 # All firewall work goes through native nftables (HAOS's own backend), in a
 # single dedicated table "sfhs" so teardown is one command. Helper creates the
@@ -486,7 +491,7 @@ start_dnsmasq() {
     log "ERROR: dnsmasq failed to start (DNS on :${DNS_PORT}, DHCP on :67)."
     if [ "${DNS_PORT}" = "53" ]; then
       log "       Port 53 is already bound — a host DNS server (AdGuard Home, Pi-hole)"
-      log "       likely holds it. This add-on normally runs DNS on :5353 + an nft"
+      log "       likely holds it. This add-on normally runs DNS on :15353 + an nft"
       log "       redirect to coexist, but nft wasn't available here. Either enable nft"
       log "       on the host, or set AdGuard/Pi-hole to listen on a specific interface"
       log "       (not 'all interfaces') so it leaves ${HOTSPOT_IP}:53 free."
@@ -495,6 +500,24 @@ start_dnsmasq() {
     fi
     DNSMASQ_PID=""
     return 1
+  fi
+}
+
+# Watchdog check: do our own lookups still get an answer? dnsmasq can be alive and
+# yet get no lookups, when another program opened the same address and port after it.
+# Starting it again makes it the one that gets them. (v0.8.14)
+ensure_dns_ok() {
+  python3 /status_server.py --dns-check "${HOTSPOT_IP}" "${DNS_PORT}" "${DNS_TARGET}" && return 0
+  log "WATCHDOG: name lookups on ${HOTSPOT_IP}:${DNS_PORT} get no answer (another program on that port?) - restarting dnsmasq."
+  if [ -n "${DNSMASQ_PID}" ]; then
+    kill "${DNSMASQ_PID}" 2>/dev/null || true
+    wait "${DNSMASQ_PID}" 2>/dev/null || true
+    DNSMASQ_PID=""
+  fi
+  if start_dnsmasq; then
+    log "WATCHDOG: dnsmasq restarted."
+  else
+    log "WATCHDOG: dnsmasq did not start - will retry in about a minute."
   fi
 }
 
@@ -707,7 +730,7 @@ fi
 
 # Status dashboard (HA ingress): connected clients, redirect + proxy health.
 log "Starting status dashboard on ingress port 8099..."
-INGRESS_PORT=8099 python3 /status_server.py &
+INGRESS_PORT=8099 DNS_PORT="${DNS_PORT}" python3 /status_server.py &
 STATUS_PID=$!
 
 # Diagnostic: with dns_logging on, capture TCP SYNs on the hotspot so we can see
@@ -722,6 +745,7 @@ fi
 
 log "Hotspot running. Waiting on services..."
 WATCH=0
+DNS_WATCH=0
 while true; do
   [ -n "${DNSMASQ_PID}" ] && ! kill -0 "${DNSMASQ_PID}" 2>/dev/null && { log "dnsmasq exited."; break; }
   [ -n "${HOSTAPD_PID}" ] && ! kill -0 "${HOSTAPD_PID}" 2>/dev/null && { log "hostapd exited."; break; }
@@ -731,5 +755,8 @@ while true; do
   # them so it self-heals without an add-on/HA reload. (v0.8.2)
   WATCH=$((WATCH + 1))
   if [ "${WATCH}" -ge 4 ]; then WATCH=0; reassert_nft_if_missing; ensure_ap_up; fi
+  # Every ~60s: the name lookups.
+  DNS_WATCH=$((DNS_WATCH + 1))
+  if [ "${DNS_WATCH}" -ge 12 ]; then DNS_WATCH=0; ensure_dns_ok; fi
   sleep 5
 done

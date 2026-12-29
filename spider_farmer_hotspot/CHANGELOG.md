@@ -4,6 +4,13 @@ All notable changes to the **Spider Farmer Hotspot** add-on. The Supervisor
 offers an update whenever the `version` in `config.yaml` increases; the notes
 below are shown on the add-on's Changelog tab.
 
+## 0.8.15
+
+- **Fixed "Excellent (0 dBm)" on the status page.** A device that reached the
+  hotspot without exchanging any data was shown with a perfect signal, and its last
+  real reading was lost. The page now keeps the last real reading, or shows a dash
+  when there is none.
+
 ## 0.8.14
 
 - **Fixed devices that stayed offline after a reload of the integration.** The

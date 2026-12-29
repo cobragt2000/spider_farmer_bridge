@@ -101,7 +101,8 @@ def stations():
                 continue
             if cur is None:
                 continue
-            s = re.search(r"signal:\s*(-?\d+)", ln)
+            # 0 means "nothing received from it yet", not a perfect signal.
+            s = re.search(r"signal:\s*(-\d+)", ln)
             if s:
                 cur["signal"] = int(s.group(1))
             i = re.search(r"inactive time:\s*(\d+)", ln)
@@ -168,6 +169,9 @@ class Seen:
                 raw = json.load(f)
             self.data = {k: v for k, v in raw.items()
                          if isinstance(v, dict) and isinstance(v.get("at"), (int, float))}
+            for v in self.data.values():        # up to 0.8.14, "no reading" was saved as 0
+                if v.get("signal") == 0:
+                    v["signal"] = None
         except Exception:
             self.data = {}
 
